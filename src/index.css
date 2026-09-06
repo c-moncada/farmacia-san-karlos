@@ -1,0 +1,595 @@
+/* =====================================================================
+   FOTOS  —  no hay que tocar el código.
+   Copiá los archivos a public/img con los nombres de public/img/LEEME.txt.
+   El estado por defecto de cada <figure> es .sin-foto (placeholder con icono
+   de cámara); el componente Foto lo cambia a .con-foto cuando la imagen carga.
+   Apenas copiés los archivos, la página se transforma sola: zoom al pasar
+   el mouse y lightbox al hacer clic.
+   ===================================================================== */
+:root{
+  --verde:#0F5132; --verde-med:#1B7A4B; --verde-claro:#E8F5EE; --verde-hondo:#07301E;
+  --tinta:#101A15; --gris:#5A6B60; --linea:#DCE7E0; --papel:#fff; --papel-alt:#F5FAF7;
+  --max:1200px; --radio:16px; --radio-lg:24px;
+  /* Ritmo vertical. Todo el aire de la página sale de estas dos medidas:
+     escalan solas con el ancho, así que no hacen falta overrides por breakpoint.
+     El piso del clamp se bajó (era 54/30): en un teléfono la página medía casi
+     8000px y entre sección y sección quedaban 108px de blanco seguidos. */
+  --aire:clamp(38px,6vw,80px);        /* entre secciones */
+  --aire-corto:clamp(22px,3.2vw,42px);/* del encabezado de sección a su contenido */
+  /* Cuánto tarda y cuánto se escalona el revelado. Están acá arriba porque en
+     teléfono tienen que ser bastante más cortos: en pantalla angosta todo se
+     apila en una columna, así que el escalonado que en escritorio se lee como
+     una ola, ahí se lee como que la página va trabada. Ver el @media de abajo. */
+  --rev-dur:.8s;      /* lo que tarda un bloque en entrar */
+  --rev-paso:90ms;    /* lo que se atrasa cada hermano */
+  --rev-desp:28px;    /* desde cuánto más abajo entra */
+  --split-dur:.85s;   /* lo mismo para el revelado palabra por palabra */
+  --split-paso:42ms;
+  --sans:'Figtree','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --curva:cubic-bezier(.22,1,.36,1);
+  --sombra:0 1px 2px rgba(16,33,25,.04),0 8px 24px rgba(16,33,25,.06);
+  --sombra-alta:0 2px 4px rgba(16,33,25,.05),0 22px 50px rgba(16,33,25,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+section{padding:var(--aire) 0}
+section.alt{background:var(--papel-alt)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--verde-med);outline-offset:3px;border-radius:4px}
+
+/* ---- nav ---- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid transparent;transition:border-color .3s var(--curva),box-shadow .3s var(--curva)}
+header.pegado{border-bottom-color:var(--linea);box-shadow:0 4px 22px rgba(16,33,25,.05)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;transition:height .3s var(--curva)}
+header.pegado .nav{height:66px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinta);white-space:nowrap}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:var(--verde);color:#fff;display:grid;
+  place-items:center;transition:transform .45s var(--curva)}
+.logo .mark svg{width:22px;height:22px}
+.logo:hover .mark{transform:rotate(-9deg) scale(1.07)}
+.logo b{font-weight:800;letter-spacing:-.035em;font-size:1.12rem;line-height:1}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav a:not(.btn){text-decoration:none;color:var(--gris);font-size:.9rem;font-weight:600;position:relative;
+  letter-spacing:-.01em;white-space:nowrap}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;
+  background:var(--verde);border-radius:2px;transition:right .34s var(--curva)}
+.nav a:not(.btn):hover{color:var(--verde)}
+.nav a:not(.btn):hover::after{right:0}
+
+/* ---- menú hamburguesa ----
+   El corte está en 900px y no en 760: con cinco enlaces, el menú ya no cabe
+   entre el logo y el botón "Cómo llegar". Medido a 800px, los tres primeros
+   enlaces se partían en dos líneas (42px de alto en vez de 16) y el menú
+   quedaba pegado al logo por un lado y al botón por el otro, sin un pixel de
+   sobra. Antes de ese ancho es mejor la hamburguesa que un menú apretado.
+   Ojo: el mismo número está en Header.jsx (CORTE_MOVIL), que es el que cierra
+   el panel al agrandar la ventana. Si se cambia uno hay que cambiar el otro.
+   El resto de los ajustes de móvil (galería, footer, cinta) siguen en 760px:
+   son otro problema y otro ancho.
+
+   Actualización: con "Catálogo" el menú pasó a seis enlaces y el corte subió
+   de 900 a 1040. La cuenta está en el comentario de CORTE_MOVIL. */
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;
+  border:1px solid var(--linea);border-radius:11px;background:#fff;cursor:pointer}
+.burger span{display:block;width:100%;height:2px;background:var(--verde);border-radius:2px;
+  transition:transform .28s var(--curva),opacity .16s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.solo-movil{display:none}
+@media(max-width:1040px){
+  .solo-movil{display:block}
+  .burger{display:flex;order:3}
+  .nav{gap:8px}
+  .nav .logo{margin-right:auto}
+  .nav>.btn{display:none}
+  #menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--linea);
+    box-shadow:0 16px 30px rgba(16,33,25,.09);max-height:0;visibility:hidden;overflow:hidden;
+    transition:max-height .3s var(--curva),visibility .3s var(--curva)}
+  #menu.abierto{max-height:440px;visibility:visible}
+  .nav ul{display:flex;flex-direction:column;gap:0;padding:4px 28px 18px}
+  .nav ul li+li{border-top:1px solid var(--linea)}
+  .nav ul a:not(.btn){display:block;padding:15px 0;font-size:1.02rem;color:var(--tinta)}
+  .nav ul a:not(.btn)::after{display:none}
+  .nav ul li.solo-movil{border-top:0;padding-top:14px}
+  .nav ul li.solo-movil .btn{display:flex;justify-content:center;width:100%}
+}
+
+/* ---- botones ----
+   Ojo: `.nav a:not(.btn)` es (0-2-1) y le gana a `.btn-p` (0-1-0). Cualquier
+   enlace-botón dentro del .nav tiene que llevar la clase .btn o sale gris
+   sobre verde, ilegible. Por eso el componente Boton siempre la pone. */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:12px;text-decoration:none;
+  font-weight:700;font-size:.94rem;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;
+  white-space:nowrap;transition:transform .3s var(--curva),box-shadow .3s var(--curva),background .22s ease,
+    border-color .22s ease}
+.btn-p{background:var(--verde);color:#fff;box-shadow:0 4px 16px rgba(15,81,50,.24)}
+.btn-p:hover{background:var(--verde-med);transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,81,50,.3)}
+.btn-s{background:#fff;color:var(--verde);border-color:var(--linea)}
+.btn-s:hover{border-color:var(--verde-med);background:var(--verde-claro);transform:translateY(-3px)}
+.btn:active{transform:translateY(0)}
+
+/* ---- estado abierto / cerrado ---- */
+.estado{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:#fff;
+  border:1px solid var(--linea);border-radius:999px;font-size:.85rem;font-weight:700;
+  letter-spacing:-.01em;box-shadow:var(--sombra);margin:0}
+.estado[hidden]{display:none}
+.punto{width:9px;height:9px;border-radius:50%;background:var(--gris);flex:none;position:relative}
+.estado.abierta .punto{background:#16A34A}
+.estado.abierta .punto::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #16A34A;
+  animation:latido 2.4s ease-out infinite}
+.estado.cerrada .punto{background:#B45309}
+@keyframes latido{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+
+/* ---- tipografía editorial ---- */
+h1,h2,h3{font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:0}
+/* El piso del clamp es el tamaño en teléfono (5vw de 375px son 19px, o sea
+   que ahí siempre manda el mínimo). Bajarlo de 2.6rem a 2.25rem le saca un
+   renglón al titular y sube todo lo de abajo: en 375px el titular pasa de
+   cuatro líneas a tres. El tope de 4rem no se toca, es el que hace que el
+   hero entre en pantallas de poca altura. */
+h1{font-size:clamp(2.25rem,5vw,4rem);margin:0 0 18px}
+h2{font-size:clamp(2rem,4.9vw,3.4rem);line-height:1.05;margin:0 0 16px}
+/* El subrayado va como background del propio <span>, NO como un ::after
+   absoluto. Cuando el titular parte "de verdad" en dos líneas, el bloque
+   contenedor de un absoluto sobre un inline fragmentado se calcula del borde
+   izquierdo del último trozo al derecho del primero: queda de ancho cero y
+   Chrome lo pinta como una astilla vertical de 6px al lado del texto.
+   Con background-size + box-decoration-break:clone cada línea recibe su
+   propia banda, y la animación sigue siendo una sola propiedad. */
+.destaca{color:var(--verde);border-radius:4px;
+  background-image:linear-gradient(90deg,rgba(27,122,75,.3),rgba(27,122,75,.08));
+  background-repeat:no-repeat;background-position:0 92%;background-size:0 .3em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size 1s var(--curva) .7s}
+.cargado .destaca{background-size:100% .3em}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--verde-med);margin-bottom:15px}
+
+/* ---- hero ---- */
+.hero{padding:clamp(36px,3.4vw,48px) 0 clamp(40px,4.2vw,56px);position:relative;overflow:hidden;background:
+  radial-gradient(1200px 500px at 10% -10%,rgba(27,122,75,.15),transparent 62%),
+  radial-gradient(800px 440px at 94% 2%,rgba(15,81,50,.1),transparent 60%),
+  linear-gradient(180deg,var(--verde-claro) 0%,#F3FAF6 48%,var(--papel) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(34px,3.8vw,50px);align-items:center;position:relative;z-index:1}
+.lead{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--gris);margin:0 0 24px;max-width:46ch;font-weight:500}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+
+/* Tarjeta de datos, bajo la foto del hero.
+   La columna izquierda mide ~523px y la derecha ~372px: debajo de la foto
+   quedaban ~151px de hueco muerto. Acá van la dirección y el horario, que es
+   a lo que la gente entra, sin tener que bajar la página. Entra justo en ese
+   hueco, así que el hero sigue cabiendo en una pantalla de poca altura.
+   El :hover vive en el <a> y no en el .rev de afuera a propósito: si fueran
+   el mismo nodo, `.rev.visible{transform:none}` pisaría el translateY. */
+.hero-media{display:grid;gap:16px;align-content:start}
+.hero-datos{display:block;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+  padding:2px 18px 13px;text-decoration:none;color:var(--tinta);box-shadow:var(--sombra);
+  transition:transform .3s var(--curva),box-shadow .3s var(--curva),border-color .3s var(--curva)}
+.hero-datos:hover{transform:translateY(-3px);box-shadow:var(--sombra-alta);border-color:transparent}
+/* Sin rótulo arriba de cada dato: el pin ya dice "dónde" y el reloj "cuándo".
+   Los dos renglones de rótulo costaban 38px y con ellos la tarjeta medía 203px
+   en vez de 145px, o sea que el hero se pasaba 34px del pliegue en 1280x700. */
+.hero-dato{display:grid;grid-template-columns:19px 1fr;gap:12px;align-items:start;padding:8px 0}
+.hero-dato+.hero-dato{border-top:1px solid var(--linea)}
+.hero-dato svg{width:19px;height:19px;color:var(--verde-med);margin-top:2px}
+.hero-dato>span{font-size:.88rem;color:var(--gris);font-weight:500;line-height:1.45}
+.hero-datos-pie{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:9px;
+  border-top:1px solid var(--linea);font-size:.8rem;font-weight:700;color:var(--verde-med);
+  letter-spacing:-.01em}
+.hero-datos-pie::after{content:"→";transition:transform .3s var(--curva)}
+.hero-datos:hover .hero-datos-pie::after{transform:translateX(4px)}
+
+/* ---- cinta / marquesina ---- */
+.cinta{background:var(--verde);color:#fff;padding:20px 0;overflow:hidden;position:relative;user-select:none}
+.cinta::before,.cinta::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.cinta::before{left:0;background:linear-gradient(90deg,var(--verde),transparent)}
+.cinta::after{right:0;background:linear-gradient(270deg,var(--verde),transparent)}
+.cinta-pista{display:flex;width:max-content;animation:correr 34s linear infinite}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+.cinta-pista span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-size:1.05rem;
+  font-weight:800;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.cinta-pista span::after{content:"✚";font-size:.8rem;opacity:.55}
+@keyframes correr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---- fotos ---- */
+.foto{position:relative;margin:0;overflow:hidden;border-radius:var(--radio-lg);background:var(--verde-claro);
+  aspect-ratio:4/3;box-shadow:var(--sombra)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--curva)}
+/* El hueco que todavía no tiene foto. Antes era una caja de rayas diagonales
+   con borde punteado y se leía como "imagen rota", no como "acá falta subir
+   algo". Solo cambió la apariencia: el mecanismo sigue siendo .sin-foto /
+   .con-foto y el display:none de esta regla es lo único que lo apaga. */
+.foto figcaption{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:24px;color:var(--verde);font-weight:700;font-size:.88rem;
+  line-height:1.45;border-radius:var(--radio-lg);border:1px solid var(--linea);
+  background:linear-gradient(155deg,#F4FBF7,var(--verde-claro))}
+.foto figcaption .marco{width:46px;height:46px;border-radius:15px;background:#fff;display:grid;
+  place-items:center;margin-bottom:13px;color:var(--verde-med);box-shadow:0 1px 3px rgba(16,33,25,.08)}
+.foto figcaption .marco svg{width:23px;height:23px}
+.foto figcaption span{display:block;font-weight:500;color:var(--gris);font-size:.76rem;margin-top:6px;max-width:26ch}
+.foto.sin-foto{box-shadow:none;background:transparent}
+.foto.sin-foto img{opacity:0}       /* opacity, NO display:none: si no, las imágenes lazy nunca cargan */
+.foto.sin-foto figcaption{display:flex}
+.foto.con-foto{cursor:zoom-in}
+.foto.con-foto::after{content:"";position:absolute;inset:0;border-radius:var(--radio-lg);pointer-events:none;
+  background:linear-gradient(to top,rgba(7,48,30,.5),transparent 48%);opacity:0;transition:opacity .45s var(--curva)}
+.foto.con-foto:hover img{transform:scale(1.08)}
+.foto.con-foto:hover::after{opacity:1}
+.foto-hero{aspect-ratio:5/4;box-shadow:var(--sombra-alta);will-change:transform}
+.foto-alta{aspect-ratio:4/5}
+
+/* ---- encabezados de sección ---- */
+.sec-head{max-width:700px;margin-bottom:var(--aire-corto)}
+.sec-head p{color:var(--gris);font-size:1.08rem;margin:0;font-weight:500}
+
+/* ---- cards ---- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:26px 24px 24px;
+  position:relative;overflow:hidden;
+  transition:transform .45s var(--curva),box-shadow .45s var(--curva),border-color .45s var(--curva)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--verde);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--curva)}
+.card:hover{transform:translateY(-8px);box-shadow:var(--sombra-alta);border-color:transparent}
+.card:hover::before{transform:scaleX(1)}
+.card .ico{width:48px;height:48px;border-radius:14px;background:var(--verde-claro);display:grid;
+  place-items:center;margin-bottom:14px;color:var(--verde);
+  transition:transform .5s var(--curva),background .3s ease}
+.card .ico svg{width:25px;height:25px}
+.card:hover .ico{transform:scale(1.14) rotate(-7deg);background:#D8EFE3}
+.card h3{margin:0 0 10px;font-size:1.06rem;letter-spacing:-.025em;line-height:1.25}
+.card p{margin:0;color:var(--gris);font-size:.94rem;font-weight:500}
+
+/* ---- razones, con foto fija al hacer scroll ---- */
+.razones{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,3.8vw,50px);align-items:start}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.lista li{display:grid;grid-template-columns:34px 1fr;gap:18px;align-items:start;padding:21px 0;
+  border-top:1px solid var(--linea)}
+.lista li:last-child{border-bottom:1px solid var(--linea)}
+.num{width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;display:grid;
+  place-items:center;font-size:.82rem;font-weight:800;transition:transform .45s var(--curva)}
+.lista li:hover .num{transform:scale(1.15)}
+.lista strong{display:block;margin-bottom:6px;font-size:1.08rem;letter-spacing:-.025em;font-weight:800}
+.lista p{margin:0;color:var(--gris);font-size:.95rem;font-weight:500}
+@media(min-width:981px){ .razones .foto-alta{position:sticky;top:112px} }
+
+/* ---- galería mosaico ---- */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:196px;gap:16px}
+.galeria .foto{aspect-ratio:auto;height:100%}
+.galeria .foto:first-child{grid-column:span 2;grid-row:span 2}
+
+/* ---- preguntas frecuentes ----
+   Dos columnas en escritorio, una en móvil. Van siempre abiertas: el texto
+   de las respuestas es justamente lo que se quiere que Google lea. */
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 34px;margin:0}
+.faq-par{border-top:1px solid var(--linea);padding-top:20px}
+.faq dt{font-weight:800;font-size:1.04rem;letter-spacing:-.025em;line-height:1.3;margin-bottom:8px}
+.faq dd{margin:0;color:var(--gris);font-size:.95rem;font-weight:500}
+
+/* ---- visitanos ---- */
+.visita{display:grid;grid-template-columns:1fr 1fr;gap:var(--aire-corto);align-items:start}
+.info{display:grid;gap:16px}
+.bloque{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:23px 26px}
+.bloque h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:.74rem;text-transform:uppercase;
+  letter-spacing:.16em;color:var(--verde-med);font-weight:800}
+.bloque h3 svg{width:17px;height:17px;flex:none}
+.bloque p{margin:0;color:var(--gris);font-weight:500}
+.bloque .btn{margin-top:20px}
+.bloque .estado{margin-top:18px}
+.ig,.tel{color:var(--verde-med);font-weight:700;text-decoration:none}
+.horario{width:100%;border-collapse:collapse;font-size:.97rem}
+.horario td{padding:11px 0;border-bottom:1px solid var(--linea);font-weight:600}
+.horario tr:last-child td{border-bottom:0}
+.horario td:last-child{text-align:right;color:var(--gris);font-variant-numeric:tabular-nums;font-weight:500}
+.mapa{border:0;width:100%;height:100%;min-height:480px;border-radius:var(--radio-lg);filter:saturate(.92);
+  box-shadow:var(--sombra)}
+
+/* ---- lightbox ----
+   Siempre está montado. Cerrado queda en visibility:hidden, o sea fuera del
+   árbol de accesibilidad y sin recibir clics; abrirlo solo agrega .abierto.
+   Al no montarse y desmontarse, la transición arranca sola: acá no hace
+   falta el reflujo forzado que necesitaba la versión estática. */
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:28px;
+  background:rgba(6,22,15,.94);backdrop-filter:blur(7px);opacity:0;visibility:hidden;
+  transition:opacity .34s var(--curva),visibility .34s var(--curva)}
+.lightbox.abierto{opacity:1;visibility:visible}
+.lightbox img{max-width:min(1150px,94vw);max-height:80vh;width:auto;border-radius:14px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);transform:scale(.93);opacity:0;
+  transition:transform .42s var(--curva),opacity .34s var(--curva)}
+.lightbox.abierto img{transform:scale(1);opacity:1}
+.lb-pie{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:rgba(255,255,255,.8);
+  font-size:.9rem;padding:0 24px;font-weight:500}
+.lb-btn{position:absolute;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:19px;
+  line-height:1;transition:background .22s ease,transform .22s var(--curva)}
+.lb-btn:hover{background:rgba(255,255,255,.26);transform:scale(1.09)}
+.lb-cerrar{top:22px;right:22px}
+.lb-prev{left:22px;top:50%;margin-top:-24px}
+.lb-sig{right:22px;top:50%;margin-top:-24px}
+@media(max-width:600px){.lb-prev{left:10px}.lb-sig{right:10px}.lb-btn{width:42px;height:42px;font-size:17px}}
+
+/* ---- footer ---- */
+footer{background:var(--verde-hondo);color:#fff;padding:clamp(48px,5vw,64px) 0 28px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;top:-160px;right:-100px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.07),transparent 68%)}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px;padding-bottom:32px;
+  border-bottom:1px solid rgba(255,255,255,.16);position:relative}
+footer h4{margin:0 0 14px;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;opacity:.66;font-weight:800}
+footer p,footer a{color:rgba(255,255,255,.88);font-size:.94rem;margin:0 0 8px;text-decoration:none;
+  display:block;font-weight:500}
+footer a:hover{color:#fff;text-decoration:underline}
+.f-logo{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.045em;line-height:1;
+  margin-bottom:16px;color:#fff}
+.f-bot{padding-top:24px;font-size:.85rem;opacity:.62;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;position:relative;font-weight:500}
+
+/* ---- revelados ---- */
+/* bloques enteros */
+.rev{opacity:0;transform:translateY(var(--rev-desp));
+  transition:opacity var(--rev-dur) var(--curva),transform var(--rev-dur) var(--curva);
+  transition-delay:calc(var(--i,0)*var(--rev-paso))}
+.rev.visible{opacity:1;transform:none}
+/* palabra por palabra, con máscara: el componente Split envuelve cada palabra */
+.palabra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.palabra>i{display:inline-block;font-style:inherit;font-weight:inherit;color:inherit;transform:translateY(108%);
+  transition:transform var(--split-dur) var(--curva);transition-delay:calc(var(--w,0)*var(--split-paso))}
+.split.visible .palabra>i{transform:none}
+/* imagen revelada con cortina */
+.cortina{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--curva)}
+.cortina.visible{clip-path:inset(0 0 0 0)}
+
+/* ---- responsive ---- */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .razones{grid-template-columns:1fr}
+  .visita{grid-template-columns:1fr}
+  .foto-alta{aspect-ratio:16/10}
+  .mapa{min-height:340px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  /* El revelado se acorta a la mitad. En escritorio las tarjetas están en tres
+     columnas y el escalonado se lee como una ola; acá van una debajo de otra,
+     así que la sexta esperaba 450ms de atraso + 800ms de transición = 1,25s
+     con la pantalla en blanco mientras tanto. */
+  :root{--rev-dur:.42s;--rev-paso:40ms;--rev-desp:14px;--split-dur:.5s;--split-paso:24ms}
+  /* `backdrop-filter` sobre un header pegajoso obliga al navegador a releer y
+     desenfocar el fondo en cada cuadro del scroll: es la causa principal de
+     que en teléfono se sienta trabado. Un blanco casi opaco se ve igual y no
+     cuesta nada. */
+  header{backdrop-filter:none;background:rgba(255,255,255,.97)}
+  .faq{grid-template-columns:1fr;gap:0}
+  .galeria{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:12px}
+  .f-grid{grid-template-columns:1fr;gap:30px}
+  .cinta-pista span{font-size:.9rem;gap:20px;padding-right:20px}
+}
+@media(max-width:560px){
+  .cards{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+}
+
+/* =====================================================================
+   CATÁLOGO  (/catalogo)
+
+   Todo lo de acá abajo lleva el prefijo .cat- por una razón concreta: la clase
+   .lista ya existe más arriba, es la de "Por qué la gente vuelve", y en un
+   archivo de CSS único el segundo que se escriba pisa al primero.
+
+   Los colores, los radios, las sombras y el ritmo vertical salen de los mismos
+   tokens del :root que la portada. No hay una paleta para el catálogo.
+   ===================================================================== */
+
+/* El contenedor de React que en /catalogo tiene el header y nada más.
+   Se pega él, y no el <header> de adentro: un elemento pegajoso no puede
+   salirse de su contenedor, así que el header pegado dentro de un div que mide
+   exactamente lo mismo que él no se movía ni un pixel. Envolviéndolo en un div
+   que es hijo directo del <body>, el contenedor se pega contra la página
+   entera y el header viaja con él. En la portada no hace falta porque ahí
+   #root es toda la página. */
+.cat-cabecera{position:sticky;top:0;z-index:50}
+
+/* ---- encabezado del catálogo ---- */
+.cat-hero{padding:clamp(30px,3.2vw,44px) 0 clamp(20px,2.4vw,30px);position:relative;background:
+  radial-gradient(1100px 420px at 12% -20%,rgba(27,122,75,.14),transparent 62%),
+  linear-gradient(180deg,var(--verde-claro) 0%,#F3FAF6 55%,var(--papel) 100%)}
+.cat-hero h1{max-width:16ch}
+.cat-hero .lead{max-width:58ch;margin-bottom:22px}
+
+/* ---- caja de búsqueda ----
+   Pegajosa bajo el header: con 2.860 productos, quien bajó doscientas filas y
+   quiere cambiar la búsqueda no tiene por qué volver hasta arriba.
+
+   Quien se pega es .cat-barra y no la caja: `position:sticky` está limitado por
+   su contenedor, y la barra es hija directa de #catalogo, que mide la página
+   entera. Cuando la caja vivía en el hero se despegaba a los dos scrolls,
+   porque el hero mide unos 500px de una página de 45.000.
+
+   El `top` es la altura del header compactado (66px) más un respiro. El
+   padding y el fondo de la barra existen para que las tarjetas no se vean
+   pasar por encima ni por debajo mientras se hace scroll. */
+.cat-barra{position:sticky;top:66px;z-index:40;background:var(--papel);padding:10px 0;
+  margin:0 0 4px;border-bottom:1px solid transparent}
+/* A todo el ancho: si el fondo terminara donde termina el texto, las tarjetas
+   se verían pasar por los costados al hacer scroll. */
+.cat-barra>.wrap{padding-left:28px;padding-right:28px}
+.cat-caja{display:flex;align-items:center;gap:12px;
+  background:#fff;border:1px solid var(--linea);border-radius:14px;padding:0 16px;
+  box-shadow:var(--sombra);transition:border-color .25s ease,box-shadow .25s ease}
+.cat-caja:focus-within{border-color:var(--verde-med);box-shadow:0 0 0 4px rgba(27,122,75,.13)}
+.cat-caja-lupa{width:20px;height:20px;flex:none;color:var(--verde-med)}
+.cat-caja input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:500;
+  color:var(--tinta);padding:17px 0;letter-spacing:-.01em}
+.cat-caja input::placeholder{color:var(--gris);opacity:.85}
+/* El navegador dibuja su propia crucecita en un input[type=search] y quedaban
+   dos, una al lado de la otra. Gana la nuestra, que además se ve igual en
+   Firefox, donde la del navegador no existe. */
+.cat-caja input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#cat-limpiar{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:var(--verde-claro);
+  color:var(--verde);font-size:.8rem;line-height:1;cursor:pointer;display:grid;place-items:center;
+  transition:background .2s ease,transform .2s var(--curva)}
+#cat-limpiar:hover{background:#D8EFE3;transform:scale(1.1)}
+#cat-limpiar[hidden]{display:none}
+
+/* ---- chips de categoría ----
+   Una sola fila que se desliza en horizontal. Son dieciséis: apilados en
+   varias líneas empujaban la lista fuera de la pantalla en un teléfono. */
+.cat-chips{display:flex;gap:9px;margin-top:4px;overflow-x:auto;padding:2px 2px 10px;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cat-chips button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;
+  border:1px solid var(--linea);border-radius:999px;background:#fff;cursor:pointer;
+  font:inherit;font-size:.86rem;font-weight:600;letter-spacing:-.01em;color:var(--gris);
+  white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.cat-chips button span{font-size:.76rem;font-weight:700;color:var(--verde-med);opacity:.8;
+  font-variant-numeric:tabular-nums}
+.cat-chips button:hover{border-color:var(--verde-med);color:var(--verde)}
+.cat-chips button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.cat-chips button[aria-pressed="true"] span{color:#fff;opacity:.75}
+
+.cat-conteo{margin:2px 0 var(--aire-corto);font-size:.86rem;font-weight:700;color:var(--gris);
+  font-variant-numeric:tabular-nums}
+
+/* ---- la lista ---- */
+/* Va a todo el ancho y sin padding: adentro lleva el hero y la barra de
+   búsqueda, que necesitan su fondo de borde a borde. El ancho de lectura lo
+   ponen los .wrap de adentro, como en el resto del sitio. */
+#catalogo{display:block;padding:0 0 var(--aire)}
+
+/* content-visibility deja que el navegador se saltee el layout y el pintado de
+   las categorías que están fuera de pantalla. Medido en esta página: un
+   relayout completo pasa de 332 ms a 9 ms.
+
+   `contain-intrinsic-size` es la altura que el navegador asume mientras no la
+   mide. Con un número fijo para las quince secciones la cuenta era un
+   disparate —"Tabletas y cápsulas" mide 49.094px y "Cuidado femenino" 1.259—:
+   la página se declaraba de 18.000px y terminaba en 215.000, con la barra de
+   desplazamiento cambiando de tamaño a cada scroll.
+
+   Ahora cada sección trae su cantidad de productos en `--items` (lo escribe
+   lista-html.js) y la altura sale de una cuenta: 74px por fila más 62px del
+   título. Los 74 son el promedio medido sobre el catálogo real —una tarjeta de
+   una línea mide 61 y una de dos, 87, y hay de las dos— así que la estimación
+   nunca va a ser exacta. No hace falta que lo sea: lo que importa es que no
+   cambie mientras se hace scroll, y para eso tiene que ser del orden correcto. `--columnas` acompaña a las columnas de .cat-lista y
+   por eso esas columnas son un número fijo por corte y no `auto-fill`: con
+   auto-fill no hay forma de saber acá cuántas van a ser, y la estimación
+   volvería a errar por un factor de cuatro. Si se cambian las columnas de
+   .cat-lista, hay que cambiar --columnas en el mismo @media. */
+.cat-grupo{--columnas:1;content-visibility:auto;margin-bottom:var(--aire-corto);
+  contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * 74px + 62px)}
+.cat-grupo[hidden]{display:none}
+
+.cat-titulo{display:flex;align-items:baseline;gap:11px;font-size:clamp(1.15rem,2.2vw,1.5rem);
+  letter-spacing:-.03em;margin:0 0 14px;padding-bottom:11px;border-bottom:1px solid var(--linea);
+  position:sticky;top:140px;background:var(--papel);z-index:20}
+.cat-cuenta{font-size:.76rem;font-weight:700;color:var(--verde-med);background:var(--verde-claro);
+  padding:3px 9px;border-radius:999px;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* Número fijo de columnas por corte, no `auto-fill`: la estimación de altura
+   de .cat-grupo necesita saber cuántas son. Los cortes están puestos donde
+   auto-fill con minmax(268px,1fr) cambiaba de columna, así que se ve igual. */
+.cat-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){
+  .cat-lista{grid-template-columns:repeat(2,1fr)}
+  .cat-grupo{--columnas:2}
+}
+@media(min-width:940px){
+  .cat-lista{grid-template-columns:repeat(3,1fr)}
+  .cat-grupo{--columnas:3}
+}
+@media(min-width:1180px){
+  .cat-lista{grid-template-columns:repeat(4,1fr)}
+  .cat-grupo{--columnas:4}
+}
+.cat-item{margin:0}
+.cat-item[hidden]{display:none}
+
+/* Cada producto es un <button> y no un <a>: el enlace de WhatsApp se arma al
+   hacer clic, porque escribirlo 2.860 veces en el HTML lo llevaba de 178 KB a
+   674 KB. Ver src/catalogo/lista-html.js. */
+.cat-item button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  text-align:left;background:#fff;border:1px solid var(--linea);border-radius:12px;
+  padding:13px 15px;cursor:pointer;font:inherit;font-size:.92rem;font-weight:600;
+  letter-spacing:-.015em;color:var(--tinta);line-height:1.35;
+  transition:border-color .22s ease,box-shadow .22s var(--curva),transform .22s var(--curva)}
+/* "Consultar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
+   25 KB para decir siempre lo mismo, y así el textContent del botón es
+   exactamente el nombre del producto, que es lo que indexa el buscador y lo
+   que se manda por WhatsApp. */
+.cat-item button::after{content:"Consultar";flex:none;font-size:.74rem;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--verde-med);opacity:0;
+  transform:translateX(-4px);transition:opacity .22s ease,transform .22s var(--curva)}
+.cat-item button:hover{border-color:var(--verde-med);box-shadow:var(--sombra);transform:translateY(-2px)}
+.cat-item button:hover::after,.cat-item button:focus-visible::after{opacity:1;transform:none}
+.cat-item button:active{transform:translateY(0)}
+
+/* En un teléfono no hay hover: si "Consultar" solo apareciera al pasar el
+   mouse, nadie sabría que el renglón se toca. Ahí se muestra siempre. */
+@media(hover:none){
+  .cat-item button::after{opacity:1;transform:none}
+}
+
+/* ---- búsqueda sin resultados ----
+   No es un callejón sin salida: la farmacia consigue lo que no tiene, así que
+   el estado vacío termina en un botón de WhatsApp con lo que se buscó. */
+.cat-vacio{text-align:center;padding:clamp(34px,5vw,56px) 24px;background:var(--papel-alt);
+  border:1px solid var(--linea);border-radius:var(--radio-lg)}
+.cat-vacio[hidden]{display:none}
+.cat-vacio h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:10px}
+.cat-vacio p{color:var(--gris);font-weight:500;margin:0 auto 8px;max-width:52ch}
+.cat-vacio-eco{font-weight:700;color:var(--tinta)}
+.cat-vacio-eco:empty{display:none}
+/* La salida cuando lo que estorba es el filtro de categoría y no la falta del
+   producto. Va antes del texto de "escribinos" porque es la respuesta correcta
+   en ese caso: el producto existe, solo que en otra categoría. */
+.cat-vacio-todo{display:inline-block;margin:4px 0 14px;padding:9px 17px;border:1px solid var(--verde-med);
+  border-radius:999px;background:#fff;color:var(--verde);font:inherit;font-size:.87rem;font-weight:700;
+  letter-spacing:-.01em;cursor:pointer;transition:background .2s ease,transform .2s var(--curva)}
+.cat-vacio-todo:hover{background:var(--verde-claro);transform:translateY(-2px)}
+.cat-vacio-todo[hidden]{display:none}
+.cat-vacio .btn{margin-top:18px}
+
+/* ---- avisos al pie de la lista ---- */
+.cat-aviso{margin:var(--aire-corto) 0 0;padding-top:18px;border-top:1px solid var(--linea);
+  color:var(--gris);font-size:.83rem;font-weight:500;max-width:78ch;line-height:1.55}
+/* Solo lo muestra el <noscript> de catalogo.html. */
+.cat-sinjs{display:none;margin:0 0 20px;padding:14px 16px;border-radius:12px;
+  background:var(--verde-claro);color:var(--verde);font-size:.9rem;font-weight:600}
+
+@media(max-width:760px){
+  /* El header pegajoso mide 66px compactado; abajo va la barra de búsqueda y
+     abajo el título de la categoría. Los tres `top` tienen que ir escalonados
+     o se tapan entre ellos al hacer scroll. */
+  .cat-barra{top:64px;padding:8px 0}
+  .cat-titulo{top:132px}
+}
+@media(max-width:560px){
+  .cat-caja input{padding:15px 0;font-size:.95rem}
+}
+
+/* ---- accesibilidad: respeta "reducir movimiento" del sistema ---- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;transition-delay:0ms!important}
+  .rev{opacity:1;transform:none}
+  .palabra>i{transform:none}
+  .cortina{clip-path:none}
+  .destaca{background-size:100% .3em}
+  /* Parar la marquesina no alcanza. La pista mide ~2450px dentro de una caja
+     con overflow:hidden, así que apagarle la animación dejaba una tira
+     cortada por los dos lados, y encima los degradados de 90px de los bordes
+     se comían la primera y la última palabra: se leía como un carrusel roto.
+     Sin movimiento se convierte en lo que debió ser siempre en ese modo, una
+     lista quieta y completa. */
+  .cinta-pista{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:4px;
+    padding:0 28px}
+  .cinta-pista .copia{display:none}
+  .cinta-pista .fin{padding-right:0}
+  .cinta-pista .fin::after{content:none}
+  .cinta::before,.cinta::after{content:none}
+}

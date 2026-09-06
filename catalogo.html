@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de productos — Farmacia San Karlos, Tegucigalpa</title>
+<meta name="description" content="Buscá entre los 2,860 productos de Farmacia San Karlos, Barrio Guanacaste, Tegucigalpa. Medicamentos de marca y genéricos, cosméticos, vitaminas, cuidado del bebé y primeros auxilios. Consultá precio y disponibilidad por WhatsApp.">
+<link rel="canonical" href="https://farmacia-san-karlos.vercel.app/catalogo">
+<meta property="og:title" content="Catálogo de Farmacia San Karlos — Barrio Guanacaste, Tegucigalpa">
+<meta property="og:description" content="2,860 productos. Buscá el que necesitás y consultanos el precio por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://farmacia-san-karlos.vercel.app/catalogo">
+<meta property="og:locale" content="es_HN">
+<!-- La misma miniatura que la portada: tiene que ser JPG o PNG, el SVG no lo
+     leen WhatsApp ni Facebook. Cuando exista la foto de la fachada de verdad
+     se cambia en los dos HTML. -->
+<meta property="og:image" content="https://farmacia-san-karlos.vercel.app/img/fachada.jpg">
+<meta property="og:image:alt" content="Fachada de Farmacia San Karlos sobre la Avenida Gutemberg, Barrio Guanacaste, Tegucigalpa">
+<meta name="theme-color" content="#0F5132">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<noscript><style>
+  /* Sin JS no corre el IntersectionObserver ni se marca <body class="cargado">. */
+  .rev{opacity:1!important;transform:none!important}
+  .destaca{background-size:100% .3em!important}
+  /* El buscador y los filtros no hacen nada sin JavaScript, así que se
+     esconden en vez de quedar ahí engañando. La lista completa se lee igual:
+     está escrita en el HTML, que es justamente el punto del proyecto. */
+  .cat-barra,.cat-chips,.cat-conteo{display:none!important}
+  .cat-sinjs{display:block!important}
+</style></noscript>
+</head>
+<body>
+<!-- Tres contenedores. El porqué está explicado en src/AppCatalogo.jsx: la
+     lista de 2.860 productos no pasa por React —para no mandar los nombres una
+     segunda vez dentro del bundle— y el header queda solo en #root para que
+     pueda pegarse arriba durante toda la página. Los tres los llena
+     scripts/prerender.js al compilar. -->
+<div id="root" class="cat-cabecera"></div>
+<main id="catalogo"></main>
+<div id="pie"></div>
+<script type="module" src="/src/main-catalogo.jsx"></script>
+</body>
+</html>

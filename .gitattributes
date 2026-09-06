@@ -1,0 +1,7 @@
+# Normaliza los finales de línea para trabajar igual en Windows, macOS y Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg text eol=lf

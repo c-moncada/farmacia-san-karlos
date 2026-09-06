@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Farmacia San Karlos">
+  <rect width="64" height="64" rx="14" fill="#0F5132"/>
+  <g transform="translate(32 32) scale(2.15) translate(-12 -12.7)"
+     fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.75 11.25a5.25 5.25 0 0 0 10.5 0Z"/>
+    <path d="M12 16.5v3.75M8.25 20.25h7.5"/>
+    <path d="M15.75 11.25C15.75 9 12.5 9.3 12.5 7.4c0-1.5 1.8-2.2 3.1-1.2"/>
+  </g>
+</svg>

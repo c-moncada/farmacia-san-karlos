@@ -1,0 +1,170 @@
+/* La lista de 2.860 productos, armada como texto HTML en vez de como JSX.
+ *
+ * POR QUÉ NO ES UN COMPONENTE DE REACT
+ * Porque entonces los 2.860 nombres tendrían que viajar dos veces al
+ * navegador: una dentro del HTML pre-renderizado (que es la razón de ser del
+ * proyecto: Google tiene que poder leer el catálogo sin ejecutar JavaScript) y
+ * otra dentro del bundle, para que React pueda volver a dibujarlos al filtrar.
+ * Medido: 26 KB comprimidos se convertían en 52.
+ *
+ * Así que la lista se escribe una sola vez, en el HTML, y React no la toca. El
+ * buscador (catalogo/buscar.js) la filtra escondiendo nodos, que es más rápido
+ * que reconciliar un árbol de 2.860 hijos y no necesita los datos otra vez.
+ *
+ * Esta misma función corre en dos lugares:
+ *   - al compilar, desde entry-server-catalogo.jsx → scripts/prerender.js
+ *   - en `npm run dev`, desde main-catalogo.jsx, porque ahí no hay prerender
+ * Una sola fuente para las dos, o el HTML de desarrollo y el de producción
+ * terminarían siendo distintos y las diferencias aparecerían recién al
+ * publicar.
+ */
+
+/* El nombre de un producto sale de la base de datos de la farmacia y lleva
+   comillas adentro más de una vez: Aceite Carminativo 25 ml "G". Sin escapar,
+   eso rompe el HTML. */
+function escapar(texto) {
+  return texto
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* Separador de miles escrito a mano; el mismo criterio que en buscar.js.
+   Honduras usa la coma: 2,860. */
+function miles(numero) {
+  return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+/**
+ * @param {{nombre: string, cuenta: number, ancla: string}[]} categorias
+ * @param {[string, number, number][]} productos  [nombre, categoría, vendidas]
+ * @param {object} textos  los de CATALOGO en data/negocio.js
+ */
+export function htmlDeLista(categorias, productos, textos) {
+  const porCategoria = categorias.map(() => []);
+  for (const [nombre, categoria] of productos) porCategoria[categoria]?.push(nombre);
+
+  /* Escondido por CSS y mostrado por el <noscript> de catalogo.html. Sin
+     JavaScript los botones no abren nada, y decirlo es mejor que dejar a
+     alguien tocando una lista que no responde. La lista en sí se lee perfecto:
+     está escrita en el HTML. */
+  /* El titular tampoco pasa por React. Es texto fijo —no tiene un solo estado
+     ni escuchador— y sacándolo del árbol de React, el contenedor #root queda
+     con el header y nada más, que es lo que permite pegarlo arriba durante
+     toda la página. Ver el comentario de .cat-cabecera en index.css. */
+  let html = '<section class="cat-hero"><div class="wrap">';
+  html += `<span class="eyebrow">Catálogo · ${miles(productos.length)} productos</span>`;
+  html += `<h1>${escapar(textos.titulo)} <span class="destaca">${escapar(textos.tituloDestacado)}</span></h1>`;
+  html += `<p class="lead">${escapar(textos.entrada)}</p>`;
+  html += '</div></section>';
+
+  html += `<div class="wrap"><p class="cat-sinjs">${escapar(textos.sinJs)}</p>`;
+
+  /* EL BUSCADOR VA ACÁ ADENTRO, y no arriba con el titular, por una razón muy
+     concreta: tiene que quedarse pegado a la vista mientras se recorre la
+     lista, y `position:sticky` no puede salirse de su contenedor. Cuando el
+     buscador vivía en el hero —un bloque de unos 500px dentro de una página de
+     45.000— se despegaba a los dos scrolls y había que volver hasta arriba
+     para cambiar la búsqueda. Acá su contenedor es la lista entera, así que se
+     queda donde tiene que estar sin una sola línea de JavaScript.
+
+     De paso deja de ser un nodo de React, y eso saca de encima el riesgo de
+     que el buscador y la hidratación se peleen por los mismos nodos.
+
+     Pegado se queda solo el campo de texto. Los chips y el contador no: los
+     tres juntos son ~124px, que en un teléfono de 812px es el 15% de la
+     pantalla ocupado de forma permanente. */
+  html += '</div><div class="cat-barra"><div class="wrap"><div class="cat-caja" role="search">';
+  html +=
+    '<svg class="cat-caja-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+    ' stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
+    ' focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>';
+  html +=
+    `<input id="cat-buscador" type="search" autocomplete="off" spellcheck="false"` +
+    ` enterkeyhint="search" placeholder="${escapar(textos.placeholder)}"` +
+    ` aria-label="${escapar(textos.etiquetaBuscador)}">`;
+  html +=
+    '<button id="cat-limpiar" type="button" aria-label="Borrar la búsqueda" hidden>✕</button>';
+  html += '</div></div></div>';
+
+  html += '<div class="wrap">';
+
+  /* Los chips arrancan con "Todo el catálogo" apretado; de ahí en adelante el
+     estado lo lleva el buscador con aria-pressed. */
+  html += '<div id="cat-chips" class="cat-chips">';
+  html += `<button type="button" data-cat="todas" aria-pressed="true">${escapar(textos.todas)}</button>`;
+  for (let i = 0; i < categorias.length; i++) {
+    html +=
+      `<button type="button" data-cat="${i}" aria-pressed="false">` +
+      `${escapar(categorias[i].nombre)} <span>${miles(categorias[i].cuenta)}</span></button>`;
+  }
+  html += '</div>';
+
+  /* aria-live: quien navega con lector de pantalla no ve la lista acortarse,
+     así que se le dice cuántos resultados quedaron. */
+  html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${miles(productos.length)} productos</p>`;
+
+  for (let i = 0; i < categorias.length; i++) {
+    const grupo = porCategoria[i];
+    if (!grupo.length) continue;
+    const { nombre, ancla } = categorias[i];
+
+    /* content-visibility:auto (en el CSS, sobre .cat-grupo) hace que el
+       navegador se saltee el layout y el pintado de las secciones que están
+       fuera de pantalla. Medido en esta misma página: un relayout completo
+       pasa de 332 ms a 9 ms. Sin eso, 2.860 botones son casi un segundo de
+       hilo principal bloqueado en un teléfono de gama media. El HTML los sigue
+       llevando todos: Google lee el catálogo completo igual.
+
+       El `--items` es la otra mitad del truco. Mientras una sección está
+       saltada, el navegador necesita que alguien le diga cuánto mide, y con un
+       valor fijo para todas la cuenta salía disparatada: "Tabletas y cápsulas"
+       mide 49.094px y "Cuidado femenino" 1.259. La página decía medir 18.000px
+       y terminaba midiendo 215.000, o sea que la barra de desplazamiento
+       cambiaba de tamaño todo el tiempo y no se podía calcular dónde soltar.
+       Con la cantidad de productos, el CSS estima la altura real de cada una
+       (ver contain-intrinsic-size en index.css). */
+    html += `<section class="cat-grupo" id="${escapar(ancla)}" style="--items:${grupo.length}">`;
+    html += `<h2 class="cat-titulo">${escapar(nombre)} <span class="cat-cuenta">${grupo.length}</span></h2>`;
+    html += '<ul class="cat-lista">';
+
+    for (const nombreProducto of grupo) {
+      /* Un <button> y no un <a href="https://wa.me/…">, aunque el enlace
+         escrito sería mejor sin JavaScript. El motivo es el peso: la URL de
+         wa.me lleva el mensaje completo codificado, unos 230 caracteres por
+         producto, y el HTML pasaba de 178 KB a 674 KB (de 26 a 49 comprimido)
+         para repetir 2.860 veces la misma frase. El enlace se arma al hacer
+         clic, con el nombre que ya está en el botón.
+
+         La palabra "Consultar" la pone el CSS con ::after. No está en el HTML
+         porque repetirla 2.860 veces son 25 KB para decir lo mismo, y porque
+         así el textContent del botón es exactamente el nombre del producto,
+         que es lo que el buscador indexa y lo que va al mensaje de WhatsApp. */
+      html += `<li class="cat-item"><button type="button">${escapar(nombreProducto)}</button></li>`;
+    }
+
+    html += '</ul></section>';
+  }
+
+  /* El estado vacío se escribe siempre y arranca escondido. Vive acá adentro,
+     y no en el React de arriba, porque quien lo muestra es el buscador, que
+     trabaja sobre el DOM: si fuera un componente habría que cruzar la frontera
+     entre los dos mundos para prender y apagar un cartel. */
+  html += '<div class="cat-vacio" hidden>';
+  html += `<h2>${escapar(textos.vacioTitulo)}</h2>`;
+  html += `<p class="cat-vacio-eco"></p>`;
+  /* Salida cuando la búsqueda no da nada por el filtro de categoría y no
+     porque el producto no exista. Sin esto, alguien que filtró por "Tabletas y
+     cápsulas" y buscó "crema" leía "no lo tenemos" siendo que sí lo hay, tres
+     categorías más abajo. Lo prende y lo escribe el buscador. */
+  html += '<button class="cat-vacio-todo" type="button" hidden></button>';
+  html += `<p>${escapar(textos.vacioTexto)}</p>`;
+  html += `<a class="btn btn-p" href="#" target="_blank" rel="noopener">${escapar(textos.vacioBoton)}</a>`;
+  html += '</div>';
+
+  html += `<p class="cat-aviso">${escapar(textos.aviso)}</p>`;
+  html += '</div>';
+
+  return html;
+}

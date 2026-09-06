@@ -1,0 +1,51 @@
+FOTOS DEL LOCAL
+===============
+
+Copiá las fotos en ESTA carpeta (public/img) con estos nombres exactos.
+No hay que tocar el código: la página las detecta sola.
+
+  fachada.jpg     LISTA  la fachada del edificio, tomada desde la calle
+  rotulo.jpg      FALTA  el rótulo de frente y legible
+  interior.jpg    LISTA  el interior visto desde la puerta
+  estantes.jpg    LISTA  los estantes, que se vea surtido
+  cosmeticos.jpg  FALTA  la sección de cosméticos
+  mostrador.jpg   FALTA  atención al cliente / tu papá atendiendo
+
+Faltan 3: rotulo, cosmeticos, mostrador. La que más pesa de las que faltan es
+rotulo.jpg: la fachada que hay no muestra el letrero de la farmacia, así que
+por ahora nada en la foto del hero dice el nombre del negocio.
+
+Todo lo que va en public/ se copia tal cual a la raíz del sitio, así que
+public/img/fachada.jpg se sirve como /img/fachada.jpg. No hay que cambiar
+ninguna ruta.
+
+Mientras un archivo no exista, en su lugar se ve el placeholder con el icono de cámara
+verde. Apenas lo copiés, esa foto aparece con su zoom al pasar el mouse
+y se puede ampliar haciendo clic. No hay que editar ningún componente.
+
+Después de copiarlas, volvé a publicar:
+
+  npx vercel --prod --yes
+
+
+CÓMO DEBEN SER
+--------------
+- Con luz de día, sin filtros.
+- Horizontales de preferencia (fachada.jpg se usa en grande, esa sí horizontal).
+- mostrador.jpg puede ser vertical, va en una columna alta.
+- Bajalas de peso antes de subirlas: que ninguna pase de ~400 KB.
+  En el celular, "compartir > redimensionar" o cualquier compresor sirve.
+  Si pesan mucho, la página carga lento en datos móviles y eso le importa a Google.
+
+NO USAR
+-------
+Las artes del Instagram de la farmacia. Son plantillas de SolFarma
+(marca de un tercero, su logo está en todas), no son fotos del local,
+y Google rechaza gráficas promocionales con texto y logos.
+
+
+og:image
+--------
+Las dos líneas de og:image en index.html apuntan a fachada.jpg: esa es la
+miniatura que sale al compartir el enlace por WhatsApp. Si algún día hay una
+foto mejor del frente, se reemplaza el archivo y no hay que tocar el HTML.

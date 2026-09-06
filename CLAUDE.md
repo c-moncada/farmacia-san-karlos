@@ -1,0 +1,330 @@
+# Farmacia San Karlos — landing page
+
+Landing page de una sola pantalla para Farmacia San Karlos (Tegucigalpa, Honduras).
+React + Vite, con **pre-renderizado a HTML estático** en el paso de compilación. Se despliega en Vercel.
+
+## Datos del negocio (confirmados)
+
+- **Nombre exacto:** Farmacia San Karlos (con K — no corregir a "Carlos")
+- **Dirección:** Avenida Gutemberg, calle principal, frente a banco de Occidente, Barrio Guanacaste, Tegucigalpa, Honduras
+- **Horario:** Lunes a sábado 8:00 a.m. – 7:00 p.m. Domingo cerrado
+- **Rubro:** medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal, primeros auxilios
+- **Servicio a domicilio:** sí
+- **Instagram:** @farmaciasankarlos
+- **Teléfono:** 9978-3019, confirmado el 1 de septiembre de 2026. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:` y en el JSON-LD (`telephone`). Ya estaba publicado en el Perfil de Empresa de Google antes de agregarlo acá.
+- **Propietario:** el papá de Carlos. Farmacia atendida por su dueño.
+
+Todo esto vive en un solo lugar: `src/data/negocio.js`. No repetir estos textos dentro de los componentes.
+
+## Estado del proyecto
+
+**Sitio en vivo: https://farmacia-san-karlos.vercel.app**
+Cuenta Vercel `c-moncada`, proyecto `farmacia-san-karlos`.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run build        # compila + pre-renderiza las dos páginas a dist/
+npm run preview      # sirve dist/ en http://localhost:4173
+npm run catalogo     # regenera src/data/catalogo-*.js desde el inventario real
+npx vercel --prod --yes
+```
+
+Son **dos páginas**: la portada (`/`) y el catálogo (`/catalogo`). El catálogo
+tiene su sección propia más abajo.
+
+## La regla que sostiene todo: el HTML sale escrito
+
+El objetivo del proyecto es que **Google entienda que acá hay una farmacia, dónde queda y a qué hora abre**. Una SPA normal entrega un `<div id="root">` vacío y deja que el rastreador ejecute JavaScript para enterarse.
+
+Por eso `npm run build` **no termina en `vite build`**. Son cuatro pasos encadenados:
+
+1. `vite build` → los bundles del navegador y los dos HTML con los contenedores vacíos.
+2. `vite build --ssr src/entry-server.jsx --outDir .ssr` → la portada compilada para Node.
+3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo.
+4. `node scripts/prerender.js` → los renderiza a texto y los escribe dentro de sus contenedores. Borra los dos `.ssr*` al terminar.
+
+El resultado son 26 KB de HTML en la portada y 240 KB (30 KB comprimidos) en el catálogo, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está.
+
+`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
+
+Esto es lo primero que se pierde si alguien agrega un router, mueve contenido a `useEffect` o trae una librería que solo corre en el navegador. Cualquier cosa que se dibuje únicamente después de montar **no la ve Google**.
+
+## Cómo entran las fotos (importante)
+
+**No hay que tocar componentes.** Las 7 fotos están declaradas en `src/data/fotos.js` (nombre de archivo, alt, medidas, orden del visor, pie y ayuda). Solo hay que copiar los archivos a `public/img/` con esos nombres — ver `public/img/LEEME.txt` — y republicar.
+
+`src/components/Foto.jsx` decide solo si la foto existe:
+
+- El placeholder (icono de cámara sobre fondo verde suave) es el estado **por defecto** (`pendiente`), **no** el de error. Si se invirtiera, las imágenes con `loading="lazy"` que todavía no entraron en pantalla se quedarían sin foto y sin placeholder: una caja verde vacía.
+- El CSS oculta la imagen faltante con `opacity:0`, **no** con `display:none`. Una imagen lazy en `display:none` nunca entra en viewport, nunca carga, y el mecanismo se traba para siempre.
+- Hay un `useEffect` que consulta `img.complete` al montar: si la imagen venía de caché, terminó de cargar antes de que React enganchara `onLoad` y ese evento ya no vuelve a dispararse.
+- `ProveedorFotos` lleva la cuenta de las que sí cargaron; el visor solo recorre esas.
+
+**Nada de JPGs de prueba en `public/img/`.** Un archivo de 1×1 px cuenta como foto cargada: se traga el placeholder y deja una caja blanca. Si no hay foto real, que no haya archivo.
+
+Costo aceptado: mientras no existan las fotos, la página pide 7 archivos que dan 404. Son inofensivos (el placeholder cubre todo) y desaparecen solos cuando las fotos existan.
+
+## Cómo está armado
+
+```
+index.html                    portada: cabecera, meta, JSON-LD del <head>, <noscript>
+catalogo.html                 catálogo: lo mismo, y sus tres contenedores
+src/main.jsx                  portada: hidrata si el HTML vino escrito, monta de cero en dev
+src/main-catalogo.jsx         catálogo: ídem, arma la lista en dev y engancha el buscador
+src/entry-server.jsx          lo que usa el pre-renderizado de la portada
+src/entry-server-catalogo.jsx ídem del catálogo; devuelve las tres partes por separado
+src/App.jsx                   el orden de las secciones de la portada, nada más
+src/AppCatalogo.jsx           el header del catálogo y por qué la página está partida
+src/data/negocio.js           textos y datos del negocio, los dos menús, WhatsApp
+src/data/fotos.js             las 7 fotos
+src/data/catalogo-*.js        GENERADOS. No editar: ver "El catálogo" más abajo
+src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React
+src/catalogo/buscar.js        el buscador, trabajando sobre el DOM
+src/components/               una sección por archivo + Foto, Revelado, Lightbox, Iconos
+src/components/catalogo/      el JSON-LD del catálogo
+src/hooks/                    useEnVista (IntersectionObserver), useEstadoTienda, useScroll
+src/index.css                 todo el CSS, en un archivo
+scripts/generar-catalogo.js   el CSV del inventario → src/data/catalogo-*.js
+scripts/prerender.js          el último paso del build, las dos páginas
+public/                       favicon.svg, robots.txt, sitemap.xml, img/
+```
+
+Sigue **sin haber router**: son dos HTML de entrada en `vite.config.js` y
+`cleanUrls` de Vercel sirve `catalogo.html` en `/catalogo`. Quien entra a ver el
+horario no descarga 2.860 productos, y quien busca un producto no espera la
+galería de fotos.
+
+Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una sola página y cada round-trip extra se paga en datos móviles. Las dos únicas dependencias son `react` y `react-dom`.
+
+### Hecho
+
+- Secciones de la portada: hero, marquesina, "Qué encontrás" (6 cards), "Por qué la gente vuelve", galería mosaico, "Preguntas" (6 preguntas frecuentes), "Visitanos" con horario y mapa, footer.
+- **Segunda página `/catalogo`** con los 2.860 productos reales y consulta por WhatsApp. Tiene su propia sección más abajo.
+- `Header.jsx` recibe `nav`, `inicio` y `cta`, porque el header se usa en las dos páginas y no dicen lo mismo: en la portada el logo lleva al tope y el botón es "Cómo llegar"; en el catálogo el logo vuelve a la portada y el botón es WhatsApp.
+- JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
+- `favicon.svg`, `robots.txt` y `sitemap.xml` en `public/`. **La fecha del sitemap la sella el build**, como el año del footer: escrita a mano se queda vieja sola (decía 2026-08-29 después de varios despliegues) y un `<lastmod>` viejo es justo lo que le dice a un rastreador que no vale la pena volver a pasar.
+- Menú hamburguesa en móvil (≤760px): `aria-expanded`, cierra con Escape devolviendo el foco, cierra al tocar un enlace, y con el panel cerrado va en `visibility:hidden` para que los enlaces no queden tabulables.
+- **CTA duplicado a propósito**: "Cómo llegar" está en el header (escritorio) y en el `<li class="solo-movil">` (panel móvil), porque logo + CTA + hamburguesa no caben en 375px. La URL de Maps sale de `negocio.js`, así que se cambia en un solo lugar.
+- Animaciones: `Rev` (entradas en cascada, `--i` escalona 90 ms), `Cortina` (`clip-path` de abajo hacia arriba), `Split` (revelado palabra por palabra). Todo se apaga con `prefers-reduced-motion`.
+- El partidor de palabras es **recursivo**: el HTML lleva el texto plano — Google lo lee tal cual — y respeta los hijos, por eso `<span class="destaca">` sobrevive con sus palabras partidas adentro.
+- Lightbox: se activa **solo** para las fotos que existen. Flechas, Escape, foco atrapado, scroll del body bloqueado.
+- Badge "Abierto ahora / Cerrado": se calcula en horario de Tegucigalpa (`America/Tegucigalpa`), no en el del visitante, y se refresca cada minuto.
+- El año del footer se congela al compilar (`__ANIO__` en `vite.config.js`). Si se calculara en el navegador, entre el 1 de enero y el siguiente despliegue no coincidiría con el HTML pre-renderizado y React avisaría del desajuste.
+- **El subrayado del titular (`.destaca`) va como `background-image` del span, no como un `::after` absoluto.** Un absoluto sobre un inline que se parte en dos líneas toma como bloque contenedor el rectángulo que va del borde izquierdo del último trozo al derecho del primero: cuando "de verdad" quedaba a caballo entre dos renglones ese rectángulo era de ancho cero y Chrome pintaba una astilla verde vertical de 6px al lado del texto. Con `background-size` + `box-decoration-break:clone` cada renglón recibe su propia banda. No volver a la versión con `::after`.
+- **El hero tiene que entrar en una pantalla de poca altura.** Muchos monitores de 1080p con escala al 125% dejan ~640-700px de alto útil. El titular está topado en `4rem` y la columna de texto es `1.15fr` justamente para que quepa en 3 líneas y queden visibles los botones y el badge de "Abierto ahora" sin scroll. Si se agranda el titular, lo primero que se cae abajo del corte son los dos CTA.
+- **Ritmo vertical con dos tokens**: `--aire` (entre secciones) y `--aire-corto` (del encabezado a su contenido) son `clamp()`, así que escalan solos con el ancho. Los pisos se bajaron a 38px y 22px (eran 54 y 30): en teléfono siempre manda el mínimo y entre sección y sección quedaban 108px de blanco seguidos. No volver a poner `section{padding:…}` dentro de un `@media`: los overrides le ganan al clamp y en pantallas medianas el espacio crecía en vez de achicarse. Si hay que apretar o soltar el sitio entero, se tocan esas dos líneas del `:root` y listo.
+- **Iconos SVG de línea, dibujados en `src/components/Iconos.jsx`** (rejilla 24, grosor 1.75, `currentColor`, `aria-hidden`). Antes eran emoji: los dibuja el sistema operativo, así que la pastilla se veía azul en Windows, verde en Android y con otro peso en iPhone. No se trajo una librería de iconos porque las dependencias siguen siendo solo `react` y `react-dom`; son diez trazos escritos a mano. Al ser SVG en el JSX salen escritos en el HTML pre-renderizado.
+- **Tarjeta de datos en el hero**, bajo la foto: dirección y horario, con la tarjeta entera enlazada a `mapaBusqueda`. La columna izquierda mide 523px y la derecha 372px, así que debajo de la foto quedaban ~151px de hueco muerto; la tarjeta mide 151px y el hero queda en 637px de alto, dentro del presupuesto. **No lleva rótulos encima de cada dato**: el pin ya dice "dónde" y el reloj "cuándo", y esos dos renglones costaban 38px que sacaban el hero del pliegue en 1280×760.
+- El `:hover` de esa tarjeta vive en el `<a>` y no en el `Rev` que la envuelve. Si fueran el mismo nodo, `.rev.visible{transform:none}` —mismo peso y declarado después— le ganaría al `translateY`, y la transición de .8s del revelado se comería el hover.
+- Los textos de la tarjeta se arman con plantillas (`` `${a}, ${b}` ``) y no con expresiones JSX pegadas: React SSR mete un `<!-- -->` entre cada par de nodos de texto adyacentes y la dirección salía picada en seis trozos dentro del HTML.
+- **Placeholder de foto rediseñado**: icono de cámara en un cuadro blanco sobre un degradado verde suave. La versión anterior (rayas diagonales + borde punteado) se leía como "imagen rota" y no como "acá falta subir algo". Solo cambió la apariencia; el mecanismo `.sin-foto` / `.con-foto` es el mismo.
+- **Sección "Preguntas" (`#preguntas`) + `FAQPage` en el JSON-LD.** Es el lugar donde la página habla con las palabras que la gente escribe en Google ("a qué hora abre", "hacen entregas a domicilio", "farmacia en Barrio Guanacaste"), que no son las palabras del resto del sitio. Las 6 preguntas viven en `PREGUNTAS` (`negocio.js`) y de ahí salen las dos cosas: el texto visible y el marcado. **No duplicar el texto en el componente**, o un día dirán cosas distintas. Van siempre abiertas, sin acordeón: el texto de las respuestas es justo lo que se quiere que Google lea.
+- El JSON-LD pasó a un `@graph` con `Pharmacy` + `FAQPage`. A la farmacia se le agregaron `areaServed` (Tegucigalpa, Francisco Morazán), `knowsLanguage`, `currenciesAccepted` y un `hasOfferCatalog` armado desde los mismos `RUBROS` que se ven en pantalla. Sigue sin `telephone` ni `geo`.
+- El `<title>` dice qué es y dónde queda: "Farmacia San Karlos — Farmacia en Barrio Guanacaste, Tegucigalpa". El **nombre no se toca** (esa regla es del Perfil de Empresa); lo que se agrega es la frase descriptiva después del guion.
+- **La marquesina tiene un estado para cuando el sistema pide menos movimiento.** Antes solo se le apagaba la animación, y eso no alcanzaba: la pista mide ~2450px dentro de una caja con `overflow:hidden`, así que quedaba una tira cortada por los dos lados, con los degradados de 90px comiéndose la primera y la última palabra. Se leía como un carrusel roto. Ahora en ese modo se esconde la copia duplicada, se quitan los degradados y la lista se acomoda centrada y completa en varias líneas.
+- **El corte de la hamburguesa está en 1040px** (era 900, y antes 760). Cada vez que entró un enlace al menú hubo que subirlo. Con "Catálogo" son seis: el logo pide ~180px, los seis enlaces con sus separaciones ~600, el botón de la derecha ~150 y el respiro del `.wrap` 56 — unos 990px de mínimo. El número está en dos lados —el `@media` del bloque "menú hamburguesa" y `CORTE_MOVIL` en `Header.jsx`, que cierra el panel al agrandar la ventana— y **tienen que coincidir**. Los otros ajustes de móvil (galería, footer, cinta) siguen en 760px: son otro problema.
+- **En teléfono el sitio se sentía trabado y con demasiado blanco.** Cuatro causas, las cuatro medidas:
+  - `backdrop-filter:blur(16px)` en un header pegajoso obliga al navegador a releer y desenfocar el fondo **en cada cuadro del scroll**. Es lo que más pesaba. En ≤760px se apaga y el header pasa a blanco al 97%: se ve igual y no cuesta nada. En escritorio sigue.
+  - El escalonado no tenía tope: la sexta tarjeta esperaba `5 × 90ms = 450ms` **antes** de empezar una transición de 800ms. `TOPE_ESCALON = 3` en `Revelado.jsx` corta eso; en escritorio, con tres columnas, se sigue leyendo como una ola.
+  - Los tiempos del revelado ahora son tokens (`--rev-dur`, `--rev-paso`, `--rev-desp`, `--split-dur`, `--split-paso`) y en ≤760px valen casi la mitad. La peor espera de una tarjeta pasó de **1250ms a 540ms**.
+  - `useEnVista` disparaba tarde: `rootMargin` de **-8%** con `threshold: 0.08` obligaba a meter el bloque bien adentro de la pantalla. Ahora es **+14% con threshold 0**, o sea que empieza a revelarse antes de entrar. Los huecos en blanco que se llenaban tarde eran esto.
+- El parallax del hero no corre en ≤760px: la foto ocupa todo el ancho, 36px de desplazamiento no se notan y costaba un `getBoundingClientRect()` por cuadro de scroll.
+- El piso del `clamp()` del `h1` bajó a `2.25rem`. En teléfono siempre manda el mínimo (5vw de 375px son 19px), y con eso el titular pasó de cuatro líneas a tres. **El tope de `4rem` no se toca**: es el que hace que el hero entre en pantallas de poca altura.
+- **Lo que más blanco deja en móvil no es el CSS: son los 7 huecos de fotos vacíos.** Mientras no existan las fotos reales, la página tiene siete cajas grandes con un icono de cámara. Eso se arregla copiando los archivos, no apretando el espaciado.
+- **El mapa embebido usa el código `pb=` oficial de "Compartir > Incorporar un mapa".** Cuidado con esto: `https://www.google.com/maps?q=place_id:XXX&output=embed` **no funciona** — ese endpoint ignora el `place_id` y cae a la vista del mundo entero (pasó, se vio en producción). El formato `pb=` es el único que centra el mapa y muestra la ficha real del negocio sin clave de API. Si algún día hay que regenerarlo: Maps > la ficha > Compartir > Incorporar un mapa > copiar el `src` del iframe.
+- **Los enlaces de Maps usan el Place ID, no una búsqueda por texto.** `mapaBusqueda` y `mapaEmbed` (`negocio.js`) pasan de buscar `"Farmacia San Karlos Avenida Gutemberg..."` a `q=place_id:ChIJtzEnbnCjb48RNfKx-dlHFsM`. Dos motivos: existe una **"Farmacia San Carlos"** (con C) sin ninguna relación que una búsqueda por texto puede mezclar, y el mapa embebido con una búsqueda genérica mostraba un pin suelto con "No hay opiniones" en vez del Perfil de Empresa real (reseñas, fotos, horario). El Place ID es el mismo que usa el enlace para pedir reseñas — está anotado en la memoria del proyecto, no solo acá.
+- **Bloque "Llamanos" en Visitanos**, con `tel:` para que en el teléfono el número sea un toque, no texto para copiar. El ícono nuevo (`telefono` en `Iconos.jsx`) sigue el mismo lenguaje visual que los demás: rejilla 24, grosor 1.75.
+- Tipografía Figtree (Google Fonts, `display=swap` + preconnect). Es la **única dependencia externa**; si alguna vez estorba, se borran las 3 líneas del `<head>` y `--sans` cae al stack del sistema sin romper nada.
+- Bug de contraste corregido: `.nav a` (0-1-1) le ganaba a `.btn-p` (0-1-0) y el botón del header salía gris sobre verde (1.6:1, ilegible). Ahora `.nav a:not(.btn)`, contraste 9.36:1. Cualquier botón nuevo dentro del `.nav` tiene que llevar la clase `.btn` o vuelve el problema.
+
+### Referencia visual: landonorris.com
+
+Se tomó ese sitio como referencia. Lo **descartado a propósito**: su página pesa 12.000 px con 133 imágenes, 21 `<canvas>` y jQuery. Acá el HTML son ~12 KB y el JS ~66 KB comprimido. Nada de scroll-jacking ni WebGL: rompen el móvil y no aportan a que la gente encuentre la dirección y el horario.
+
+**Ojo al verificar animaciones**: el navegador de pruebas tiene `prefers-reduced-motion: reduce` activo, así que el partidor y la marquesina no corren — correctamente, no es un fallo. Para probar la ruta animada hay que forzar `matchMedia` y quitar el bloque `@media(prefers-reduced-motion:reduce)`.
+
+### Pendiente
+
+1. **Faltan 4 de las 7 fotos** (`fachada`, `rotulo`, `cosmeticos`, `mostrador`). Ya están `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow. **La que más falta es `fachada.jpg`**: mientras no exista, el hero (`heroLocal` en `fotos.js`) usa `estantes.jpg` como reemplazo provisional y el `og:image` apunta ahí también. Ver `public/img/LEEME.txt`.
+2. Agregar `https://farmacia-san-karlos.vercel.app` al campo "Sitio web" del Perfil de Empresa de Google.
+3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; sacarlas es cambiar el CSV de entrada y volver a correr `npm run catalogo`.
+4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google.
+
+## El catálogo (`/catalogo`)
+
+Una segunda página con los **2.860 productos** que la farmacia tiene cargados en
+su sistema. No hay precios ni existencias: cada producto es un botón que abre
+WhatsApp con el mensaje ya escrito, y el precio y la disponibilidad los contesta
+la farmacia. Fue una decisión del dueño, y es la correcta: un precio publicado
+se queda viejo solo, y el corte de inventario del que sale la lista es de un mes
+puntual — decir "hay 3" sería mentir a los pocos días.
+
+### De dónde salen los productos
+
+Del inventario real que la farmacia exportó de a2, pasado por el adaptador de
+reportes del proyecto **inteligencia comercial**
+(`tools/adaptador-a2-reportes/salida/catalogo.csv`, 2.862 filas).
+
+`scripts/generar-catalogo.js` lo convierte en dos archivos que **se versionan**:
+
+| Archivo | Peso | Quién lo usa |
+|---|---|---|
+| `src/data/catalogo-categorias.js` | 2 KB | El navegador: los quince chips del filtro |
+| `src/data/catalogo-productos.js` | 93 KB | Solo el pre-renderizado y el modo dev |
+
+```bash
+npm run catalogo                              # usa la ruta por defecto
+node scripts/generar-catalogo.js "C:/ruta/catalogo.csv"
+node scripts/generar-catalogo.js --otros      # qué quedó sin categoría
+```
+
+**No corre en cada compilación, y tiene que seguir así.** El CSV vive en otro
+repositorio y en el servidor de Vercel no existe. Cuando la farmacia mande un
+inventario nuevo: correr el adaptador, correr esto, revisar el diff, publicar.
+
+Del CSV se usan tres columnas y **ninguna más**: nombre, unidades vendidas y
+estado. El costo, la existencia y el margen no salen de ahí ni tienen por qué:
+son datos internos del negocio y no hay razón para que viajen al navegador de un
+visitante.
+
+### Las categorías se deducen del nombre
+
+El reporte de inventario de a2 agrupa en 133 grupos, pero **no guarda el nombre
+del grupo**: solo repite la fila `Descripcion` en cada corte. Así que la
+categoría sale del nombre del producto, con una lista de reglas por palabra
+clave en el generador. Gana la primera que coincide y **el orden importa**: las
+reglas de "para quién es" (bebé, mujer, higiene) van antes que las de forma
+farmacéutica, o "Crema Facial Nivea" cae en cremas en vez de en cosméticos.
+
+Quedan **538 de 2.860 en "Otros productos"** (19%). No es un defecto a corregir
+del todo: son nombres escritos a mano en el sistema de la farmacia durante años,
+y ahí adentro hay desde `Butam Sol 20ml` hasta `Naipes x 1 Caja`. Por eso **el
+buscador es lo primero que se ve y la categoría es un filtro secundario**.
+
+Un detalle que costó encontrar: los nombres traen el número pegado a la palabra
+(`x 1Tab. Uni.`, `Jbe 120ml`). Sin separarlos, `1TAB` no coincide con `TAB` y
+cientos de medicamentos se quedaban fuera de su categoría. La normalización mete
+un espacio entre dígito y letra, y **tiene que ser idéntica en
+`scripts/generar-catalogo.js` y en `src/catalogo/buscar.js`**: una arma el
+índice y la otra la consulta.
+
+### Por qué la lista no pasa por React
+
+La página está partida en tres contenedores:
+
+```
+#root (clase .cat-cabecera)   React: el header, el JSON-LD, el enlace de saltar
+<main id="catalogo">          HTML escrito: titular, buscador, chips, 2.860 productos
+#pie                          React: el footer
+```
+
+Dos razones, las dos medidas:
+
+1. **Peso.** Si la lista estuviera en el árbol de React, los 2.860 nombres
+   tendrían que viajar dos veces: dentro del HTML (que es la razón de ser del
+   proyecto) y dentro del bundle, para que React pudiera redibujarlos al
+   filtrar. Son 26 KB comprimidos contra 52.
+
+2. **`position: sticky`.** Un elemento pegajoso no puede salirse de su
+   contenedor. Con el header y el titular juntos en `#root`, ese contenedor
+   medía ~500px de una página de 215.000, así que **el header y el buscador se
+   despegaban a los dos scrolls**. Ahora `#root` tiene el header solo y se pega
+   contra el `<body>`; el buscador vive dentro de `#catalogo` y se pega contra
+   la lista entera. Verificado: los dos se quedan en `[0,67]` y `[66,148]` a
+   cualquier altura de scroll.
+
+También se descartó escribir el `href` de `wa.me` en cada producto: la URL lleva
+el mensaje entero codificado y el HTML pasaba de **178 KB a 674 KB**. Cada
+producto es un `<button>` y el enlace se arma al hacer clic, con el nombre que
+ya está adentro del botón. Por lo mismo, la palabra "Consultar" la pone el CSS
+con `::after`: repetirla 2.860 veces son 25 KB, y así el `textContent` del botón
+es exactamente el nombre del producto — que es lo que el buscador indexa y lo
+que se manda por WhatsApp.
+
+Costo asumido: **sin JavaScript los botones no hacen nada.** La lista se lee
+completa igual (está escrita en el HTML, que es lo que le importa a Google), y
+un `<noscript>` esconde el buscador y muestra el teléfono en su lugar.
+
+### El buscador
+
+`src/catalogo/buscar.js`, ~180 líneas, sin dependencias. Arma su índice leyendo
+el `textContent` de los botones que ya están en la página, así que los nombres
+no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
+
+- Sin tildes y sin importar el orden de las palabras: `esteril gasa` encuentra
+  `Gasa Esteril 4"x 4"`, `acido borico` encuentra `Ácido Bórico`.
+- Con y sin espacio en las medidas: `120ml` y `120 ml` dan lo mismo.
+- Solo escribe un `hidden` cuando de verdad cambia. Con 2.860 nodos, tocarlos
+  todos en cada tecla es la diferencia entre instantáneo y pegajoso.
+- Escape borra la búsqueda. El contador es `aria-live`.
+- **Cuando el filtro de categoría es lo que deja la pantalla vacía**, aparece un
+  botón "Ver los N resultados en todo el catálogo". Sin eso, filtrar por
+  "Tabletas" y buscar "crema" decía "no lo tenemos" habiendo 172.
+
+**Nada de esto puede volver a un componente de React.** Cuando el contador
+estaba en el árbol, el buscador le escribía el texto antes de que `hydrateRoot`
+terminara —hidrata en diferido, no al instante—, React veía un DOM distinto del
+que había pre-renderizado, tiraba el error #418 y rehacía el subárbol entero. El
+buscador se quedaba con nodos que ya no estaban en la página y **el filtro no
+hacía nada, sin un solo error visible en la interfaz**. Ahora ni un nodo del
+buscador pertenece a React y el problema no puede volver.
+
+### `content-visibility`, y por qué cada sección declara `--items`
+
+Cada categoría lleva `content-visibility:auto`, que le permite al navegador
+saltearse el layout y el pintado de lo que está fuera de pantalla. Medido en
+esta misma página: un relayout completo pasa de **332 ms a 9 ms**. Sin eso,
+2.860 botones son casi un segundo de hilo principal bloqueado en un teléfono de
+gama media.
+
+La contra es que el navegador necesita que le digan cuánto mide lo que se
+saltea. Con un valor fijo para las quince secciones la cuenta era un disparate
+—"Tabletas y cápsulas" mide 49.094px y "Cuidado femenino" 1.259—: la página se
+declaraba de 18.000px y terminaba en 215.000, con la barra de desplazamiento
+cambiando de tamaño a cada scroll. Ahora cada `<section>` trae su cantidad de
+productos en `--items` y el CSS estima `--items / --columnas * 74px + 62px`.
+
+Por eso **las columnas de `.cat-lista` son un número fijo por corte y no
+`auto-fill`**: con auto-fill no hay forma de saber en el CSS cuántas van a ser y
+la estimación volvería a errar por un factor de cuatro. Si se tocan las columnas
+hay que tocar `--columnas` en el mismo `@media`.
+
+## Contexto: el Perfil de Empresa de Google
+
+Este proyecto nació de un problema mayor: la farmacia no aparecía en Google Maps.
+
+Diagnóstico ya hecho:
+- El perfil **sí está verificado y publicado**. Aparece en Búsqueda de Google con su panel y su pin.
+- **No aparece en resultados de búsqueda de Maps.** Dos causas sumadas: (a) el índice de Maps tarda en levantar un perfil recién verificado, (b) el perfil estaba prácticamente vacío, sin fotos, teléfono ni reseñas, y compite con farmacias establecidas en la misma avenida (Santa Fé, Guanacaste, Regis, Simán, Biopharma).
+
+Ya aplicado al perfil:
+- Descripción (texto abajo).
+- Categorías: Farmacia (principal) + Tienda de cosméticos + Tienda de salud y belleza.
+- Opciones de servicio: entrega a domicilio, compras en la tienda.
+
+## Reglas que NO se pueden romper
+
+- **El HTML tiene que salir pre-renderizado.** Si el build deja de escribir las páginas dentro de sus contenedores, el sitio pierde su razón de existir.
+- **La lista del catálogo no vuelve a React**, ni el buscador tampoco. Los motivos —peso y `position:sticky`— están medidos y anotados en "El catálogo".
+- **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido.
+- **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
+- **No cambiar el nombre del negocio** ni agregarle palabras clave ("Farmacia San Karlos - los mejores precios..."). Causa suspensión directa.
+- **Google prohíbe en la descripción:** comparaciones con la competencia ("mejores precios que las cadenas"), contenido promocional, precios, ofertas, descuentos y enlaces. Por eso el mensaje de "más barato que las cadenas" se expresa de forma descriptiva: "acá no sos un número de fila", "si volvés, te reconocemos".
+- **No usar las imágenes del Instagram de la farmacia.** Las 14 publicaciones son plantillas de marketing de **SolFarma** (marca de un tercero, su logo está en todas). No son fotos del local, no son propias, y Google rechaza gráficas promocionales con texto y logos. Se necesitan fotos reales tomadas con celular.
+- El límite de la descripción de Google son 750 caracteres, y solo se ven los primeros ~250.
+
+## Descripción publicada en Google (682 caracteres)
+
+> En Farmacia San Karlos vas a encontrar lo que necesitás y, sobre todo, a alguien que de verdad te escuche. Medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal y primeros auxilios: todo en un solo lugar.
+>
+> Lo que nos distingue es cómo te atendemos. Acá no sos un número de fila. Te ayudamos a encontrar la presentación exacta, te explicamos cómo tomarla las veces que haga falta y siempre te mostramos la opción genérica equivalente para que cuidar tu salud te resulte accesible. En cosméticos te asesoramos según tu tipo de piel, con honestidad y sin empujarte productos.
+>
+> Si no lo tenemos, lo conseguimos. Si volvés, te reconocemos.
+>
+> Vení a conocernos. Te vas a ir bien atendido.
+
+## Voz y tono
+
+Español de Honduras con voseo (necesitás, pasá, volvés, salís). Cálido, directo, concreto.
+Evitar superlativos genéricos ("la mejor atención") — toda farmacia los dice. Preferir la imagen concreta.

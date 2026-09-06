@@ -1,0 +1,95 @@
+import { NEGOCIO, PREGUNTAS, RUBROS } from '../data/negocio.js';
+
+/* JSON-LD schema.org/Pharmacy. Es lo que lee Google para entender qué es
+   este negocio, dónde queda y a qué hora abre.
+
+   Va dentro del árbol de React, no suelto en index.html, para que salga de
+   los mismos datos que el texto visible y no haya dos versiones de la
+   dirección. Termina en el HTML estático porque el build pre-renderiza; el
+   script scripts/prerender.js aborta la compilación si no lo encuentra.
+
+   `telephone` y `geo` salen de negocio.js. Las coordenadas NO se inventan:
+   son las que da el propio código de inserción de Google Maps. */
+export function SchemaOrg() {
+  const { direccion, horario } = NEGOCIO;
+
+  const farmacia = {
+    '@type': 'Pharmacy',
+    '@id': `${NEGOCIO.url}#farmacia`,
+    name: NEGOCIO.nombre,
+    url: NEGOCIO.url,
+    telephone: NEGOCIO.telefono.tel,
+    description: NEGOCIO.descripcionSeo,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${direccion.calle}, ${direccion.referencia}, ${direccion.barrio}`,
+      addressLocality: direccion.ciudad,
+      addressRegion: direccion.departamento,
+      addressCountry: direccion.codigoPais,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: NEGOCIO.geo.lat,
+      longitude: NEGOCIO.geo.lng,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: reloj(horario.abreMin),
+        closes: reloj(horario.cierraMin),
+      },
+    ],
+    sameAs: [NEGOCIO.instagram.url],
+    /* Hasta dónde llegamos y en qué idioma atendemos: son los datos con los
+       que Google decide si mostrarnos ante un "farmacia cerca de mí" hecho
+       desde Tegucigalpa. */
+    areaServed: {
+      '@type': 'City',
+      name: direccion.ciudad,
+      containedInPlace: { '@type': 'AdministrativeArea', name: direccion.departamento },
+    },
+    knowsLanguage: 'es-HN',
+    currenciesAccepted: 'HNL',
+    /* El catálogo sale de los mismos RUBROS que se ven en pantalla: no hay
+       una lista de categorías para Google y otra para la gente. */
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Productos de ${NEGOCIO.nombre}`,
+      itemListElement: RUBROS.map((rubro) => ({
+        '@type': 'OfferCatalog',
+        name: rubro.titulo,
+      })),
+    },
+  };
+
+  /* Las mismas preguntas que están escritas en la sección "Preguntas",
+     marcadas para que Google entienda que son preguntas y respuestas. Si
+     alguna vez el texto de la página y el de acá dejaran de coincidir sería
+     un problema, por eso los dos leen PREGUNTAS. */
+  const faq = {
+    '@type': 'FAQPage',
+    '@id': `${NEGOCIO.url}#preguntas`,
+    mainEntity: PREGUNTAS.map((pregunta) => ({
+      '@type': 'Question',
+      name: pregunta.q,
+      acceptedAnswer: { '@type': 'Answer', text: pregunta.r },
+    })),
+  };
+
+  const datos = { '@context': 'https://schema.org', '@graph': [farmacia, faq] };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(datos, null, 2) }}
+    />
+  );
+}
+
+/* Minutos desde medianoche al "HH:MM" que pide schema.org. */
+function reloj(minutos) {
+  const hora = String(Math.floor(minutos / 60)).padStart(2, '0');
+  const minuto = String(minutos % 60).padStart(2, '0');
+  return `${hora}:${minuto}`;
+}

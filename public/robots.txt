@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farmacia-san-karlos.vercel.app/sitemap.xml

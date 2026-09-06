@@ -1,0 +1,9 @@
+node_modules
+dist
+.ssr
+.ssr-catalogo
+.vercel
+.DS_Store
+
+.vercel
+.env*
