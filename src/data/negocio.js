@@ -1,11 +1,11 @@
 /* Datos confirmados del negocio. Fuente única: si algo cambia, cambia acá. */
 export const NEGOCIO = {
   nombre: 'Farmacia San Karlos',
-  /* Confirmado el 1 de septiembre de 2026. `tel` va en E.164 (lo que pide
-     schema.org); `visible` es como se muestra en pantalla. */
+  /* Cambiado el 29 de septiembre de 2026 (antes 9978-3019). `tel` va en E.164
+     (lo que pide schema.org); `visible` es como se muestra en pantalla. */
   telefono: {
-    visible: '9978-3019',
-    tel: '+50499783019',
+    visible: '3282-8249',
+    tel: '+50432828249',
   },
   /* El mismo número de arriba, en el formato que pide wa.me: solo dígitos,
      con código de país y sin el signo +. No se escribe aparte a propósito;
@@ -241,7 +241,7 @@ export const CATALOGO = {
   /* Solo se ve con JavaScript desactivado. La lista se lee igual —está escrita
      en el HTML—, lo que no funciona son los botones. */
   sinJs:
-    'Tenés JavaScript desactivado, así que el buscador y los botones de consulta no funcionan. La lista se lee completa igual; para preguntar por un producto escribinos al 9978-3019.',
+    `Tenés JavaScript desactivado, así que el buscador y los botones de consulta no funcionan. La lista se lee completa igual; para preguntar por un producto escribinos al ${NEGOCIO.telefono.visible}.`,
 };
 
 /* El texto con el que se abre WhatsApp. Va en primera persona del cliente —es

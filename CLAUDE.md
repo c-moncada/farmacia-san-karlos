@@ -11,7 +11,7 @@ React + Vite, con **pre-renderizado a HTML estático** en el paso de compilació
 - **Rubro:** medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal, primeros auxilios
 - **Servicio a domicilio:** sí
 - **Instagram:** @farmaciasankarlos
-- **Teléfono:** 9978-3019, confirmado el 1 de septiembre de 2026. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:` y en el JSON-LD (`telephone`). Ya estaba publicado en el Perfil de Empresa de Google antes de agregarlo acá.
+- **Teléfono:** 3282-8249 (+504), desde el 29 de septiembre de 2026; antes era 9978-3019. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:`, en el JSON-LD (`telephone`), en el aviso sin JavaScript del catálogo y es **también el número de WhatsApp** de todos los botones de consulta. Hay que actualizarlo también en el Perfil de Empresa de Google: si el sitio y el perfil dicen números distintos, Google desconfía de los dos.
 - **Propietario:** el papá de Carlos. Farmacia atendida por su dueño.
 
 Todo esto vive en un solo lugar: `src/data/negocio.js`. No repetir estos textos dentro de los componentes.
