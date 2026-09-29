@@ -17,9 +17,10 @@ import {
   mensajeProducto,
 } from '../data/negocio.js';
 
-/* TIENE que ser idéntica a la de scripts/generar-catalogo.js: una arma las
-   categorías y esta la consulta. Ver el comentario largo allá sobre por qué se
-   separa el número de la letra ("x 1Tab." → "X 1 TAB"). */
+/* TIENE que ser idéntica a la de backend/src/categorias.js: aquella arma la
+   clave de cada producto y las reglas de categoría, y esta la consulta. Se
+   separa el número de la letra ("x 1Tab." → "X 1 TAB") porque los nombres del
+   sistema de la farmacia vienen pegados, y "1TAB" no coincidiría con "TAB". */
 export function normalizar(texto) {
   return texto
     .normalize('NFD')

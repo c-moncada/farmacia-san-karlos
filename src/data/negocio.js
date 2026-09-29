@@ -215,8 +215,8 @@ export const RAZONES = [
    Catálogo (/catalogo)
 
    Los textos viven acá por la misma razón que el resto: para que no aparezcan
-   dos veces diciendo cosas distintas. La lista de productos NO está acá — la
-   genera scripts/generar-catalogo.js desde el inventario real de la farmacia.
+   dos veces diciendo cosas distintas. La lista de productos NO está acá: vive
+   en la base del backend y scripts/traer-catalogo.js la trae al compilar.
 --------------------------------------------------------------------------- */
 export const CATALOGO = {
   titulo: 'Todo lo que tenemos',

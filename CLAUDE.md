@@ -31,19 +31,92 @@ npm install
 npm run dev          # http://localhost:5173
 npm run build        # compila + pre-renderiza las dos páginas a dist/
 npm run preview      # sirve dist/ en http://localhost:4173
-npm run catalogo     # regenera src/data/catalogo-*.js desde el inventario real
+npm run catalogo     # vuelve a traer src/data/catalogo-*.js desde la API
 git push             # publica en producción
 ```
 
 Son **dos páginas**: la portada (`/`) y el catálogo (`/catalogo`). El catálogo
 tiene su sección propia más abajo.
 
+## Frontend y backend
+
+```
+/            el sitio (frontend). Vercel. HTML estático pre-renderizado.
+backend/     la API y el panel. Render (plan gratis, Ohio). Blueprint: render.yaml
+             la base: Neon, proyecto farmacia-san-karlos (fragrant-shape-13966302),
+             aws-us-east-2, base "farmacia"
+```
+
+**Los productos viven en la base, no en el repositorio.** El sitio los pide a
+`GET /api/catalogo` **al compilar** (`scripts/traer-catalogo.js`, primer paso
+de `npm run build`) y los escribe en el HTML como siempre. No hay una sola
+llamada a la API desde el navegador de un visitante, y tiene que seguir así:
+
+- Google sigue recibiendo el HTML con los 2.860 productos escritos.
+- El plan gratis de Render duerme el servicio a los 15 minutos. El minuto que
+  tarda en despertar lo paga la compilación (tres intentos de 2 minutos), nunca
+  un cliente.
+- Si la API no responde, **la compilación se cae** y Vercel deja en línea la
+  versión anterior. No agregar un "si falla, usá lo de antes": un catálogo viejo
+  publicado en silencio es el mismo problema que uno vacío.
+
+`src/data/catalogo-*.js` **ya no se versionan** (están en `.gitignore`): los
+escribe `traer-catalogo.js` en cada compilación. `npm run dev` los trae solo si
+faltan; `npm run catalogo` los refresca. La URL de la API sale de `CATALOGO_API`
+y, sin eso, de `https://farmacia-san-karlos-api.onrender.com`.
+
+### El panel (`/admin` del backend)
+
+Una clave (`ADMIN_CLAVE`, la genera Render: se lee en Environment). Deja
+buscar, editar el nombre (doble clic), cambiar la categoría, ocultar/mostrar,
+agregar productos, revisar fotos y **"Publicar cambios"**, que llama al *deploy
+hook* de Vercel (`VERCEL_DEPLOY_HOOK`). Sin publicar, lo editado está en la base
+pero no en el sitio: el sitio es estático.
+
+- Ocultar en vez de borrar: el panel no borra productos a propósito.
+- 10 claves erradas desde una IP la dejan afuera 15 minutos.
+- Todo lo que viene de la base o de las fuentes de fotos se escribe con
+  `textContent`, nunca `innerHTML`: los títulos de Open Food Facts los carga
+  cualquiera.
+
+### Fotos de producto
+
+`npm run imagenes` (en `backend/`) busca candidatas en **Open Beauty Facts** y
+**Open Food Facts**, bases con licencia CC BY-SA: se pueden publicar con
+atribución, que el sitio escribe al pie del catálogo (`.cat-creditos`). **No se
+buscan en Google ni en sitios de fabricantes**: tienen derechos de autor.
+
+- **Ninguna foto se publica sin revisión.** La búsqueda deja candidatos
+  `pendiente`; en el panel se elige uno o "Ninguna sirve". Un medicamento con la
+  foto de otra presentación es peor que uno sin foto. En las primeras pruebas,
+  "Agua Oxigenada 120ml" trajo una de 250 ml de otra marca: pasa seguido.
+- Solo busca en categorías de consumo (bebé, higiene, cosméticos, vitaminas,
+  primeros auxilios, otros). En tabletas, jarabes o inyectables esas bases no
+  tienen nada y una coincidencia sería casi seguro equivocada. `--todas` lo
+  fuerza.
+- Pide dos palabras en común con el nombre (una, si el nombre tiene una sola).
+  Con una sola alcanzaba para que "Curitas Larga" encontrara "Semita Larga", un
+  pan.
+- Esas bases permiten 10 búsquedas por minuto. En la práctica sale a ~20 s por
+  producto: unas 5-6 horas para las ~1.000 de consumo. Se corta y se retoma
+  (cada producto queda marcado como buscado).
+- El buscador viejo de Open Food Facts (`/cgi/search.pl`) responde 503: ahí se
+  usa `search.openfoodfacts.org` y la foto se pide a la ficha del candidato.
+- En el sitio la foto va **dentro** del botón con `alt=""` y `loading="lazy"`:
+  el `textContent` del botón sigue siendo el nombre exacto (lo que indexa el
+  buscador y lo que va a WhatsApp). Sin foto, el recuadro vacío lo dibuja el CSS
+  (`::before`), no el HTML.
+- Las fotos se sirven desde los servidores de esas bases (no se copian). Si
+  algún día hace falta, se copian a un almacenamiento propio y se cambia la URL
+  en la base.
+
 ## La regla que sostiene todo: el HTML sale escrito
 
 El objetivo del proyecto es que **Google entienda que acá hay una farmacia, dónde queda y a qué hora abre**. Una SPA normal entrega un `<div id="root">` vacío y deja que el rastreador ejecute JavaScript para enterarse.
 
-Por eso `npm run build` **no termina en `vite build`**. Son cuatro pasos encadenados:
+Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadenados:
 
+0. `node scripts/traer-catalogo.js` → le pide los productos a la API del backend y escribe `src/data/catalogo-*.js`.
 1. `vite build` → los bundles del navegador y los dos HTML con los contenedores vacíos.
 2. `vite build --ssr src/entry-server.jsx --outDir .ssr` → la portada compilada para Node.
 3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo.
@@ -83,16 +156,22 @@ src/App.jsx                   el orden de las secciones de la portada, nada más
 src/AppCatalogo.jsx           el header del catálogo y por qué la página está partida
 src/data/negocio.js           textos y datos del negocio, los dos menús, WhatsApp
 src/data/fotos.js             las 7 fotos
-src/data/catalogo-*.js        GENERADOS. No editar: ver "El catálogo" más abajo
+src/data/catalogo-*.js        GENERADOS al compilar desde la API, no versionados
 src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM
 src/components/               una sección por archivo + Foto, Revelado, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
 src/hooks/                    useEnVista (IntersectionObserver), useEstadoTienda, useScroll
 src/index.css                 todo el CSS, en un archivo
-scripts/generar-catalogo.js   el CSV del inventario → src/data/catalogo-*.js
+scripts/traer-catalogo.js     el primer paso del build: la API → src/data/catalogo-*.js
 scripts/prerender.js          el último paso del build, las dos páginas
 public/                       favicon.svg, robots.txt, sitemap.xml, img/
+backend/src/servidor.js       la API y las rutas del panel (node:http, sin framework)
+backend/src/admin.html        el panel, HTML y JS sin dependencias
+backend/src/categorias.js     normalizar() y las reglas de categoría
+backend/db/esquema.sql        productos, candidatos (fotos), publicaciones
+backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes
+render.yaml                   el Blueprint de Render
 ```
 
 Sigue **sin haber router**: son dos HTML de entrada en `vite.config.js` y
@@ -100,7 +179,7 @@ Sigue **sin haber router**: son dos HTML de entrada en `vite.config.js` y
 horario no descarga 2.860 productos, y quien busca un producto no espera la
 galería de fotos.
 
-Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una sola página y cada round-trip extra se paga en datos móviles. Las dos únicas dependencias son `react` y `react-dom`.
+Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una sola página y cada round-trip extra se paga en datos móviles. Las dos únicas dependencias del sitio son `react` y `react-dom`; la del backend es `pg`.
 
 ### Hecho
 
@@ -153,7 +232,7 @@ Se tomó ese sitio como referencia. Lo **descartado a propósito**: su página p
 
 1. **Faltan 4 de las 7 fotos** (`fachada`, `rotulo`, `cosmeticos`, `mostrador`). Ya están `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow. **La que más falta es `fachada.jpg`**: mientras no exista, el hero (`heroLocal` en `fotos.js`) usa `estantes.jpg` como reemplazo provisional y el `og:image` apunta ahí también. Ver `public/img/LEEME.txt`.
 2. Agregar `https://farmacia-san-karlos.vercel.app` al campo "Sitio web" del Perfil de Empresa de Google.
-3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; sacarlas es cambiar el CSV de entrada y volver a correr `npm run catalogo`.
+3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios".
 4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google.
 
 ## El catálogo (`/catalogo`)
@@ -167,38 +246,30 @@ puntual — decir "hay 3" sería mentir a los pocos días.
 
 ### De dónde salen los productos
 
-Del inventario real que la farmacia exportó de a2, pasado por el adaptador de
-reportes del proyecto **inteligencia comercial**
-(`tools/adaptador-a2-reportes/salida/catalogo.csv`, 2.862 filas).
+De la base en Neon (ver "Frontend y backend"). La carga inicial fueron los 2.860
+productos del inventario que la farmacia exportó de a2, que antes se convertían
+desde un CSV (`scripts/generar-catalogo.js`, ya borrado; está en el commit
+e553aea). Ese CSV ya no se usa: los productos se editan en el panel.
 
-`scripts/generar-catalogo.js` lo convierte en dos archivos que **se versionan**:
+`scripts/traer-catalogo.js` escribe dos archivos en cada compilación:
 
 | Archivo | Peso | Quién lo usa |
 |---|---|---|
-| `src/data/catalogo-categorias.js` | 2 KB | El navegador: los quince chips del filtro |
-| `src/data/catalogo-productos.js` | 93 KB | Solo el pre-renderizado y el modo dev |
+| `src/data/catalogo-categorias.js` | 2 KB | El navegador: los quince chips del filtro y los créditos de fotos |
+| `src/data/catalogo-productos.js` | ~99 KB | Solo el pre-renderizado y el modo dev |
 
-```bash
-npm run catalogo                              # usa la ruta por defecto
-node scripts/generar-catalogo.js "C:/ruta/catalogo.csv"
-node scripts/generar-catalogo.js --otros      # qué quedó sin categoría
-```
-
-**No corre en cada compilación, y tiene que seguir así.** El CSV vive en otro
-repositorio y en el servidor de Vercel no existe. Cuando la farmacia mande un
-inventario nuevo: correr el adaptador, correr esto, revisar el diff, publicar.
-
-Del CSV se usan tres columnas y **ninguna más**: nombre, unidades vendidas y
-estado. El costo, la existencia y el margen no salen de ahí ni tienen por qué:
-son datos internos del negocio y no hay razón para que viajen al navegador de un
-visitante.
+La base guarda nombre, categoría, unidades vendidas (ordenan la cola de fotos,
+no se publican), visible y la foto aprobada. **No guarda costo, existencia ni
+margen**: lo que no está en la base no se puede publicar por descuido.
 
 ### Las categorías se deducen del nombre
 
 El reporte de inventario de a2 agrupa en 133 grupos, pero **no guarda el nombre
 del grupo**: solo repite la fila `Descripcion` en cada corte. Así que la
 categoría sale del nombre del producto, con una lista de reglas por palabra
-clave en el generador. Gana la primera que coincide y **el orden importa**: las
+clave (`backend/src/categorias.js`). Hoy cada producto tiene su categoría
+guardada en la base y se cambia en el panel; las reglas solo sugieren la de un
+producto nuevo. Gana la primera que coincide y **el orden importa**: las
 reglas de "para quién es" (bebé, mujer, higiene) van antes que las de forma
 farmacéutica, o "Crema Facial Nivea" cae en cremas en vez de en cosméticos.
 
@@ -211,8 +282,8 @@ Un detalle que costó encontrar: los nombres traen el número pegado a la palabr
 (`x 1Tab. Uni.`, `Jbe 120ml`). Sin separarlos, `1TAB` no coincide con `TAB` y
 cientos de medicamentos se quedaban fuera de su categoría. La normalización mete
 un espacio entre dígito y letra, y **tiene que ser idéntica en
-`scripts/generar-catalogo.js` y en `src/catalogo/buscar.js`**: una arma el
-índice y la otra la consulta.
+`backend/src/categorias.js` y en `src/catalogo/buscar.js`**: una arma la clave
+de cada producto y la otra la consulta.
 
 ### Por qué la lista no pasa por React
 
@@ -312,6 +383,9 @@ Ya aplicado al perfil:
 
 - **El HTML tiene que salir pre-renderizado.** Si el build deja de escribir las páginas dentro de sus contenedores, el sitio pierde su razón de existir.
 - **La lista del catálogo no vuelve a React**, ni el buscador tampoco. Los motivos —peso y `position:sticky`— están medidos y anotados en "El catálogo".
+- **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
+- **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie).
+- **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE` y `VERCEL_DEPLOY_HOOK` viven en Render (y en `backend/.env` en local, que git ignora).
 - **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido.
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
 - **No cambiar el nombre del negocio** ni agregarle palabras clave ("Farmacia San Karlos - los mejores precios..."). Causa suspensión directa.

@@ -5,9 +5,9 @@
   "type": "module",
   "description": "Landing page de Farmacia San Karlos (Tegucigalpa, Honduras)",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo && node scripts/prerender.js",
-    "catalogo": "node scripts/generar-catalogo.js",
+    "dev": "node scripts/traer-catalogo.js --si-falta && vite",
+    "build": "node scripts/traer-catalogo.js && vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo && node scripts/prerender.js",
+    "catalogo": "node scripts/traer-catalogo.js",
     "preview": "vite preview"
   },
   "dependencies": {

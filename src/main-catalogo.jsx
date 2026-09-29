@@ -36,12 +36,12 @@ async function arrancar() {
   const contenedor = document.getElementById('catalogo');
 
   if (import.meta.env.DEV && contenedor && !contenedor.hasChildNodes()) {
-    const [{ htmlDeLista }, { CATEGORIAS_CATALOGO }, { PRODUCTOS }] = await Promise.all([
+    const [{ htmlDeLista }, { CATEGORIAS_CATALOGO, CREDITOS_FOTOS }, { PRODUCTOS }] = await Promise.all([
       import('./catalogo/lista-html.js'),
       import('./data/catalogo-categorias.js'),
       import('./data/catalogo-productos.js'),
     ]);
-    contenedor.innerHTML = htmlDeLista(CATEGORIAS_CATALOGO, PRODUCTOS, CATALOGO);
+    contenedor.innerHTML = htmlDeLista(CATEGORIAS_CATALOGO, PRODUCTOS, CATALOGO, CREDITOS_FOTOS);
   }
 
   montar('root', <ParteAlta />);

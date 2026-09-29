@@ -470,17 +470,18 @@ footer a:hover{color:#fff;text-decoration:underline}
    desplazamiento cambiando de tamaño a cada scroll.
 
    Ahora cada sección trae su cantidad de productos en `--items` (lo escribe
-   lista-html.js) y la altura sale de una cuenta: 74px por fila más 62px del
-   título. Los 74 son el promedio medido sobre el catálogo real —una tarjeta de
-   una línea mide 61 y una de dos, 87, y hay de las dos— así que la estimación
-   nunca va a ser exacta. No hace falta que lo sea: lo que importa es que no
+   lista-html.js) y la altura sale de una cuenta: 77px por fila más 62px del
+   título. Los 77 son el promedio medido sobre el catálogo real con el recuadro
+   de la foto (76 en un teléfono, 78 a dos columnas; eran 74 antes de que cada
+   renglón llevara ese recuadro de 40px), así que la estimación nunca va a ser
+   exacta. No hace falta que lo sea: lo que importa es que no
    cambie mientras se hace scroll, y para eso tiene que ser del orden correcto. `--columnas` acompaña a las columnas de .cat-lista y
    por eso esas columnas son un número fijo por corte y no `auto-fill`: con
    auto-fill no hay forma de saber acá cuántas van a ser, y la estimación
    volvería a errar por un factor de cuatro. Si se cambian las columnas de
    .cat-lista, hay que cambiar --columnas en el mismo @media. */
 .cat-grupo{--columnas:1;content-visibility:auto;margin-bottom:var(--aire-corto);
-  contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * 74px + 62px)}
+  contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * 77px + 62px)}
 .cat-grupo[hidden]{display:none}
 
 .cat-titulo{display:flex;align-items:baseline;gap:11px;font-size:clamp(1.15rem,2.2vw,1.5rem);
@@ -511,7 +512,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 /* Cada producto es un <button> y no un <a>: el enlace de WhatsApp se arma al
    hacer clic, porque escribirlo 2.860 veces en el HTML lo llevaba de 178 KB a
    674 KB. Ver src/catalogo/lista-html.js. */
-.cat-item button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
+.cat-item button{width:100%;display:flex;align-items:center;gap:12px;
   text-align:left;background:#fff;border:1px solid var(--linea);border-radius:12px;
   padding:13px 15px;cursor:pointer;font:inherit;font-size:.92rem;font-weight:600;
   letter-spacing:-.015em;color:var(--tinta);line-height:1.35;
@@ -520,9 +521,19 @@ footer a:hover{color:#fff;text-decoration:underline}
    25 KB para decir siempre lo mismo, y así el textContent del botón es
    exactamente el nombre del producto, que es lo que indexa el buscador y lo
    que se manda por WhatsApp. */
-.cat-item button::after{content:"Consultar";flex:none;font-size:.74rem;font-weight:800;
+.cat-item button::after{content:"Consultar";flex:none;margin-left:auto;font-size:.74rem;font-weight:800;
   letter-spacing:.04em;text-transform:uppercase;color:var(--verde-med);opacity:0;
   transform:translateX(-4px);transition:opacity .22s ease,transform .22s var(--curva)}
+/* La foto del producto, cuando alguien la aprobó en el panel. Sale de bases
+   abiertas con fondos de todo tipo, así que va sobre blanco y entera
+   (contain), nunca recortada: un recorte puede comerse la concentración o el
+   tamaño escritos en la caja. */
+.cat-item img{flex:none;width:40px;height:40px;object-fit:contain;border-radius:8px;
+  background:#fff;border:1px solid var(--linea)}
+/* Sin foto, el mismo recuadro vacío con un frasco dibujado. Lo pone el CSS y
+   no el HTML: repetir un SVG en 2.800 renglones pesaría más que la lista. */
+.cat-item button:not(:has(> img))::before{content:"";flex:none;width:40px;height:40px;border-radius:8px;
+  background:var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7A4B' stroke-opacity='.55' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='10' height='4' rx='1'/%3E%3Cpath d='M8 7v2a3 3 0 0 0-2 3v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7a3 3 0 0 0-2-3V7'/%3E%3Cpath d='M9.5 15h5M12 12.5v5'/%3E%3C/svg%3E") center/22px no-repeat}
 .cat-item button:hover{border-color:var(--verde-med);box-shadow:var(--sombra);transform:translateY(-2px)}
 .cat-item button:hover::after,.cat-item button:focus-visible::after{opacity:1;transform:none}
 .cat-item button:active{transform:translateY(0)}
@@ -554,6 +565,8 @@ footer a:hover{color:#fff;text-decoration:underline}
 .cat-vacio .btn{margin-top:18px}
 
 /* ---- avisos al pie de la lista ---- */
+.cat-creditos{margin:10px 0 0;font-size:.8rem;color:var(--gris)}
+.cat-creditos a{color:inherit}
 .cat-aviso{margin:var(--aire-corto) 0 0;padding-top:18px;border-top:1px solid var(--linea);
   color:var(--gris);font-size:.83rem;font-weight:500;max-width:78ch;line-height:1.55}
 /* Solo lo muestra el <noscript> de catalogo.html. */

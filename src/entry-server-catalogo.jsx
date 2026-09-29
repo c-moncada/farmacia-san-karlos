@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { ParteAlta } from './AppCatalogo.jsx';
 import { htmlDeLista } from './catalogo/lista-html.js';
 import { Footer } from './components/Footer.jsx';
-import { CATEGORIAS_CATALOGO } from './data/catalogo-categorias.js';
+import { CATEGORIAS_CATALOGO, CREDITOS_FOTOS } from './data/catalogo-categorias.js';
 import { PRODUCTOS } from './data/catalogo-productos.js';
 import { CATALOGO } from './data/negocio.js';
 
@@ -20,7 +20,7 @@ import { CATALOGO } from './data/negocio.js';
 export function render() {
   return {
     arriba: renderToString(<ParteAlta />),
-    lista: htmlDeLista(CATEGORIAS_CATALOGO, PRODUCTOS, CATALOGO),
+    lista: htmlDeLista(CATEGORIAS_CATALOGO, PRODUCTOS, CATALOGO, CREDITOS_FOTOS),
     pie: renderToString(<Footer />),
   };
 }

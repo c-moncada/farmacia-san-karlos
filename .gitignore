@@ -2,6 +2,10 @@ node_modules
 dist
 .ssr
 .ssr-catalogo
+# Los escribe scripts/traer-catalogo.js desde la API en cada compilación.
+src/data/catalogo-categorias.js
+src/data/catalogo-productos.js
+backend/node_modules
 .vercel
 .DS_Store
 

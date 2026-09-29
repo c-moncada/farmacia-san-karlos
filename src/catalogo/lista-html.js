@@ -38,12 +38,13 @@ function miles(numero) {
 
 /**
  * @param {{nombre: string, cuenta: number, ancla: string}[]} categorias
- * @param {[string, number, number][]} productos  [nombre, categoría, vendidas]
+ * @param {[string, number, string|null][]} productos  [nombre, categoría, miniatura]
  * @param {object} textos  los de CATALOGO en data/negocio.js
+ * @param {{fuente: string, licencia: string, url: string}[]} creditos  de dónde son las fotos
  */
-export function htmlDeLista(categorias, productos, textos) {
+export function htmlDeLista(categorias, productos, textos, creditos = []) {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria] of productos) porCategoria[categoria]?.push(nombre);
+  for (const [nombre, categoria, foto] of productos) porCategoria[categoria]?.push([nombre, foto]);
 
   /* Escondido por CSS y mostrado por el <noscript> de catalogo.html. Sin
      JavaScript los botones no abren nada, y decirlo es mejor que dejar a
@@ -129,7 +130,7 @@ export function htmlDeLista(categorias, productos, textos) {
     html += `<h2 class="cat-titulo">${escapar(nombre)} <span class="cat-cuenta">${grupo.length}</span></h2>`;
     html += '<ul class="cat-lista">';
 
-    for (const nombreProducto of grupo) {
+    for (const [nombreProducto, foto] of grupo) {
       /* Un <button> y no un <a href="https://wa.me/…">, aunque el enlace
          escrito sería mejor sin JavaScript. El motivo es el peso: la URL de
          wa.me lleva el mensaje completo codificado, unos 230 caracteres por
@@ -141,7 +142,21 @@ export function htmlDeLista(categorias, productos, textos) {
          porque repetirla 2.860 veces son 25 KB para decir lo mismo, y porque
          así el textContent del botón es exactamente el nombre del producto,
          que es lo que el buscador indexa y lo que va al mensaje de WhatsApp. */
-      html += `<li class="cat-item"><button type="button">${escapar(nombreProducto)}</button></li>`;
+
+      /* La foto va DENTRO del botón y con alt vacío. Adentro, porque así el
+         textContent del botón sigue siendo exactamente el nombre (una <img> no
+         aporta texto), que es lo que indexa el buscador y lo que se manda por
+         WhatsApp. Alt vacío, porque el nombre ya está escrito al lado: un
+         lector de pantalla lo leería dos veces.
+
+         loading="lazy" no es opcional: son hasta 2.860 fotos y en pantalla
+         entran diez. width/height reservan el lugar, así la lista no salta
+         cuando llegan. Sin foto aprobada no hay <img>: el CSS dibuja el
+         recuadro vacío (ver .cat-item button::before). */
+      const imagen = foto
+        ? `<img src="${escapar(foto)}" alt="" width="40" height="40" loading="lazy" decoding="async">`
+        : '';
+      html += `<li class="cat-item"><button type="button">${imagen}${escapar(nombreProducto)}</button></li>`;
     }
 
     html += '</ul></section>';
@@ -164,6 +179,17 @@ export function htmlDeLista(categorias, productos, textos) {
   html += '</div>';
 
   html += `<p class="cat-aviso">${escapar(textos.aviso)}</p>`;
+
+  /* Las fotos salen de bases con licencia CC BY-SA, que permiten publicarlas
+     a cambio de nombrar de dónde son. Sin fotos, no hay línea. */
+  if (creditos.length) {
+    const fuentes = creditos.map(
+      (c) =>
+        `<a href="${escapar(c.url)}" target="_blank" rel="noopener">${escapar(c.fuente)}</a>` +
+        ` (${escapar(c.licencia)})`,
+    );
+    html += `<p class="cat-creditos">Fotos de productos: ${fuentes.join(' y ')}.</p>`;
+  }
   html += '</div>';
 
   return html;

@@ -1,0 +1,116 @@
+/* Primer paso de `npm run build`: le pide el catálogo al backend y lo escribe
+ * en src/data/catalogo-*.js para que el pre-renderizado lo meta en el HTML.
+ *
+ * LOS PRODUCTOS VIVEN EN LA BASE (Neon), no en este repositorio. Se editan en
+ * el panel del backend (Render, /admin) y el botón "Publicar cambios" de ese
+ * panel dispara una compilación nueva en Vercel, que pasa por acá.
+ *
+ * Se consulta al compilar y NO en cada visita, y eso es lo que mantiene la
+ * regla del proyecto: Google recibe el HTML con los 2.860 productos escritos,
+ * sin ejecutar JavaScript ni esperar a una API. De paso, el plan gratis de
+ * Render duerme el servicio a los 15 minutos sin uso; ese minuto de despertar
+ * lo paga la compilación, nunca un cliente.
+ *
+ * Si la API no responde o devuelve algo raro, la compilación se cae a
+ * propósito, igual que en scripts/prerender.js: publicar un catálogo vacío sin
+ * enterarse sería peor que no publicar. Vercel deja en línea la versión
+ * anterior.
+ *
+ *   node scripts/traer-catalogo.js             siempre
+ *   node scripts/traer-catalogo.js --si-falta  solo si todavía no hay archivos (npm run dev)
+ *
+ * La URL sale de CATALOGO_API; sin eso, la del servicio en Render.
+ */
+import { existsSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+const API = (process.env.CATALOGO_API ?? 'https://farmacia-san-karlos-api.onrender.com').replace(/\/$/, '');
+const SALIDA_CATEGORIAS = path.resolve(process.cwd(), 'src/data/catalogo-categorias.js');
+const SALIDA_PRODUCTOS = path.resolve(process.cwd(), 'src/data/catalogo-productos.js');
+
+function morir(mensaje) {
+  console.error(`\n  traer-catalogo: ${mensaje}\n`);
+  process.exit(1);
+}
+
+if (process.argv.includes('--si-falta') && existsSync(SALIDA_CATEGORIAS) && existsSync(SALIDA_PRODUCTOS)) {
+  console.log('  traer-catalogo: ya hay catálogo local (npm run catalogo para actualizarlo)');
+  process.exit(0);
+}
+
+/* Tres intentos de dos minutos: el primero puede encontrar a Render dormido. */
+async function traer() {
+  let ultimoError;
+  for (let intento = 1; intento <= 3; intento++) {
+    try {
+      const respuesta = await fetch(`${API}/api/catalogo`, { signal: AbortSignal.timeout(120_000) });
+      if (respuesta.ok) return await respuesta.json();
+      ultimoError = `HTTP ${respuesta.status}`;
+    } catch (error) {
+      ultimoError = error.message;
+    }
+    console.log(`  traer-catalogo: intento ${intento} falló (${ultimoError})`);
+  }
+  morir(`no pude traer el catálogo de ${API}/api/catalogo: ${ultimoError}`);
+}
+
+const datos = await traer();
+
+/* Lo mínimo para no escribir un catálogo roto. El conteo final contra el
+   HTML lo hace scripts/prerender.js. */
+const { categorias, productos, total, creditos = [] } = datos;
+if (!Array.isArray(categorias) || !categorias.length) morir('la API no devolvió categorías');
+if (!Array.isArray(productos) || !productos.length) morir('la API no devolvió productos');
+if (productos.length !== total) morir(`la API dice ${total} productos y mandó ${productos.length}`);
+const fueraDeRango = productos.find(([, c]) => !categorias[c]);
+if (fueraDeRango) morir(`"${fueraDeRango[0]}" apunta a una categoría que no existe`);
+
+const AVISO = `/* GENERADO POR scripts/traer-catalogo.js AL COMPILAR — NO EDITAR A MANO.
+ *
+ * Sale de la API del backend (${API}/api/catalogo), que lo lee de la base.
+ * Los productos se editan en el panel del backend, no acá: este archivo no se
+ * versiona y se vuelve a escribir en cada compilación.
+ *
+ * Acá no hay precios, existencias ni costos, y no es un olvido: los da la
+ * farmacia por WhatsApp. La base ni siquiera los guarda.
+ */`;
+
+/* Dos archivos, y la división importa: catalogo-categorias.js (los chips, ~2
+   KB) lo importa el shell de React y viaja al navegador; catalogo-productos.js
+   (los 2.860 nombres) lo usan solo el pre-renderizado y el modo dev. El
+   visitante recibe los nombres una sola vez, dentro del HTML: mandarlos
+   también en un módulo duplicaba el peso de la página (26 KB → 52). */
+const archivoCategorias = `${AVISO}
+
+/* Se llama CATEGORIAS_CATALOGO y no CATEGORIAS porque negocio.js ya exporta
+   una CATEGORIAS: la lista de rubros que corre en la marquesina de la portada.
+
+   "nombre" es lo que se ve, "cuenta" va en el chip del filtro y "ancla" es el
+   id de la sección en la lista, para que #c0-tabletas-y-capsulas sea un enlace
+   que se puede compartir. */
+export const CATEGORIAS_CATALOGO = ${JSON.stringify(categorias, null, 2)};
+
+export const TOTAL_PRODUCTOS = ${total};
+
+/* De dónde salen las fotos de producto y cuántas hay de cada fuente. Son
+   bases con licencia CC BY-SA: publicarlas exige dar el crédito, que va al
+   pie de la lista. */
+export const CREDITOS_FOTOS = ${JSON.stringify(creditos, null, 2)};
+`;
+
+const archivoProductos = `${AVISO}
+
+/* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null]. Ordenados
+   alfabéticamente. La miniatura solo existe si alguien la aprobó en el panel. */
+export const PRODUCTOS = [
+${productos.map((p) => JSON.stringify(p)).join(',\n')},
+];
+`;
+
+writeFileSync(SALIDA_CATEGORIAS, archivoCategorias);
+writeFileSync(SALIDA_PRODUCTOS, archivoProductos);
+
+const conFoto = productos.filter((p) => p[2]).length;
+console.log(
+  `  traer-catalogo: ${total} productos en ${categorias.length} categorías, ${conFoto} con foto (de ${API})`,
+);
