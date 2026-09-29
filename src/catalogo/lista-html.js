@@ -154,7 +154,7 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
          cuando llegan. Sin foto aprobada no hay <img>: el CSS dibuja el
          recuadro vacío (ver .cat-item button::before). */
       const imagen = foto
-        ? `<img src="${escapar(foto)}" alt="" width="40" height="40" loading="lazy" decoding="async">`
+        ? `<img src="${escapar(foto)}" alt="" width="56" height="56" loading="lazy" decoding="async">`
         : '';
       html += `<li class="cat-item"><button type="button">${imagen}${escapar(nombreProducto)}</button></li>`;
     }
