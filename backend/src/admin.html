@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del catálogo · Farmacia San Karlos</title>
+<style>
+  :root{
+    --verde:#0F5132;--verde-med:#1B7A4B;--verde-claro:#E8F5EE;--tinta:#101A15;--gris:#5A6B60;
+    --linea:#DCE7E0;--papel-alt:#F5FAF7;--rojo:#A4262C;--rojo-claro:#FDECEC;--ambar:#8A5A00;--ambar-claro:#FFF4DC;
+    --sans:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--papel-alt);font-size:15px;line-height:1.45}
+  button,input,select{font:inherit}
+  [hidden]{display:none!important}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+  .barra{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
+  .barra .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:10px}
+  .marca{font-weight:800;color:var(--verde);letter-spacing:-.02em}
+  .marca span{color:var(--gris);font-weight:600}
+  .datos{display:flex;gap:14px;flex-wrap:wrap;color:var(--gris);font-size:.88rem;margin-left:auto}
+  .datos b{color:var(--tinta)}
+
+  .btn{border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+  .btn:hover{border-color:var(--verde-med)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn-p{background:var(--verde);border-color:var(--verde);color:#fff}
+  .btn-p:hover{background:var(--verde-med)}
+  .btn-peligro{color:var(--rojo)}
+  .btn-chico{padding:4px 10px;font-size:.85rem}
+
+  .aviso{margin:16px 0;padding:10px 14px;border-radius:10px;background:var(--ambar-claro);color:var(--ambar);font-weight:600}
+  .aviso.error{background:var(--rojo-claro);color:var(--rojo)}
+  .aviso.ok{background:var(--verde-claro);color:var(--verde)}
+
+  .pestanas{display:flex;gap:4px;margin:20px 0 16px;border-bottom:1px solid var(--linea)}
+  .pestanas button{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--gris);border-bottom:3px solid transparent;margin-bottom:-1px}
+  .pestanas button[aria-selected="true"]{color:var(--verde);border-bottom-color:var(--verde)}
+
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .filtros input[type=search]{flex:1 1 260px}
+  input,select{border:1px solid var(--linea);border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+  input:focus,select:focus,button:focus-visible{outline:2px solid var(--verde-med);outline-offset:1px}
+
+  .agregar{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px;margin-bottom:12px}
+  .agregar input{flex:1 1 260px}
+
+  .lista{background:#fff;border:1px solid var(--linea);border-radius:12px;overflow:hidden}
+  .fila{display:grid;grid-template-columns:44px 1fr 220px 110px 90px;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--linea)}
+  .fila:first-child{border-top:0}
+  .fila.oculto .nombre{color:var(--gris);text-decoration:line-through}
+  .mini{width:44px;height:44px;border-radius:8px;object-fit:contain;background:var(--papel-alt);border:1px solid var(--linea)}
+  .mini.vacia{display:block}
+  .nombre{font-weight:600;overflow-wrap:anywhere}
+  .nombre input{width:100%}
+  .fila select{width:100%}
+  .conmutador{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--gris);cursor:pointer}
+  @media(max-width:760px){
+    .fila{grid-template-columns:44px 1fr;grid-template-areas:"f n" "f c" "f v"}
+    .fila > :nth-child(1){grid-area:f;align-self:start}
+    .fila > :nth-child(2){grid-area:n}
+    .fila > :nth-child(3){grid-area:c}
+    .fila > :nth-child(4),.fila > :nth-child(5){grid-column:2}
+  }
+
+  .paginas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 40px;color:var(--gris)}
+
+  .tarjeta{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px;margin-bottom:12px}
+  .tarjeta h3{margin:0 0 2px;font-size:1.02rem}
+  .tarjeta .cat{color:var(--gris);font-size:.85rem;margin-bottom:10px}
+  .candidatos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+  .candidato{border:1px solid var(--linea);border-radius:10px;padding:8px;background:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+  .candidato:hover{border-color:var(--verde-med);box-shadow:0 4px 14px rgba(16,33,25,.08)}
+  .candidato img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--papel-alt);border-radius:6px}
+  .candidato small{color:var(--gris);font-size:.8rem;overflow-wrap:anywhere}
+  .candidato a{font-size:.8rem;color:var(--verde-med)}
+  .ayuda{color:var(--gris);font-size:.9rem;margin:0 0 14px}
+
+  .entrada{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:24px}
+  .entrada h1{font-size:1.25rem;margin:0 0 4px;color:var(--verde)}
+  .entrada p{color:var(--gris);margin:0 0 16px}
+  .entrada form{display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+
+<section class="entrada" id="entrada">
+  <h1>Panel del catálogo</h1>
+  <p>Farmacia San Karlos. Escribí la clave del panel para entrar.</p>
+  <form id="form-entrada">
+    <input id="clave" type="password" autocomplete="current-password" placeholder="Clave" required>
+    <button class="btn btn-p" type="submit">Entrar</button>
+    <div class="aviso error" id="error-entrada" hidden></div>
+  </form>
+</section>
+
+<div id="panel" hidden>
+  <header class="barra">
+    <div class="wrap">
+      <div class="marca">Farmacia San Karlos <span>· catálogo</span></div>
+      <div class="datos" id="datos"></div>
+      <button class="btn btn-p" id="publicar" type="button" disabled>Publicar cambios</button>
+      <button class="btn" id="salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="aviso" id="aviso" hidden></div>
+
+    <div class="pestanas" role="tablist">
+      <button role="tab" aria-selected="true" data-pestana="productos">Productos</button>
+      <button role="tab" aria-selected="false" data-pestana="fotos">Fotos por revisar <span id="cuenta-fotos"></span></button>
+    </div>
+
+    <section id="productos">
+      <div class="filtros">
+        <input id="q" type="search" placeholder="Buscar producto: acetaminofen jbe, shampoo..." aria-label="Buscar producto">
+        <select id="f-categoria" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+        <select id="f-visibilidad" aria-label="Visibilidad">
+          <option value="">Visibles y ocultos</option>
+          <option value="visibles">Solo visibles</option>
+          <option value="ocultos">Solo ocultos</option>
+        </select>
+        <select id="f-foto" aria-label="Foto">
+          <option value="">Con y sin foto</option>
+          <option value="con">Con foto</option>
+          <option value="sin">Sin foto</option>
+        </select>
+      </div>
+
+      <form class="agregar" id="form-agregar">
+        <input id="nuevo-nombre" placeholder="Agregar un producto: nombre como está en el sistema" aria-label="Nombre del producto nuevo" required>
+        <select id="nuevo-categoria" aria-label="Categoría del producto nuevo"><option value="">Categoría automática</option></select>
+        <button class="btn btn-p" type="submit">Agregar</button>
+      </form>
+
+      <div class="lista" id="lista"></div>
+      <div class="paginas">
+        <span id="info-pagina"></span>
+        <span>
+          <button class="btn btn-chico" id="anterior" type="button">← Anterior</button>
+          <button class="btn btn-chico" id="siguiente" type="button">Siguiente →</button>
+        </span>
+      </div>
+    </section>
+
+    <section id="fotos" hidden>
+      <p class="ayuda">
+        Estas fotos las encontró una búsqueda automática en Open Beauty Facts y Open Food Facts.
+        Elegí la que muestra <b>exactamente</b> ese producto: misma marca, misma presentación, mismo tamaño.
+        Si ninguna es, tocá “Ninguna sirve”. Ante la duda, mejor sin foto que con una equivocada.
+      </p>
+      <div id="cola"></div>
+      <div class="paginas">
+        <span id="info-cola"></span>
+        <span>
+          <button class="btn btn-chico" id="cola-anterior" type="button">← Anterior</button>
+          <button class="btn btn-chico" id="cola-siguiente" type="button">Siguiente →</button>
+        </span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* Todo lo que viene de la base o de las fuentes de fotos se escribe con
+   textContent, nunca con innerHTML: los títulos de Open Food Facts los carga
+   cualquiera en internet. */
+const $ = (id) => document.getElementById(id);
+const miles = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+function el(etiqueta, atributos = {}, ...hijos) {
+  const nodo = document.createElement(etiqueta);
+  for (const [k, v] of Object.entries(atributos)) {
+    if (k === 'texto') nodo.textContent = v;
+    else if (k.startsWith('on')) nodo.addEventListener(k.slice(2), v);
+    else if (v === true) nodo.setAttribute(k, '');
+    else if (v !== false && v != null) nodo.setAttribute(k, v);
+  }
+  for (const h of hijos) if (h) nodo.append(h);
+  return nodo;
+}
+
+let clave = '';
+try { clave = sessionStorage.getItem('clave') ?? ''; } catch {}
+
+async function api(ruta, opciones = {}) {
+  const respuesta = await fetch(ruta, {
+    ...opciones,
+    headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
+    body: opciones.body ? JSON.stringify(opciones.body) : undefined,
+  });
+  const datos = await respuesta.json().catch(() => ({}));
+  if (respuesta.status === 401) { salir(); throw new Error(datos.error); }
+  if (!respuesta.ok) throw new Error(datos.error ?? `Error ${respuesta.status}`);
+  return datos;
+}
+
+function avisar(texto, tipo = '') {
+  const a = $('aviso');
+  a.textContent = texto;
+  a.className = `aviso ${tipo}`;
+  a.hidden = !texto;
+  if (texto && tipo === 'ok') setTimeout(() => { if (a.textContent === texto) a.hidden = true; }, 5000);
+}
+
+/* ---- entrar y salir ---- */
+$('form-entrada').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clave = $('clave').value;
+  try {
+    await iniciar();
+    try { sessionStorage.setItem('clave', clave); } catch {}
+  } catch (error) {
+    $('error-entrada').textContent = error.message || 'No se pudo entrar.';
+    $('error-entrada').hidden = false;
+  }
+});
+
+function salir() {
+  clave = '';
+  try { sessionStorage.removeItem('clave'); } catch {}
+  $('panel').hidden = true;
+  $('entrada').hidden = false;
+}
+$('salir').addEventListener('click', salir);
+
+/* ---- resumen y publicar ---- */
+let categorias = [];
+
+async function refrescarResumen() {
+  const r = await api('/api/admin/resumen');
+  categorias = r.categorias;
+  $('datos').replaceChildren(
+    el('span', {}, el('b', { texto: miles(r.visibles) }), ` visibles de ${miles(r.total)}`),
+    el('span', {}, el('b', { texto: miles(r.con_foto) }), ' con foto'),
+    el('span', { texto: r.sin_publicar ? 'Hay cambios sin publicar' : 'Todo publicado' }),
+  );
+  $('cuenta-fotos').textContent = r.fotos_por_revisar ? `(${miles(r.fotos_por_revisar)})` : '';
+  $('publicar').disabled = !(r.sin_publicar && r.puede_publicar);
+  $('publicar').title = r.puede_publicar ? '' : 'Falta configurar VERCEL_DEPLOY_HOOK en Render';
+  return r;
+}
+
+$('publicar').addEventListener('click', async () => {
+  $('publicar').disabled = true;
+  try {
+    await api('/api/admin/publicar', { method: 'POST' });
+    avisar('Listo. El sitio se está recompilando: en uno o dos minutos se ven los cambios.', 'ok');
+  } catch (error) {
+    avisar(error.message, 'error');
+  }
+  refrescarResumen();
+});
+
+/* ---- productos ---- */
+let pagina = 1;
+let esperaBusqueda;
+
+function opcionesCategoria(select, elegida) {
+  for (const c of categorias) select.append(el('option', { value: c, selected: c === elegida, texto: c }));
+  return select;
+}
+
+async function cargarProductos() {
+  const p = new URLSearchParams({
+    q: $('q').value, categoria: $('f-categoria').value,
+    visibilidad: $('f-visibilidad').value, foto: $('f-foto').value, pagina,
+  });
+  const r = await api(`/api/admin/productos?${p}`);
+  $('lista').replaceChildren(...r.productos.map(filaProducto));
+  if (!r.productos.length) $('lista').append(el('div', { class: 'fila', texto: 'No hay productos con esos filtros.' }));
+  const desde = (r.pagina - 1) * r.porPagina;
+  $('info-pagina').textContent = r.total
+    ? `${miles(desde + 1)}–${miles(desde + r.productos.length)} de ${miles(r.total)}` : '';
+  $('anterior').disabled = r.pagina <= 1;
+  $('siguiente').disabled = desde + r.productos.length >= r.total;
+}
+
+function filaProducto(p) {
+  const fila = el('div', { class: `fila${p.visible ? '' : ' oculto'}` });
+
+  const foto = p.imagen_miniatura
+    ? el('img', { class: 'mini', src: p.imagen_miniatura, alt: '', loading: 'lazy' })
+    : el('span', { class: 'mini vacia', title: 'Sin foto' });
+
+  const nombre = el('div', { class: 'nombre', title: 'Doble clic para editar', texto: p.nombre });
+  nombre.addEventListener('dblclick', () => {
+    const campo = el('input', { value: p.nombre, 'aria-label': 'Nombre' });
+    const guardar = async () => {
+      const nuevo = campo.value.trim();
+      if (nuevo && nuevo !== p.nombre) await cambiar(p, { nombre: nuevo });
+      else cargarProductos();
+    };
+    campo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') guardar();
+      if (e.key === 'Escape') cargarProductos();
+    });
+    campo.addEventListener('blur', guardar, { once: true });
+    nombre.replaceChildren(campo);
+    campo.focus();
+    campo.select();
+  });
+
+  const categoria = opcionesCategoria(el('select', { 'aria-label': 'Categoría' }), p.categoria);
+  categoria.addEventListener('change', () => cambiar(p, { categoria: categoria.value }));
+
+  const visible = el('input', { type: 'checkbox', checked: p.visible });
+  visible.addEventListener('change', () => cambiar(p, { visible: visible.checked }));
+
+  const quitar = p.imagen_miniatura
+    ? el('button', { class: 'btn btn-chico btn-peligro', type: 'button', texto: 'Quitar foto',
+        onclick: async () => {
+          if (!confirm(`¿Quitar la foto de "${p.nombre}"?`)) return;
+          await accion(() => api(`/api/admin/productos/${p.id}/foto`, { method: 'DELETE' }));
+        } })
+    : el('span');
+
+  fila.append(foto, nombre, categoria, el('label', { class: 'conmutador' }, visible, 'Visible'), quitar);
+  return fila;
+}
+
+async function accion(hacer, mensaje) {
+  try {
+    await hacer();
+    if (mensaje) avisar(mensaje, 'ok');
+  } catch (error) {
+    avisar(error.message, 'error');
+  }
+  await Promise.all([cargarProductos(), refrescarResumen()]);
+}
+
+const cambiar = (p, datos) =>
+  accion(() => api(`/api/admin/productos/${p.id}`, { method: 'PATCH', body: datos }));
+
+$('form-agregar').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nombre = $('nuevo-nombre').value;
+  const categoria = $('nuevo-categoria').value || undefined;
+  accion(async () => {
+    const p = await api('/api/admin/productos', { method: 'POST', body: { nombre, categoria } });
+    $('nuevo-nombre').value = '';
+    $('q').value = p.nombre;
+    pagina = 1;
+  }, 'Producto agregado. Se ve en el sitio cuando publiques.');
+});
+
+for (const id of ['f-categoria', 'f-visibilidad', 'f-foto']) {
+  $(id).addEventListener('change', () => { pagina = 1; cargarProductos(); });
+}
+$('q').addEventListener('input', () => {
+  clearTimeout(esperaBusqueda);
+  esperaBusqueda = setTimeout(() => { pagina = 1; cargarProductos(); }, 250);
+});
+$('anterior').addEventListener('click', () => { pagina--; cargarProductos(); });
+$('siguiente').addEventListener('click', () => { pagina++; cargarProductos(); });
+
+/* ---- fotos ---- */
+let paginaCola = 1;
+
+async function cargarCola() {
+  const r = await api(`/api/admin/fotos?pagina=${paginaCola}`);
+  $('cola').replaceChildren(...r.productos.map(tarjetaFoto));
+  if (!r.productos.length) {
+    $('cola').append(el('p', { class: 'ayuda', texto: 'No hay fotos esperando revisión.' }));
+  }
+  $('info-cola').textContent = r.total ? `${miles(r.total)} productos con fotos por revisar` : '';
+  $('cola-anterior').disabled = paginaCola <= 1;
+  $('cola-siguiente').disabled = paginaCola * 20 >= r.total;
+}
+
+function tarjetaFoto(p) {
+  const decidir = (candidato) =>
+    accionCola(() => api(`/api/admin/fotos/${p.id}`, { method: 'POST', body: { candidato } }));
+
+  return el('article', { class: 'tarjeta' },
+    el('h3', { texto: p.nombre }),
+    el('div', { class: 'cat', texto: p.categoria }),
+    el('div', { class: 'candidatos' },
+      ...p.candidatos.map((c) =>
+        el('div', { class: 'candidato' },
+          el('button', { type: 'button', class: 'btn', style: 'padding:0;border:0', title: 'Usar esta foto',
+            onclick: () => decidir(c.id) },
+            el('img', { src: c.miniatura, alt: c.titulo ?? '', loading: 'lazy' })),
+          el('small', { texto: c.titulo || '(sin título)' }),
+          el('small', { texto: c.fuente }),
+          c.pagina ? el('a', { href: c.pagina, target: '_blank', rel: 'noopener noreferrer', texto: 'Ver ficha' }) : null,
+          el('button', { type: 'button', class: 'btn btn-chico btn-p', texto: 'Usar esta', onclick: () => decidir(c.id) }),
+        ))),
+    el('button', { type: 'button', class: 'btn btn-chico', texto: 'Ninguna sirve', onclick: () => decidir(null) }),
+  );
+}
+
+async function accionCola(hacer) {
+  try {
+    await hacer();
+  } catch (error) {
+    avisar(error.message, 'error');
+  }
+  await Promise.all([cargarCola(), refrescarResumen()]);
+}
+
+$('cola-anterior').addEventListener('click', () => { paginaCola--; cargarCola(); });
+$('cola-siguiente').addEventListener('click', () => { paginaCola++; cargarCola(); });
+
+/* ---- pestañas ---- */
+for (const boton of document.querySelectorAll('[data-pestana]')) {
+  boton.addEventListener('click', () => {
+    for (const b of document.querySelectorAll('[data-pestana]')) {
+      const activa = b === boton;
+      b.setAttribute('aria-selected', String(activa));
+      $(b.dataset.pestana).hidden = !activa;
+    }
+    if (boton.dataset.pestana === 'fotos') cargarCola();
+    else cargarProductos();
+  });
+}
+
+/* ---- arranque ---- */
+async function iniciar() {
+  await refrescarResumen();
+  /* Solo la primera vez: salir y volver a entrar no duplica las opciones. */
+  if ($('f-categoria').options.length === 1) {
+    opcionesCategoria($('f-categoria'));
+    opcionesCategoria($('nuevo-categoria'));
+  }
+  $('entrada').hidden = true;
+  $('panel').hidden = false;
+  $('error-entrada').hidden = true;
+  await cargarProductos();
+}
+
+if (clave) iniciar().catch(salir);
+</script>
+</body>
+</html>

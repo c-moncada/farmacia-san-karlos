@@ -1,0 +1,71 @@
+-- Esquema de la base del catálogo (Lakebase Postgres en Neon).
+--
+-- Se aplica con `npm run migrar` y se puede correr las veces que haga falta:
+-- todo es "if not exists". Si algún día hay que cambiar una columna, se
+-- agrega una sentencia nueva al final, no se edita una vieja.
+--
+-- Lo que NO está acá, a propósito: precio, existencia, costo, margen. El
+-- precio y la disponibilidad los da la farmacia por WhatsApp (decisión del
+-- dueño) y lo que no se guarda no se puede publicar por descuido.
+
+create table if not exists productos (
+  id          serial primary key,
+  nombre      text not null,
+  -- El nombre normalizado (sin tildes, mayúsculas, número separado de la
+  -- letra). Evita cargar dos veces el mismo producto escrito distinto:
+  -- "Jbe 120ml" y "JBE 120 ML" son la misma clave.
+  clave       text not null unique,
+  categoria   text not null,
+  -- Unidades vendidas en el período del inventario del que salió la carga
+  -- inicial. No se muestra: ordena la cola de revisión de fotos, para que lo
+  -- que más se vende tenga foto primero.
+  vendidas    integer not null default 0,
+  -- Ocultar en vez de borrar: un producto que se deja de traer puede volver.
+  visible     boolean not null default true,
+
+  -- La foto aprobada. Solo llega acá después de que alguien la revisó en el
+  -- panel: la búsqueda automática deja candidatos, nunca publica sola.
+  imagen_url        text,
+  imagen_miniatura  text,
+  imagen_fuente     text,
+  imagen_pagina     text,
+
+  -- Cuándo corrió la búsqueda automática de fotos sobre este producto. Null
+  -- es "todavía no se buscó"; así el script se puede cortar y retomar.
+  imagenes_buscadas timestamptz,
+
+  creado      timestamptz not null default now(),
+  actualizado timestamptz not null default now()
+);
+
+create index if not exists productos_categoria on productos (categoria);
+
+-- Fotos encontradas por la búsqueda automática, esperando que alguien diga
+-- cuál es la correcta. Un medicamento con la foto de otra presentación es
+-- peor que uno sin foto, por eso ninguna pasa sin revisión.
+create table if not exists candidatos (
+  id           serial primary key,
+  producto_id  integer not null references productos (id) on delete cascade,
+  url          text not null,
+  miniatura    text not null,
+  fuente       text not null,
+  pagina       text,
+  titulo       text,
+  puntaje      real not null default 0,
+  estado       text not null default 'pendiente'
+               check (estado in ('pendiente', 'aprobado', 'rechazado')),
+  creado       timestamptz not null default now(),
+  unique (producto_id, url)
+);
+
+create index if not exists candidatos_pendientes
+  on candidatos (producto_id) where estado = 'pendiente';
+
+-- Cada vez que el panel pide recompilar el sitio. Sirve para saber si hay
+-- cambios que todavía no están publicados.
+create table if not exists publicaciones (
+  id      serial primary key,
+  pedido  timestamptz not null default now(),
+  ok      boolean not null,
+  detalle text
+);

@@ -1,0 +1,19 @@
+{
+  "name": "farmacia-san-karlos-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend del catálogo de Farmacia San Karlos: la base de productos y el panel",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/servidor.js",
+    "migrar": "node --env-file-if-exists=.env scripts/migrar.js",
+    "sembrar": "node --env-file-if-exists=.env scripts/sembrar.js",
+    "imagenes": "node --env-file-if-exists=.env scripts/buscar-imagenes.js"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

@@ -1,0 +1,36 @@
+# Blueprint de Render: el backend del catálogo (backend/).
+# El sitio NO está acá: sigue en Vercel. Ver CLAUDE.md, "Frontend y backend".
+services:
+  - type: web
+    name: farmacia-san-karlos-api
+    runtime: node
+    plan: free
+    # Ohio, al lado de la base en Neon (aws-us-east-2): cada consulta cruza
+    # la calle y no el continente.
+    region: ohio
+    rootDir: backend
+    buildCommand: npm ci
+    # La migración va en el arranque y no en preDeployCommand porque eso es
+    # solo de los planes pagos. Es idempotente: correrla en cada arranque no
+    # cambia nada si el esquema ya está al día.
+    startCommand: npm run migrar && npm start
+    healthCheckPath: /salud
+    autoDeploy: true
+    # Solo se redespliega cuando cambia el backend, no con cada cambio del sitio.
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # La cadena "pooled" de Neon, con sslmode=verify-full. Se pega a mano
+      # al crear el servicio: no va en el repositorio.
+      - key: DATABASE_URL
+        sync: false
+      # La clave del panel. La genera Render: se lee en Environment.
+      - key: ADMIN_CLAVE
+        generateValue: true
+      # Vercel > proyecto > Settings > Git > Deploy Hooks. Es lo que usa el
+      # botón "Publicar cambios" del panel para recompilar el sitio.
+      - key: VERCEL_DEPLOY_HOOK
+        sync: false
