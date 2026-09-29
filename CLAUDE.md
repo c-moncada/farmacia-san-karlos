@@ -20,6 +20,11 @@ Todo esto vive en un solo lugar: `src/data/negocio.js`. No repetir estos textos 
 
 **Sitio en vivo: https://farmacia-san-karlos.vercel.app**
 Cuenta Vercel `c-moncada`, proyecto `farmacia-san-karlos`.
+Repositorio (privado): https://github.com/c-moncada/farmacia-san-karlos
+
+**Publicar es hacer `git push` a `main`**: Vercel está conectado al repositorio
+y compila solo. Cualquier otra rama da un despliegue de vista previa, no toca
+producción. `npx vercel --prod --yes` sigue funcionando para publicar sin commit.
 
 ```bash
 npm install
@@ -27,7 +32,7 @@ npm run dev          # http://localhost:5173
 npm run build        # compila + pre-renderiza las dos páginas a dist/
 npm run preview      # sirve dist/ en http://localhost:4173
 npm run catalogo     # regenera src/data/catalogo-*.js desde el inventario real
-npx vercel --prod --yes
+git push             # publica en producción
 ```
 
 Son **dos páginas**: la portada (`/`) y el catálogo (`/catalogo`). El catálogo
