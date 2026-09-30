@@ -437,9 +437,6 @@ footer a:hover{color:#fff;text-decoration:underline}
    pasar por encima ni por debajo mientras se hace scroll. */
 .cat-barra{position:sticky;top:66px;z-index:40;background:var(--papel);padding:10px 0;
   margin:0 0 4px;border-bottom:1px solid transparent}
-/* A todo el ancho: si el fondo terminara donde termina el texto, las tarjetas
-   se verían pasar por los costados al hacer scroll. */
-.cat-barra>.wrap{padding-left:28px;padding-right:28px}
 .cat-caja{display:flex;align-items:center;gap:12px;
   background:#fff;border:1px solid var(--linea);border-radius:14px;padding:0 16px;
   box-shadow:var(--sombra);transition:border-color .25s ease,box-shadow .25s ease}
@@ -452,17 +449,27 @@ footer a:hover{color:#fff;text-decoration:underline}
    dos, una al lado de la otra. Gana la nuestra, que además se ve igual en
    Firefox, donde la del navegador no existe. */
 .cat-caja input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-#cat-limpiar{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:var(--verde-claro);
-  color:var(--verde);font-size:.8rem;line-height:1;cursor:pointer;display:grid;place-items:center;
-  transition:background .2s ease,transform .2s var(--curva)}
-#cat-limpiar:hover{background:#D8EFE3;transform:scale(1.1)}
+#cat-limpiar{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:var(--verde-claro);
+  color:var(--verde);cursor:pointer;display:grid;place-items:center;transition:background .2s ease}
+#cat-limpiar svg{width:16px;height:16px}
+#cat-limpiar:hover{background:#D8EFE3}
 #cat-limpiar[hidden]{display:none}
 
 /* ---- chips de categoría ----
-   Una sola fila que se desliza en horizontal. Son dieciséis: apilados en
-   varias líneas empujaban la lista fuera de la pantalla en un teléfono. */
-.cat-chips{display:flex;gap:9px;margin-top:4px;overflow-x:auto;padding:2px 2px 10px;
-  scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+   En el teléfono, una sola fila que se desliza en horizontal: son dieciséis,
+   y apilados empujaban la lista fuera de la pantalla. El borde derecho se
+   desvanece para que se note que la fila sigue; antes el último chip quedaba
+   cortado en seco y parecía el final.
+   En escritorio hay lugar: se ven todos, en tres renglones, y se elige de un
+   vistazo en vez de hacer scroll lateral con el mouse. */
+.cat-chips{display:flex;gap:9px;margin-top:4px;overflow-x:auto;padding:2px 48px 10px 2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.cat-chips::-webkit-scrollbar{display:none}
+@media(min-width:1000px){
+  .cat-chips{flex-wrap:wrap;overflow:visible;padding:2px 0 8px;-webkit-mask-image:none;mask-image:none}
+}
 .cat-chips button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;
   border:1px solid var(--linea);border-radius:999px;background:#fff;cursor:pointer;
   font:inherit;font-size:.86rem;font-weight:600;letter-spacing:-.01em;color:var(--gris);
@@ -520,33 +527,51 @@ footer a:hover{color:#fff;text-decoration:underline}
    de .cat-grupo necesita saber cuántas son. Tres como máximo: con cuatro, las
    tarjetas medían ~270px y a un nombre como "Listerine CoolMint 180ml" le
    quedaban 170px, así que se partía en dos renglones con media tarjeta vacía. */
-.cat-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+/* `minmax(0,1fr)` y no `1fr`: una columna `1fr` no se achica por debajo de
+   su contenido más ancho, y con 2.860 nombres siempre hay uno que no se puede
+   partir. En un teléfono de 375px cada producto medía 385px dentro de una
+   lista de 335px, y el overflow-x:hidden del body escondía el sobrante: la
+   palabra de la derecha salía cortada en todos. */
+.cat-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media(min-width:640px){
-  .cat-lista{grid-template-columns:repeat(2,1fr)}
+  .cat-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat-grupo{--columnas:2}
 }
 @media(min-width:1000px){
-  .cat-lista{grid-template-columns:repeat(3,1fr)}
+  .cat-lista{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cat-grupo{--columnas:3}
 }
 .cat-item{margin:0}
 .cat-item[hidden]{display:none}
 
-/* Cada producto es un <button> y no un <a>: el enlace de WhatsApp se arma al
-   hacer clic, porque escribirlo 2.860 veces en el HTML lo llevaba de 178 KB a
-   674 KB. Ver src/catalogo/lista-html.js. */
+/* Cada producto es un <button> que lo suma o lo quita de la lista de
+   consulta (catalogo/lista-consulta.js). `aria-pressed` lo escribe ese
+   archivo al arrancar, y de ahí sale el estado "Agregado". */
 .cat-item button{width:100%;height:100%;display:flex;align-items:center;gap:14px;
   text-align:left;background:#fff;border:1px solid var(--linea);border-radius:14px;
-  padding:12px 16px 12px 12px;cursor:pointer;font:inherit;font-size:1rem;font-weight:600;
-  letter-spacing:-.015em;color:var(--tinta);line-height:1.3;
-  transition:border-color .22s ease,box-shadow .22s var(--curva),transform .22s var(--curva)}
-/* "Consultar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
-   25 KB para decir siempre lo mismo, y así el textContent del botón es
+  padding:12px 12px 12px 12px;cursor:pointer;font:inherit;font-size:1rem;font-weight:600;
+  letter-spacing:-.015em;color:var(--tinta);line-height:1.3;overflow-wrap:anywhere;
+  transition:border-color .2s ease,box-shadow .2s var(--curva),background-color .2s ease,transform .1s ease}
+/* "Agregar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
+   20 KB para decir siempre lo mismo, y así el textContent del botón es
    exactamente el nombre del producto, que es lo que indexa el buscador y lo
-   que se manda por WhatsApp. */
-.cat-item button::after{content:"Consultar";flex:none;margin-left:auto;font-size:.74rem;font-weight:800;
-  letter-spacing:.04em;text-transform:uppercase;color:var(--verde-med);opacity:0;
-  transform:translateX(-4px);transition:opacity .22s ease,transform .22s var(--curva)}
+   que se manda por WhatsApp. El `/ ""` le dice al lector de pantalla que no
+   lo lea: el estado ya lo dice aria-pressed. El box-sizing va explícito
+   porque el `*{box-sizing:border-box}` de arriba no alcanza a los ::after, y
+   sin él el ancho mínimo se sumaba al relleno: 143px de botón en vez de 108.
+   Los 108 son lo que mide "Agregado", así el nombre no se corre al tocarlo.
+   Se ve siempre, no solo al pasar el mouse: antes "Consultar" aparecía con
+   el hover y en escritorio nada decía que el renglón se podía tocar. */
+.cat-item button::after{content:"Agregar";content:"Agregar" / "";flex:none;margin-left:auto;
+  box-sizing:border-box;min-width:108px;
+  padding:7px 12px 7px 31px;border:1px solid var(--linea);border-radius:999px;
+  font-size:.8rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--verde-med);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7A4B' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.cat-item button[aria-pressed="true"]{border-color:var(--verde-med);background-color:#F3FAF6}
+.cat-item button[aria-pressed="true"]::after{content:"Agregado";content:"Agregado" / "";color:#fff;
+  border-color:var(--verde);
+  background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") 11px 50%/14px no-repeat}
 /* La foto del producto, cuando alguien la aprobó en el panel. Sale de bases
    abiertas con fondos de todo tipo, así que va sobre blanco y entera
    (contain), nunca recortada: un recorte puede comerse la concentración o el
@@ -557,15 +582,48 @@ footer a:hover{color:#fff;text-decoration:underline}
    no el HTML: repetir un SVG en 2.800 renglones pesaría más que la lista. */
 .cat-item button:not(:has(> img))::before{content:"";flex:none;width:56px;height:56px;border-radius:10px;
   background:var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7A4B' stroke-opacity='.55' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='10' height='4' rx='1'/%3E%3Cpath d='M8 7v2a3 3 0 0 0-2 3v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7a3 3 0 0 0-2-3V7'/%3E%3Cpath d='M9.5 15h5M12 12.5v5'/%3E%3C/svg%3E") center/28px no-repeat}
-.cat-item button:hover{border-color:var(--verde-med);box-shadow:var(--sombra);transform:translateY(-2px)}
-.cat-item button:hover::after,.cat-item button:focus-visible::after{opacity:1;transform:none}
-.cat-item button:active{transform:translateY(0)}
+.cat-item button[aria-pressed="true"]:not(:has(> img))::before{background-color:#fff}
+.cat-item button:hover{border-color:var(--verde-med);box-shadow:var(--sombra)}
+.cat-item button:hover:not([aria-pressed="true"])::after{border-color:var(--verde-med);background-color:var(--verde-claro)}
+.cat-item button:active{transform:scale(.99)}
 
-/* En un teléfono no hay hover: si "Consultar" solo apareciera al pasar el
-   mouse, nadie sabría que el renglón se toca. Ahí se muestra siempre. */
-@media(hover:none){
-  .cat-item button::after{opacity:1;transform:none}
-}
+/* ---- la lista de consulta ----
+   La barra que aparece abajo cuando se elige el primer producto. Flota sobre
+   la página (fixed) y no ocupa lugar en el flujo, así que la lista no salta
+   cuando aparece; lo que sí se agranda es el pie, para que la barra no tape
+   lo último de la página. Cerrada queda en visibility:hidden: fuera del
+   árbol de accesibilidad y sin recibir toques, como el lightbox. */
+.cat-bandeja{position:fixed;z-index:60;left:0;right:0;margin-inline:auto;width:min(640px,calc(100% - 24px));
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(calc(100% + 28px));visibility:hidden;
+  transition:transform .38s var(--curva),visibility .38s var(--curva)}
+.cat-bandeja.visible{transform:none;visibility:visible}
+html.con-lista #pie footer{padding-bottom:calc(28px + 88px)}
+.cat-bandeja-barra{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:16px;
+  background:var(--verde);color:#fff;box-shadow:0 12px 32px rgba(7,48,30,.3)}
+.cat-bandeja-barra :focus-visible{outline-color:#fff}
+.cat-bandeja-ver{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:10px 0;border:0;
+  background:none;color:inherit;font:inherit;font-size:.95rem;font-weight:600;text-align:left;cursor:pointer}
+.cat-bandeja-num b{font-weight:800;font-variant-numeric:tabular-nums}
+.cat-bandeja-flecha{width:18px;height:18px;flex:none;transition:transform .25s var(--curva)}
+.cat-bandeja-ver[aria-expanded="true"] .cat-bandeja-flecha{transform:rotate(180deg)}
+.cat-bandeja-enviar{flex:none;padding:12px 16px;font-size:.9rem}
+.cat-bandeja-detalle{margin-bottom:8px;padding:14px 12px 6px 18px;max-height:min(50vh,420px);overflow:auto;
+  background:#fff;border:1px solid var(--linea);border-radius:16px;box-shadow:0 12px 32px rgba(16,33,25,.16)}
+.cat-bandeja-detalle[hidden]{display:none}
+.cat-bandeja-cabeza{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.cat-bandeja-cabeza strong{font-size:1.02rem;letter-spacing:-.02em}
+.cat-bandeja-vaciar{padding:6px 4px;border:0;background:none;font:inherit;font-size:.85rem;font-weight:600;
+  color:var(--gris);text-decoration:underline;cursor:pointer}
+.cat-bandeja-vaciar:hover{color:var(--verde)}
+.cat-bandeja-items{list-style:none;margin:0;padding:0}
+.cat-bandeja-items li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.93rem;font-weight:600;
+  line-height:1.3}
+.cat-bandeja-items li+li{border-top:1px solid var(--linea)}
+.cat-bandeja-items span{flex:1;min-width:0;overflow-wrap:anywhere}
+.cat-bandeja-quitar{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;
+  background:none;color:var(--gris);cursor:pointer;transition:background .2s ease,color .2s ease}
+.cat-bandeja-quitar:hover{background:var(--verde-claro);color:var(--verde)}
+.cat-bandeja-quitar svg{width:16px;height:16px}
 
 /* ---- búsqueda sin resultados ----
    No es un callejón sin salida: la farmacia consigue lo que no tiene, así que
@@ -604,7 +662,19 @@ footer a:hover{color:#fff;text-decoration:underline}
   .cat-titulo{top:132px}
 }
 @media(max-width:560px){
-  .cat-caja input{padding:15px 0;font-size:.95rem}
+  /* 16px y no menos: con letra más chica, Safari del iPhone agranda toda la
+     página al tocar el campo y hay que achicarla a mano después. */
+  .cat-caja input{padding:15px 0;font-size:1rem}
+  /* En el teléfono cada píxel de ancho es nombre del producto: la foto baja
+     a 44px y el "Agregar" queda en un círculo con el signo, sin la palabra. */
+  .cat-item button{gap:12px;padding:10px}
+  .cat-item img,.cat-item button:not(:has(> img))::before{width:44px;height:44px}
+  .cat-item button:not(:has(> img))::before{background-size:24px}
+  .cat-item button::after,.cat-item button[aria-pressed="true"]::after{content:"";min-width:0;width:34px;
+    height:34px;padding:0;border-radius:50%;background-position:center}
+}
+@media(max-width:420px){
+  .cat-bandeja-largo{display:none}
 }
 
 /* ---- accesibilidad: respeta "reducir movimiento" del sistema ---- */

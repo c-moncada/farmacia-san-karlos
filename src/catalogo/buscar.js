@@ -6,16 +6,10 @@
  * Eso evita mandar los 2.860 nombres una segunda vez dentro del bundle y evita
  * reconciliar un árbol de 2.860 hijos en cada tecla.
  *
- * Lo único que React dibuja de esta pantalla es el buscador, los chips y el
- * contador; ninguno de esos tres tiene estado, así que React no vuelve a
- * renderizarlos y lo que este archivo les escribe se queda puesto.
+ * Qué pasa al tocar un producto no es cosa de este archivo: eso lo maneja
+ * catalogo/lista-consulta.js.
  */
-import {
-  CATALOGO,
-  enlaceWhatsApp,
-  mensajeBusquedaSinResultados,
-  mensajeProducto,
-} from '../data/negocio.js';
+import { enlaceWhatsApp, mensajeBusquedaSinResultados } from '../data/negocio.js';
 
 /* TIENE que ser idéntica a la de backend/src/categorias.js: aquella arma la
    clave de cada producto y las reglas de categoría, y esta la consulta. Se
@@ -24,29 +18,86 @@ import {
 export function normalizar(texto) {
   return texto
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[̀-ͯ]/g, '')
     .toUpperCase()
     .replace(/[^A-Z0-9]+/g, ' ')
     .replace(/(\d)([A-Z])/g, '$1 $2')
     .trim();
 }
 
+/* Cómo escribe la gente contra cómo está cargado en el sistema de la
+   farmacia. Contado sobre el catálogo real: 180 jarabes dicen "Jbe" y solo 27
+   "Jarabe"; 533 productos dicen "Tab." y 5 "Tableta"; "Susp" aparece 92 veces
+   y "suspensión" ninguna. Sin esto, quien buscaba "jarabe" veía 27 resultados
+   y se iba creyendo que no había.
+
+   Las `palabras` se reconocen desde la cuarta letra ("jara" ya busca "Jbe") y
+   en plural ("tabletas"). La `abreviatura` se busca como palabra entera y no
+   como pedazo: "UNG" suelto encontraría "FUNGICIDA" al buscar "ungüento". */
+const EQUIVALENCIAS = [
+  { palabras: ['JARABE'], abreviatura: 'JBE' },
+  { palabras: ['TABLETA'], abreviatura: 'TAB' },
+  { palabras: ['CAPSULA'], abreviatura: 'CAP' },
+  { palabras: ['SUSPENSION'], abreviatura: 'SUSP' },
+  { palabras: ['AMPOLLA'], abreviatura: 'AMP' },
+  { palabras: ['UNGUENTO'], abreviatura: 'UNG' },
+  { palabras: ['ACETAMINOFEN', 'PARACETAMOL'] },
+];
+
+/* La gente escribe frases: "jarabe para la tos", "crema para quemaduras".
+   Como cada palabra tiene que aparecer en el nombre, un "para" dejaba la
+   búsqueda en cero. Se ignoran, salvo que sean lo único que se escribió. */
+const PALABRAS_VACIAS = new Set([
+  'A', 'AL', 'CON', 'DE', 'DEL', 'EL', 'EN', 'LA', 'LAS', 'LOS', 'PARA', 'POR', 'UN', 'UNA', 'Y',
+]);
+
+/* Las formas en que puede aparecer un término dentro de un nombre. */
+function variantes(termino) {
+  const salida = [{ texto: termino, entera: false }];
+  for (const { palabras, abreviatura } of EQUIVALENCIAS) {
+    const reconocida =
+      termino === abreviatura ||
+      palabras.some(
+        (palabra) =>
+          (termino.length >= 4 && palabra.startsWith(termino)) || termino.startsWith(palabra),
+      );
+    if (!reconocida) continue;
+    for (const palabra of palabras) salida.push({ texto: palabra, entera: false });
+    if (abreviatura) salida.push({ texto: abreviatura, entera: true });
+  }
+  return salida;
+}
+
+/* De lo que se escribió, la lista de términos con sus variantes. Vacía si no
+   hay nada escrito. */
+function armarConsulta(texto) {
+  const terminos = normalizar(texto).split(' ').filter(Boolean);
+  const utiles = terminos.filter((termino) => !PALABRAS_VACIAS.has(termino));
+  return (utiles.length ? utiles : terminos).map(variantes);
+}
+
+/* Todos los términos tienen que aparecer, en cualquier orden y en cualquier
+   parte del nombre: "jbe niño" encuentra "Ambroxol Jbe Niño 120ml", y "amox"
+   encuentra "Amoxicilina" sin que haya que escribirla entera. */
+function coincide(item, consulta) {
+  return consulta.every((opciones) =>
+    opciones.some((opcion) =>
+      opcion.entera ? item.palabras.includes(` ${opcion.texto} `) : item.clave.includes(opcion.texto),
+    ),
+  );
+}
+
 const TODAS = 'todas';
 
-/* Separador de miles escrito a mano en vez de toLocaleString.
-   El contador lo dibuja React al pre-renderizar (en Node) y otra vez al
-   hidratar (en el navegador). Si las dos implementaciones de Intl no coinciden
-   —pasa según cómo esté compilado Node— React avisa de un desajuste y
-   redibuja. Con esto la cadena es la misma en los dos lados, siempre.
+/* Separador de miles escrito a mano en vez de toLocaleString, para que la
+   cadena sea la misma en Node (al pre-renderizar) y en el navegador.
    Honduras usa la coma para los miles: 2,860. */
 export function formatearNumero(numero) {
   return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-/* Devuelve la función que desengancha todo. La necesita el efecto de React
-   que lo arranca: en desarrollo, StrictMode monta, desmonta y vuelve a montar
-   para destapar justamente este tipo de fugas, y sin limpieza quedarían dos
-   juegos de escuchadores y cada clic abriría WhatsApp dos veces. */
+/* Devuelve la función que desengancha todo. En desarrollo, cada recarga en
+   caliente de Vite la llama; sin eso quedarían dos juegos de escuchadores. */
 export function iniciarBuscador(contenedor) {
   const entrada = document.getElementById('cat-buscador');
   const limpiar = document.getElementById('cat-limpiar');
@@ -54,6 +105,7 @@ export function iniciarBuscador(contenedor) {
   const conteo = document.getElementById('cat-conteo');
   if (!contenedor || !entrada || !chips || !conteo) return () => {};
 
+  const barra = contenedor.querySelector('.cat-barra');
   const grupos = [...contenedor.querySelectorAll('.cat-grupo')];
   const vacio = contenedor.querySelector('.cat-vacio');
   const vacioEco = vacio?.querySelector('.cat-vacio-eco');
@@ -62,42 +114,47 @@ export function iniciarBuscador(contenedor) {
 
   /* El índice se arma leyendo el HTML que ya está en la página. El
      textContent de cada botón es exactamente el nombre del producto: la
-     palabra "Consultar" la pinta el CSS con ::after y no cuenta como texto. */
+     palabra "Agregar" la pinta el CSS con ::after y no cuenta como texto.
+     `palabras` es la misma clave entre espacios, para buscar abreviaturas
+     como palabra entera. */
   const items = [];
   grupos.forEach((grupo, indiceGrupo) => {
     for (const li of grupo.querySelectorAll('.cat-item')) {
-      const nombre = li.textContent.trim();
-      items.push({ li, grupo: indiceGrupo, nombre, clave: normalizar(nombre) });
+      const clave = normalizar(li.textContent.trim());
+      items.push({ li, grupo: indiceGrupo, clave, palabras: ` ${clave} ` });
     }
   });
 
-  /* El número que se ve en el chip y en el título de cada categoría cuando no
-     hay filtro puesto. Se guarda para poder devolverlo tal cual. */
-  const totales = grupos.map(
-    (grupo) => grupo.querySelectorAll('.cat-item').length,
-  );
+  /* El número que se ve en el título de cada categoría cuando no hay
+     búsqueda. Se guarda para poder devolverlo tal cual. */
+  const totales = grupos.map((grupo) => grupo.querySelectorAll('.cat-item').length);
   const cuentasGrupo = grupos.map((grupo) => grupo.querySelector('.cat-cuenta'));
   const botonesChip = [...chips.querySelectorAll('button')];
 
   let categoriaActiva = TODAS;
   let pendiente = false;
+  let llevarAlPrincipio = false;
+
+  /* Quien busca desde la mitad de la lista (el buscador queda pegado arriba
+     justamente para eso) veía la página acortarse y los resultados quedar
+     arriba, fuera de la vista: la pantalla mostraba el pie. Si el principio de
+     los resultados quedó por encima del buscador, se lo trae justo abajo. */
+  function acomodarVista() {
+    const tope = barra ? barra.getBoundingClientRect().bottom : 0;
+    const principio = conteo.getBoundingClientRect().top;
+    if (principio < tope) {
+      window.scrollTo({ top: window.scrollY + principio - tope - 8, behavior: 'instant' });
+    }
+  }
 
   function aplicar() {
     pendiente = false;
-    const consulta = normalizar(entrada.value);
-    const terminos = consulta ? consulta.split(' ') : [];
+    const consulta = armarConsulta(entrada.value);
     const visiblesPorGrupo = new Array(grupos.length).fill(0);
 
     for (const item of items) {
-      const porCategoria =
-        categoriaActiva === TODAS || item.grupo === categoriaActiva;
-      /* Todos los términos tienen que aparecer, en cualquier orden y en
-         cualquier parte del nombre: "jbe niño" encuentra "Ambroxol Jbe Niño
-         120ml", y "amox" encuentra "Amoxicilina" sin que haya que escribirla
-         entera. */
-      const porTexto =
-        !terminos.length || terminos.every((t) => item.clave.includes(t));
-      const visible = porCategoria && porTexto;
+      const porCategoria = categoriaActiva === TODAS || item.grupo === categoriaActiva;
+      const visible = porCategoria && (!consulta.length || coincide(item, consulta));
 
       /* Solo se escribe cuando cambia. Con 2.860 nodos, tocar el atributo de
          todos en cada tecla es la diferencia entre un filtro instantáneo y uno
@@ -113,7 +170,7 @@ export function iniciarBuscador(contenedor) {
       const oculto = cuantos === 0;
       if (grupos[i].hidden !== oculto) grupos[i].hidden = oculto;
       if (cuentasGrupo[i]) {
-        const texto = formatearNumero(terminos.length ? cuantos : totales[i]);
+        const texto = formatearNumero(consulta.length ? cuantos : totales[i]);
         if (cuentasGrupo[i].textContent !== texto) cuentasGrupo[i].textContent = texto;
       }
     }
@@ -129,10 +186,8 @@ export function iniciarBuscador(contenedor) {
          nada y solo ocurre cuando la pantalla ya quedó vacía. */
       let enOtras = 0;
       if (vacioTodo) {
-        if (categoriaActiva !== TODAS && terminos.length) {
-          for (const item of items) {
-            if (terminos.every((t) => item.clave.includes(t))) enOtras++;
-          }
+        if (categoriaActiva !== TODAS && consulta.length) {
+          for (const item of items) if (coincide(item, consulta)) enOtras++;
         }
         vacioTodo.hidden = enOtras === 0;
         vacioTodo.textContent =
@@ -146,15 +201,21 @@ export function iniciarBuscador(contenedor) {
 
     /* El contador es lo que le dice a alguien que usa lector de pantalla que
        la lista cambió: el <p> lleva aria-live="polite". */
-    conteo.textContent = terminos.length
+    conteo.textContent = consulta.length
       ? `${formatearNumero(total)} ${total === 1 ? 'resultado' : 'resultados'}`
       : `${formatearNumero(total)} productos`;
+
+    if (llevarAlPrincipio) {
+      llevarAlPrincipio = false;
+      acomodarVista();
+    }
   }
 
   /* Las teclas llegan más rápido de lo que el navegador pinta. Juntar el
      trabajo en el siguiente cuadro evita filtrar tres veces para mostrar solo
      el resultado de la última. */
   function pedirFiltrado() {
+    llevarAlPrincipio = true;
     if (pendiente) return;
     pendiente = true;
     requestAnimationFrame(aplicar);
@@ -165,6 +226,10 @@ export function iniciarBuscador(contenedor) {
       entrada.value = '';
       pedirFiltrado();
     }
+    /* En el teléfono, "Buscar" en el teclado no tiene nada que enviar: lo
+       único útil que puede hacer es cerrar el teclado, que tapa la mitad de
+       los resultados. */
+    if (evento.key === 'Enter') entrada.blur();
   }
 
   function alLimpiar() {
@@ -184,19 +249,10 @@ export function iniciarBuscador(contenedor) {
     pedirFiltrado();
   }
 
-  /* Un solo escuchador para los 2.860 botones. Poner uno en cada uno sería
-     2.860 cierres vivos en memoria para atender un clic cada tanto. */
   /* Quita el filtro de categoría sin borrar lo que se escribió. */
   function alVerTodo() {
     const chipTodas = botonesChip.find((b) => b.dataset.cat === TODAS);
     if (chipTodas) chipTodas.click();
-  }
-
-  function alConsultar(evento) {
-    const boton = evento.target.closest('.cat-item button');
-    if (!boton) return;
-    const url = enlaceWhatsApp(mensajeProducto(boton.textContent.trim()));
-    window.open(url, '_blank', 'noopener');
   }
 
   entrada.addEventListener('input', pedirFiltrado);
@@ -204,15 +260,6 @@ export function iniciarBuscador(contenedor) {
   limpiar?.addEventListener('click', alLimpiar);
   chips.addEventListener('click', alElegirCategoria);
   vacioTodo?.addEventListener('click', alVerTodo);
-  contenedor.addEventListener('click', alConsultar);
-
-  /* Sin JavaScript el botón de cada producto no hace nada, así que hasta acá
-     no anuncia que sea un botón de WhatsApp. Ahora sí. */
-  for (const item of items) {
-    const boton = item.li.firstElementChild;
-    boton.title = `${CATALOGO.consultar}: ${item.nombre}`;
-    boton.setAttribute('aria-label', `${CATALOGO.consultar} por ${item.nombre} en WhatsApp`);
-  }
 
   aplicar();
 
@@ -222,6 +269,5 @@ export function iniciarBuscador(contenedor) {
     limpiar?.removeEventListener('click', alLimpiar);
     chips.removeEventListener('click', alElegirCategoria);
     vacioTodo?.removeEventListener('click', alVerTodo);
-    contenedor.removeEventListener('click', alConsultar);
   };
 }

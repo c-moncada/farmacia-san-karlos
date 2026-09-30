@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ParteAlta } from './AppCatalogo.jsx';
 import { iniciarBuscador } from './catalogo/buscar.js';
+import { iniciarListaConsulta } from './catalogo/lista-consulta.js';
 import { Footer } from './components/Footer.jsx';
 import { CATALOGO } from './data/negocio.js';
 import './index.css';
@@ -52,12 +53,16 @@ async function arrancar() {
      contador y la lista se escriben todos en el HTML. Que el orden esté a la
      vista en una sola función es más fácil de seguir que repartido en un
      efecto de un componente que no dibuja nada de eso. */
-  const detener = iniciarBuscador(contenedor);
+  const detenerBuscador = iniciarBuscador(contenedor);
+  const detenerLista = iniciarListaConsulta(contenedor);
 
   /* Solo en desarrollo: sin esto, cada recarga en caliente de Vite deja los
-     escuchadores de la versión anterior enganchados y un clic termina abriendo
-     WhatsApp tres veces. */
-  import.meta.hot?.dispose(detener);
+     escuchadores de la versión anterior enganchados y un clic termina sumando
+     el producto a la lista y sacándolo en el mismo toque. */
+  import.meta.hot?.dispose(() => {
+    detenerBuscador();
+    detenerLista();
+  });
 }
 
 arrancar();

@@ -225,10 +225,20 @@ export const CATALOGO = {
      precios y por qué, para que nadie se vaya buscando algo que no está. */
   entrada:
     'Buscá lo que necesités y escribinos: te decimos al momento si lo tenemos y cuánto cuesta. El precio no lo publicamos porque cambia seguido y preferimos decírtelo bien.',
-  placeholder: 'Buscá un producto: acetaminofén, gasa, pañales…',
+  /* Lo que se lee debajo del titular. `entrada` de arriba va también al
+     JSON-LD, donde no tiene sentido decir "tocá": por eso son dos textos. */
+  comoPedir:
+    'Tocá los que necesitás para armar tu lista y mandánosla por WhatsApp: te decimos al momento si los tenemos y cuánto cuestan. El precio no lo publicamos porque cambia seguido.',
+  /* Corto a propósito: en un teléfono de 375px entran unos 30 caracteres y
+     el anterior se cortaba a la mitad de un ejemplo. */
+  placeholder: 'Buscá: gasa, jarabe, pañales…',
   etiquetaBuscador: 'Buscar un producto en el catálogo',
   todas: 'Todo el catálogo',
-  consultar: 'Consultar',
+  /* La lista de consulta: la barra que aparece abajo cuando se elige algo. */
+  ayudaProducto: 'Suma o quita el producto de tu lista de consulta.',
+  listaTitulo: 'Tu lista',
+  listaVaciar: 'Vaciar la lista',
+  listaEnviar: 'Enviar por WhatsApp',
   /* Lo que se ve cuando la búsqueda no encuentra nada. No es un callejón sin
      salida: la farmacia consigue lo que no tiene, y eso es justamente lo que
      dice la descripción publicada en Google. */
@@ -248,6 +258,14 @@ export const CATALOGO = {
    él quien escribe— así que no lleva el voseo del sitio. */
 export function mensajeProducto(producto) {
   return `Hola, les escribo desde el catálogo de la página. ¿Tienen ${producto}? Quisiera saber el precio y si hay disponible.`;
+}
+
+/* Varios productos en un solo mensaje, uno por renglón. Con uno solo, la
+   frase de siempre: una lista de un renglón se lee rara. */
+export function mensajeLista(productos) {
+  if (productos.length === 1) return mensajeProducto(productos[0]);
+  const renglones = productos.map((producto) => `- ${producto}`).join('\n');
+  return `Hola, les escribo desde el catálogo de la página. ¿Tienen estos productos? Quisiera saber el precio y si hay disponible:\n${renglones}`;
 }
 
 export function mensajeBusquedaSinResultados(texto) {

@@ -275,9 +275,9 @@ Se tomó ese sitio como referencia. Lo **descartado a propósito**: su página p
 ## El catálogo (`/catalogo`)
 
 Una segunda página con los **2.860 productos** que la farmacia tiene cargados en
-su sistema. No hay precios ni existencias: cada producto es un botón que abre
-WhatsApp con el mensaje ya escrito, y el precio y la disponibilidad los contesta
-la farmacia. Fue una decisión del dueño, y es la correcta: un precio publicado
+su sistema. No hay precios ni existencias: tocar un producto lo suma a una
+**lista de consulta**, que se manda entera por WhatsApp en un solo mensaje, y
+el precio y la disponibilidad los contesta la farmacia. Fue una decisión del dueño, y es la correcta: un precio publicado
 se queda viejo solo, y el corte de inventario del que sale la lista es de un mes
 puntual — decir "hay 3" sería mentir a los pocos días.
 
@@ -349,19 +349,50 @@ Dos razones, las dos medidas:
 
 También se descartó escribir el `href` de `wa.me` en cada producto: la URL lleva
 el mensaje entero codificado y el HTML pasaba de **178 KB a 674 KB**. Cada
-producto es un `<button>` y el enlace se arma al hacer clic, con el nombre que
-ya está adentro del botón. Por lo mismo, la palabra "Consultar" la pone el CSS
-con `::after`: repetirla 2.860 veces son 25 KB, y así el `textContent` del botón
-es exactamente el nombre del producto — que es lo que el buscador indexa y lo
-que se manda por WhatsApp.
+producto es un `<button>` y el enlace se arma recién al enviar la lista. Por lo
+mismo, la palabra "Agregar" la pone el CSS con `::after`: repetirla 2.860
+veces son 20 KB, y así el `textContent` del botón es exactamente el nombre del
+producto, que es lo que el buscador indexa y lo que se manda por WhatsApp. El
+`::after` lleva `box-sizing:border-box` escrito a mano: el `*{box-sizing}`
+global no alcanza a los pseudoelementos, y sin eso el botón medía 143px en vez
+de 108.
 
 Costo asumido: **sin JavaScript los botones no hacen nada.** La lista se lee
 completa igual (está escrita en el HTML, que es lo que le importa a Google), y
-un `<noscript>` esconde el buscador y muestra el teléfono en su lugar.
+un `<noscript>` esconde el buscador, la barra de la lista y los "Agregar", y
+muestra el teléfono en su lugar.
+
+**Las columnas de `.cat-lista` son `minmax(0,1fr)`, no `1fr`.** Una columna
+`1fr` no se achica por debajo de su contenido más ancho, y entre 2.860 nombres
+siempre hay uno que no se puede partir: en un teléfono de 375px cada producto
+medía 385px dentro de una lista de 335px, y como el `body` tiene
+`overflow-x:hidden`, el sobrante no se veía como desborde sino como la palabra
+de la derecha cortada en los 2.860. Con eso y `overflow-wrap:anywhere` en el
+botón no se sale ninguno.
+
+### La lista de consulta
+
+`src/catalogo/lista-consulta.js`. Antes, tocar un producto abría WhatsApp con
+ese producto solo: quien venía con una receta de tres medicamentos mandaba tres
+mensajes. Ahora cada producto es un interruptor (`aria-pressed`) que lo suma o
+lo quita; la barra de abajo (`#cat-bandeja`, escrita en el HTML por
+`lista-html.js`, fuera de React) cuenta cuántos hay, despliega el detalle con
+un botón para quitar cada uno, y "Enviar por WhatsApp" arma un solo mensaje
+con un producto por renglón (`mensajeLista` en `negocio.js`).
+
+- Se guarda en `localStorage` (`farmacia-san-karlos:lista`) para que recargar o
+  ir a la portada y volver no la borre. Es una comodidad: todo va en
+  `try/catch` y sin almacenamiento la lista funciona igual mientras la página
+  esté abierta. Los nombres que ya no están en el catálogo se descartan al leer.
+- Con la barra a la vista, `html.con-lista` agranda el relleno del footer para
+  que la barra no tape lo último de la página.
+- En el teléfono el "Agregar" queda como un círculo con el signo, y la foto
+  baja a 44px: cada píxel de ancho es nombre del producto.
+- Solo nombres. Ni precios ni existencias, igual que el resto del catálogo.
 
 ### El buscador
 
-`src/catalogo/buscar.js`, ~180 líneas, sin dependencias. Arma su índice leyendo
+`src/catalogo/buscar.js`, ~270 líneas, sin dependencias. Arma su índice leyendo
 el `textContent` de los botones que ya están en la página, así que los nombres
 no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
 
@@ -370,7 +401,22 @@ no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
 - Con y sin espacio en las medidas: `120ml` y `120 ml` dan lo mismo.
 - Solo escribe un `hidden` cuando de verdad cambia. Con 2.860 nodos, tocarlos
   todos en cada tecla es la diferencia entre instantáneo y pegajoso.
-- Escape borra la búsqueda. El contador es `aria-live`.
+- Escape borra la búsqueda. Enter cierra el teclado del teléfono (no hay nada
+  que enviar, y el teclado tapa la mitad de los resultados). El contador es
+  `aria-live`.
+- **Entiende cómo escribe la gente**, no solo cómo está cargado en el sistema
+  (`EQUIVALENCIAS`). Contado sobre el catálogo real: 180 jarabes dicen "Jbe" y
+  27 "Jarabe"; 533 productos dicen "Tab." y 5 "Tableta"; "Susp" aparece 92 veces
+  y "suspensión" ninguna. Buscar "jarabe" daba 27 y ahora da 207; "tabletas",
+  5 → 562; "suspensión", 0 → 92; "paracetamol" también trae los acetaminofén.
+  Las abreviaturas se buscan como palabra entera: "UNG" suelto encontraría
+  "Fungicida" al buscar "ungüento".
+- **Ignora las palabras de relleno** (`PALABRAS_VACIAS`: para, de, la, con…).
+  Como cada palabra tiene que aparecer en el nombre, "jarabe para la tos" daba
+  cero; ahora da 11.
+- **Si la búsqueda se hace desde la mitad de la lista**, la vista vuelve al
+  principio de los resultados. Antes la página se acortaba y lo que quedaba a
+  la vista era el pie, con los resultados arriba, fuera de pantalla.
 - **Cuando el filtro de categoría es lo que deja la pantalla vacía**, aparece un
   botón "Ver los N resultados en todo el catálogo". Sin eso, filtrar por
   "Tabletas" y buscar "crema" decía "no lo tenemos" habiendo 172.

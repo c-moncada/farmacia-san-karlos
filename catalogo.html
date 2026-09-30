@@ -28,7 +28,11 @@
   /* El buscador y los filtros no hacen nada sin JavaScript, así que se
      esconden en vez de quedar ahí engañando. La lista completa se lee igual:
      está escrita en el HTML, que es justamente el punto del proyecto. */
-  .cat-barra,.cat-chips,.cat-conteo{display:none!important}
+  .cat-barra,.cat-chips,.cat-conteo,.cat-bandeja{display:none!important}
+  /* Tampoco se puede armar la lista: sin el "Agregar" los productos se
+     leen como lo que son en ese caso, una lista. */
+  .cat-item button::after{display:none!important}
+  .cat-item button{cursor:default}
   .cat-sinjs{display:block!important}
 </style></noscript>
 </head>

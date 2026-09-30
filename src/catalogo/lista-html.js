@@ -36,6 +36,43 @@ function miles(numero) {
   return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
+/* Los iconos de la barra de la lista, con el mismo trazo que Iconos.jsx
+   (rejilla 24, grosor 1.75, currentColor). Van como texto porque esta parte
+   de la página no pasa por React. */
+function icono(clase, trazos) {
+  return (
+    `<svg class="${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"` +
+    ` stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${trazos}</svg>`
+  );
+}
+const ICONO_WHATSAPP =
+  '<path d="M20.5 12a8.5 8.5 0 0 1-12.8 7.3L3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 12Z"/>' +
+  '<path d="M9.4 8.9c.6-.2 1 0 1.2.5l.4 1.2c.1.3 0 .5-.2.7l-.4.4c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2 2 .2.2.4.2.6 0l.4-.4c.2-.2.4-.3.7-.2l1.2.5c.5.2.7.5.5 1-.2.7-.9 1.2-1.7 1.1a7.7 7.7 0 0 1-6.3-6.3c-.1-.7.3-1.5 1-1.7Z"/>';
+const ICONO_SUBIR = '<path d="m6 15 6-6 6 6"/>';
+
+/* La barra de la lista de consulta. Arranca vacía y fuera de la vista; la
+   llena y la muestra catalogo/lista-consulta.js cuando alguien elige el
+   primer producto. Se escribe acá, en el HTML, por lo mismo que el buscador:
+   ni un nodo de esta pantalla pertenece a React. */
+function htmlDeBandeja(textos) {
+  let html = '<div id="cat-bandeja" class="cat-bandeja" role="region" aria-label="Tu lista de consulta">';
+  html += '<div id="cat-bandeja-detalle" class="cat-bandeja-detalle" hidden>';
+  html += `<div class="cat-bandeja-cabeza"><strong>${escapar(textos.listaTitulo)}</strong>`;
+  html += `<button type="button" class="cat-bandeja-vaciar">${escapar(textos.listaVaciar)}</button></div>`;
+  html += '<ul class="cat-bandeja-items"></ul></div>';
+  html += '<div class="cat-bandeja-barra">';
+  html +=
+    '<button type="button" class="cat-bandeja-ver" aria-expanded="false" aria-controls="cat-bandeja-detalle">' +
+    '<span class="cat-bandeja-num" aria-live="polite"></span>' +
+    icono('cat-bandeja-flecha', ICONO_SUBIR) +
+    '</button>';
+  html +=
+    '<a class="btn btn-claro cat-bandeja-enviar" href="#" target="_blank" rel="noopener">' +
+    `${icono('', ICONO_WHATSAPP)}${escapar(textos.listaEnviar)}</a>`;
+  html += '</div></div>';
+  return html;
+}
+
 /**
  * @param {{nombre: string, cuenta: number, ancla: string}[]} categorias
  * @param {[string, number, string|null][]} productos  [nombre, categoría, miniatura]
@@ -58,7 +95,7 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
   html += `<h1>${escapar(textos.titulo)} <span class="destaca">${escapar(textos.tituloDestacado)}</span></h1>`;
   /* La cantidad de productos abre el párrafo y no va en un rótulo en
      mayúsculas sobre el titular: es un dato, se lee mejor como frase. */
-  html += `<p class="lead">Son ${miles(productos.length)} productos. ${escapar(textos.entrada)}</p>`;
+  html += `<p class="lead">Son ${miles(productos.length)} productos. ${escapar(textos.comoPedir)}</p>`;
   html += '</div></section>';
 
   html += `<div class="wrap"><p class="cat-sinjs">${escapar(textos.sinJs)}</p>`;
@@ -87,7 +124,9 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
     ` enterkeyhint="search" placeholder="${escapar(textos.placeholder)}"` +
     ` aria-label="${escapar(textos.etiquetaBuscador)}">`;
   html +=
-    '<button id="cat-limpiar" type="button" aria-label="Borrar la búsqueda" hidden>✕</button>';
+    '<button id="cat-limpiar" type="button" aria-label="Borrar la búsqueda" hidden>' +
+    icono('', '<path d="M6 6l12 12M18 6 6 18"/>') +
+    '</button>';
   html += '</div></div></div>';
 
   html += '<div class="wrap">';
@@ -132,15 +171,13 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
     html += '<ul class="cat-lista">';
 
     for (const [nombreProducto, foto] of grupo) {
-      /* Un <button> y no un <a href="https://wa.me/…">, aunque el enlace
-         escrito sería mejor sin JavaScript. El motivo es el peso: la URL de
-         wa.me lleva el mensaje completo codificado, unos 230 caracteres por
-         producto, y el HTML pasaba de 178 KB a 674 KB (de 26 a 49 comprimido)
-         para repetir 2.860 veces la misma frase. El enlace se arma al hacer
-         clic, con el nombre que ya está en el botón.
+      /* Un <button> y no un <a href="https://wa.me/…">. Tocar un producto lo
+         suma a la lista de consulta (catalogo/lista-consulta.js), y el enlace
+         de WhatsApp se arma recién al enviar la lista. Escribirlo en cada
+         producto, además, llevaba el HTML de 178 KB a 674 KB.
 
-         La palabra "Consultar" la pone el CSS con ::after. No está en el HTML
-         porque repetirla 2.860 veces son 25 KB para decir lo mismo, y porque
+         La palabra "Agregar" la pone el CSS con ::after. No está en el HTML
+         porque repetirla 2.860 veces son 20 KB para decir lo mismo, y porque
          así el textContent del botón es exactamente el nombre del producto,
          que es lo que el buscador indexa y lo que va al mensaje de WhatsApp. */
 
@@ -192,6 +229,11 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
     html += `<p class="cat-creditos">Fotos de productos: ${fuentes.join(' y ')}.</p>`;
   }
   html += '</div>';
+
+  /* Lo que un lector de pantalla dice de cada producto además del nombre.
+     Uno solo para los 2.860: cada botón lo apunta con aria-describedby. */
+  html += `<p id="cat-ayuda" class="sr">${escapar(textos.ayudaProducto)}</p>`;
+  html += htmlDeBandeja(textos);
 
   return html;
 }
