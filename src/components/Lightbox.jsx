@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icono } from './Iconos.jsx';
 
 /* Un pixel transparente. El visor está siempre montado, así que su <img>
    siempre necesita un src válido: con src="" el navegador pide de nuevo la
@@ -96,7 +97,7 @@ export function Lightbox({ fotos, indice, ir, cerrar }) {
       onClick={alHacerClic}
     >
       <button ref={refCerrar} className="lb-btn lb-cerrar" type="button" aria-label="Cerrar" onClick={cerrar}>
-        ✕
+        <Icono nombre="cerrar" />
       </button>
       <button
         ref={refPrev}
@@ -106,7 +107,7 @@ export function Lightbox({ fotos, indice, ir, cerrar }) {
         hidden={solaUna}
         onClick={() => mover(-1)}
       >
-        ‹
+        <Icono nombre="anterior" />
       </button>
       <button
         ref={refSig}
@@ -116,7 +117,7 @@ export function Lightbox({ fotos, indice, ir, cerrar }) {
         hidden={solaUna}
         onClick={() => mover(1)}
       >
-        ›
+        <Icono nombre="siguiente" />
       </button>
       <img ref={refImg} src={mostrada?.src ?? PIXEL} alt={mostrada?.alt ?? ''} />
       <p className="lb-pie">{mostrada?.alt ?? ''}</p>

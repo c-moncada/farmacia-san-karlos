@@ -1,23 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { useEnVista } from '../hooks/useEnVista.js';
 import { Icono } from './Iconos.jsx';
 import { useFotos } from './contextoFotos.js';
 
 /* Un hueco de foto.
 
-   El placeholder rayado es el estado POR DEFECTO ('pendiente'), no el de
-   error. Si se invirtiera —placeholder solo cuando la imagen falla— las
-   imágenes con loading="lazy" que todavía no entraron en pantalla se
-   quedarían sin foto y sin placeholder: una caja verde vacía.
+   El hueco con la cámara es el estado POR DEFECTO ('pendiente'), no el de
+   error. Si se invirtiera —hueco solo cuando la imagen falla— las imágenes con
+   loading="lazy" que todavía no entraron en pantalla se quedarían sin foto y
+   sin hueco: una caja vacía.
 
    Y el CSS oculta la imagen que falta con opacity:0, NO con display:none:
    una imagen lazy en display:none nunca entra en viewport, nunca carga, y
    el mecanismo se traba para siempre. */
-export function Foto({ foto, className, cortina = false, refFigura = null }) {
+export function Foto({ foto, className }) {
   const [estado, setEstado] = useState('pendiente'); // pendiente | ok | falta
   const refImg = useRef(null);
-  const refPropia = useRef(null); // el <figure>, para devolverle el foco al cerrar el visor
-  const [refVista, visible] = useEnVista();
+  const refFigura = useRef(null); // para devolverle el foco al cerrar el visor
   const fotos = useFotos();
   const existe = estado === 'ok';
 
@@ -35,17 +33,8 @@ export function Foto({ foto, className, cortina = false, refFigura = null }) {
     fotos.registrar({ orden: foto.orden, src: foto.src, alt: foto.alt });
   }, [existe, fotos, foto.orden, foto.src, foto.alt]);
 
-  /* Un mismo <figure> puede necesitar hasta tres referencias: la propia (foco),
-     la del observador de la cortina y la que pide el padre (el parallax del
-     hero). Por eso el ref es una función y no un objeto. */
-  const ponerRef = (nodo) => {
-    refPropia.current = nodo;
-    if (cortina) refVista.current = nodo;
-    if (refFigura) refFigura.current = nodo;
-  };
-
   const abrir = () => {
-    if (existe && fotos) fotos.abrir(foto.orden, refPropia.current);
+    if (existe && fotos) fotos.abrir(foto.orden, refFigura.current);
   };
 
   const alTeclear = (evento) => {
@@ -54,19 +43,11 @@ export function Foto({ foto, className, cortina = false, refFigura = null }) {
     abrir();
   };
 
-  const clases = [
-    'foto',
-    existe ? 'con-foto' : 'sin-foto',
-    cortina && 'cortina',
-    cortina && visible && 'visible',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const clases = ['foto', existe ? 'con-foto' : 'sin-foto', className].filter(Boolean).join(' ');
 
   return (
     <figure
-      ref={ponerRef}
+      ref={refFigura}
       className={clases}
       onClick={existe ? abrir : undefined}
       onKeyDown={existe ? alTeclear : undefined}
@@ -81,6 +62,7 @@ export function Foto({ foto, className, cortina = false, refFigura = null }) {
         width={foto.w}
         height={foto.h}
         loading={foto.lazy ? 'lazy' : undefined}
+        fetchPriority={foto.lazy ? undefined : 'high'}
         decoding="async"
         onLoad={() => setEstado('ok')}
         onError={() => setEstado('falta')}

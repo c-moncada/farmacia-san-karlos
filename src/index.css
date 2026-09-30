@@ -1,89 +1,148 @@
 /* =====================================================================
-   FOTOS  —  no hay que tocar el código.
-   Copiá los archivos a public/img con los nombres de public/img/LEEME.txt.
-   El estado por defecto de cada <figure> es .sin-foto (placeholder con icono
-   de cámara); el componente Foto lo cambia a .con-foto cuando la imagen carga.
-   Apenas copiés los archivos, la página se transforma sola: zoom al pasar
-   el mouse y lightbox al hacer clic.
+   EL PISO DEL LOCAL
+
+   Todo el sitio sale del piso de Farmacia San Karlos: ladrillo hidráulico
+   verde, cintas de cemento blanco entre pieza y pieza, y un taco negro donde
+   se cruzan dos cintas. Está en las fotos (public/img/interior.jpg).
+
+   La leyenda es estricta y no se afloja: el piso aparece solo donde la página
+   habla del lugar físico (la franja del hero, "Qué encontrás", "Visitanos"),
+   y la cenefa, una sola hilera de piezas chicas, marca un umbral (el pie del
+   encabezado del catálogo y el borde de arriba del footer). Si un piso
+   aparece de adorno en cualquier otro lado, deja de significar algo.
+
+   FOTOS: no hay que tocar el código. El estado por defecto de cada <figure>
+   es .sin-foto (el hueco con la cámara); el componente Foto lo cambia a
+   .con-foto cuando la imagen carga. Ver public/img/LEEME.txt.
    ===================================================================== */
+
+/* Archivo, de Omnibus-Type (Buenos Aires). Un solo archivo autoalojado: la
+   latina del eje de peso (400 a 850) a ancho normal, 33 KB. El eje de ancho
+   duplicaba el peso y se sacó; se paga en datos móviles. Sin pedido a Google
+   Fonts: la página ya no depende de ningún dominio de afuera para verse. */
+@font-face{font-family:'Archivo';src:url('/fonts/archivo.woff2') format('woff2');
+  font-weight:400 850;font-style:normal;font-display:swap}
+
 :root{
-  --verde:#0F5132; --verde-med:#1B7A4B; --verde-claro:#E8F5EE; --verde-hondo:#07301E;
-  --tinta:#101A15; --gris:#5A6B60; --linea:#DCE7E0; --papel:#fff; --papel-alt:#F5FAF7;
-  --max:1200px; --radio:16px; --radio-lg:24px;
-  /* Ritmo vertical. Todo el aire de la página sale de estas dos medidas:
-     escalan solas con el ancho, así que no hacen falta overrides por breakpoint.
-     El piso del clamp se bajó (era 54/30): en un teléfono la página medía casi
-     8000px y entre sección y sección quedaban 108px de blanco seguidos. */
-  --aire:clamp(38px,6vw,80px);        /* entre secciones */
-  --aire-corto:clamp(22px,3.2vw,42px);/* del encabezado de sección a su contenido */
-  /* Cuánto tarda y cuánto se escalona el revelado. Están acá arriba porque en
-     teléfono tienen que ser bastante más cortos: en pantalla angosta todo se
-     apila en una columna, así que el escalonado que en escritorio se lee como
-     una ola, ahí se lee como que la página va trabada. Ver el @media de abajo. */
-  --rev-dur:.8s;      /* lo que tarda un bloque en entrar */
-  --rev-paso:90ms;    /* lo que se atrasa cada hermano */
-  --rev-desp:28px;    /* desde cuánto más abajo entra */
-  --split-dur:.85s;   /* lo mismo para el revelado palabra por palabra */
-  --split-paso:42ms;
-  --sans:'Figtree','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
-  --curva:cubic-bezier(.22,1,.36,1);
-  --sombra:0 1px 2px rgba(16,33,25,.04),0 8px 24px rgba(16,33,25,.06);
-  --sombra-alta:0 2px 4px rgba(16,33,25,.05),0 22px 50px rgba(16,33,25,.13);
+  /* El suelo de la página es cemento frío. No crema: el crema es el color
+     por defecto de cualquier sitio "cálido" y acá lo cálido lo ponen la foto
+     y la gente, no el fondo. */
+  --cemento:#EFF1EB;
+  --cinta:#FAFBF7;          /* las cintas blancas del piso; también las placas */
+  --linea:#D3D9D0;
+  --linea-fuerte:#AEB8AF;
+  /* El ladrillo en su tono hondo: es el que lleva texto blanco encima (6,3:1).
+     El de la franja del hero es más claro porque ahí no hay nada que leer. */
+  --ladrillo:#2F6B53;
+  --verde:#22604A;          /* acciones: botones, enlaces */
+  --verde-hover:#194B39;
+  --verde-noche:#133629;    /* el footer */
+  --verde-tenue:#DDEAE2;    /* fondo de lo elegido */
+  --taco:#1C1D1A;           /* los cuadritos negros del piso */
+  --tinta:#16201B;
+  --tinta-2:#4A5851;        /* texto secundario: 6,4:1 sobre cemento */
+  /* Amarillo de cartulina, como los rótulos de los estantes. Solo marca: el
+     resaltado del titular y el número de la lista. Nunca un botón. */
+  --cartulina:#F5D13D;
+  --abierto:#1F8F5C;
+  --cerrado:#A8541E;
+
+  --max:1200px;
+  --radio:4px;              /* baldosa: esquinas casi rectas en todo el sitio */
+  /* Ritmo vertical. Todo el aire de la página sale de estas dos medidas, que
+     escalan solas con el ancho. El piso del clamp es el de un teléfono: más
+     alto dejaba 100px de blanco seguidos entre sección y sección. */
+  --aire:clamp(44px,6.2vw,92px);
+  --aire-corto:clamp(22px,3vw,40px);
+  --sans:'Archivo','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --curva:cubic-bezier(.16,1,.3,1);
+
+  /* Una pieza del piso, dibujada del de la foto: el cuadro verde con sus dos
+     triángulos (el ladrillo tiene una X apenas marcada), la cinta blanca
+     alrededor y un cuarto de taco en cada esquina. Repetida, los cuartos se
+     juntan y forman el taco entero en cada cruce. El feTurbulence mancha el
+     verde como se mancha el cemento pigmentado; la pieza se rasteriza una vez
+     por tamaño, así que no cuesta nada al hacer scroll. */
+  --baldosa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 -.19'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23F4F5F0'/%3E%3Crect x='9' y='9' width='82' height='82' fill='%23579B7F'/%3E%3Cpath d='M9 9h82L50 50zM9 91h82L50 50z' fill='%234E9277'/%3E%3Crect x='9' y='9' width='82' height='82' filter='url(%23m)'/%3E%3Cpath d='M0 0h9v9H0zM91 0h9v9h-9zM0 91h9v9H0zM91 91h9v9h-9z' fill='%231C1D1A'/%3E%3C/svg%3E");
+  /* El mismo manchado, solo, para las piezas grandes de "Qué encontrás".
+     stitchTiles lo hace repetir sin costura. */
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.055' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .34 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.6;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--cemento);line-height:1.55;
+  font-size:1rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 section{padding:var(--aire) 0}
-section.alt{background:var(--papel-alt)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--verde-med);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:2px}
+
 /* Lo que dibuja el navegador también es parte del sitio: la selección, el
    cursor de texto, la barra de desplazamiento y el subrayado salían con el
    azul y el gris de fábrica, que no son de esta paleta. */
-::selection{background:#CDEBD9;color:var(--verde-hondo)}
-html{scrollbar-color:#B9D3C4 var(--papel-alt);accent-color:var(--verde-med)}
-input,textarea{caret-color:var(--verde-med)}
-a{text-underline-offset:.2em;text-decoration-thickness:1px}
+::selection{background:var(--cartulina);color:var(--tinta)}
+html{scrollbar-color:#A9B5AC var(--cemento);accent-color:var(--verde)}
+input,textarea{caret-color:var(--verde)}
+a{color:var(--verde);text-underline-offset:.22em;text-decoration-thickness:1px}
 
-/* ---- nav ---- */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5);
-  border-bottom:1px solid transparent;transition:border-color .3s var(--curva),box-shadow .3s var(--curva)}
-header.pegado{border-bottom-color:var(--linea);box-shadow:0 4px 22px rgba(16,33,25,.05)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px;transition:height .3s var(--curva)}
-header.pegado .nav{height:66px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinta);white-space:nowrap}
-.logo .mark{width:36px;height:36px;border-radius:11px;background:var(--verde);color:#fff;display:grid;
-  place-items:center;transition:transform .45s var(--curva)}
+/* ---- tipografía ----
+   Archivo en 800 para los títulos y 400-500 para leer. Un tamaño por rol y
+   saltos de peso claros; nada de rótulos chicos en mayúsculas arriba de los
+   títulos (ver CLAUDE.md, "Rediseño"). */
+h1,h2,h3{font-weight:800;letter-spacing:-.032em;line-height:1.02;margin:0;text-wrap:balance}
+/* El tope de 3.65rem es el que deja el titular del hero en tres renglones en
+   su columna de 567px: con 3.9rem pasaba a cuatro en 1440 y empujaba el piso
+   abajo del corte. Si se agranda, lo primero que se cae son los botones en
+   una pantalla de 1280x720. */
+h1{font-size:clamp(2.3rem,4.6vw,3.65rem);margin:0 0 20px}
+h2{font-size:clamp(1.9rem,3.7vw,3.05rem);line-height:1.04;margin:0 0 14px}
+h3{letter-spacing:-.02em;line-height:1.2}
+p{text-wrap:pretty}
+
+/* El resaltado del titular es un trazo de marcador amarillo, como el de las
+   cartulinas del estante. Va como background del propio <span> y NO como un
+   ::after absoluto: cuando "de verdad" se parte en dos renglones, un absoluto
+   sobre un inline partido tiene de bloque contenedor un rectángulo de ancho
+   cero y Chrome lo pinta como una astilla vertical. Con background-size y
+   box-decoration-break:clone cada renglón recibe su propia franja. */
+.destaca{background-image:linear-gradient(var(--cartulina),var(--cartulina));background-repeat:no-repeat;
+  background-position:0 86%;background-size:0 .42em;padding:0 .04em;margin:0 -.04em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size .9s var(--curva) .25s}
+.cargado .destaca{background-size:100% .42em}
+
+/* ---- header ---- */
+header{position:sticky;top:0;z-index:50;background:var(--cemento);border-bottom:1px solid transparent;
+  transition:border-color .25s ease}
+header.pegado{border-bottom-color:var(--linea)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;
+  transition:height .25s var(--curva)}
+header.pegado .nav{height:62px}
+/* La marca es una baldosa: el cuadro verde del piso con la copa de Higía, el
+   emblema que ya usa la farmacia. */
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--tinta);white-space:nowrap}
+.logo .mark{width:36px;height:36px;border-radius:3px;background:var(--ladrillo);color:#fff;display:grid;
+  place-items:center;box-shadow:inset 0 0 0 3px var(--ladrillo),inset 0 0 0 4px rgba(255,255,255,.28)}
 .logo .mark svg{width:22px;height:22px}
-.logo:hover .mark{transform:rotate(-9deg) scale(1.07)}
-.logo b{font-weight:800;letter-spacing:-.035em;font-size:1.12rem;line-height:1}
-.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
-.nav a:not(.btn){text-decoration:none;color:var(--gris);font-size:.9rem;font-weight:600;position:relative;
-  letter-spacing:-.01em;white-space:nowrap}
-.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;
-  background:var(--verde);border-radius:2px;transition:right .34s var(--curva)}
-.nav a:not(.btn):hover{color:var(--verde)}
-.nav a:not(.btn):hover::after{right:0}
+.logo b{font-weight:800;letter-spacing:-.03em;font-size:1.13rem;line-height:1}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav a:not(.btn){color:var(--tinta-2);font-size:.93rem;font-weight:550;text-decoration:none;white-space:nowrap;
+  text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:2px;
+  text-underline-offset:.45em;transition:color .2s ease,text-decoration-color .2s ease}
+.nav a:not(.btn):hover{color:var(--tinta);text-decoration-color:var(--verde)}
 
 /* ---- menú hamburguesa ----
-   El corte está en 900px y no en 760: con cinco enlaces, el menú ya no cabe
-   entre el logo y el botón "Cómo llegar". Medido a 800px, los tres primeros
-   enlaces se partían en dos líneas (42px de alto en vez de 16) y el menú
-   quedaba pegado al logo por un lado y al botón por el otro, sin un pixel de
-   sobra. Antes de ese ancho es mejor la hamburguesa que un menú apretado.
-   Ojo: el mismo número está en Header.jsx (CORTE_MOVIL), que es el que cierra
-   el panel al agrandar la ventana. Si se cambia uno hay que cambiar el otro.
-   El resto de los ajustes de móvil (galería, footer) siguen en 760px:
-   son otro problema y otro ancho.
-
-   Actualización: con "Catálogo" el menú pasó a seis enlaces y el corte subió
-   de 900 a 1040. La cuenta está en el comentario de CORTE_MOVIL. */
-.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;
-  border:1px solid var(--linea);border-radius:11px;background:#fff;cursor:pointer}
-.burger span{display:block;width:100%;height:2px;background:var(--verde);border-radius:2px;
+   El corte está en 1040px: con seis enlaces, el logo pide ~180px, los enlaces
+   ~560, el botón de la derecha ~150 y el respiro del .wrap 56. Por debajo de
+   eso los enlaces se parten en dos renglones.
+   El mismo número está en Header.jsx (CORTE_MOVIL), que es el que cierra el
+   panel al agrandar la ventana. Si se cambia uno hay que cambiar el otro.
+   Los otros ajustes de móvil (galería, footer) van en 760px: son otro problema. */
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;
+  border:1px solid var(--linea-fuerte);border-radius:var(--radio);background:var(--cinta);cursor:pointer}
+.burger span{display:block;width:100%;height:2px;background:var(--tinta);
   transition:transform .28s var(--curva),opacity .16s ease}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
@@ -95,272 +154,266 @@ header.pegado .nav{height:66px}
   .nav{gap:8px}
   .nav .logo{margin-right:auto}
   .nav>.btn{display:none}
-  #menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--linea);
-    box-shadow:0 16px 30px rgba(16,33,25,.09);max-height:0;visibility:hidden;overflow:hidden;
+  #menu{position:absolute;left:0;right:0;top:100%;background:var(--cemento);border-bottom:1px solid var(--linea);
+    max-height:0;visibility:hidden;overflow:hidden;
     transition:max-height .3s var(--curva),visibility .3s var(--curva)}
-  #menu.abierto{max-height:440px;visibility:visible}
-  .nav ul{display:flex;flex-direction:column;gap:0;padding:4px 28px 18px}
+  #menu.abierto{max-height:460px;visibility:visible}
+  .nav ul{display:flex;flex-direction:column;gap:0;padding:4px 28px 20px}
   .nav ul li+li{border-top:1px solid var(--linea)}
-  .nav ul a:not(.btn){display:block;padding:15px 0;font-size:1.02rem;color:var(--tinta)}
-  .nav ul a:not(.btn)::after{display:none}
+  .nav ul a:not(.btn){display:block;padding:15px 0;font-size:1.05rem;color:var(--tinta)}
   .nav ul li.solo-movil{border-top:0;padding-top:14px}
   .nav ul li.solo-movil .btn{display:flex;justify-content:center;width:100%}
 }
 
 /* ---- botones ----
-   Ojo: `.nav a:not(.btn)` es (0-2-1) y le gana a `.btn-p` (0-1-0). Cualquier
+   Ojo: `.nav a:not(.btn)` le gana a `.btn-p` por especificidad. Cualquier
    enlace-botón dentro del .nav tiene que llevar la clase .btn o sale gris
    sobre verde, ilegible. Por eso el componente Boton siempre la pone. */
-.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:12px;text-decoration:none;
-  font-weight:700;font-size:.94rem;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;
-  white-space:nowrap;transition:transform .3s var(--curva),box-shadow .3s var(--curva),background .22s ease,
-    border-color .22s ease}
-.btn-p{background:var(--verde);color:#fff;box-shadow:0 4px 16px rgba(15,81,50,.24)}
-.btn-p:hover{background:var(--verde-med);transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,81,50,.28)}
-.btn-s{background:#fff;color:var(--verde);border-color:var(--linea)}
-.btn-s:hover{border-color:var(--verde-med);background:var(--verde-claro);transform:translateY(-2px)}
-/* Sobre el verde del mosaico: blanco con letra verde. */
-.btn-claro{background:#fff;color:var(--verde)}
-.btn-claro:hover{background:var(--verde-claro);transform:translateY(-2px)}
-.btn svg{width:19px;height:19px;flex:none;margin:-2px 0}
-.btn:active{transform:translateY(0) scale(.98);transition-duration:.1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;
+  border-radius:var(--radio);text-decoration:none;font-weight:650;font-size:.97rem;letter-spacing:-.01em;
+  border:1.5px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s var(--curva)}
+.btn-p{background:var(--verde);color:#fff}
+.btn-p:hover{background:var(--verde-hover)}
+.btn-s{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.btn-s:hover{background:var(--tinta);color:var(--cemento)}
+/* Sobre superficies oscuras (la pieza negra del mosaico, la barra de la lista). */
+.btn-claro{background:var(--cinta);color:var(--verde-noche)}
+.btn-claro:hover{background:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:translateY(1px)}
 
-/* ---- estado abierto / cerrado ---- */
-.estado{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:#fff;
-  border:1px solid var(--linea);border-radius:999px;font-size:.85rem;font-weight:700;
-  letter-spacing:-.01em;box-shadow:var(--sombra);margin:0}
-.estado[hidden]{display:none}
-.punto{width:9px;height:9px;border-radius:50%;background:var(--gris);flex:none;position:relative}
-.estado.abierta .punto{background:#16A34A}
-.estado.abierta .punto::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #16A34A;
-  animation:latido 2.4s ease-out infinite}
-.estado.cerrada .punto{background:#B45309}
-@keyframes latido{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
-
-/* ---- tipografía editorial ---- */
-h1,h2,h3{font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:0;text-wrap:balance}
-/* El piso del clamp es el tamaño en teléfono (5vw de 375px son 19px, o sea
-   que ahí siempre manda el mínimo). Bajarlo de 2.6rem a 2.25rem le saca un
-   renglón al titular y sube todo lo de abajo: en 375px el titular pasa de
-   cuatro líneas a tres. El tope de 4rem no se toca, es el que hace que el
-   hero entre en pantallas de poca altura. */
-h1{font-size:clamp(2.25rem,5vw,4rem);margin:0 0 18px}
-h2{font-size:clamp(2rem,4.9vw,3.4rem);line-height:1.05;margin:0 0 16px}
-/* El subrayado va como background del propio <span>, NO como un ::after
-   absoluto. Cuando el titular parte "de verdad" en dos líneas, el bloque
-   contenedor de un absoluto sobre un inline fragmentado se calcula del borde
-   izquierdo del último trozo al derecho del primero: queda de ancho cero y
-   Chrome lo pinta como una astilla vertical de 6px al lado del texto.
-   Con background-size + box-decoration-break:clone cada línea recibe su
-   propia banda, y la animación sigue siendo una sola propiedad. */
-.destaca{color:var(--verde);border-radius:4px;
-  background-image:linear-gradient(90deg,rgba(27,122,75,.3),rgba(27,122,75,.08));
-  background-repeat:no-repeat;background-position:0 92%;background-size:0 .3em;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;
-  transition:background-size 1s var(--curva) .7s}
-.cargado .destaca{background-size:100% .3em}
+/* ---- estado abierto / cerrado ----
+   El punto es un taco: cuadrado, como los del piso. El latido existe porque
+   es un dato vivo (se recalcula cada minuto en hora de Tegucigalpa); si fuera
+   decorativo no latiría. */
+.estado{display:inline-flex;align-items:center;gap:11px;margin:0;font-size:.92rem;font-weight:600;
+  color:var(--tinta);letter-spacing:-.005em}
+.punto{width:10px;height:10px;flex:none;position:relative;background:var(--tinta-2)}
+.estado.abierta .punto{background:var(--abierto)}
+.estado.abierta .punto::after{content:"";position:absolute;inset:-4px;border:2px solid var(--abierto);
+  animation:latido 2.4s var(--curva) infinite}
+.estado.cerrada .punto{background:var(--cerrado)}
+@keyframes latido{0%{transform:scale(.6);opacity:.9}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
 
 /* ---- hero ---- */
-.hero{padding:clamp(36px,3.4vw,48px) 0 clamp(40px,4.2vw,56px);position:relative;overflow:hidden;
-  /* Un lavado vertical y nada más. Tenía dos manchas radiales encima, el
-     "resplandor" de fondo que traen casi todas las plantillas. */
-  background:linear-gradient(180deg,var(--verde-claro) 0%,var(--papel) 100%)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(34px,3.8vw,50px);align-items:center;position:relative;z-index:1}
-.lead{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--gris);margin:0 0 24px;max-width:46ch;font-weight:500}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.hero{padding:clamp(28px,4vw,52px) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,4.6vw,64px);
+  align-items:center}
+.lead{font-size:clamp(1.06rem,1.35vw,1.2rem);color:var(--tinta-2);margin:0 0 28px;max-width:44ch;line-height:1.55}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hero-media{display:grid;gap:10px}
 
-/* Tarjeta de datos, bajo la foto del hero.
-   La columna izquierda mide ~523px y la derecha ~372px: debajo de la foto
-   quedaban ~151px de hueco muerto. Acá van la dirección y el horario, que es
-   a lo que la gente entra, sin tener que bajar la página. Entra justo en ese
-   hueco, así que el hero sigue cabiendo en una pantalla de poca altura.
-   El :hover vive en el <a> y no en el .rev de afuera a propósito: si fueran
-   el mismo nodo, `.rev.visible{transform:none}` pisaría el translateY. */
-.hero-media{display:grid;gap:16px;align-content:start}
-.hero-datos{display:block;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
-  padding:2px 18px 13px;text-decoration:none;color:var(--tinta);box-shadow:var(--sombra);
-  transition:transform .3s var(--curva),box-shadow .3s var(--curva),border-color .3s var(--curva)}
-.hero-datos:hover{transform:translateY(-3px);box-shadow:var(--sombra-alta);border-color:transparent}
-/* Sin rótulo arriba de cada dato: el pin ya dice "dónde" y el reloj "cuándo".
-   Los dos renglones de rótulo costaban 38px y con ellos la tarjeta medía 203px
-   en vez de 145px, o sea que el hero se pasaba 34px del pliegue en 1280x700. */
-.hero-dato{display:grid;grid-template-columns:19px 1fr;gap:12px;align-items:start;padding:8px 0}
-.hero-dato+.hero-dato{border-top:1px solid var(--linea)}
-.hero-dato svg{width:19px;height:19px;color:var(--verde-med);margin-top:2px}
-.hero-dato>span{font-size:.88rem;color:var(--gris);font-weight:500;line-height:1.45}
-.hero-datos-pie{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:9px;
-  border-top:1px solid var(--linea);font-size:.8rem;font-weight:700;color:var(--verde-med);
-  letter-spacing:-.01em}
-.hero-datos-pie svg{width:16px;height:16px;transition:transform .3s var(--curva)}
+/* La placa con dirección y horario, bajo la foto: los dos datos que la gente
+   vino a buscar, arriba del pliegue. La placa entera es el enlace a Maps.
+   Sin rótulos arriba de cada dato: el pin ya dice "dónde" y el reloj "cuándo".
+   Los textos se arman con plantillas en Hero.jsx: con expresiones JSX pegadas,
+   React mete un <!-- --> entre cada trozo y la dirección salía picada. */
+.hero-datos{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;
+  background:var(--cinta);border:1px solid var(--linea);border-radius:var(--radio);padding:12px 18px;
+  text-decoration:none;color:var(--tinta);transition:border-color .2s ease}
+.hero-datos:hover{border-color:var(--verde)}
+.hero-dato{display:grid;grid-template-columns:18px 1fr;gap:11px;align-items:start;grid-column:1;padding:3px 0}
+.hero-dato svg{width:18px;height:18px;color:var(--verde);margin-top:2px}
+.hero-dato>span{font-size:.9rem;color:var(--tinta-2);line-height:1.45}
+.hero-datos-pie{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:6px;
+  font-size:.9rem;font-weight:650;color:var(--verde);white-space:nowrap}
+.hero-datos-pie svg{width:17px;height:17px;transition:transform .25s var(--curva)}
 .hero-datos:hover .hero-datos-pie svg{transform:translateX(4px)}
 
+/* ---- la franja de piso ----
+   El único momento animado del sitio: al cargar, las piezas se colocan una
+   por una desde el centro hacia los bordes, como se coloca un piso desde la
+   puerta. Las pone Piso.jsx (40 columnas, 2 hileras) con su distancia al
+   centro en --d. Es una animación de CSS y no depende de JavaScript: sin JS
+   también se colocan. Con "reducir movimiento" están puestas desde el
+   principio (ver el final del archivo). */
+.piso{--p:56px;display:grid;grid-template-columns:repeat(40,var(--p));grid-auto-rows:var(--p);
+  justify-content:center;height:calc(var(--p) * 2);overflow:hidden;background:#F4F5F0;
+  margin-top:clamp(36px,4.6vw,60px)}
+.piso i{display:block;background:var(--baldosa) 0 0/100% 100%;
+  animation:colocar .6s var(--curva) both;animation-delay:calc(80ms + var(--d,0) * 26ms)}
+@keyframes colocar{from{opacity:0;transform:translateY(-10px) scale(.86)}}
+
+/* La cenefa: una hilera de piezas chicas que marca un umbral. Estática. */
+.cenefa{height:28px;background:var(--baldosa) center 0/28px 28px repeat-x}
+
 /* ---- fotos ---- */
-.foto{position:relative;margin:0;overflow:hidden;border-radius:var(--radio-lg);background:var(--verde-claro);
-  aspect-ratio:4/3;box-shadow:var(--sombra)}
-.foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--curva)}
-/* El hueco que todavía no tiene foto. Antes era una caja de rayas diagonales
-   con borde punteado y se leía como "imagen rota", no como "acá falta subir
-   algo". Solo cambió la apariencia: el mecanismo sigue siendo .sin-foto /
-   .con-foto y el display:none de esta regla es lo único que lo apaga. */
+.foto{position:relative;margin:0;overflow:hidden;border-radius:var(--radio);background:#E2E6DF;aspect-ratio:4/3}
+.foto img{width:100%;height:100%;object-fit:cover;transition:opacity .5s ease}
+/* El hueco que todavía no tiene foto: una placa lisa con la cámara y lo que
+   falta. Nada de rayas ni bordes punteados, que se leen como imagen rota.
+   El mecanismo es .sin-foto / .con-foto y el display:none de esta regla es lo
+   único que lo apaga. */
 .foto figcaption{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;padding:24px;color:var(--verde);font-weight:700;font-size:.88rem;
-  line-height:1.45;border-radius:var(--radio-lg);border:1px solid var(--linea);
-  background:linear-gradient(155deg,#F4FBF7,var(--verde-claro))}
-.foto figcaption .marco{width:46px;height:46px;border-radius:15px;background:#fff;display:grid;
-  place-items:center;margin-bottom:13px;color:var(--verde-med);box-shadow:0 1px 3px rgba(16,33,25,.08)}
-.foto figcaption .marco svg{width:23px;height:23px}
-.foto figcaption span{display:block;font-weight:500;color:var(--gris);font-size:.76rem;margin-top:6px;max-width:26ch}
-.foto.sin-foto{box-shadow:none;background:transparent}
+  justify-content:center;text-align:center;padding:22px;color:var(--tinta);font-weight:650;font-size:.88rem;
+  line-height:1.45;background:#E4E8E1;border-radius:var(--radio)}
+.foto figcaption .marco{width:44px;height:44px;border-radius:var(--radio);background:var(--cinta);display:grid;
+  place-items:center;margin-bottom:12px;color:var(--verde)}
+.foto figcaption .marco svg{width:22px;height:22px}
+.foto figcaption span{display:block;font-weight:500;color:var(--tinta-2);font-size:.8rem;margin-top:5px;max-width:28ch}
 .foto.sin-foto img{opacity:0}       /* opacity, NO display:none: si no, las imágenes lazy nunca cargan */
 .foto.sin-foto figcaption{display:flex}
 .foto.con-foto{cursor:zoom-in}
 /* Al pasar el mouse la foto no se agranda: se oscurece apenas el borde de
-   abajo, que alcanza para decir "esto se abre" sin mover la imagen. */
-.foto.con-foto::after{content:"";position:absolute;inset:0;border-radius:var(--radio-lg);pointer-events:none;
-  background:linear-gradient(to top,rgba(7,48,30,.32),transparent 40%);opacity:0;transition:opacity .35s var(--curva)}
+   abajo, que alcanza para decir "esto se abre". */
+.foto.con-foto::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(19,54,41,.34),transparent 42%);opacity:0;transition:opacity .3s ease}
 .foto.con-foto:hover::after{opacity:1}
-.foto-hero{aspect-ratio:5/4;box-shadow:var(--sombra-alta);will-change:transform}
+/* El interior tiene el piso verde abajo a la derecha: el recorte lo guarda. */
+.foto-hero{aspect-ratio:4/3}
+.foto-hero img{object-position:62% 60%}
 .foto-alta{aspect-ratio:4/5}
 
 /* ---- encabezados de sección ---- */
-.sec-head{max-width:700px;margin-bottom:var(--aire-corto)}
-.sec-head p{color:var(--gris);font-size:1.08rem;margin:0;font-weight:500}
+.sec-head{max-width:680px;margin-bottom:var(--aire-corto)}
+.sec-head p{color:var(--tinta-2);font-size:1.1rem;margin:0;max-width:56ch}
 
-/* ---- qué encontrás: mosaico ----
-   Tres columnas: medicamentos ocupa 2x2 arriba a la izquierda, dos rubros
-   apilados a su derecha y abajo una fila de tres que cierra con domicilio en
-   verde. Seis rubros, seis celdas: si cambia la cantidad en RUBROS, hay que
-   rehacer estas áreas (acá y en los dos @media de abajo). */
-.rubros{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);
+/* ---- qué encontrás: un pedazo de piso ----
+   Cada rubro es una pieza de ladrillo; entre pieza y pieza, la cinta blanca,
+   y en cada cruce de cintas, un taco negro. Los tacos los dibuja el ::before
+   de cada pieza: una caja que se estira el ancho de la cinta hacia afuera y
+   pinta un cuadrado negro en cada una de sus cuatro esquinas, que caen justo
+   en los cruces. Dos piezas vecinas pintan el mismo taco dos veces, del mismo
+   color, y no se nota.
+   Tres columnas: medicamentos ocupa 2x2, dos rubros apilados a su derecha y
+   una hilera de tres abajo que cierra con domicilio en negro. Seis rubros,
+   seis celdas: si cambia la cantidad en RUBROS, hay que rehacer estas áreas
+   (acá y en los dos @media de abajo). */
+.rubros{--cinta-ancho:18px;display:grid;gap:var(--cinta-ancho);padding:var(--cinta-ancho);
+  background:var(--cinta);grid-template-columns:repeat(3,minmax(0,1fr));
   grid-template-areas:"a a b" "a a c" "d e f"}
 .rubro:nth-child(1){grid-area:a}.rubro:nth-child(2){grid-area:b}.rubro:nth-child(3){grid-area:c}
 .rubro:nth-child(4){grid-area:d}.rubro:nth-child(5){grid-area:e}.rubro:nth-child(6){grid-area:f}
-.rubro{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:var(--radio);
-  background:#fff;border:1px solid var(--linea)}
-.rubro-ico{width:26px;height:26px;color:var(--verde-med);flex:none}
-.rubro h3{font-size:1.14rem;letter-spacing:-.025em;line-height:1.25;margin:0 0 8px}
-.rubro p{margin:0;color:var(--gris);font-size:.95rem;font-weight:500;max-width:46ch}
-.rubro-grande{background:var(--verde-claro);border-color:transparent;padding:clamp(26px,3vw,40px)}
-.rubro-grande .rubro-ico{width:52px;height:52px;color:var(--verde)}
+.rubro{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:18px;min-height:212px;
+  padding:26px 26px 28px;color:#fff;background:var(--grano) 0 0/360px,var(--ladrillo)}
+.rubro::before{content:"";position:absolute;z-index:-1;inset:calc(var(--cinta-ancho) * -1);pointer-events:none;
+  background:
+    linear-gradient(var(--taco),var(--taco)) 0 0,
+    linear-gradient(var(--taco),var(--taco)) 100% 0,
+    linear-gradient(var(--taco),var(--taco)) 0 100%,
+    linear-gradient(var(--taco),var(--taco)) 100% 100%;
+  background-size:var(--cinta-ancho) var(--cinta-ancho);background-repeat:no-repeat}
+.rubro-ico{width:30px;height:30px;color:#A9D6BF;flex:none}
+.rubro h3{font-size:1.24rem;font-weight:750;margin:0 0 8px}
+.rubro p{margin:0;color:#E2EEE7;font-size:.98rem;line-height:1.5;max-width:40ch}
+.rubro-grande{padding:clamp(28px,3.2vw,44px)}
+.rubro-grande .rubro-ico{width:56px;height:56px}
 .rubro-grande .rubro-txt{margin-top:auto}
-.rubro-grande h3{font-size:clamp(1.6rem,2.8vw,2.3rem);letter-spacing:-.035em;line-height:1.08;margin-bottom:12px;
-  max-width:14ch}
-.rubro-grande p{font-size:1.05rem;color:#3F5548}
-.rubro-enlace{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:700;
-  color:var(--verde);text-decoration:none;font-size:.97rem;padding:6px 0}
-.rubro-enlace svg{width:18px;height:18px;transition:transform .3s var(--curva)}
-.rubro-enlace:hover{text-decoration:underline}
+.rubro-grande h3{font-size:clamp(1.85rem,3.1vw,2.7rem);font-weight:800;letter-spacing:-.03em;line-height:1.04;
+  margin-bottom:14px;max-width:13ch}
+.rubro-grande p{font-size:1.08rem;max-width:36ch}
+.rubro-enlace{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:650;
+  color:#fff;font-size:1rem;padding:6px 0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);
+  transition:text-decoration-color .2s ease}
+.rubro-enlace svg{width:18px;height:18px;transition:transform .25s var(--curva)}
+.rubro-enlace:hover{text-decoration-color:#fff}
 .rubro-enlace:hover svg{transform:translateX(4px)}
-/* Texto secundario sobre verde: un verde muy claro, no gris ni blanco a
-   media opacidad. */
-.rubro-domicilio{background:var(--verde);border-color:var(--verde);color:#fff}
-.rubro-domicilio .rubro-ico{color:#9FD9B8}
-.rubro-domicilio p{color:#D3EDDE}
-.rubro-domicilio .btn{align-self:flex-start;margin-top:auto;padding:12px 18px;font-size:.9rem}
+/* El domicilio es lo único de la lista que se pide y no se compra en el
+   mostrador: va en la pieza negra, la del taco, y con el botón de WhatsApp. */
+.rubro-domicilio{background:var(--grano) 0 0/360px,var(--taco)}
+.rubro-domicilio .rubro-ico{color:var(--cartulina)}
+.rubro-domicilio p{color:#D9DCD6}
+.rubro-domicilio .btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 16px;font-size:.92rem}
 
-/* ---- razones, con foto fija al hacer scroll ---- */
-.razones{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,3.8vw,50px);align-items:start}
-.lista{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.lista li{padding:22px 0}
-.lista li+li{border-top:1px solid var(--linea)}
-.lista li:first-child{padding-top:4px}
-.lista strong{display:block;margin-bottom:6px;font-size:clamp(1.25rem,2vw,1.5rem);letter-spacing:-.03em;
-  font-weight:800;line-height:1.2;color:var(--verde-hondo)}
-.lista p{margin:0;color:var(--gris);font-size:1rem;font-weight:500;max-width:52ch}
-@media(min-width:981px){ .razones .foto-alta{position:sticky;top:112px} }
+/* ---- razones, con la foto fija al hacer scroll ---- */
+.razones{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(34px,5vw,72px);align-items:start}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{padding:24px 0;border-top:1px solid var(--linea)}
+.lista li:last-child{border-bottom:1px solid var(--linea)}
+.lista strong{display:block;margin-bottom:6px;font-size:clamp(1.3rem,2.1vw,1.62rem);letter-spacing:-.028em;
+  font-weight:750;line-height:1.18}
+.lista p{margin:0;color:var(--tinta-2);font-size:1.02rem;max-width:50ch}
+@media(min-width:981px){ .razones .foto-alta{position:sticky;top:100px} }
 
-/* ---- galería mosaico ---- */
-.galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:196px;gap:16px}
+/* ---- galería ----
+   Cuatro fotos, cuatro celdas: los estantes alto a la izquierda, la fachada
+   ancha arriba y dos chicas abajo. Si cambia MOSAICO en Galeria.jsx, cambian
+   estas áreas. */
+.galeria{display:grid;gap:12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,clamp(180px,19vw,248px));grid-template-areas:"a b b" "a c d"}
 .galeria .foto{aspect-ratio:auto;height:100%}
-.galeria .foto:first-child{grid-column:span 2;grid-row:span 2}
+.galeria .foto:nth-child(1){grid-area:a}.galeria .foto:nth-child(2){grid-area:b}
+.galeria .foto:nth-child(3){grid-area:c}.galeria .foto:nth-child(4){grid-area:d}
 
 /* ---- preguntas frecuentes ----
-   Dos columnas en escritorio, una en móvil. Van siempre abiertas: el texto
-   de las respuestas es justamente lo que se quiere que Google lea. */
+   Siempre abiertas: el texto de las respuestas es justamente lo que se quiere
+   que Google lea. El encabezado queda fijo a la izquierda en escritorio. */
 .faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(34px,5vw,72px);align-items:start}
 .faq-head{margin-bottom:0}
-@media(min-width:981px){ .faq-head{position:sticky;top:112px} }
-.faq{display:grid;gap:0;margin:0}
-.faq-par{padding:22px 0}
-.faq-par+.faq-par{border-top:1px solid var(--linea)}
-.faq-par:first-child{padding-top:6px}
-.faq dt{font-weight:800;font-size:1.1rem;letter-spacing:-.025em;line-height:1.3;margin-bottom:8px}
-.faq dd{margin:0;color:var(--gris);font-size:1rem;font-weight:500;max-width:62ch}
+@media(min-width:981px){ .faq-head{position:sticky;top:100px} }
+.faq{margin:0}
+.faq-par{padding:22px 0;border-top:1px solid var(--linea)}
+.faq-par:last-child{border-bottom:1px solid var(--linea)}
+.faq dt{font-weight:750;font-size:1.14rem;letter-spacing:-.02em;line-height:1.3;margin-bottom:8px}
+.faq dd{margin:0;color:var(--tinta-2);font-size:1.02rem;max-width:62ch}
 
-/* ---- visitanos ---- */
-.visita{display:grid;grid-template-columns:1fr 1fr;gap:var(--aire-corto);align-items:start}
-.info{background:#fff;border:1px solid var(--linea);border-radius:var(--radio-lg);padding:6px 28px}
+/* ---- visitanos: la placa sobre el piso ----
+   El encabezado va sobre cemento (sobre el piso no se lee nada) y abajo el
+   piso de borde a borde, con los datos y el mapa en una placa encima. */
+#visitanos{padding-bottom:0}
+.visita-piso{padding:clamp(20px,4vw,64px) 0;background:#F4F5F0 var(--baldosa) center 0/88px 88px repeat}
+.visita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--cinta);
+  border-radius:var(--radio);box-shadow:0 18px 40px -12px rgba(19,54,41,.38);overflow:hidden}
+.info{padding:8px clamp(22px,3vw,40px)}
 .bloque{padding:24px 0}
 .bloque+.bloque{border-top:1px solid var(--linea)}
 .bloque-par{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.bloque h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.05rem;letter-spacing:-.02em;
-  color:var(--tinta);font-weight:800;line-height:1.3}
-.bloque h3 svg{width:20px;height:20px;flex:none;color:var(--verde-med)}
+.bloque h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.06rem;font-weight:750;line-height:1.3}
+.bloque h3 svg{width:20px;height:20px;flex:none;color:var(--verde)}
+.bloque p{margin:0;color:var(--tinta-2)}
 .bloque p+p{margin-top:4px}
-.bloque p{margin:0;color:var(--gris);font-weight:500}
-.bloque .btn{margin-top:20px}
-.bloque .estado{margin-top:18px}
-.ig,.tel{color:var(--verde-med);font-weight:700;text-decoration:none}
+.bloque .btn{margin-top:18px}
+.bloque .estado{margin-top:16px}
+.ig,.tel{color:var(--verde);font-weight:650;text-decoration:none}
 .ig:hover,.tel:hover{text-decoration:underline}
-.tel{font-size:1.3rem;letter-spacing:-.02em;color:var(--verde);font-variant-numeric:tabular-nums}
-.horario{width:100%;border-collapse:collapse;font-size:.97rem}
-.horario td{padding:11px 0;border-bottom:1px solid var(--linea);font-weight:600}
+.tel{font-size:1.45rem;font-weight:750;letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
+.horario{width:100%;border-collapse:collapse;font-size:1rem}
+.horario td{padding:10px 0;border-bottom:1px solid var(--linea);font-weight:600}
 .horario tr:last-child td{border-bottom:0}
-.horario td:last-child{text-align:right;color:var(--gris);font-variant-numeric:tabular-nums;font-weight:500}
-.mapa{border:0;width:100%;height:100%;min-height:520px;border-radius:var(--radio-lg);filter:saturate(.92);
-  box-shadow:var(--sombra)}
+.horario td:last-child{text-align:right;color:var(--tinta-2);font-variant-numeric:tabular-nums;font-weight:500}
+.mapa{display:block;border:0;width:100%;height:100%;min-height:520px}
 
 /* ---- lightbox ----
-   Siempre está montado. Cerrado queda en visibility:hidden, o sea fuera del
-   árbol de accesibilidad y sin recibir clics; abrirlo solo agrega .abierto.
-   Al no montarse y desmontarse, la transición arranca sola: acá no hace
-   falta el reflujo forzado que necesitaba la versión estática. */
+   Siempre montado. Cerrado queda en visibility:hidden, fuera del árbol de
+   accesibilidad y sin recibir clics; abrirlo solo agrega .abierto. */
 .lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:28px;
-  background:rgba(6,22,15,.94);backdrop-filter:blur(7px);opacity:0;visibility:hidden;
-  transition:opacity .34s var(--curva),visibility .34s var(--curva)}
+  background:rgba(12,32,24,.95);opacity:0;visibility:hidden;
+  transition:opacity .3s var(--curva),visibility .3s var(--curva)}
 .lightbox.abierto{opacity:1;visibility:visible}
-.lightbox img{max-width:min(1150px,94vw);max-height:80vh;width:auto;border-radius:14px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55);transform:scale(.93);opacity:0;
-  transition:transform .42s var(--curva),opacity .34s var(--curva)}
-.lightbox.abierto img{transform:scale(1);opacity:1}
-.lb-pie{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:rgba(255,255,255,.8);
-  font-size:.9rem;padding:0 24px;font-weight:500}
-.lb-btn{position:absolute;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;
-  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:19px;
-  line-height:1;transition:background .22s ease,transform .22s var(--curva)}
-.lb-btn:hover{background:rgba(255,255,255,.26);transform:scale(1.09)}
+.lightbox img{max-width:min(1150px,94vw);max-height:80vh;width:auto;border-radius:var(--radio);
+  transform:scale(.96);opacity:0;transition:transform .4s var(--curva),opacity .3s ease}
+.lightbox.abierto img{transform:none;opacity:1}
+.lb-pie{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#DCE6E0;
+  font-size:.92rem;padding:0 24px}
+.lb-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:0;cursor:pointer;
+  background:rgba(250,251,247,.1);border:1px solid rgba(250,251,247,.28);border-radius:var(--radio);color:#fff;
+  transition:background-color .2s ease}
+.lb-btn svg{width:22px;height:22px}
+.lb-btn:hover{background:rgba(250,251,247,.22)}
+.lb-btn[hidden]{display:none}
 .lb-cerrar{top:22px;right:22px}
 .lb-prev{left:22px;top:50%;margin-top:-24px}
 .lb-sig{right:22px;top:50%;margin-top:-24px}
-@media(max-width:600px){.lb-prev{left:10px}.lb-sig{right:10px}.lb-btn{width:42px;height:42px;font-size:17px}}
+@media(max-width:600px){.lb-prev{left:10px}.lb-sig{right:10px}.lb-btn{width:44px;height:44px}}
 
-/* ---- footer ---- */
-footer{background:var(--verde-hondo);color:#fff;padding:clamp(48px,5vw,64px) 0 28px;position:relative}
-.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr .8fr;gap:34px;padding-bottom:32px;
-  border-bottom:1px solid rgba(255,255,255,.16);position:relative}
-footer h4{margin:0 0 14px;font-size:.95rem;letter-spacing:-.01em;color:#9FD9B8;font-weight:700}
-footer p,footer a{color:rgba(255,255,255,.88);font-size:.94rem;margin:0 0 8px;text-decoration:none;
-  display:block;font-weight:500}
+/* ---- footer ----
+   Arranca con la cenefa, el borde del piso, y cierra con el nombre grande. */
+footer{background:var(--verde-noche);color:#E6EEE9}
+/* padding-block y no `padding`: el shorthand pisaba el lateral del .wrap, y
+   en teléfono el .wrap de 20px pisaba a su vez el de arriba y abajo. */
+.f-cuerpo{padding-block:clamp(44px,5vw,72px) 28px}
+.f-logo{margin:0 0 clamp(32px,4vw,52px);font-size:clamp(2.6rem,8.2vw,7.4rem);font-weight:800;
+  letter-spacing:-.045em;line-height:.92;color:var(--cinta)}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;gap:34px;padding-bottom:32px;
+  border-bottom:1px solid rgba(250,251,247,.16)}
+footer h4{margin:0 0 12px;font-size:1rem;font-weight:700;color:#fff}
+footer p,footer a{color:#C9D8CF;font-size:.96rem;margin:0 0 7px;text-decoration:none;display:block}
 footer a:hover{color:#fff;text-decoration:underline}
-.f-logo{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.045em;line-height:1;
-  margin-bottom:16px;color:#fff}
-.f-bot{padding-top:24px;font-size:.85rem;color:rgba(255,255,255,.7);display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:10px;position:relative;font-weight:500}
-
-/* ---- revelados ---- */
-/* bloques enteros */
-.rev{opacity:0;transform:translateY(var(--rev-desp));
-  transition:opacity var(--rev-dur) var(--curva),transform var(--rev-dur) var(--curva);
-  transition-delay:calc(var(--i,0)*var(--rev-paso))}
-.rev.visible{opacity:1;transform:none}
-/* palabra por palabra, con máscara: el componente Split envuelve cada palabra */
-.palabra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
-.palabra>i{display:inline-block;font-style:inherit;font-weight:inherit;color:inherit;transform:translateY(108%);
-  transition:transform var(--split-dur) var(--curva);transition-delay:calc(var(--w,0)*var(--split-paso))}
-.split.visible .palabra>i{transform:none}
-/* imagen revelada con cortina */
-.cortina{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--curva)}
-.cortina.visible{clip-path:inset(0 0 0 0)}
+.f-logo span{white-space:nowrap}
+.f-desc{max-width:34ch}
+.f-bot{padding-top:22px;font-size:.88rem;color:#A9BDB1;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px}
 
 /* ---- responsive ---- */
 @media(max-width:980px){
@@ -369,32 +422,30 @@ footer a:hover{color:#fff;text-decoration:underline}
   .visita{grid-template-columns:1fr}
   .foto-alta{aspect-ratio:16/10}
   .mapa{min-height:340px}
-  .rubros{grid-template-columns:repeat(2,1fr);grid-template-areas:"a a" "b c" "d e" "f f"}
+  .rubros{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b c" "d e" "f f"}
+  .rubro-grande{min-height:300px}
   .faq-grid{grid-template-columns:1fr;gap:var(--aire-corto)}
   .f-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  /* El revelado se acorta a la mitad. En escritorio las tarjetas están en tres
-     columnas y el escalonado se lee como una ola; acá van una debajo de otra,
-     así que la sexta esperaba 450ms de atraso + 800ms de transición = 1,25s
-     con la pantalla en blanco mientras tanto. */
-  :root{--rev-dur:.42s;--rev-paso:40ms;--rev-desp:14px;--split-dur:.5s;--split-paso:24ms}
-  /* `backdrop-filter` sobre un header pegajoso obliga al navegador a releer y
-     desenfocar el fondo en cada cuadro del scroll: es la causa principal de
-     que en teléfono se sienta trabado. Un blanco casi opaco se ve igual y no
-     cuesta nada. */
-  header{backdrop-filter:none;background:rgba(255,255,255,.97)}
-  .galeria{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:12px}
-  .f-grid{grid-template-columns:1fr;gap:30px}
+  .piso{--p:44px}
+  .galeria{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:200px 150px 150px;
+    grid-template-areas:"a a" "b b" "c d";gap:10px}
+  .f-grid{grid-template-columns:1fr;gap:28px}
+  .visita-piso{background-size:64px 64px}
 }
 @media(max-width:560px){
-  /* Los dos botones del hero, apilados y del mismo ancho: con anchos
-     distintos, uno debajo del otro, parecían dos cosas sueltas. */
-  .cta .btn{flex:1 1 100%;justify-content:center}
-  .rubros{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}
+  /* Los dos botones del hero, apilados y del mismo ancho. */
+  .cta .btn{flex:1 1 100%}
+  .rubros{--cinta-ancho:12px;grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}
+  .rubro{min-height:0;padding:22px}
+  .rubro-grande{min-height:0;padding:26px 22px}
+  .hero-datos{grid-template-columns:1fr}
+  .hero-datos-pie{grid-column:1;grid-row:auto;padding-top:8px;margin-top:4px;border-top:1px solid var(--linea)}
   .info{padding:4px 20px}
   .bloque-par{grid-template-columns:1fr}
   .wrap{padding:0 20px}
+  .visita-piso .wrap{padding:0 14px}
 }
 
 /* =====================================================================
@@ -404,65 +455,50 @@ footer a:hover{color:#fff;text-decoration:underline}
    .lista ya existe más arriba, es la de "Por qué la gente vuelve", y en un
    archivo de CSS único el segundo que se escriba pisa al primero.
 
-   Los colores, los radios, las sombras y el ritmo vertical salen de los mismos
-   tokens del :root que la portada. No hay una paleta para el catálogo.
+   El catálogo es el estante, no el piso: acá no hay campos de ladrillo, solo
+   la cenefa del umbral. Lo que manda es la disciplina de tabla: renglones
+   parejos, cuentas con números tabulares, nada de tarjetas flotando.
    ===================================================================== */
 
 /* El contenedor de React que en /catalogo tiene el header y nada más.
    Se pega él, y no el <header> de adentro: un elemento pegajoso no puede
    salirse de su contenedor, así que el header pegado dentro de un div que mide
-   exactamente lo mismo que él no se movía ni un pixel. Envolviéndolo en un div
-   que es hijo directo del <body>, el contenedor se pega contra la página
-   entera y el header viaja con él. En la portada no hace falta porque ahí
-   #root es toda la página. */
+   exactamente lo mismo que él no se movía ni un pixel. */
 .cat-cabecera{position:sticky;top:0;z-index:50}
 
 /* ---- encabezado del catálogo ---- */
-.cat-hero{padding:clamp(30px,3.2vw,44px) 0 clamp(20px,2.4vw,30px);position:relative;
-  background:linear-gradient(180deg,var(--verde-claro) 0%,var(--papel) 100%)}
-.cat-hero h1{max-width:16ch}
-.cat-hero .lead{max-width:58ch;margin-bottom:22px}
+.cat-hero{padding:clamp(28px,3.4vw,48px) 0 0}
+.cat-hero h1{max-width:17ch}
+.cat-hero .lead{max-width:60ch;margin-bottom:clamp(26px,3vw,36px)}
 
 /* ---- caja de búsqueda ----
    Pegajosa bajo el header: con 2.860 productos, quien bajó doscientas filas y
    quiere cambiar la búsqueda no tiene por qué volver hasta arriba.
-
    Quien se pega es .cat-barra y no la caja: `position:sticky` está limitado por
    su contenedor, y la barra es hija directa de #catalogo, que mide la página
-   entera. Cuando la caja vivía en el hero se despegaba a los dos scrolls,
-   porque el hero mide unos 500px de una página de 45.000.
-
-   El `top` es la altura del header compactado (66px) más un respiro. El
-   padding y el fondo de la barra existen para que las tarjetas no se vean
-   pasar por encima ni por debajo mientras se hace scroll. */
-.cat-barra{position:sticky;top:66px;z-index:40;background:var(--papel);padding:10px 0;
-  margin:0 0 4px;border-bottom:1px solid transparent}
-.cat-caja{display:flex;align-items:center;gap:12px;
-  background:#fff;border:1px solid var(--linea);border-radius:14px;padding:0 16px;
-  box-shadow:var(--sombra);transition:border-color .25s ease,box-shadow .25s ease}
-.cat-caja:focus-within{border-color:var(--verde-med);box-shadow:0 0 0 4px rgba(27,122,75,.13)}
-.cat-caja-lupa{width:20px;height:20px;flex:none;color:var(--verde-med)}
-.cat-caja input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:500;
-  color:var(--tinta);padding:17px 0;letter-spacing:-.01em}
-.cat-caja input::placeholder{color:var(--gris);opacity:.85}
-/* El navegador dibuja su propia crucecita en un input[type=search] y quedaban
-   dos, una al lado de la otra. Gana la nuestra, que además se ve igual en
-   Firefox, donde la del navegador no existe. */
+   entera. El `top` es la altura del header compactado (62px, ver .nav). */
+.cat-barra{position:sticky;top:62px;z-index:40;background:var(--cemento);padding:12px 0}
+.cat-caja{display:flex;align-items:center;gap:12px;background:var(--cinta);border:1.5px solid var(--tinta);
+  border-radius:var(--radio);padding:0 8px 0 16px;transition:border-color .2s ease,box-shadow .2s ease}
+.cat-caja:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px rgba(34,96,74,.22)}
+.cat-caja-lupa{width:21px;height:21px;flex:none;color:var(--tinta)}
+.cat-caja input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.05rem;
+  font-weight:500;color:var(--tinta);padding:15px 0}
+.cat-caja input::placeholder{color:var(--tinta-2);opacity:1}
+/* El navegador dibuja su propia crucecita en un input[type=search]: gana la
+   nuestra, que además se ve igual en Firefox. */
 .cat-caja input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-#cat-limpiar{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:var(--verde-claro);
-  color:var(--verde);cursor:pointer;display:grid;place-items:center;transition:background .2s ease}
-#cat-limpiar svg{width:16px;height:16px}
-#cat-limpiar:hover{background:#D8EFE3}
+#cat-limpiar{flex:none;width:36px;height:36px;border:0;border-radius:var(--radio);background:var(--verde-tenue);
+  color:var(--verde);cursor:pointer;display:grid;place-items:center;transition:background-color .2s ease}
+#cat-limpiar svg{width:17px;height:17px}
+#cat-limpiar:hover{background:#CBE0D4}
 #cat-limpiar[hidden]{display:none}
 
 /* ---- chips de categoría ----
-   En el teléfono, una sola fila que se desliza en horizontal: son dieciséis,
-   y apilados empujaban la lista fuera de la pantalla. El borde derecho se
-   desvanece para que se note que la fila sigue; antes el último chip quedaba
-   cortado en seco y parecía el final.
-   En escritorio hay lugar: se ven todos, en tres renglones, y se elige de un
-   vistazo en vez de hacer scroll lateral con el mouse. */
-.cat-chips{display:flex;gap:9px;margin-top:4px;overflow-x:auto;padding:2px 48px 10px 2px;
+   En el teléfono, una sola fila que se desliza en horizontal (apilados
+   empujaban la lista fuera de la pantalla), con el borde derecho desvanecido
+   para que se note que sigue. En escritorio se ven todos. */
+.cat-chips{display:flex;gap:8px;margin-top:6px;overflow-x:auto;padding:2px 48px 10px 2px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);
   mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
@@ -470,23 +506,18 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media(min-width:1000px){
   .cat-chips{flex-wrap:wrap;overflow:visible;padding:2px 0 8px;-webkit-mask-image:none;mask-image:none}
 }
-.cat-chips button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;
-  border:1px solid var(--linea);border-radius:999px;background:#fff;cursor:pointer;
-  font:inherit;font-size:.86rem;font-weight:600;letter-spacing:-.01em;color:var(--gris);
-  white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
-.cat-chips button span{font-size:.76rem;font-weight:700;color:var(--verde-med);opacity:.8;
-  font-variant-numeric:tabular-nums}
-.cat-chips button:hover{border-color:var(--verde-med);color:var(--verde)}
+.cat-chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;
+  border:1px solid var(--linea-fuerte);border-radius:var(--radio);background:var(--cinta);cursor:pointer;
+  font:inherit;font-size:.9rem;font-weight:550;color:var(--tinta);white-space:nowrap;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.cat-chips button span{font-size:.8rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.cat-chips button:hover{border-color:var(--verde)}
 .cat-chips button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
-.cat-chips button[aria-pressed="true"] span{color:#fff;opacity:.75}
+.cat-chips button[aria-pressed="true"] span{color:#CFE4D8}
 
-.cat-conteo{margin:2px 0 18px;font-size:.86rem;font-weight:700;color:var(--gris);
-  font-variant-numeric:tabular-nums}
+.cat-conteo{margin:6px 0 20px;font-size:.92rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 
 /* ---- la lista ---- */
-/* Va a todo el ancho y sin padding: adentro lleva el hero y la barra de
-   búsqueda, que necesitan su fondo de borde a borde. El ancho de lectura lo
-   ponen los .wrap de adentro, como en el resto del sitio. */
 #catalogo{display:block;padding:0 0 var(--aire)}
 
 /* content-visibility deja que el navegador se saltee el layout y el pintado de
@@ -494,45 +525,33 @@ footer a:hover{color:#fff;text-decoration:underline}
    relayout completo pasa de 332 ms a 9 ms.
 
    `contain-intrinsic-size` es la altura que el navegador asume mientras no la
-   mide. Con un número fijo para las quince secciones la cuenta era un
-   disparate —"Tabletas y cápsulas" mide 49.094px y "Cuidado femenino" 1.259—:
-   la página se declaraba de 18.000px y terminaba en 215.000, con la barra de
-   desplazamiento cambiando de tamaño a cada scroll.
-
-   Ahora cada sección trae su cantidad de productos en `--items` (lo escribe
-   lista-html.js) y la altura sale de una cuenta: 90px por fila más 62px del
-   título. Los 90 son el promedio medido sobre el catálogo real con la foto de
-   56px (92 en un teléfono y a tres columnas, contando el margen de cada
-   categoría), así que la estimación nunca va a ser exacta. No hace falta que lo sea: lo que importa es que no
-   cambie mientras se hace scroll, y para eso tiene que ser del orden correcto. `--columnas` acompaña a las columnas de .cat-lista y
-   por eso esas columnas son un número fijo por corte y no `auto-fill`: con
-   auto-fill no hay forma de saber acá cuántas van a ser, y la estimación
-   volvería a errar por un factor de cuatro. Si se cambian las columnas de
-   .cat-lista, hay que cambiar --columnas en el mismo @media. */
-/* padding:0 porque cada categoría es una <section>, y la regla general
-   `section{padding:var(--aire) 0}` es para las secciones de la portada: acá
-   metía ~77px arriba y abajo de cada categoría y dejaba un hueco enorme entre
-   el contador de resultados y el primer producto. */
-.cat-grupo{--columnas:1;content-visibility:auto;padding:0;margin-bottom:var(--aire-corto);
-  contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * 90px + 62px)}
+   mide. Cada sección trae su cantidad de productos en `--items` (lo escribe
+   lista-html.js) y la altura sale de una cuenta: `--fila` por renglón más 66px
+   del título. `--fila` es lo que mide un producto: 69px con la foto de 48px y
+   63px en el teléfono (ver el @media de 560px). Medido sobre el catálogo real,
+   en escritorio la estimación da la altura exacta. No hace falta que lo sea;
+   tiene que ser del orden correcto para que la barra de desplazamiento no
+   cambie de tamaño a cada scroll. `--columnas` acompaña a las columnas de
+   .cat-lista, y por eso esas columnas son un número fijo por corte y no
+   `auto-fill`. Si se cambian las columnas, hay que cambiar --columnas en el
+   mismo @media. */
+.cat-grupo{--columnas:1;--fila:69px;content-visibility:auto;padding:0;margin-bottom:var(--aire-corto);
+  contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * var(--fila) + 66px)}
 .cat-grupo[hidden]{display:none}
 
-.cat-titulo{display:flex;align-items:baseline;gap:11px;font-size:clamp(1.15rem,2.2vw,1.5rem);
-  letter-spacing:-.03em;margin:0 0 14px;padding-bottom:11px;border-bottom:1px solid var(--linea);
-  position:sticky;top:140px;background:var(--papel);z-index:20}
-.cat-cuenta{font-size:.76rem;font-weight:700;color:var(--verde-med);background:var(--verde-claro);
-  padding:3px 9px;border-radius:999px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.cat-titulo{display:flex;align-items:baseline;gap:12px;font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:800;
+  letter-spacing:-.025em;margin:0;padding:12px 0 10px;border-bottom:2px solid var(--tinta);
+  position:sticky;top:140px;background:var(--cemento);z-index:20}
+.cat-cuenta{font-size:.84rem;font-weight:650;color:var(--tinta-2);letter-spacing:0;font-variant-numeric:tabular-nums}
 
 /* Número fijo de columnas por corte, no `auto-fill`: la estimación de altura
-   de .cat-grupo necesita saber cuántas son. Tres como máximo: con cuatro, las
-   tarjetas medían ~270px y a un nombre como "Listerine CoolMint 180ml" le
-   quedaban 170px, así que se partía en dos renglones con media tarjeta vacía. */
-/* `minmax(0,1fr)` y no `1fr`: una columna `1fr` no se achica por debajo de
-   su contenido más ancho, y con 2.860 nombres siempre hay uno que no se puede
-   partir. En un teléfono de 375px cada producto medía 385px dentro de una
-   lista de 335px, y el overflow-x:hidden del body escondía el sobrante: la
-   palabra de la derecha salía cortada en todos. */
-.cat-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+   de .cat-grupo necesita saber cuántas son.
+   `minmax(0,1fr)` y no `1fr`: una columna `1fr` no se achica por debajo de su
+   contenido más ancho, y con 2.860 nombres siempre hay uno que no se puede
+   partir; en 375px la palabra de la derecha salía cortada en todos.
+   Renglones de tabla, no tarjetas: la línea de abajo separa y el renglón
+   entero es el blanco del toque. */
+.cat-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px}
 @media(min-width:640px){
   .cat-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat-grupo{--columnas:2}
@@ -541,149 +560,147 @@ footer a:hover{color:#fff;text-decoration:underline}
   .cat-lista{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cat-grupo{--columnas:3}
 }
-.cat-item{margin:0}
+.cat-item{margin:0;border-bottom:1px solid var(--linea)}
 .cat-item[hidden]{display:none}
 
 /* Cada producto es un <button> que lo suma o lo quita de la lista de
-   consulta (catalogo/lista-consulta.js). `aria-pressed` lo escribe ese
-   archivo al arrancar, y de ahí sale el estado "Agregado". */
-.cat-item button{width:100%;height:100%;display:flex;align-items:center;gap:14px;
-  text-align:left;background:#fff;border:1px solid var(--linea);border-radius:14px;
-  padding:12px 12px 12px 12px;cursor:pointer;font:inherit;font-size:1rem;font-weight:600;
-  letter-spacing:-.015em;color:var(--tinta);line-height:1.3;overflow-wrap:anywhere;
-  transition:border-color .2s ease,box-shadow .2s var(--curva),background-color .2s ease,transform .1s ease}
+   consulta (catalogo/lista-consulta.js), que escribe `aria-pressed`. */
+.cat-item button{width:100%;height:100%;min-height:68px;display:flex;align-items:center;gap:14px;
+  text-align:left;background:transparent;border:0;border-radius:0;padding:10px 6px 10px 0;cursor:pointer;
+  font:inherit;font-size:1rem;font-weight:550;color:var(--tinta);line-height:1.3;overflow-wrap:anywhere;
+  transition:background-color .15s ease}
 /* "Agregar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
    20 KB para decir siempre lo mismo, y así el textContent del botón es
    exactamente el nombre del producto, que es lo que indexa el buscador y lo
    que se manda por WhatsApp. El `/ ""` le dice al lector de pantalla que no
    lo lea: el estado ya lo dice aria-pressed. El box-sizing va explícito
-   porque el `*{box-sizing:border-box}` de arriba no alcanza a los ::after, y
-   sin él el ancho mínimo se sumaba al relleno: 143px de botón en vez de 108.
-   Los 108 son lo que mide "Agregado", así el nombre no se corre al tocarlo.
-   Se ve siempre, no solo al pasar el mouse: antes "Consultar" aparecía con
-   el hover y en escritorio nada decía que el renglón se podía tocar. */
+   porque el `*{box-sizing}` de arriba no alcanza a los ::after. Los 104px son
+   lo que mide "Agregado": así el nombre no se corre al tocarlo. */
 .cat-item button::after{content:"Agregar";content:"Agregar" / "";flex:none;margin-left:auto;
-  box-sizing:border-box;min-width:108px;
-  padding:7px 12px 7px 31px;border:1px solid var(--linea);border-radius:999px;
-  font-size:.8rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--verde-med);
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7A4B' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
-  transition:background-color .2s ease,border-color .2s ease,color .2s ease}
-.cat-item button[aria-pressed="true"]{border-color:var(--verde-med);background-color:#F3FAF6}
-.cat-item button[aria-pressed="true"]::after{content:"Agregado";content:"Agregado" / "";color:#fff;
-  border-color:var(--verde);
-  background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") 11px 50%/14px no-repeat}
-/* La foto del producto, cuando alguien la aprobó en el panel. Sale de bases
-   abiertas con fondos de todo tipo, así que va sobre blanco y entera
-   (contain), nunca recortada: un recorte puede comerse la concentración o el
+  box-sizing:border-box;min-width:104px;padding:7px 10px 7px 30px;border:1.5px solid var(--linea-fuerte);
+  border-radius:var(--radio);font-size:.84rem;font-weight:650;line-height:1.2;color:var(--verde);
+  background:var(--cinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 10px 50%/14px no-repeat;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.cat-item button[aria-pressed="true"]{background-color:var(--verde-tenue)}
+.cat-item button[aria-pressed="true"]::after{content:"Agregado";content:"Agregado" / "";color:#fff;border-color:var(--verde);
+  background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") 10px 50%/14px no-repeat;
+  animation:marcar .3s var(--curva)}
+@keyframes marcar{from{transform:scale(.9)}}
+/* La foto del producto, cuando alguien la aprobó en el panel. Va entera
+   (contain) y nunca recortada: un recorte puede comerse la concentración o el
    tamaño escritos en la caja. */
-.cat-item img{flex:none;width:56px;height:56px;object-fit:contain;border-radius:10px;
+.cat-item img{flex:none;width:48px;height:48px;object-fit:contain;border-radius:var(--radio);
   background:#fff;border:1px solid var(--linea)}
-/* Sin foto, el mismo recuadro vacío con un frasco dibujado. Lo pone el CSS y
-   no el HTML: repetir un SVG en 2.800 renglones pesaría más que la lista. */
-.cat-item button:not(:has(> img))::before{content:"";flex:none;width:56px;height:56px;border-radius:10px;
-  background:var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7A4B' stroke-opacity='.55' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='10' height='4' rx='1'/%3E%3Cpath d='M8 7v2a3 3 0 0 0-2 3v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7a3 3 0 0 0-2-3V7'/%3E%3Cpath d='M9.5 15h5M12 12.5v5'/%3E%3C/svg%3E") center/28px no-repeat}
-.cat-item button[aria-pressed="true"]:not(:has(> img))::before{background-color:#fff}
-.cat-item button:hover{border-color:var(--verde-med);box-shadow:var(--sombra)}
-.cat-item button:hover:not([aria-pressed="true"])::after{border-color:var(--verde-med);background-color:var(--verde-claro)}
-.cat-item button:active{transform:scale(.99)}
+/* Sin foto, un recuadro liso con un frasco dibujado. Lo pone el CSS y no el
+   HTML: repetir un SVG en 2.800 renglones pesaría más que la lista. */
+.cat-item button:not(:has(> img))::before{content:"";flex:none;width:48px;height:48px;border-radius:var(--radio);
+  background:#E3E8E1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-opacity='.6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='10' height='4' rx='1'/%3E%3Cpath d='M8 7v2a3 3 0 0 0-2 3v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7a3 3 0 0 0-2-3V7'/%3E%3Cpath d='M9.5 15h5M12 12.5v5'/%3E%3C/svg%3E") center/24px no-repeat}
+.cat-item button[aria-pressed="true"]:not(:has(> img))::before{background-color:var(--cinta)}
+.cat-item button:hover{background-color:var(--cinta)}
+.cat-item button:hover:not([aria-pressed="true"])::after{border-color:var(--verde)}
+.cat-item button[aria-pressed="true"]:hover{background-color:#D2E4D9}
 
 /* ---- la lista de consulta ----
    La barra que aparece abajo cuando se elige el primer producto. Flota sobre
    la página (fixed) y no ocupa lugar en el flujo, así que la lista no salta
    cuando aparece; lo que sí se agranda es el pie, para que la barra no tape
-   lo último de la página. Cerrada queda en visibility:hidden: fuera del
-   árbol de accesibilidad y sin recibir toques, como el lightbox. */
+   lo último de la página. Cerrada queda en visibility:hidden. */
 .cat-bandeja{position:fixed;z-index:60;left:0;right:0;margin-inline:auto;width:min(640px,calc(100% - 24px));
   bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(calc(100% + 28px));visibility:hidden;
-  transition:transform .38s var(--curva),visibility .38s var(--curva)}
+  transition:transform .4s var(--curva),visibility .4s var(--curva)}
 .cat-bandeja.visible{transform:none;visibility:visible}
-html.con-lista #pie footer{padding-bottom:calc(28px + 88px)}
-.cat-bandeja-barra{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:16px;
-  background:var(--verde);color:#fff;box-shadow:0 12px 32px rgba(7,48,30,.3)}
-.cat-bandeja-barra :focus-visible{outline-color:#fff}
-.cat-bandeja-ver{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:10px 0;border:0;
-  background:none;color:inherit;font:inherit;font-size:.95rem;font-weight:600;text-align:left;cursor:pointer}
-.cat-bandeja-num b{font-weight:800;font-variant-numeric:tabular-nums}
+html.con-lista #pie footer{padding-bottom:88px}
+.cat-bandeja-barra{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:var(--radio);
+  background:var(--verde-noche);color:#fff;box-shadow:0 14px 34px -10px rgba(12,32,24,.55)}
+.cat-bandeja-barra :focus-visible{outline-color:var(--cartulina)}
+.cat-bandeja-ver{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 0;border:0;
+  background:none;color:inherit;font:inherit;font-size:.97rem;font-weight:550;text-align:left;cursor:pointer}
+/* El número, en un cuadrito de cartulina: es lo único de esta pantalla que
+   tiene que verse de reojo. */
+.cat-bandeja-num b{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;margin-right:4px;
+  border-radius:3px;background:var(--cartulina);color:var(--tinta);font-weight:800;font-variant-numeric:tabular-nums}
 .cat-bandeja-flecha{width:18px;height:18px;flex:none;transition:transform .25s var(--curva)}
 .cat-bandeja-ver[aria-expanded="true"] .cat-bandeja-flecha{transform:rotate(180deg)}
-.cat-bandeja-enviar{flex:none;padding:12px 16px;font-size:.9rem}
+.cat-bandeja-enviar{flex:none;min-height:46px;padding:0 16px;font-size:.93rem}
 .cat-bandeja-detalle{margin-bottom:8px;padding:14px 12px 6px 18px;max-height:min(50vh,420px);overflow:auto;
-  background:#fff;border:1px solid var(--linea);border-radius:16px;box-shadow:0 12px 32px rgba(16,33,25,.16)}
+  background:var(--cinta);border:1px solid var(--linea);border-radius:var(--radio);
+  box-shadow:0 14px 34px -12px rgba(12,32,24,.4)}
 .cat-bandeja-detalle[hidden]{display:none}
 .cat-bandeja-cabeza{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
-.cat-bandeja-cabeza strong{font-size:1.02rem;letter-spacing:-.02em}
-.cat-bandeja-vaciar{padding:6px 4px;border:0;background:none;font:inherit;font-size:.85rem;font-weight:600;
-  color:var(--gris);text-decoration:underline;cursor:pointer}
+.cat-bandeja-cabeza strong{font-size:1.05rem;font-weight:750}
+.cat-bandeja-vaciar{padding:6px 4px;border:0;background:none;font:inherit;font-size:.88rem;font-weight:550;
+  color:var(--tinta-2);text-decoration:underline;cursor:pointer}
 .cat-bandeja-vaciar:hover{color:var(--verde)}
 .cat-bandeja-items{list-style:none;margin:0;padding:0}
-.cat-bandeja-items li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.93rem;font-weight:600;
+.cat-bandeja-items li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.95rem;font-weight:550;
   line-height:1.3}
 .cat-bandeja-items li+li{border-top:1px solid var(--linea)}
 .cat-bandeja-items span{flex:1;min-width:0;overflow-wrap:anywhere}
-.cat-bandeja-quitar{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;
-  background:none;color:var(--gris);cursor:pointer;transition:background .2s ease,color .2s ease}
-.cat-bandeja-quitar:hover{background:var(--verde-claro);color:var(--verde)}
+.cat-bandeja-quitar{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:var(--radio);
+  background:none;color:var(--tinta-2);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.cat-bandeja-quitar:hover{background:var(--verde-tenue);color:var(--verde)}
 .cat-bandeja-quitar svg{width:16px;height:16px}
 
 /* ---- búsqueda sin resultados ----
    No es un callejón sin salida: la farmacia consigue lo que no tiene, así que
    el estado vacío termina en un botón de WhatsApp con lo que se buscó. */
-.cat-vacio{text-align:center;padding:clamp(34px,5vw,56px) 24px;background:var(--papel-alt);
-  border:1px solid var(--linea);border-radius:var(--radio-lg)}
+.cat-vacio{padding:clamp(30px,5vw,52px) clamp(20px,4vw,44px);background:var(--cinta);
+  border:1px solid var(--linea);border-radius:var(--radio);max-width:720px}
 .cat-vacio[hidden]{display:none}
-.cat-vacio h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:10px}
-.cat-vacio p{color:var(--gris);font-weight:500;margin:0 auto 8px;max-width:52ch}
-.cat-vacio-eco{font-weight:700;color:var(--tinta)}
+.cat-vacio h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:10px}
+.cat-vacio p{color:var(--tinta-2);margin:0 0 8px;max-width:54ch}
+.cat-vacio-eco{font-weight:650;color:var(--tinta)}
 .cat-vacio-eco:empty{display:none}
 /* La salida cuando lo que estorba es el filtro de categoría y no la falta del
-   producto. Va antes del texto de "escribinos" porque es la respuesta correcta
-   en ese caso: el producto existe, solo que en otra categoría. */
-.cat-vacio-todo{display:inline-block;margin:4px 0 14px;padding:9px 17px;border:1px solid var(--verde-med);
-  border-radius:999px;background:#fff;color:var(--verde);font:inherit;font-size:.87rem;font-weight:700;
-  letter-spacing:-.01em;cursor:pointer;transition:background .2s ease,transform .2s var(--curva)}
-.cat-vacio-todo:hover{background:var(--verde-claro);transform:translateY(-2px)}
+   producto. Va antes del "escribinos": el producto existe, en otra categoría. */
+.cat-vacio-todo{display:inline-flex;align-items:center;min-height:42px;margin:4px 0 14px;padding:0 15px;
+  border:1.5px solid var(--verde);border-radius:var(--radio);background:transparent;color:var(--verde);
+  font:inherit;font-size:.93rem;font-weight:650;cursor:pointer;transition:background-color .2s ease}
+.cat-vacio-todo:hover{background:var(--verde-tenue)}
 .cat-vacio-todo[hidden]{display:none}
-.cat-vacio .btn{margin-top:18px}
+.cat-vacio .btn{margin-top:16px}
 
 /* ---- avisos al pie de la lista ---- */
-.cat-creditos{margin:10px 0 0;font-size:.8rem;color:var(--gris)}
+.cat-creditos{margin:10px 0 0;font-size:.84rem;color:var(--tinta-2)}
 .cat-creditos a{color:inherit}
 .cat-aviso{margin:var(--aire-corto) 0 0;padding-top:18px;border-top:1px solid var(--linea);
-  color:var(--gris);font-size:.83rem;font-weight:500;max-width:78ch;line-height:1.55}
+  color:var(--tinta-2);font-size:.88rem;max-width:78ch;line-height:1.55}
 /* Solo lo muestra el <noscript> de catalogo.html. */
-.cat-sinjs{display:none;margin:0 0 20px;padding:14px 16px;border-radius:12px;
-  background:var(--verde-claro);color:var(--verde);font-size:.9rem;font-weight:600}
+.cat-sinjs{display:none;margin:0 0 20px;padding:14px 16px;border-radius:var(--radio);
+  background:var(--verde-tenue);color:var(--verde-noche);font-size:.94rem;font-weight:550}
 
-@media(max-width:760px){
-  /* El header pegajoso mide 66px compactado; abajo va la barra de búsqueda y
-     abajo el título de la categoría. Los tres `top` tienen que ir escalonados
-     o se tapan entre ellos al hacer scroll. */
-  .cat-barra{top:64px;padding:8px 0}
-  .cat-titulo{top:132px}
-}
 @media(max-width:560px){
   /* 16px y no menos: con letra más chica, Safari del iPhone agranda toda la
-     página al tocar el campo y hay que achicarla a mano después. */
-  .cat-caja input{padding:15px 0;font-size:1rem}
+     página al tocar el campo. */
+  .cat-caja input{padding:14px 0;font-size:1rem}
   /* En el teléfono cada píxel de ancho es nombre del producto: la foto baja
-     a 44px y el "Agregar" queda en un círculo con el signo, sin la palabra. */
-  .cat-item button{gap:12px;padding:10px}
-  .cat-item img,.cat-item button:not(:has(> img))::before{width:44px;height:44px}
-  .cat-item button:not(:has(> img))::before{background-size:24px}
-  .cat-item button::after,.cat-item button[aria-pressed="true"]::after{content:"";min-width:0;width:34px;
-    height:34px;padding:0;border-radius:50%;background-position:center}
+     a 42px y el "Agregar" queda en un cuadrito con el signo, sin la palabra. */
+  .cat-item button{gap:12px;min-height:62px;font-size:.98rem}
+  .cat-grupo{--fila:63px}
+  .cat-item img,.cat-item button:not(:has(> img))::before{width:42px;height:42px}
+  .cat-item button:not(:has(> img))::before{background-size:22px}
+  .cat-item button::after,.cat-item button[aria-pressed="true"]::after{content:"";min-width:0;width:36px;
+    height:36px;padding:0;background-position:center}
 }
 @media(max-width:420px){
+  /* "6 en tu lista" tiene que entrar en un renglón al lado de "Enviar por
+     WhatsApp": se esconde "productos" y se aprieta todo un poco. En 380px o
+     menos la flechita se va (el botón sigue abriendo el detalle). */
   .cat-bandeja-largo{display:none}
+  .cat-bandeja-barra{gap:8px;padding-left:12px}
+  .cat-bandeja-ver{gap:8px;font-size:.92rem;white-space:nowrap}
+  .cat-bandeja-enviar{padding:0 12px;gap:8px;font-size:.88rem}
+  .cat-bandeja-enviar svg{width:18px;height:18px}
+}
+@media(max-width:380px){
+  .cat-bandeja-flecha{display:none}
 }
 
-/* ---- accesibilidad: respeta "reducir movimiento" del sistema ---- */
+/* ---- accesibilidad: respeta "reducir movimiento" del sistema ----
+   El piso ya está colocado y el resaltado ya está puesto: nada se mueve. */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
-    transition-duration:.01ms!important;transition-delay:0ms!important}
-  .rev{opacity:1;transform:none}
-  .palabra>i{transform:none}
-  .cortina{clip-path:none}
-  .destaca{background-size:100% .3em}
+    animation-delay:0ms!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .destaca{background-size:100% .42em}
 }

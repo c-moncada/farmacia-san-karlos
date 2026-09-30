@@ -19,9 +19,13 @@ Todo lo que va en public/ se copia tal cual a la raíz del sitio, así que
 public/img/fachada.jpg se sirve como /img/fachada.jpg. No hay que cambiar
 ninguna ruta.
 
-Mientras un archivo no exista, en su lugar se ve el placeholder con el icono de cámara
-verde. Apenas lo copiés, esa foto aparece con su zoom al pasar el mouse
-y se puede ampliar haciendo clic. No hay que editar ningún componente.
+Mientras un archivo no exista, en su lugar se ve una placa con el icono de
+cámara. Apenas lo copiés, esa foto aparece sola y se puede ampliar haciendo
+clic. No hay que editar ningún componente.
+
+Dónde va cada una: interior.jpg es la foto grande del hero (arriba de todo);
+estantes, fachada, rotulo y cosmeticos forman la galería de "Conocé el local";
+mostrador.jpg es la foto alta y fija de "Por qué la gente vuelve".
 
 Después de copiarlas, volvé a publicar:
 
@@ -31,7 +35,7 @@ Después de copiarlas, volvé a publicar:
 CÓMO DEBEN SER
 --------------
 - Con luz de día, sin filtros.
-- Horizontales de preferencia (fachada.jpg se usa en grande, esa sí horizontal).
+- Horizontales de preferencia (interior.jpg y fachada.jpg van en grande, esas sí horizontales).
 - mostrador.jpg puede ser vertical, va en una columna alta.
 - Bajalas de peso antes de subirlas: que ninguna pase de ~400 KB.
   En el celular, "compartir > redimensionar" o cualquier compresor sirve.

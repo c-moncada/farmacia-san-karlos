@@ -1,5 +1,4 @@
 import { PREGUNTAS } from '../data/negocio.js';
-import { Rev } from './Revelado.jsx';
 
 /* Las preguntas van escritas en la página, visibles, no dentro de un
    acordeón que haya que abrir. Es la parte del sitio que carga las frases
@@ -16,18 +15,16 @@ export function Preguntas() {
     <section id="preguntas">
       <div className="wrap faq-grid">
         <div className="sec-head faq-head">
-          <Rev as="h2">Preguntas que nos hacen seguido</Rev>
-          <Rev as="p" i={1}>
-            Si la tuya no está acá, pasá y preguntá. Contestamos con gusto.
-          </Rev>
+          <h2>Preguntas que nos hacen seguido</h2>
+          <p>Si la tuya no está acá, pasá y preguntá. Contestamos con gusto.</p>
         </div>
 
         <dl className="faq">
-          {PREGUNTAS.map((pregunta, indice) => (
-            <Rev key={pregunta.q} i={indice} className="faq-par">
+          {PREGUNTAS.map((pregunta) => (
+            <div key={pregunta.q} className="faq-par">
               <dt>{pregunta.q}</dt>
               <dd>{pregunta.r}</dd>
-            </Rev>
+            </div>
           ))}
         </dl>
       </div>

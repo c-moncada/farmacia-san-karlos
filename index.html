@@ -15,18 +15,17 @@
      el SVG no lo leen. -->
 <meta property="og:image" content="https://farmacia-san-karlos.vercel.app/img/fachada.jpg">
 <meta property="og:image:alt" content="Fachada de Farmacia San Karlos sobre la Avenida Gutemberg, Barrio Guanacaste, Tegucigalpa">
-<meta name="theme-color" content="#0F5132">
+<meta name="theme-color" content="#EFF1EB">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<!-- Sin JS no corre el IntersectionObserver, y sin él los bloques se quedarían
-     en su estado inicial (opacity:0). Esto los deja visibles de una. -->
+<!-- La tipografía (Archivo) se sirve desde el mismo dominio: sin pedido a
+     Google Fonts. El preload la pide junto con el HTML y no recién cuando
+     llega el CSS. -->
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Sin JS no se marca <body class="cargado">, que es lo que dispara el
+     trazo amarillo del titular. Esto lo deja puesto de una. El piso del hero
+     es una animación de CSS y se coloca igual. -->
 <noscript><style>
-  .rev{opacity:1!important;transform:none!important}
-  .cortina{clip-path:none!important}
-  .palabra>i{transform:none!important}
-  .destaca{background-size:100% .3em!important}
+  .destaca{background-size:100% .42em!important}
 </style></noscript>
 <!-- Vercel Web Analytics, sin el paquete @vercel/analytics (las dependencias
      siguen siendo solo react y react-dom). El script lo sirve Vercel desde el

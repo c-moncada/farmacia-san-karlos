@@ -1,29 +1,30 @@
 import { enlaceWhatsApp, mensajeGeneral, RUBROS } from '../data/negocio.js';
 import { Boton } from './Boton.jsx';
 import { Icono } from './Iconos.jsx';
-import { Rev } from './Revelado.jsx';
 
-/* Un mosaico y no seis tarjetas iguales. Seis cajas idénticas decían que los
-   seis rubros pesan lo mismo, y no es así:
+/* Un pedazo del piso del local: cada rubro es una pieza de ladrillo, con la
+   cinta blanca entre pieza y pieza y un taco negro en cada cruce (los dibuja
+   el CSS, ver .rubros en index.css). Y no seis tarjetas iguales, porque los
+   seis rubros no pesan lo mismo:
 
    - el primero (medicamentos) es la razón por la que se entra a una farmacia
      y lo que más llena el catálogo, así que va grande y lleva al catálogo;
    - el servicio a domicilio es lo único de la lista que se pide, no se
-     compra en el mostrador, así que va en verde y con el botón de WhatsApp.
+     compra en el mostrador, así que va en la pieza negra y con WhatsApp.
 
    Cuál es cuál sale de `ico` y del orden de RUBROS en negocio.js: si cambia el
-   orden, cambia el mosaico. Los otros cuatro no son enlaces y por eso no se
-   mueven al pasar el mouse: una caja que reacciona promete un clic. */
+   orden, cambia el mosaico. Las piezas que no son enlaces no reaccionan al
+   mouse: una caja que se mueve promete un clic. */
 export function QueEncontras() {
   return (
     <section id="que-encontras">
       <div className="wrap">
         <div className="sec-head">
-          <Rev as="h2">Todo lo que buscás, en un solo lugar</Rev>
-          <Rev as="p" i={1}>
+          <h2>Todo lo que buscás, en un solo lugar</h2>
+          <p>
             Desde la receta del médico hasta la crema que te faltaba. Si no lo tenemos, lo
             conseguimos y te avisamos apenas llegue.
-          </Rev>
+          </p>
         </div>
 
         <div className="rubros">
@@ -35,7 +36,7 @@ export function QueEncontras() {
               .join(' ');
 
             return (
-              <Rev key={rubro.titulo} i={indice} className={clase}>
+              <div key={rubro.titulo} className={clase}>
                 <Icono nombre={rubro.ico} className="rubro-ico" />
                 <div className="rubro-txt">
                   <h3>{rubro.titulo}</h3>
@@ -53,7 +54,7 @@ export function QueEncontras() {
                     Escribinos por WhatsApp
                   </Boton>
                 )}
-              </Rev>
+              </div>
             );
           })}
         </div>

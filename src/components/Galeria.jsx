@@ -1,17 +1,11 @@
 import { FOTOS } from '../data/fotos.js';
 import { NEGOCIO } from '../data/negocio.js';
 import { Foto } from './Foto.jsx';
-import { Rev } from './Revelado.jsx';
 
-/* La primera del mosaico ocupa 2x2 en la grilla (regla .galeria .foto:first-child),
-   por eso el interior va primero. */
-const MOSAICO = [
-  FOTOS.interior,
-  FOTOS.rotulo,
-  FOTOS.estantes,
-  FOTOS.cosmeticos,
-  FOTOS.galeriaFachada,
-];
+/* Cuatro fotos, cuatro celdas (.galeria en index.css): los estantes alto a la
+   izquierda, la fachada ancha arriba y dos chicas abajo. El interior no está
+   acá porque es la foto del hero. */
+const MOSAICO = [FOTOS.estantes, FOTOS.fachada, FOTOS.rotulo, FOTOS.cosmeticos];
 
 export function Galeria() {
   const { direccion } = NEGOCIO;
@@ -20,15 +14,15 @@ export function Galeria() {
     <section id="local">
       <div className="wrap">
         <div className="sec-head">
-          <Rev as="h2">Conocé el local</Rev>
-          <Rev as="p" i={1}>
+          <h2>Conocé el local</h2>
+          <p>
             Estamos sobre la Avenida Gutemberg, frente a banco de Occidente, en {direccion.barrio}.
-          </Rev>
+          </p>
         </div>
 
         <div className="galeria">
           {MOSAICO.map((foto) => (
-            <Foto key={foto.orden} foto={foto} cortina />
+            <Foto key={foto.orden} foto={foto} />
           ))}
         </div>
       </div>

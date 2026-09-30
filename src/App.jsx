@@ -31,7 +31,7 @@ export function App() {
         <Visitanos />
       </main>
 
-      <Footer />
+      <Footer cenefa={false} />
       {/* El lightbox lo pone ProveedorFotos acá abajo, después del footer. */}
     </ProveedorFotos>
   );

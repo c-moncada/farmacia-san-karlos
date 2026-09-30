@@ -11,9 +11,8 @@ import { Icono } from './Iconos.jsx';
 
    Subió de 900 a 1040 cuando entró "Catálogo" al menú. Con seis enlaces la
    cuenta no cierra a 900px: el logo pide ~180px, los seis enlaces con sus
-   separaciones ~600, el botón de la derecha ~150 y el respiro del .wrap 56.
-   Son ~990px de mínimo, así que a 900 los enlaces se partían en dos renglones
-   —el mismo problema que ya había hecho subir el corte de 760 a 900—. */
+   separaciones ~560, el botón de la derecha ~150 y el respiro del .wrap 56.
+   Por debajo de eso los enlaces se parten en dos renglones. */
 export const CORTE_MOVIL = 1040;
 
 /* Los tres parámetros existen porque el header se usa en dos páginas.

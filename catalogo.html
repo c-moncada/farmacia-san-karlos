@@ -16,15 +16,15 @@
      se cambia en los dos HTML. -->
 <meta property="og:image" content="https://farmacia-san-karlos.vercel.app/img/fachada.jpg">
 <meta property="og:image:alt" content="Fachada de Farmacia San Karlos sobre la Avenida Gutemberg, Barrio Guanacaste, Tegucigalpa">
-<meta name="theme-color" content="#0F5132">
+<meta name="theme-color" content="#EFF1EB">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<!-- La tipografía (Archivo) se sirve desde el mismo dominio: sin pedido a
+     Google Fonts. El preload la pide junto con el HTML y no recién cuando
+     llega el CSS. -->
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <noscript><style>
-  /* Sin JS no corre el IntersectionObserver ni se marca <body class="cargado">. */
-  .rev{opacity:1!important;transform:none!important}
-  .destaca{background-size:100% .3em!important}
+  /* Sin JS no se marca <body class="cargado">, que dispara el trazo del titular. */
+  .destaca{background-size:100% .42em!important}
   /* El buscador y los filtros no hacen nada sin JavaScript, así que se
      esconden en vez de quedar ahí engañando. La lista completa se lee igual:
      está escrita en el HTML, que es justamente el punto del proyecto. */

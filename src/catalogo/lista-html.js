@@ -96,7 +96,9 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
   /* La cantidad de productos abre el párrafo y no va en un rótulo en
      mayúsculas sobre el titular: es un dato, se lee mejor como frase. */
   html += `<p class="lead">Son ${miles(productos.length)} productos. ${escapar(textos.comoPedir)}</p>`;
-  html += '</div></section>';
+  /* La cenefa, la hilera de borde del piso, marca el umbral: de acá para
+     abajo es el estante. Es solo un fondo repetido (ver .cenefa en index.css). */
+  html += '</div><div class="cenefa" aria-hidden="true"></div></section>';
 
   html += `<div class="wrap"><p class="cat-sinjs">${escapar(textos.sinJs)}</p>`;
 

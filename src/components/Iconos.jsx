@@ -123,6 +123,11 @@ const ICONOS = {
       <path d="m13 6 6 6-6 6" />
     </>
   ),
+  /* --- el visor de fotos ---
+     Antes eran los caracteres ✕ ‹ ›, que cada fuente dibuja a su manera. */
+  cerrar: <path d="M6 6l12 12M18 6 6 18" />,
+  anterior: <path d="m14.5 5.5-6.5 6.5 6.5 6.5" />,
+  siguiente: <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />,
   camara: (
     <>
       <path d="M3 8.5a2.5 2.5 0 0 1 2.5-2.5h1.9a1.5 1.5 0 0 0 1.25-.67l.7-1.05a1.5 1.5 0 0 1 1.25-.68h2.8a1.5 1.5 0 0 1 1.25.68l.7 1.05a1.5 1.5 0 0 0 1.25.67h1.9A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z" />
