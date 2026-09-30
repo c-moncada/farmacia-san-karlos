@@ -40,6 +40,9 @@ export function SchemaOrg() {
         closes: reloj(horario.cierraMin),
       },
     ],
+    /* La ficha del Perfil de Empresa por Place ID, el mismo enlace de
+       "Cómo llegar": ata esta página a esa ficha y no a la "San Carlos". */
+    hasMap: NEGOCIO.mapaBusqueda,
     sameAs: [NEGOCIO.instagram.url],
     /* Hasta dónde llegamos y en qué idioma atendemos: son los datos con los
        que Google decide si mostrarnos ante un "farmacia cerca de mí" hecho
