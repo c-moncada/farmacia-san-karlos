@@ -1,4 +1,3 @@
-import { Cinta } from './components/Cinta.jsx';
 import { Footer } from './components/Footer.jsx';
 import { Galeria } from './components/Galeria.jsx';
 import { Header } from './components/Header.jsx';
@@ -25,7 +24,6 @@ export function App() {
 
       <main id="contenido">
         <Hero />
-        <Cinta />
         <QueEncontras />
         <PorQue />
         <Galeria />

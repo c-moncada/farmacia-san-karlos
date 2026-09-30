@@ -68,7 +68,7 @@ export const NEGOCIO = {
     cierraTexto: '7:00 p.m.',
     zona: 'America/Tegucigalpa',
     filas: [
-      ['Lunes a sábado', '8:00 a.m. – 7:00 p.m.'],
+      ['Lunes a sábado', '8:00 a.m. a 7:00 p.m.'],
       ['Domingo', 'Cerrado'],
     ],
   },
@@ -176,7 +176,7 @@ export const PREGUNTAS = [
   },
   {
     q: '¿Hacen entregas a domicilio?',
-    r: 'Sí, llevamos el pedido hasta tu puerta. Escribinos por Instagram o pasá a preguntar por la cobertura en tu zona.',
+    r: `Sí, llevamos el pedido hasta tu puerta. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} o pasá a preguntar por la cobertura en tu zona.`,
   },
   {
     q: '¿Tienen medicamentos genéricos?',

@@ -55,9 +55,10 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
      con el header y nada más, que es lo que permite pegarlo arriba durante
      toda la página. Ver el comentario de .cat-cabecera en index.css. */
   let html = '<section class="cat-hero"><div class="wrap">';
-  html += `<span class="eyebrow">Catálogo · ${miles(productos.length)} productos</span>`;
   html += `<h1>${escapar(textos.titulo)} <span class="destaca">${escapar(textos.tituloDestacado)}</span></h1>`;
-  html += `<p class="lead">${escapar(textos.entrada)}</p>`;
+  /* La cantidad de productos abre el párrafo y no va en un rótulo en
+     mayúsculas sobre el titular: es un dato, se lee mejor como frase. */
+  html += `<p class="lead">Son ${miles(productos.length)} productos. ${escapar(textos.entrada)}</p>`;
   html += '</div></section>';
 
   html += `<div class="wrap"><p class="cat-sinjs">${escapar(textos.sinJs)}</p>`;

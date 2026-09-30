@@ -183,14 +183,14 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 
 ### Hecho
 
-- Secciones de la portada: hero, marquesina, "Qué encontrás" (6 cards), "Por qué la gente vuelve", galería mosaico, "Preguntas" (6 preguntas frecuentes), "Visitanos" con horario y mapa, footer.
+- Secciones de la portada: hero, "Qué encontrás" (mosaico de 6 rubros), "Por qué la gente vuelve", galería mosaico, "Preguntas" (6 preguntas frecuentes), "Visitanos" con horario y mapa, footer.
 - **Segunda página `/catalogo`** con los 2.860 productos reales y consulta por WhatsApp. Tiene su propia sección más abajo.
 - `Header.jsx` recibe `nav`, `inicio` y `cta`, porque el header se usa en las dos páginas y no dicen lo mismo: en la portada el logo lleva al tope y el botón es "Cómo llegar"; en el catálogo el logo vuelve a la portada y el botón es WhatsApp.
 - JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
 - `favicon.svg`, `robots.txt` y `sitemap.xml` en `public/`. **La fecha del sitemap la sella el build**, como el año del footer: escrita a mano se queda vieja sola (decía 2026-08-29 después de varios despliegues) y un `<lastmod>` viejo es justo lo que le dice a un rastreador que no vale la pena volver a pasar.
 - Menú hamburguesa en móvil (≤760px): `aria-expanded`, cierra con Escape devolviendo el foco, cierra al tocar un enlace, y con el panel cerrado va en `visibility:hidden` para que los enlaces no queden tabulables.
 - **CTA duplicado a propósito**: "Cómo llegar" está en el header (escritorio) y en el `<li class="solo-movil">` (panel móvil), porque logo + CTA + hamburguesa no caben en 375px. La URL de Maps sale de `negocio.js`, así que se cambia en un solo lugar.
-- Animaciones: `Rev` (entradas en cascada, `--i` escalona 90 ms), `Cortina` (`clip-path` de abajo hacia arriba), `Split` (revelado palabra por palabra). Todo se apaga con `prefers-reduced-motion`.
+- Animaciones: `Rev` (entradas en cascada, `--i` escalona 90 ms), `Cortina` (`clip-path` de abajo hacia arriba), `Split` (revelado palabra por palabra). Todo se apaga con `prefers-reduced-motion`. **`Split` es solo para el titular del hero**: es el único momento animado con intención; los `h2` de las secciones entran con un `Rev` común. Cuando todos los títulos se partían palabra por palabra, el efecto dejaba de decir nada.
 - El partidor de palabras es **recursivo**: el HTML lleva el texto plano — Google lo lee tal cual — y respeta los hijos, por eso `<span class="destaca">` sobrevive con sus palabras partidas adentro.
 - Lightbox: se activa **solo** para las fotos que existen. Flechas, Escape, foco atrapado, scroll del body bloqueado.
 - Badge "Abierto ahora / Cerrado": se calcula en horario de Tegucigalpa (`America/Tegucigalpa`), no en el del visitante, y se refresca cada minuto.
@@ -206,8 +206,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **Sección "Preguntas" (`#preguntas`) + `FAQPage` en el JSON-LD.** Es el lugar donde la página habla con las palabras que la gente escribe en Google ("a qué hora abre", "hacen entregas a domicilio", "farmacia en Barrio Guanacaste"), que no son las palabras del resto del sitio. Las 6 preguntas viven en `PREGUNTAS` (`negocio.js`) y de ahí salen las dos cosas: el texto visible y el marcado. **No duplicar el texto en el componente**, o un día dirán cosas distintas. Van siempre abiertas, sin acordeón: el texto de las respuestas es justo lo que se quiere que Google lea.
 - El JSON-LD pasó a un `@graph` con `Pharmacy` + `FAQPage`. A la farmacia se le agregaron `areaServed` (Tegucigalpa, Francisco Morazán), `knowsLanguage`, `currenciesAccepted` y un `hasOfferCatalog` armado desde los mismos `RUBROS` que se ven en pantalla. Sigue sin `telephone` ni `geo`.
 - El `<title>` dice qué es y dónde queda: "Farmacia San Karlos — Farmacia en Barrio Guanacaste, Tegucigalpa". El **nombre no se toca** (esa regla es del Perfil de Empresa); lo que se agrega es la frase descriptiva después del guion.
-- **La marquesina tiene un estado para cuando el sistema pide menos movimiento.** Antes solo se le apagaba la animación, y eso no alcanzaba: la pista mide ~2450px dentro de una caja con `overflow:hidden`, así que quedaba una tira cortada por los dos lados, con los degradados de 90px comiéndose la primera y la última palabra. Se leía como un carrusel roto. Ahora en ese modo se esconde la copia duplicada, se quitan los degradados y la lista se acomoda centrada y completa en varias líneas.
-- **El corte de la hamburguesa está en 1040px** (era 900, y antes 760). Cada vez que entró un enlace al menú hubo que subirlo. Con "Catálogo" son seis: el logo pide ~180px, los seis enlaces con sus separaciones ~600, el botón de la derecha ~150 y el respiro del `.wrap` 56 — unos 990px de mínimo. El número está en dos lados —el `@media` del bloque "menú hamburguesa" y `CORTE_MOVIL` en `Header.jsx`, que cierra el panel al agrandar la ventana— y **tienen que coincidir**. Los otros ajustes de móvil (galería, footer, cinta) siguen en 760px: son otro problema.
+- **El corte de la hamburguesa está en 1040px** (era 900, y antes 760). Cada vez que entró un enlace al menú hubo que subirlo. Con "Catálogo" son seis: el logo pide ~180px, los seis enlaces con sus separaciones ~600, el botón de la derecha ~150 y el respiro del `.wrap` 56 — unos 990px de mínimo. El número está en dos lados —el `@media` del bloque "menú hamburguesa" y `CORTE_MOVIL` en `Header.jsx`, que cierra el panel al agrandar la ventana— y **tienen que coincidir**. Los otros ajustes de móvil (galería, footer) siguen en 760px: son otro problema.
 - **En teléfono el sitio se sentía trabado y con demasiado blanco.** Cuatro causas, las cuatro medidas:
   - `backdrop-filter:blur(16px)` en un header pegajoso obliga al navegador a releer y desenfocar el fondo **en cada cuadro del scroll**. Es lo que más pesaba. En ≤760px se apaga y el header pasa a blanco al 97%: se ve igual y no cuesta nada. En escritorio sigue.
   - El escalonado no tenía tope: la sexta tarjeta esperaba `5 × 90ms = 450ms` **antes** de empezar una transición de 800ms. `TOPE_ESCALON = 3` en `Revelado.jsx` corta eso; en escritorio, con tres columnas, se sigue leyendo como una ola.
@@ -222,15 +221,53 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - Tipografía Figtree (Google Fonts, `display=swap` + preconnect). Es la **única dependencia externa**; si alguna vez estorba, se borran las 3 líneas del `<head>` y `--sans` cae al stack del sistema sin romper nada.
 - Bug de contraste corregido: `.nav a` (0-1-1) le ganaba a `.btn-p` (0-1-0) y el botón del header salía gris sobre verde (1.6:1, ilegible). Ahora `.nav a:not(.btn)`, contraste 9.36:1. Cualquier botón nuevo dentro del `.nav` tiene que llevar la clase `.btn` o vuelve el problema.
 
+### Rediseño con las skills Impeccable y Taste (septiembre 2026)
+
+Se refinó la portada sin cambiar de identidad (verde, Figtree, mismos textos
+y anclas). Lo que se sacó fue lo que delata una plantilla hecha en serie, y
+**no hay que volver a ponerlo**:
+
+- **Sin rótulos chicos en mayúsculas espaciadas** arriba de los títulos ni como
+  títulos de bloque (el "Barrio Guanacaste · Tegucigalpa" del hero, los de
+  Visitanos, los del footer, el "Catálogo · N productos"). El dato que
+  llevaban pasó al texto: el barrio va en el párrafo del hero y la cantidad de
+  productos abre el párrafo del catálogo.
+- **Sin halos radiales** de fondo en el hero, el catálogo ni el footer: un
+  lavado vertical de `--verde-claro` a blanco y nada más.
+- **Sin seis tarjetas iguales con el icono en una cajita.** "Qué encontrás" es
+  un mosaico (`.rubros`, áreas de grilla): medicamentos grande y con enlace al
+  catálogo, domicilio en verde con WhatsApp, el resto sobrias. Las cajas que no
+  son enlaces no se mueven al pasar el mouse. El mosaico depende del orden de
+  `RUBROS`; si cambia la cantidad, hay que rehacer las `grid-template-areas`.
+- **Sin 01/02/03** en "Por qué la gente vuelve": la frase va grande.
+- **Sin marquesina.** Repetía las categorías que el mosaico ya dice, y el `✚`
+  era un carácter de la fuente, no un icono.
+- **Sin zoom en las fotos al pasar el mouse**: solo se oscurece el borde de abajo.
+- **Un nombre por acción**: "Cómo llegar" para Maps (header, tarjeta del hero,
+  Visitanos) y "Escribinos por WhatsApp" para WhatsApp (hero, mosaico,
+  catálogo). No volver a poner "Abrir en Google Maps" al lado de "Cómo llegar".
+- **El botón principal del hero es WhatsApp** y el secundario el catálogo:
+  resuelven algo sin salir de casa. Instagram pasó a Visitanos y al footer.
+- Visitanos es **un solo panel** con divisiones, no cuatro tarjetas. El footer
+  suma una columna de contacto.
+- Sin guiones largos ni rayas en el texto visible: el horario dice
+  "8:00 a.m. a 7:00 p.m.".
+- La selección de texto, el cursor, la barra de desplazamiento y el subrayado
+  están teñidos con la paleta (`::selection`, `scrollbar-color`, etc.).
+
+Las dos skills piden iconos de una librería; acá siguen siendo los trazos de
+`Iconos.jsx` porque la regla del proyecto (solo `react` y `react-dom`) manda
+sobre las dos. Se agregó `flecha` en lugar del carácter "→".
+
 ### Referencia visual: landonorris.com
 
 Se tomó ese sitio como referencia. Lo **descartado a propósito**: su página pesa 12.000 px con 133 imágenes, 21 `<canvas>` y jQuery. Acá el HTML son ~12 KB y el JS ~66 KB comprimido. Nada de scroll-jacking ni WebGL: rompen el móvil y no aportan a que la gente encuentre la dirección y el horario.
 
-**Ojo al verificar animaciones**: el navegador de pruebas tiene `prefers-reduced-motion: reduce` activo, así que el partidor y la marquesina no corren — correctamente, no es un fallo. Para probar la ruta animada hay que forzar `matchMedia` y quitar el bloque `@media(prefers-reduced-motion:reduce)`.
+**Ojo al verificar animaciones**: el navegador de pruebas tiene `prefers-reduced-motion: reduce` activo, así que el partidor no corre — correctamente, no es un fallo. Para probar la ruta animada hay que forzar `matchMedia` y quitar el bloque `@media(prefers-reduced-motion:reduce)`.
 
 ### Pendiente
 
-1. **Faltan 4 de las 7 fotos** (`fachada`, `rotulo`, `cosmeticos`, `mostrador`). Ya están `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow. **La que más falta es `fachada.jpg`**: mientras no exista, el hero (`heroLocal` en `fotos.js`) usa `estantes.jpg` como reemplazo provisional y el `og:image` apunta ahí también. Ver `public/img/LEEME.txt`.
+1. **Faltan 3 de las 7 fotos** (`rotulo`, `cosmeticos`, `mostrador`). Ya están `fachada.jpg`, `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow; la fachada va en el hero y en el `og:image`. La que más se nota es `mostrador.jpg`: es la foto grande y fija de "Por qué la gente vuelve". Ver `public/img/LEEME.txt`.
 2. Agregar `https://farmacia-san-karlos.vercel.app` al campo "Sitio web" del Perfil de Empresa de Google.
 3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios".
 4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google.

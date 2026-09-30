@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { FOTOS } from '../data/fotos.js';
-import { NEGOCIO } from '../data/negocio.js';
+import { enlaceWhatsApp, mensajeGeneral, NEGOCIO } from '../data/negocio.js';
 import { useParallax } from '../hooks/useScroll.js';
 import { Boton } from './Boton.jsx';
 import { Estado } from './Estado.jsx';
@@ -18,24 +18,27 @@ export function Hero() {
     <section className="hero" ref={refZona}>
       <div className="wrap hero-grid">
         <div>
-          <Rev as="span" i={0} className="eyebrow">
-            Barrio Guanacaste · Tegucigalpa
-          </Rev>
-
+          {/* Sin rótulo en mayúsculas arriba del titular: el barrio va dicho
+              en el párrafo, que es donde Google y la gente lo leen. */}
           <Split as="h1">
             Tu farmacia de barrio, con atención <span className="destaca">de verdad</span>.
           </Split>
 
           <Rev as="p" i={1} className="lead">
-            Medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas y primeros
-            auxilios. Acá no sos un número de fila: te explicamos, te escuchamos y te ayudamos a
-            encontrar lo que necesitás.
+            Medicamentos de marca y genéricos, cosméticos y vitaminas en {direccion.barrio}. Acá
+            no sos un número de fila: te escuchamos y te explicamos.
           </Rev>
 
+          {/* WhatsApp es lo que resuelve algo sin salir de casa (precio,
+              disponibilidad, domicilio). Cómo llegar ya está en la tarjeta de
+              la derecha y en el header, no hace falta un tercer botón. */}
           <Rev i={2} className="cta">
-            <Boton href="#visitanos">Ver horario y ubicación</Boton>
-            <Boton href={NEGOCIO.instagram.url} variante="s" externo>
-              Seguinos en Instagram
+            <Boton href={enlaceWhatsApp(mensajeGeneral())} externo>
+              <Icono nombre="whatsapp" />
+              Escribinos por WhatsApp
+            </Boton>
+            <Boton href="/catalogo" variante="s">
+              Ver el catálogo
             </Boton>
           </Rev>
 
@@ -72,7 +75,10 @@ export function Hero() {
                   {`${horario.filas[0][0]} de ${horario.abreTexto} a ${horario.cierraTexto} Domingo cerrado.`}
                 </span>
               </span>
-              <span className="hero-datos-pie">Abrir en Google Maps</span>
+              <span className="hero-datos-pie">
+                Cómo llegar
+                <Icono nombre="flecha" />
+              </span>
             </a>
           </Rev>
         </div>

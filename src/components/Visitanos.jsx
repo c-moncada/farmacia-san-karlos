@@ -1,9 +1,12 @@
-import { NEGOCIO } from '../data/negocio.js';
+import { enlaceWhatsApp, mensajeGeneral, NEGOCIO } from '../data/negocio.js';
 import { Boton } from './Boton.jsx';
 import { Estado } from './Estado.jsx';
 import { Icono } from './Iconos.jsx';
-import { Rev, Split } from './Revelado.jsx';
+import { Rev } from './Revelado.jsx';
 
+/* Un solo panel con los datos separados por una línea, y no cuatro tarjetas
+   apiladas: son cuatro respuestas a la misma pregunta ("¿cómo los
+   encuentro?") y en cajas sueltas parecían cuatro temas distintos. */
 export function Visitanos() {
   const { direccion, horario, instagram, telefono } = NEGOCIO;
 
@@ -11,13 +14,13 @@ export function Visitanos() {
     <section id="visitanos" className="alt">
       <div className="wrap">
         <div className="sec-head">
-          <Split>Visitanos</Split>
-          <Rev as="p">Pasá a conocernos. Te vas a ir bien atendido.</Rev>
+          <Rev as="h2">Visitanos</Rev>
+          <Rev as="p" i={1}>Pasá a conocernos. Te vas a ir bien atendido.</Rev>
         </div>
 
         <div className="visita">
-          <div className="info">
-            <Rev i={0} className="bloque">
+          <Rev className="info">
+            <div className="bloque">
               <h3>
                 <Icono nombre="pin" />
                 Dirección
@@ -28,11 +31,12 @@ export function Visitanos() {
                 {direccion.barrio}, {direccion.ciudad}, {direccion.pais}.
               </p>
               <Boton href={NEGOCIO.mapaBusqueda} externo>
-                Abrir en Google Maps
+                Cómo llegar
+                <Icono nombre="flecha" />
               </Boton>
-            </Rev>
+            </div>
 
-            <Rev i={1} className="bloque">
+            <div className="bloque">
               <h3>
                 <Icono nombre="reloj" />
                 Horario
@@ -48,32 +52,43 @@ export function Visitanos() {
                 </tbody>
               </table>
               <Estado />
-            </Rev>
+            </div>
 
-            <Rev i={2} className="bloque">
-              <h3>
-                <Icono nombre="telefono" />
-                Llamanos
-              </h3>
-              <p>
-                <a className="tel" href={`tel:${telefono.tel}`}>
-                  {telefono.visible}
-                </a>
-              </p>
-            </Rev>
-
-            <Rev i={3} className="bloque">
-              <h3>
-                <Icono nombre="instagram" />
-                Seguinos
-              </h3>
-              <p>
-                <a className="ig" href={instagram.url} target="_blank" rel="noopener">
-                  {instagram.usuario}
-                </a>
-              </p>
-            </Rev>
-          </div>
+            <div className="bloque bloque-par">
+              <div>
+                <h3>
+                  <Icono nombre="telefono" />
+                  Llamanos o escribinos
+                </h3>
+                <p>
+                  <a className="tel" href={`tel:${telefono.tel}`}>
+                    {telefono.visible}
+                  </a>
+                </p>
+                <p>
+                  <a
+                    className="ig"
+                    href={enlaceWhatsApp(mensajeGeneral())}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Por WhatsApp
+                  </a>
+                </p>
+              </div>
+              <div>
+                <h3>
+                  <Icono nombre="instagram" />
+                  Seguinos
+                </h3>
+                <p>
+                  <a className="ig" href={instagram.url} target="_blank" rel="noopener">
+                    {instagram.usuario}
+                  </a>
+                </p>
+              </div>
+            </div>
+          </Rev>
 
           <iframe
             className="mapa"

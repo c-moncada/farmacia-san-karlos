@@ -1,7 +1,7 @@
-import { conMayuscula, NEGOCIO } from '../data/negocio.js';
+import { conMayuscula, enlaceWhatsApp, mensajeGeneral, NEGOCIO } from '../data/negocio.js';
 
 export function Footer() {
-  const { direccion, horario, nombreCorto } = NEGOCIO;
+  const { direccion, horario, instagram, nombreCorto, telefono } = NEGOCIO;
   const anio = __ANIO__; // lo inyecta vite.config.js al compilar
 
   return (
@@ -31,6 +31,17 @@ export function Footer() {
             <p>{horario.filas[0][0]}</p>
             <p>{horario.filas[0][1]}</p>
             <p>Domingo cerrado</p>
+          </div>
+
+          <div>
+            <h4>Contacto</h4>
+            <a href={`tel:${telefono.tel}`}>{telefono.visible}</a>
+            <a href={enlaceWhatsApp(mensajeGeneral())} target="_blank" rel="noopener">
+              WhatsApp
+            </a>
+            <a href={instagram.url} target="_blank" rel="noopener">
+              Instagram
+            </a>
           </div>
         </div>
 
