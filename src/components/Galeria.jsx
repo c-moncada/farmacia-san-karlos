@@ -1,14 +1,17 @@
-import { FOTOS } from '../data/fotos.js';
+import { existe, FOTOS } from '../data/fotos.js';
 import { NEGOCIO } from '../data/negocio.js';
 import { Foto } from './Foto.jsx';
 
-/* Cuatro fotos, cuatro celdas (.galeria en index.css): los estantes alto a la
-   izquierda, la fachada ancha arriba y dos chicas abajo. El interior no está
-   acá porque es la foto del hero. */
+/* Las fotos de la galería, en su orden. Solo se dibujan las que existen en
+   public/img (fotos.js, `existe`), y la grilla se acomoda a cuántas son con
+   data-n (.galeria en index.css): antes cada foto que faltaba dejaba una caja
+   gris con "FOTO: rótulo" a la vista de cualquiera. El interior no está acá
+   porque es la foto del hero. */
 const MOSAICO = [FOTOS.estantes, FOTOS.fachada, FOTOS.rotulo, FOTOS.cosmeticos];
 
 export function Galeria() {
   const { direccion } = NEGOCIO;
+  const fotos = MOSAICO.filter(existe);
 
   return (
     <section id="local">
@@ -20,11 +23,13 @@ export function Galeria() {
           </p>
         </div>
 
-        <div className="galeria">
-          {MOSAICO.map((foto) => (
-            <Foto key={foto.orden} foto={foto} />
-          ))}
-        </div>
+        {fotos.length > 0 && (
+          <div className="galeria" data-n={fotos.length}>
+            {fotos.map((foto) => (
+              <Foto key={foto.orden} foto={foto} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

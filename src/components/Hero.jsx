@@ -12,10 +12,11 @@ export function Hero() {
   return (
     <section className="hero">
       <div className="wrap hero-grid">
-        <div>
+        <div className="hero-texto">
           {/* El titular sale entero en el HTML, sin partir en palabras: es lo
               primero que lee Google y no se anima. El único movimiento de la
-              pantalla es el piso de abajo y el trazo amarillo de "de verdad". */}
+              pantalla es el piso de abajo y el trazo amarillo de "de verdad".
+              Esta columna termina antes del zócalo: sobre el piso no se lee. */}
           <h1>
             Tu farmacia de barrio, con atención <span className="destaca">de verdad</span>.
           </h1>
@@ -48,7 +49,8 @@ export function Hero() {
           <Foto foto={FOTOS.heroLocal} className="foto-hero" />
 
           {/* Los dos datos que la gente vino a buscar, arriba del pliegue y
-              sin scroll. La placa entera es el enlace a Maps. */}
+              sin scroll, apoyados sobre el piso. La placa entera es el enlace
+              a Maps. */}
           <a className="hero-datos" href={NEGOCIO.mapaBusqueda} target="_blank" rel="noopener">
             <span className="hero-dato">
               <Icono nombre="pin" />

@@ -72,3 +72,10 @@ export const FOTOS = {
     ayuda: 'la sección de belleza',
   },
 };
+
+/* Si el archivo de la foto está en public/img. Lo sella vite.config.js al
+   compilar (__FOTOS_DISPONIBLES__): las secciones solo dibujan las fotos que
+   existen, y se acomodan a cuántas son. */
+export function existe(foto) {
+  return __FOTOS_DISPONIBLES__.includes(foto.src.split('/').pop());
+}

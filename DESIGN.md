@@ -1,13 +1,13 @@
 ---
 name: Farmacia San Karlos
-description: El sitio colocado como el piso del local, ladrillo hidráulico verde con cintas blancas y tacos negros.
+description: El sitio armado con el interior del local, el piso de ladrillo hidráulico verde, la pared mostaza, la madera de los estantes y las cartulinas.
 colors:
-  cemento: "#EFF1EB"
-  cinta: "#FAFBF7"
-  linea: "#D3D9D0"
-  linea-fuerte: "#AEB8AF"
+  suelo: "#F6F7F2"
+  placa: "#FEFEFC"
+  linea: "#DADFD6"
+  linea-fuerte: "#B2BBB2"
   ladrillo: "#2F6B53"
-  ladrillo-franja: "#579B7F"
+  ladrillo-piso: "#579B7F"
   verde: "#22604A"
   verde-hover: "#194B39"
   verde-noche: "#133629"
@@ -15,6 +15,9 @@ colors:
   taco: "#1C1D1A"
   tinta: "#16201B"
   tinta-2: "#4A5851"
+  pared: "#E6CD6C"
+  pared-2: "#4A4322"
+  madera: "#9A3E22"
   cartulina: "#F5D13D"
   abierto: "#1F8F5C"
   cerrado: "#A8541E"
@@ -33,7 +36,7 @@ typography:
     letterSpacing: -0.032em
   title:
     fontFamily: Archivo
-    fontSize: 1.24rem
+    fontSize: 1.26rem
     fontWeight: 750
     lineHeight: 1.2
     letterSpacing: -0.02em
@@ -44,43 +47,41 @@ typography:
     lineHeight: 1.55
   label:
     fontFamily: Archivo
-    fontSize: 0.93rem
+    fontSize: 0.94rem
     fontWeight: 650
     lineHeight: 1.2
 rounded:
-  baldosa: 4px
-  marca: 3px
+  placa: 10px
+  control: 8px
+  marca: 6px
 spacing:
   aire: clamp(44px, 6.2vw, 92px)
   aire-corto: clamp(22px, 3vw, 40px)
-  cinta-ancho: 18px
+  cinta-ancho: 16px
   gutter: 28px
 components:
   button-primary:
     backgroundColor: "{colors.verde}"
     textColor: "#FFFFFF"
     typography: "{typography.label}"
-    rounded: "{rounded.baldosa}"
+    rounded: "{rounded.control}"
     height: 50px
     padding: 0 24px
   button-primary-hover:
     backgroundColor: "{colors.verde-hover}"
   button-secondary:
-    backgroundColor: transparent
+    backgroundColor: "{colors.placa}"
     textColor: "{colors.tinta}"
-    rounded: "{rounded.baldosa}"
+    rounded: "{rounded.control}"
     height: 50px
-  button-secondary-hover:
-    backgroundColor: "{colors.tinta}"
-    textColor: "{colors.cemento}"
   button-claro:
-    backgroundColor: "{colors.cinta}"
+    backgroundColor: "{colors.placa}"
     textColor: "{colors.verde-noche}"
-    rounded: "{rounded.baldosa}"
+    rounded: "{rounded.control}"
   chip:
-    backgroundColor: "{colors.cinta}"
+    backgroundColor: "{colors.placa}"
     textColor: "{colors.tinta}"
-    rounded: "{rounded.baldosa}"
+    rounded: "{rounded.control}"
     height: 40px
   chip-pressed:
     backgroundColor: "{colors.verde}"
@@ -90,20 +91,28 @@ components:
     textColor: "#FFFFFF"
     padding: 26px
   placa:
-    backgroundColor: "{colors.cinta}"
+    backgroundColor: "{colors.placa}"
     textColor: "{colors.tinta}"
-    rounded: "{rounded.baldosa}"
+    rounded: "{rounded.placa}"
+  pared:
+    backgroundColor: "{colors.pared}"
+    textColor: "{colors.tinta}"
 ---
 
 # Design System: Farmacia San Karlos
 
 ## Overview
 
-**"El piso del local."** Todo el sitio sale del piso de la farmacia, que está en
-sus fotos: ladrillo hidráulico verde jade, cintas de cemento blanco entre pieza
-y pieza, y un taco negro donde se cruzan dos cintas. Nadie más puede tener ese
-piso; es lo que separa este sitio de la farmacia de catálogo en serie (blanco
-clínico, cruz verde, tarjetas con icono).
+**"El local por dentro."** Todo el sitio sale del interior de la farmacia, que
+está en sus fotos: el piso de ladrillo hidráulico verde jade con cintas blancas
+y un taco negro en cada cruce, las paredes mostaza con su zócalo, la madera
+rojiza de los estantes y las cartulinas amarillas escritas a mano. Nadie más
+tiene ese local; es lo que separa este sitio de la farmacia de catálogo en
+serie (blanco clínico, cruz verde, tarjetas con icono).
+
+La primera versión (30 de septiembre de 2026) tomó solo el piso y quedó gris,
+plana y vacía. Esta toma el local entero: piso, pared, madera y las fotos de
+verdad, con profundidad y esquinas más amables.
 
 La portada persuade: en una pantalla dice que es una farmacia de barrio real,
 con estantes llenos, y deja a mano WhatsApp y el catálogo. El catálogo opera:
@@ -111,36 +120,41 @@ es un índice con disciplina de tabla, donde lo único que importa es encontrar
 un producto y mandarlo a la lista.
 
 **Key Characteristics:**
-- Suelo de cemento frío, nunca crema; el verde ocupa regiones enteras, no acentos sueltos.
+- El hero es una escena: la pared arriba, el piso en perspectiva abajo, y la foto y su placa paradas encima.
+- El piso de ladrillo, la pared mostaza y la madera, cada uno con un significado fijo (ver la leyenda).
+- Fotos reales en lugar de adornos; las que no existen no se dibujan.
 - Una sola familia tipográfica (Archivo), autoalojada, con saltos de peso claros.
-- Esquinas casi rectas en todo: botones, chips, placas, fotos. Nada de píldoras.
-- Un único momento animado: la franja de piso que se coloca al cargar.
-- Leyenda estricta: el piso aparece solo donde se habla del lugar físico.
+- Un único momento animado: las baldosas que bajan a su lugar al cargar.
 
 ## Colors
 
-La paleta es la del local: el cemento, el ladrillo, el taco y la cartulina de
-los rótulos del estante.
+La paleta es la del local.
 
 ### Primary
-- **Ladrillo hondo** (#2F6B53): las piezas del mosaico de "Qué encontrás". Es el tono que aguanta texto blanco (6,3:1).
-- **Ladrillo de franja** (#579B7F): el verde verdadero del piso, solo en la franja del hero y en los pisos decorativos, donde no hay nada que leer.
+- **Ladrillo hondo** (#2F6B53): las piezas del mosaico de "Qué encontrás". Aguanta texto blanco (6,3:1).
+- **Ladrillo del piso** (#579B7F): el verde verdadero de la foto, solo en los pisos dibujados, donde no hay nada que leer.
 - **Verde acción** (#22604A): botones primarios, enlaces, lo elegido. Hover en #194B39.
 
+### Secondary
+- **Pared mostaza** (#E6CD6C): la sección "Por qué la gente vuelve". Lleva tinta (10,6:1) y su secundario oliva #4A4322 (6,3:1).
+- **Madera** (#9A3E22): el zócalo donde la pared se junta con el piso, y el canto del estante bajo cada categoría del catálogo.
+
 ### Neutral
-- **Cemento** (#EFF1EB): el suelo de toda la página.
-- **Cinta** (#FAFBF7): las cintas blancas del piso y las placas que se apoyan sobre él (la de dirección del hero, la de Visitanos, la caja de búsqueda).
-- **Tinta** (#16201B) para leer y **tinta secundaria** (#4A5851, 6,6:1 sobre cemento) para lo que acompaña.
-- **Líneas** (#D3D9D0 y #AEB8AF para bordes de controles).
+- **Suelo** (#F6F7F2): blanco de cal, apenas verdoso como las cintas del piso. Ni gris cemento ni crema.
+- **Placa** (#FEFEFC): lo que se apoya encima (tarjetas, la placa del hero, el panel de Visitanos, las preguntas).
+- **Tinta** (#16201B) para leer y **tinta secundaria** (#4A5851, 6,9:1 sobre el suelo).
+- **Líneas** (#DADFD6, y #B2BBB2 para bordes de controles).
 - **Verde noche** (#133629): el footer, el visor de fotos, la barra de la lista.
 
 ### Tertiary
 - **Taco** (#1C1D1A): los cuadritos negros del piso y la pieza de servicio a domicilio.
-- **Cartulina** (#F5D13D): el amarillo de los rótulos escritos a mano del estante. Marca, no decora: el trazo bajo el titular, la selección de texto y el número de la lista de consulta.
+- **Cartulina** (#F5D13D): el amarillo de los rótulos del estante. Marca, no decora: el trazo bajo el titular, la selección de texto, el subrayado del menú al pasar el mouse y el número de la lista de consulta.
+
+**The Legend Rule.** El piso va donde se habla del lugar (hero, "Qué encontrás", Visitanos); la pared, donde habla la gente del local ("Por qué la gente vuelve"); la madera, como zócalo y canto de estante; la cenefa, en los umbrales del catálogo. Fuera de ahí no aparecen.
 
 **The Cartulina Rule.** El amarillo nunca es un botón ni un fondo de sección. Si aparece en más de tres lugares por pantalla, dejó de marcar.
 
-**The No Cream Rule.** El suelo es cemento frío. Cualquier deriva hacia crema, beige o marfil es un error, aunque se vea "cálido".
+**The No Gray Rule.** El suelo no vuelve al gris cemento: esa fue la causa principal de que la primera versión se viera vacía.
 
 ## Typography
 
@@ -148,65 +162,72 @@ los rótulos del estante.
 `public/fonts/archivo.woff2`: la latina del eje de peso 400 a 850 a ancho
 normal, 33 KB. Respaldo: Segoe UI, system-ui, Helvetica Neue, Arial.
 
-- **Display** (800, clamp 2.3rem a 3.65rem, interlineado 1.02, -0.032em): solo el titular del hero y el del catálogo. El tope de 3.65rem lo deja en tres renglones en escritorio.
+- **Display** (800, clamp 2.3rem a 3.65rem, interlineado 1.02, -0.032em): el titular del hero y el del catálogo. El tope lo deja en tres renglones en escritorio.
 - **Headline** (800, clamp 1.9rem a 3.05rem): los títulos de sección.
-- **Title** (750, 1.14rem a 1.62rem): títulos de rubros, razones, preguntas y bloques.
-- **Body** (400, 1rem, interlineado 1.55, 44 a 62 caracteres de ancho): los párrafos.
+- **Title** (750 a 800, 1.14rem a 1.8rem): rubros, razones, preguntas, bloques.
+- **Body** (400, 1rem, interlineado 1.55, 44 a 62 caracteres de ancho).
 - **Label** (550 a 650, 0.84rem a 0.97rem): botones, chips, navegación. Los números van con `tabular-nums`.
 
 **The No Eyebrow Rule.** Ningún rótulo chico en mayúsculas arriba de un título. El título habla solo.
 
 ## Layout
 
-Contenedor de 1200px con 28px de lateral (20px en teléfono). El aire vertical
-sale de dos medidas: `--aire` entre secciones y `--aire-corto` del encabezado a
-su contenido; las dos escalan solas con el ancho y no se pisan en ningún
-`@media`.
+Contenedor de 1200px con 28px de lateral (20px en teléfono, siempre con
+`padding-inline`, nunca con el shorthand, que pisaba el aire vertical). El aire
+vertical sale de `--aire` y `--aire-corto`, que escalan solos con el ancho.
 
-La portada alterna densidad: hero partido (texto y foto) con el piso abajo, el
-mosaico verde de rubros, una lista tipográfica con foto fija, la galería de
-cuatro celdas, las preguntas en dos columnas y la placa de Visitanos apoyada
-sobre el piso. El catálogo es una grilla de 1, 2 o 3 columnas fijas por corte
-(nunca `auto-fill`, por la estimación de `content-visibility`).
+Recorrido de la portada, con el color como ritmo: el hero (pared clara y piso
+en perspectiva), el mosaico verde de rubros con la foto de los estantes, la
+pared mostaza con las cuatro razones, la galería de fotos reales, las
+preguntas en una placa con WhatsApp al lado, Visitanos sobre el piso visto
+desde arriba y el footer verde noche.
 
 Cortes: 1040px (hamburguesa, tiene que coincidir con `CORTE_MOVIL` en
 `Header.jsx`), 980px (todo a una columna), 760px, 560px, 420px.
 
 ## Elevation & Depth
 
-Plano por naturaleza: un piso no tiene sombras. La profundidad sale del tono
-(cemento, cinta, ladrillo) y de las líneas. Dos excepciones, las dos con
-desplazamiento y desenfoque, nunca halos:
+Una sola sombra, teñida del verde de la casa, para lo que está apoyado encima
+de algo: `0 1px 2px rgba(19,54,41,.07), 0 18px 38px -18px rgba(19,54,41,.34)`
+(las fotos, las placas, el mosaico, las preguntas). La foto del hero lleva una
+más larga porque está parada sobre el piso, y el panel de Visitanos una más
+marcada porque flota sobre el piso visto desde arriba. Los renglones del
+catálogo no llevan sombra: se separan con una línea.
 
-- La placa de Visitanos sobre el piso: `0 18px 40px -12px rgba(19,54,41,.38)`.
-- La barra y el detalle de la lista de consulta, que flotan sobre el catálogo: `0 14px 34px -10px rgba(12,32,24,.55)`.
+La otra profundidad es la del hero: el piso en perspectiva (`rotateX` dentro de
+un contenedor con `perspective`), con la sombra de la pared sobre las primeras
+hileras.
 
-**The Flat Floor Rule.** Si una tarjeta necesita sombra para separarse, le falta una línea o un cambio de tono, no una sombra.
+**The One Shadow Rule.** Borde o sombra, nunca las dos cosas en la misma placa.
 
 ## Shapes
 
-Esquinas de baldosa: 4px en todo (botones, chips, placas, fotos, la caja de
-búsqueda), 3px en la marca y el contador. El único cuadrado perfecto con
-sentido propio es el taco, que se repite en el punto de "Abierto ahora".
+Dos radios y una regla: las piezas del piso y los tacos son cuadrados (son
+material, no interfaz); las fotos, placas y tarjetas llevan 10px y los
+controles (botones, campos, chips, las miniaturas del catálogo) 8px. La marca
+del header, 6px. El punto de "Abierto ahora" es un taco: cuadrado.
 
 ## Components
 
 - **La baldosa** (`--baldosa` en `index.css`): una pieza del piso en SVG, con el cuadro verde, sus dos triángulos apenas marcados, la cinta y un cuarto de taco en cada esquina; repetida forma el piso entero. El manchado del cemento lo da un `feTurbulence` dentro del mismo SVG.
-- **La franja de piso** (`Piso.jsx`): 40 columnas por 2 hileras al pie del hero, que se colocan desde el centro hacia los bordes al cargar. Es el único momento animado.
+- **El piso en perspectiva** (`Piso.jsx`): 40 x 5 baldosas en un plano inclinado al pie del hero, con el zócalo de madera arriba. Al cargar, cada pieza baja a su lugar desde el fondo y el centro. Es el único momento animado.
 - **La cenefa**: una hilera de baldosas chicas (28px) que marca un umbral. En el pie del encabezado del catálogo y arriba del footer del catálogo.
-- **El mosaico de rubros**: piezas de ladrillo separadas por cintas de 18px, con los tacos dibujados por el `::before` de cada pieza. Medicamentos ocupa 2x2; domicilio va en la pieza negra con WhatsApp.
-- **Botones**: primario verde con texto blanco, secundario con borde de tinta que se llena al pasar el mouse, claro para superficies oscuras. 50px de alto, sin sombra; al apretar bajan 1px.
+- **El mosaico de rubros**: piezas de ladrillo con grano fino y un brillo de esmalte, separadas por cintas de 16px, con los tacos dibujados por el `::before` de cada pieza. Medicamentos ocupa 2x2 con la foto de los estantes (las cartulinas de los laboratorios) arriba y el ladrillo abajo; domicilio va en la pieza negra con WhatsApp.
+- **La pared**: sección mostaza de borde a borde con el zócalo de madera de 12px abajo.
+- **Botones**: primario verde con sombra corta, secundario sobre placa con borde que se oscurece al pasar el mouse, claro para superficies oscuras. 50px de alto; al apretar bajan 1px.
 - **Estado abierto/cerrado**: un taco de 10px verde (con latido, porque es un dato vivo) o ladrillo quemado, y el texto al lado.
-- **Placa**: superficie de cinta con línea fina, para la dirección del hero, el panel de Visitanos y el vacío del catálogo.
+- **Placa**: superficie clara con la sombra de la casa, para la dirección del hero, el panel de Visitanos, las preguntas y el vacío del catálogo.
 - **Renglón de producto**: sin caja; una línea abajo, foto o frasco de 48px, el nombre y "Agregar" en un recuadro que al elegirlo pasa a verde con la tilde.
+- **Título de categoría del catálogo**: pegado arriba, con el canto de madera de 4px abajo, como el borde de un estante.
 - **Barra de la lista**: verde noche, con el número en un cuadrito de cartulina y "Enviar por WhatsApp" en botón claro.
 
 ## Do's and Don'ts
 
-- **Do** usar el piso solo donde se habla del lugar (hero, rubros, Visitanos). **Don't** ponerlo de fondo de adorno en otra sección.
-- **Do** mantener el cemento frío (#EFF1EB). **Don't** cambiarlo por crema o blanco puro.
+- **Do** usar solo fotos reales del local. **Don't** dibujar huecos de fotos que faltan: las que no existen no se muestran.
+- **Do** respetar la leyenda (piso, pared, madera, cenefa). **Don't** usar el piso o la pared de fondo de adorno.
+- **Do** mantener el suelo claro (#F6F7F2). **Don't** volver al gris cemento ni pasar a crema.
 - **Do** usar Archivo en 800 para títulos y 400 para leer. **Don't** traer una segunda familia ni volver a Google Fonts.
 - **Do** dejar el titular del hero en tres renglones en escritorio. **Don't** subir el tope de 3.65rem.
 - **Do** dibujar iconos nuevos en `Iconos.jsx` (rejilla 24, trazo 1.75). **Don't** usar emoji ni caracteres como ✕ o →.
 - **Do** mantener una sola animación de entrada (el piso). **Don't** volver a revelar cada sección al hacer scroll.
-- **Don't** usar píldoras (radio completo), sombras de halo, texto en degradé ni bordes laterales gruesos.
+- **Don't** usar píldoras (radio completo), halos, texto en degradé ni bordes laterales gruesos.

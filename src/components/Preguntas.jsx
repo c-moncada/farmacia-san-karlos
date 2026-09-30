@@ -1,4 +1,6 @@
-import { PREGUNTAS } from '../data/negocio.js';
+import { enlaceWhatsApp, mensajeGeneral, PREGUNTAS } from '../data/negocio.js';
+import { Boton } from './Boton.jsx';
+import { Icono } from './Iconos.jsx';
 
 /* Las preguntas van escritas en la página, visibles, no dentro de un
    acordeón que haya que abrir. Es la parte del sitio que carga las frases
@@ -17,6 +19,12 @@ export function Preguntas() {
         <div className="sec-head faq-head">
           <h2>Preguntas que nos hacen seguido</h2>
           <p>Si la tuya no está acá, pasá y preguntá. Contestamos con gusto.</p>
+          {/* La respuesta a "si la tuya no está acá" sin salir de casa. Mismo
+              nombre que en el resto de la página: una acción, un nombre. */}
+          <Boton href={enlaceWhatsApp(mensajeGeneral())} externo>
+            <Icono nombre="whatsapp" />
+            Escribinos por WhatsApp
+          </Boton>
         </div>
 
         <dl className="faq">

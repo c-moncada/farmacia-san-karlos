@@ -122,7 +122,7 @@ Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadena
 3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo.
 4. `node scripts/prerender.js` → los renderiza a texto y los escribe dentro de sus contenedores. Borra los dos `.ssr*` al terminar.
 
-El resultado son 29 KB de HTML en la portada y 252 KB (33 KB comprimidos) en el catálogo, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está.
+El resultado son 28 KB de HTML en la portada y 252 KB (33 KB comprimidos) en el catálogo, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está.
 
 `scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
 
@@ -130,18 +130,20 @@ Esto es lo primero que se pierde si alguien agrega un router, mueve contenido a 
 
 ## Cómo entran las fotos (importante)
 
-**No hay que tocar componentes.** Las 6 fotos están declaradas en `src/data/fotos.js` (nombre de archivo, alt, medidas, orden del visor, pie y ayuda). Solo hay que copiar los archivos a `public/img/` con esos nombres — ver `public/img/LEEME.txt` — y republicar.
+**No hay que tocar componentes.** Las 6 fotos están declaradas en `src/data/fotos.js` (nombre de archivo, alt, medidas, orden del visor, pie y ayuda). Solo hay que copiar los archivos a `public/img/` con esos nombres — ver `public/img/LEEME.txt` — y **volver a compilar** (en `npm run dev`, reiniciarlo).
 
-`src/components/Foto.jsx` decide solo si la foto existe:
+**Las fotos que no existen no se dibujan.** `vite.config.js` lista `public/img` al compilar y lo sella en `__FOTOS_DISPONIBLES__`; `existe(foto)` (`fotos.js`) lo consulta. Como lo leen igual el build del navegador y el del pre-renderizado, el HTML y la hidratación coinciden. La galería se acomoda a cuántas hay (`data-n`) y "Por qué la gente vuelve" va sin foto mientras no exista `mostrador.jpg`. Antes cada foto faltante dejaba a la vista una caja gris con "FOTO: rótulo": era lo más vacío de la página y el usuario lo notó.
 
-- El placeholder (una placa lisa con el icono de cámara y lo que falta) es el estado **por defecto** (`pendiente`), **no** el de error. Si se invirtiera, las imágenes con `loading="lazy"` que todavía no entraron en pantalla se quedarían sin foto y sin placeholder: una caja vacía.
-- El CSS oculta la imagen faltante con `opacity:0`, **no** con `display:none`. Una imagen lazy en `display:none` nunca entra en viewport, nunca carga, y el mecanismo se traba para siempre.
+`src/components/Foto.jsx`, para las que sí se dibujan:
+
+- Mientras carga (`pendiente`) se ve una placa lisa del color del suelo, **sin texto**. Solo si el archivo declarado falla (`falta`) aparece la cámara con lo que hay que subir, y eso lo dibuja el cliente: el texto "FOTO: …" ya no sale en el HTML pre-renderizado, donde Google lo leía como parte de la página.
+- El CSS oculta la imagen que no cargó con `opacity:0`, **no** con `display:none`. Una imagen lazy en `display:none` nunca entra en viewport, nunca carga, y el mecanismo se traba para siempre.
 - Hay un `useEffect` que consulta `img.complete` al montar: si la imagen venía de caché, terminó de cargar antes de que React enganchara `onLoad` y ese evento ya no vuelve a dispararse.
 - `ProveedorFotos` lleva la cuenta de las que sí cargaron; el visor solo recorre esas.
 
 **Nada de JPGs de prueba en `public/img/`.** Un archivo de 1×1 px cuenta como foto cargada: se traga el placeholder y deja una caja blanca. Si no hay foto real, que no haya archivo.
 
-Costo aceptado: mientras no existan las fotos, la página pide 3 archivos que dan 404. Son inofensivos (el placeholder cubre todo) y desaparecen solos cuando las fotos existan.
+Las fotos que faltan ya no se piden: la página no genera ningún 404 por ellas.
 
 ## Cómo está armado
 
@@ -193,7 +195,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - `favicon.svg`, `robots.txt` y `sitemap.xml` en `public/`. **La fecha del sitemap la sella el build**, como el año del footer: escrita a mano se queda vieja sola (decía 2026-08-29 después de varios despliegues) y un `<lastmod>` viejo es justo lo que le dice a un rastreador que no vale la pena volver a pasar.
 - Menú hamburguesa en móvil (≤760px): `aria-expanded`, cierra con Escape devolviendo el foco, cierra al tocar un enlace, y con el panel cerrado va en `visibility:hidden` para que los enlaces no queden tabulables.
 - **CTA duplicado a propósito**: "Cómo llegar" está en el header (escritorio) y en el `<li class="solo-movil">` (panel móvil), porque logo + CTA + hamburguesa no caben en 375px. La URL de Maps sale de `negocio.js`, así que se cambia en un solo lugar.
-- **Un solo momento animado: la franja de piso del hero** (`Piso.jsx`), 80 baldosas que se colocan desde el centro hacia los bordes al cargar, más el trazo amarillo bajo "de verdad". Es una animación de CSS: corre sin JavaScript y con `prefers-reduced-motion` las piezas ya están puestas. Ya no hay `Rev`, `Cortina`, `Split` ni parallax: todo el contenido está visible desde el primer cuadro, y los huecos en blanco que se llenaban tarde al hacer scroll en el teléfono no pueden volver.
+- **Un solo momento animado: el piso en perspectiva del hero** (`Piso.jsx`), 200 baldosas en un plano inclinado que bajan a su lugar al cargar, desde el fondo y el centro, más el trazo amarillo bajo "de verdad". Es una animación de CSS: corre sin JavaScript y con `prefers-reduced-motion` las piezas ya están puestas. Ya no hay `Rev`, `Cortina`, `Split` ni parallax: todo el contenido está visible desde el primer cuadro, y los huecos en blanco que se llenaban tarde al hacer scroll en el teléfono no pueden volver.
 - Lightbox: se activa **solo** para las fotos que existen. Flechas, Escape, foco atrapado, scroll del body bloqueado.
 - Badge "Abierto ahora / Cerrado": se calcula en horario de Tegucigalpa (`America/Tegucigalpa`), no en el del visitante, y se refresca cada minuto.
 - El año del footer se congela al compilar (`__ANIO__` en `vite.config.js`). Si se calculara en el navegador, entre el 1 de enero y el siguiente despliegue no coincidiría con el HTML pre-renderizado y React avisaría del desajuste.
@@ -201,9 +203,9 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **El hero tiene que entrar en una pantalla de poca altura.** Muchos monitores de 1080p con escala al 125% dejan ~640-700px de alto útil. El titular está topado en `3.65rem` (Archivo es más ancha que la Figtree de antes: con `3.9rem` pasaba a cuatro renglones en 1440) para que quepa en 3 líneas en su columna de 567px. En 1280×720 los botones terminan en 540px y el estado en 589. Si se agranda el titular, lo primero que se cae abajo del corte son los dos CTA.
 - **Ritmo vertical con dos tokens**: `--aire` (entre secciones) y `--aire-corto` (del encabezado a su contenido) son `clamp()`, así que escalan solos con el ancho. Los pisos son 44px y 22px (llegaron a ser 54 y 30): en teléfono siempre manda el mínimo y entre sección y sección quedaban 108px de blanco seguidos. No volver a poner `section{padding:…}` dentro de un `@media`: los overrides le ganan al clamp y en pantallas medianas el espacio crecía en vez de achicarse. Si hay que apretar o soltar el sitio entero, se tocan esas dos líneas del `:root` y listo.
 - **Iconos SVG de línea, dibujados en `src/components/Iconos.jsx`** (rejilla 24, grosor 1.75, `currentColor`, `aria-hidden`). Antes eran emoji: los dibuja el sistema operativo, así que la pastilla se veía azul en Windows, verde en Android y con otro peso en iPhone. No se trajo una librería de iconos porque las dependencias siguen siendo solo `react` y `react-dom`; son diez trazos escritos a mano. Al ser SVG en el JSX salen escritos en el HTML pre-renderizado.
-- **Placa de datos en el hero**, bajo la foto: dirección y horario, con la placa entera enlazada a `mapaBusqueda` y "Cómo llegar" a la derecha. **No lleva rótulos encima de cada dato**: el pin ya dice "dónde" y el reloj "cuándo", y esos dos renglones sacaban el hero del pliegue.
+- **Placa de datos en el hero**, bajo la foto y parada sobre el piso: dirección y horario, con la placa entera enlazada a `mapaBusqueda` y "Cómo llegar" a la derecha. **No lleva rótulos encima de cada dato**: el pin ya dice "dónde" y el reloj "cuándo", y esos dos renglones sacaban el hero del pliegue.
 - Los textos de la placa se arman con plantillas (`` `${a}, ${b}` ``) y no con expresiones JSX pegadas: React SSR mete un `<!-- -->` entre cada par de nodos de texto adyacentes y la dirección salía picada en seis trozos dentro del HTML.
-- **Placeholder de foto**: una placa lisa de cemento con el icono de cámara y lo que falta. Una versión vieja con rayas diagonales y borde punteado se leía como "imagen rota" y no como "acá falta subir algo": no volver a eso. El mecanismo `.sin-foto` / `.con-foto` es siempre el mismo.
+- **Placeholder de foto**: solo aparece si un archivo declarado falla (ver "Cómo entran las fotos"). Una versión vieja con rayas diagonales y borde punteado se leía como "imagen rota": no volver a eso.
 - **Sección "Preguntas" (`#preguntas`) + `FAQPage` en el JSON-LD.** Es el lugar donde la página habla con las palabras que la gente escribe en Google ("a qué hora abre", "hacen entregas a domicilio", "farmacia en Barrio Guanacaste"), que no son las palabras del resto del sitio. Las 6 preguntas viven en `PREGUNTAS` (`negocio.js`) y de ahí salen las dos cosas: el texto visible y el marcado. **No duplicar el texto en el componente**, o un día dirán cosas distintas. Van siempre abiertas, sin acordeón: el texto de las respuestas es justo lo que se quiere que Google lea.
 - El JSON-LD pasó a un `@graph` con `Pharmacy` + `FAQPage`. A la farmacia se le agregaron `areaServed` (Tegucigalpa, Francisco Morazán), `knowsLanguage`, `currenciesAccepted` y un `hasOfferCatalog` armado desde los mismos `RUBROS` que se ven en pantalla. Sigue sin `telephone` ni `geo`.
 - El `<title>` dice qué es y dónde queda: "Farmacia San Karlos — Farmacia en Barrio Guanacaste, Tegucigalpa". El **nombre no se toca** (esa regla es del Perfil de Empresa); lo que se agrega es la frase descriptiva después del guion.
@@ -211,13 +213,39 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **En teléfono el sitio se sentía trabado y con demasiado blanco.** Las causas medidas fueron el `backdrop-filter:blur()` del header pegajoso (obliga a desenfocar el fondo **en cada cuadro del scroll**), los revelados escalonados sin tope y un `IntersectionObserver` que disparaba tarde. Con el rediseño del piso no queda ninguna: el header es de cemento liso y sin desenfoque en todos los tamaños, y no hay revelados. **No volver a poner `backdrop-filter` en el header** ni revelados por sección.
 - El header se compacta con un centinela y un `IntersectionObserver` (`useHeaderPegado`), no escuchando el scroll.
 - El piso del `clamp()` del `h1` es `2.3rem`: en teléfono siempre manda el mínimo y el titular queda en tres renglones. **El tope de `3.65rem` no se toca** (ver arriba).
-- **Lo que más blanco deja en móvil no es el CSS: son los 3 huecos de fotos vacíos.** Mientras no existan las fotos reales, la página tiene tres cajas grandes con un icono de cámara. Eso se arregla copiando los archivos, no apretando el espaciado.
+- **Nada de huecos de fotos vacíos**: las fotos que faltan no se dibujan. Cuando lleguen `rotulo`, `cosmeticos` y `mostrador`, la galería y "Por qué" se acomodan solas al volver a compilar.
 - **El mapa embebido usa el código `pb=` oficial de "Compartir > Incorporar un mapa".** Cuidado con esto: `https://www.google.com/maps?q=place_id:XXX&output=embed` **no funciona** — ese endpoint ignora el `place_id` y cae a la vista del mundo entero (pasó, se vio en producción). El formato `pb=` es el único que centra el mapa y muestra la ficha real del negocio sin clave de API. Si algún día hay que regenerarlo: Maps > la ficha > Compartir > Incorporar un mapa > copiar el `src` del iframe.
 - **Los enlaces de Maps usan el Place ID, no una búsqueda por texto.** `mapaBusqueda` y `mapaEmbed` (`negocio.js`) pasan de buscar `"Farmacia San Karlos Avenida Gutemberg..."` a `q=place_id:ChIJtzEnbnCjb48RNfKx-dlHFsM`. Dos motivos: existe una **"Farmacia San Carlos"** (con C) sin ninguna relación que una búsqueda por texto puede mezclar, y el mapa embebido con una búsqueda genérica mostraba un pin suelto con "No hay opiniones" en vez del Perfil de Empresa real (reseñas, fotos, horario). El Place ID es el mismo que usa el enlace para pedir reseñas — está anotado en la memoria del proyecto, no solo acá.
 - **Bloque "Llamanos" en Visitanos**, con `tel:` para que en el teléfono el número sea un toque, no texto para copiar. El ícono nuevo (`telefono` en `Iconos.jsx`) sigue el mismo lenguaje visual que los demás: rejilla 24, grosor 1.75.
 - **Vercel Web Analytics** con el `<script>` de `/_vercel/insights/script.js` en el `<head>` de `index.html` y `catalogo.html`, **no con el paquete `@vercel/analytics`**: el paquete sumaría una dependencia y hace lo mismo. Sin cookies, así que no pide aviso de consentimiento. Tiene que estar activado en Vercel > Analytics; en `npm run dev` y `preview` ese archivo da 404, y es normal.
 - **Tipografía Archivo autoalojada** (`public/fonts/archivo.woff2`, 33 KB): la latina del eje de peso 400-850 a ancho normal, recortada con fontTools desde la de Google Fonts. El eje de ancho duplicaba el peso y se sacó. Va con `preload` en los dos HTML y `font-display:swap`. Ya no hay pedido a Google Fonts: lo único de afuera son el mapa embebido y el script de Analytics.
 - Bug de contraste corregido: `.nav a` (0-1-1) le ganaba a `.btn-p` (0-1-0) y el botón del header salía gris sobre verde (1.6:1, ilegible). Ahora `.nav a:not(.btn)`, contraste 9.36:1. Cualquier botón nuevo dentro del `.nav` tiene que llevar la clase `.btn` o vuelve el problema.
+
+### Segunda pasada: el local por dentro (30 de septiembre de 2026)
+
+El usuario vio la primera versión del piso y dijo que había quedado
+"demasiado simple, ya no parece una plantilla, pero quedó vacío y feo". Lo
+medido: el suelo gris cemento en toda la página, solo el piso del local (sin
+paredes, madera ni la calidez de las fotos), tres cajas grises de fotos
+faltantes, un manchado que se leía como camuflaje, la franja de baldosas plana
+y todo cuadrado y sin profundidad. Se mantuvo la idea y se llenó con el local
+entero:
+
+- **El hero es una escena**: la pared arriba, el piso **en perspectiva** abajo
+  (`rotateX` dentro de un contenedor con `perspective`), el zócalo de madera
+  donde se juntan, y la foto y su placa paradas sobre el piso.
+- **La pared mostaza** (#E6CD6C) con zócalo de madera en "Por qué la gente
+  vuelve": las cuatro razones en dos columnas grandes.
+- **La pieza de medicamentos lleva la foto de los estantes** (las cartulinas de
+  ABBOTT, FERRER, KARNEL), con el ladrillo abajo para el texto.
+- **Suelo blanco de cal** (#F6F7F2) en vez de gris; placas claras con una sola
+  sombra teñida de verde; 10px en placas y fotos, 8px en controles.
+- Grano fino en vez de manchas; las preguntas en una placa con WhatsApp al lado;
+  el canto de madera bajo cada categoría del catálogo.
+- Las fotos que faltan no se dibujan (ver "Cómo entran las fotos").
+
+La leyenda creció: piso donde se habla del lugar, pared donde habla la gente,
+madera en zócalos y estantes, cenefa en umbrales. Todo en `DESIGN.md`.
 
 ### Rediseño: el piso del local (30 de septiembre de 2026)
 
@@ -230,8 +258,7 @@ hidráulico verde con cintas blancas y tacos negros que se ve en
 de la dirección, en `.impeccable/briefs/sitio.md`.
 
 - **Leyenda estricta**: el piso aparece solo donde se habla del lugar físico
-  (la franja del hero, el mosaico de "Qué encontrás", la placa de
-  "Visitanos"). La cenefa, una hilera de baldosas chicas, marca un umbral: el
+  (el hero, el mosaico de "Qué encontrás", la placa de "Visitanos"). La cenefa, una hilera de baldosas chicas, marca un umbral: el
   pie del encabezado del catálogo y el borde del footer del catálogo (en la
   portada el footer va sin cenefa porque viene pegado al piso de Visitanos).
 - La baldosa es un SVG en `--baldosa` (`index.css`), dibujado de la foto: el
@@ -241,7 +268,8 @@ de la dirección, en `.impeccable/briefs/sitio.md`.
 - En el mosaico de rubros, los tacos de los cruces los dibuja el `::before` de
   cada pieza, que se estira el ancho de la cinta hacia afuera y pinta un
   cuadrado negro en cada esquina. Domicilio va en la pieza negra.
-- Suelo de **cemento frío** (#EFF1EB), nunca crema. Amarillo de cartulina solo
+- Suelo de cemento frío (#EFF1EB), nunca crema; la segunda pasada lo cambió
+  por blanco de cal porque el gris se veía apagado. Amarillo de cartulina solo
   para marcar: el trazo del titular, la selección y el número de la lista.
 - **El hero lleva la foto del interior**, no la fachada: los estantes llenos
   dicen "farmacia" de un vistazo y abajo se ve el piso verde. La fachada pasó a
@@ -300,7 +328,7 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 
 ### Pendiente
 
-1. **Faltan 3 de las 6 fotos** (`rotulo`, `cosmeticos`, `mostrador`). Ya están `fachada.jpg`, `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow; el interior va en el hero y la fachada en la galería y en el `og:image`. La que más se nota es `mostrador.jpg`: es la foto grande y fija de "Por qué la gente vuelve". Ver `public/img/LEEME.txt`.
+1. **Faltan 3 de las 6 fotos** (`rotulo`, `cosmeticos`, `mostrador`). Ya están `fachada.jpg`, `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow; el interior va en el hero, los estantes en la pieza de medicamentos y en la galería, y la fachada en la galería y en el `og:image`. Las que faltan no se ven (no hay huecos); cuando lleguen, se copian y se vuelve a compilar. `mostrador.jpg` es la que más suma: vuelve la foto fija al lado de "Por qué la gente vuelve". Ver `public/img/LEEME.txt`.
 2. Agregar `https://farmacia-san-karlos.vercel.app` al campo "Sitio web" del Perfil de Empresa de Google.
 3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios".
 4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google.
@@ -378,7 +406,8 @@ Dos razones, las dos medidas:
    despegaban a los dos scrolls**. Ahora `#root` tiene el header solo y se pega
    contra el `<body>`; el buscador vive dentro de `#catalogo` y se pega contra
    la lista entera. Verificado: los dos se quedan en `[0,63]` y `[62,144]` a
-   cualquier altura de scroll, y el título de la categoría abajo, en 140.
+   cualquier altura de scroll, y el título de la categoría abajo, en 140, con
+   el canto de madera del estante.
 
 También se descartó escribir el `href` de `wa.me` en cada producto: la URL lleva
 el mensaje entero codificado y el HTML pasaba de **178 KB a 674 KB**. Cada

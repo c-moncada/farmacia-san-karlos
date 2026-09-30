@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -12,6 +13,15 @@ export default defineConfig({
        navegador, entre el 1 de enero y el siguiente despliegue no coincidiría
        con el del HTML pre-renderizado y React avisaría del desajuste. */
     __ANIO__: new Date().getFullYear(),
+    /* Qué fotos del local existen de verdad en public/img, leído al
+       compilar. Las que faltan no se dibujan: antes cada una dejaba en la
+       página una caja gris con "FOTO: rótulo", que el visitante leía como un
+       sitio a medio hacer. Como lo leen igual el build del navegador y el del
+       pre-renderizado, el HTML y la hidratación coinciden. Al copiar una foto
+       nueva hay que volver a compilar (en `npm run dev`, reiniciarlo). */
+    __FOTOS_DISPONIBLES__: JSON.stringify(
+      readdirSync(resolve(import.meta.dirname, 'public/img')).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)),
+    ),
   },
   build: {
     /* Dos páginas, dos HTML de entrada, y sigue sin haber router.

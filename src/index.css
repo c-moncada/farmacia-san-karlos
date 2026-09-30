@@ -1,38 +1,44 @@
 /* =====================================================================
-   EL PISO DEL LOCAL
+   EL LOCAL POR DENTRO
 
-   Todo el sitio sale del piso de Farmacia San Karlos: ladrillo hidráulico
-   verde, cintas de cemento blanco entre pieza y pieza, y un taco negro donde
-   se cruzan dos cintas. Está en las fotos (public/img/interior.jpg).
+   Todo el sitio sale del interior de Farmacia San Karlos, que está en sus
+   fotos (public/img/interior.jpg, estantes.jpg): el piso de ladrillo
+   hidráulico verde con cintas blancas y un taco negro en cada cruce, las
+   paredes amarillo mostaza con su zócalo, la madera rojiza de los estantes y
+   las cartulinas amarillas escritas a mano.
 
-   La leyenda es estricta y no se afloja: el piso aparece solo donde la página
-   habla del lugar físico (la franja del hero, "Qué encontrás", "Visitanos"),
-   y la cenefa, una sola hilera de piezas chicas, marca un umbral (el pie del
-   encabezado del catálogo y el borde de arriba del footer). Si un piso
-   aparece de adorno en cualquier otro lado, deja de significar algo.
+   La leyenda es estricta y no se afloja:
+   - el piso aparece donde la página habla del lugar físico (el hero, "Qué
+     encontrás", "Visitanos");
+   - la pared mostaza, donde habla la gente del local ("Por qué la gente
+     vuelve");
+   - la madera, como zócalo y como borde de estante (los títulos del catálogo);
+   - la cenefa, una hilera de piezas chicas, marca un umbral (el pie del
+     encabezado del catálogo y el borde del footer del catálogo).
+   Si uno de estos aparece de adorno en otro lado, deja de significar algo.
 
-   FOTOS: no hay que tocar el código. El estado por defecto de cada <figure>
-   es .sin-foto (el hueco con la cámara); el componente Foto lo cambia a
-   .con-foto cuando la imagen carga. Ver public/img/LEEME.txt.
+   FOTOS: las que no existen en public/img no se dibujan (vite.config.js las
+   lista al compilar). El .sin-foto con la cámara queda como red por si un
+   archivo declarado falla. Ver public/img/LEEME.txt.
    ===================================================================== */
 
 /* Archivo, de Omnibus-Type (Buenos Aires). Un solo archivo autoalojado: la
    latina del eje de peso (400 a 850) a ancho normal, 33 KB. El eje de ancho
-   duplicaba el peso y se sacó; se paga en datos móviles. Sin pedido a Google
-   Fonts: la página ya no depende de ningún dominio de afuera para verse. */
+   duplicaba el peso y se sacó; se paga en datos móviles. */
 @font-face{font-family:'Archivo';src:url('/fonts/archivo.woff2') format('woff2');
   font-weight:400 850;font-style:normal;font-display:swap}
 
 :root{
-  /* El suelo de la página es cemento frío. No crema: el crema es el color
-     por defecto de cualquier sitio "cálido" y acá lo cálido lo ponen la foto
-     y la gente, no el fondo. */
-  --cemento:#EFF1EB;
-  --cinta:#FAFBF7;          /* las cintas blancas del piso; también las placas */
-  --linea:#D3D9D0;
-  --linea-fuerte:#AEB8AF;
+  /* El suelo de la página es blanco de cal, apenas verdoso como las cintas
+     del piso. Ni gris cemento (la primera versión, que se veía apagada y
+     vacía) ni crema. */
+  --suelo:#F6F7F2;
+  --placa:#FEFEFC;          /* las placas y tarjetas que se apoyan encima */
+  --linea:#DADFD6;
+  --linea-fuerte:#B2BBB2;
   /* El ladrillo en su tono hondo: es el que lleva texto blanco encima (6,3:1).
-     El de la franja del hero es más claro porque ahí no hay nada que leer. */
+     Las piezas del piso dibujado usan el verde claro de la foto (--baldosa),
+     porque ahí no hay nada que leer. */
   --ladrillo:#2F6B53;
   --verde:#22604A;          /* acciones: botones, enlaces */
   --verde-hover:#194B39;
@@ -40,15 +46,28 @@
   --verde-tenue:#DDEAE2;    /* fondo de lo elegido */
   --taco:#1C1D1A;           /* los cuadritos negros del piso */
   --tinta:#16201B;
-  --tinta-2:#4A5851;        /* texto secundario: 6,4:1 sobre cemento */
+  --tinta-2:#4A5851;        /* texto secundario: 6,9:1 sobre el suelo */
+  /* La pared del local: mostaza. Lleva tinta encima (10:1) y su propio
+     secundario oliva (--pared-2, 6,2:1). */
+  --pared:#E6CD6C;
+  --pared-2:#4A4322;
+  /* La madera de los estantes y el zócalo: rojiza. */
+  --madera:#9A3E22;
   /* Amarillo de cartulina, como los rótulos de los estantes. Solo marca: el
-     resaltado del titular y el número de la lista. Nunca un botón. */
+     resaltado del titular, la selección y el número de la lista. */
   --cartulina:#F5D13D;
   --abierto:#1F8F5C;
   --cerrado:#A8541E;
 
   --max:1200px;
-  --radio:4px;              /* baldosa: esquinas casi rectas en todo el sitio */
+  /* Dos radios y una regla: las piezas del piso y los tacos son cuadrados
+     (son material, no interfaz); las fotos, placas y tarjetas llevan 10px y
+     los controles (botones, campos, chips) 8px. */
+  --radio:10px;
+  --radio-ctl:8px;
+  /* Una sola sombra, teñida del verde de la casa: para lo que está apoyado
+     encima de algo (las fotos, las placas, la barra de la lista). */
+  --sombra:0 1px 2px rgba(19,54,41,.07),0 18px 38px -18px rgba(19,54,41,.34);
   /* Ritmo vertical. Todo el aire de la página sale de estas dos medidas, que
      escalan solas con el ancho. El piso del clamp es el de un teléfono: más
      alto dejaba 100px de blanco seguidos entre sección y sección. */
@@ -63,15 +82,16 @@
      juntan y forman el taco entero en cada cruce. El feTurbulence mancha el
      verde como se mancha el cemento pigmentado; la pieza se rasteriza una vez
      por tamaño, así que no cuesta nada al hacer scroll. */
-  --baldosa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 -.19'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23F4F5F0'/%3E%3Crect x='9' y='9' width='82' height='82' fill='%23579B7F'/%3E%3Cpath d='M9 9h82L50 50zM9 91h82L50 50z' fill='%234E9277'/%3E%3Crect x='9' y='9' width='82' height='82' filter='url(%23m)'/%3E%3Cpath d='M0 0h9v9H0zM91 0h9v9h-9zM0 91h9v9H0zM91 91h9v9h-9z' fill='%231C1D1A'/%3E%3C/svg%3E");
-  /* El mismo manchado, solo, para las piezas grandes de "Qué encontrás".
-     stitchTiles lo hace repetir sin costura. */
-  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.055' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .34 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23n)'/%3E%3C/svg%3E");
+  --baldosa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .42 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23F4F5F0'/%3E%3Crect x='9' y='9' width='82' height='82' fill='%23579B7F'/%3E%3Cpath d='M9 9h82L50 50zM9 91h82L50 50z' fill='%234C9075'/%3E%3Crect x='9' y='9' width='82' height='82' filter='url(%23m)'/%3E%3Cpath d='M0 0h9v9H0zM91 0h9v9h-9zM0 91h9v9H0zM91 91h9v9h-9z' fill='%231C1D1A'/%3E%3C/svg%3E");
+  /* Un grano fino, solo, para las piezas grandes de "Qué encontrás": textura
+     de cemento, no manchas (la primera versión, más gruesa, se leía como
+     camuflaje). stitchTiles lo hace repetir sin costura. */
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0 0 0 -.07'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--cemento);line-height:1.55;
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--suelo);line-height:1.55;
   font-size:1rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
@@ -83,7 +103,7 @@ section{padding:var(--aire) 0}
    cursor de texto, la barra de desplazamiento y el subrayado salían con el
    azul y el gris de fábrica, que no son de esta paleta. */
 ::selection{background:var(--cartulina);color:var(--tinta)}
-html{scrollbar-color:#A9B5AC var(--cemento);accent-color:var(--verde)}
+html{scrollbar-color:#A9B5AC var(--suelo);accent-color:var(--verde)}
 input,textarea{caret-color:var(--verde)}
 a{color:var(--verde);text-underline-offset:.22em;text-decoration-thickness:1px}
 
@@ -93,9 +113,8 @@ a{color:var(--verde);text-underline-offset:.22em;text-decoration-thickness:1px}
    títulos (ver CLAUDE.md, "Rediseño"). */
 h1,h2,h3{font-weight:800;letter-spacing:-.032em;line-height:1.02;margin:0;text-wrap:balance}
 /* El tope de 3.65rem es el que deja el titular del hero en tres renglones en
-   su columna de 567px: con 3.9rem pasaba a cuatro en 1440 y empujaba el piso
-   abajo del corte. Si se agranda, lo primero que se cae son los botones en
-   una pantalla de 1280x720. */
+   su columna: con 3.9rem pasaba a cuatro en 1440. Si se agranda, lo primero
+   que se cae son los botones en una pantalla de 1280x720. */
 h1{font-size:clamp(2.3rem,4.6vw,3.65rem);margin:0 0 20px}
 h2{font-size:clamp(1.9rem,3.7vw,3.05rem);line-height:1.04;margin:0 0 14px}
 h3{letter-spacing:-.02em;line-height:1.2}
@@ -114,24 +133,24 @@ p{text-wrap:pretty}
 .cargado .destaca{background-size:100% .42em}
 
 /* ---- header ---- */
-header{position:sticky;top:0;z-index:50;background:var(--cemento);border-bottom:1px solid transparent;
-  transition:border-color .25s ease}
-header.pegado{border-bottom-color:var(--linea)}
+header{position:sticky;top:0;z-index:50;background:var(--suelo);border-bottom:1px solid transparent;
+  transition:border-color .25s ease,box-shadow .25s ease}
+header.pegado{border-bottom-color:var(--linea);box-shadow:0 8px 24px -18px rgba(19,54,41,.4)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;
   transition:height .25s var(--curva)}
 header.pegado .nav{height:62px}
 /* La marca es una baldosa: el cuadro verde del piso con la copa de Higía, el
    emblema que ya usa la farmacia. */
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--tinta);white-space:nowrap}
-.logo .mark{width:36px;height:36px;border-radius:3px;background:var(--ladrillo);color:#fff;display:grid;
-  place-items:center;box-shadow:inset 0 0 0 3px var(--ladrillo),inset 0 0 0 4px rgba(255,255,255,.28)}
-.logo .mark svg{width:22px;height:22px}
-.logo b{font-weight:800;letter-spacing:-.03em;font-size:1.13rem;line-height:1}
+.logo .mark{width:38px;height:38px;border-radius:6px;background:var(--ladrillo);color:#fff;display:grid;
+  place-items:center;box-shadow:inset 0 0 0 3px var(--ladrillo),inset 0 0 0 4px rgba(255,255,255,.3)}
+.logo .mark svg{width:23px;height:23px}
+.logo b{font-weight:800;letter-spacing:-.03em;font-size:1.15rem;line-height:1}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.nav a:not(.btn){color:var(--tinta-2);font-size:.93rem;font-weight:550;text-decoration:none;white-space:nowrap;
+.nav a:not(.btn){color:var(--tinta-2);font-size:.94rem;font-weight:550;text-decoration:none;white-space:nowrap;
   text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:2px;
   text-underline-offset:.45em;transition:color .2s ease,text-decoration-color .2s ease}
-.nav a:not(.btn):hover{color:var(--tinta);text-decoration-color:var(--verde)}
+.nav a:not(.btn):hover{color:var(--tinta);text-decoration-color:var(--cartulina)}
 
 /* ---- menú hamburguesa ----
    El corte está en 1040px: con seis enlaces, el logo pide ~180px, los enlaces
@@ -141,8 +160,8 @@ header.pegado .nav{height:62px}
    panel al agrandar la ventana. Si se cambia uno hay que cambiar el otro.
    Los otros ajustes de móvil (galería, footer) van en 760px: son otro problema. */
 .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;
-  border:1px solid var(--linea-fuerte);border-radius:var(--radio);background:var(--cinta);cursor:pointer}
-.burger span{display:block;width:100%;height:2px;background:var(--tinta);
+  border:1px solid var(--linea-fuerte);border-radius:var(--radio-ctl);background:var(--placa);cursor:pointer}
+.burger span{display:block;width:100%;height:2px;border-radius:2px;background:var(--tinta);
   transition:transform .28s var(--curva),opacity .16s ease}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
@@ -154,8 +173,8 @@ header.pegado .nav{height:62px}
   .nav{gap:8px}
   .nav .logo{margin-right:auto}
   .nav>.btn{display:none}
-  #menu{position:absolute;left:0;right:0;top:100%;background:var(--cemento);border-bottom:1px solid var(--linea);
-    max-height:0;visibility:hidden;overflow:hidden;
+  #menu{position:absolute;left:0;right:0;top:100%;background:var(--suelo);border-bottom:1px solid var(--linea);
+    box-shadow:0 22px 30px -22px rgba(19,54,41,.35);max-height:0;visibility:hidden;overflow:hidden;
     transition:max-height .3s var(--curva),visibility .3s var(--curva)}
   #menu.abierto{max-height:460px;visibility:visible}
   .nav ul{display:flex;flex-direction:column;gap:0;padding:4px 28px 20px}
@@ -170,15 +189,16 @@ header.pegado .nav{height:62px}
    enlace-botón dentro del .nav tiene que llevar la clase .btn o sale gris
    sobre verde, ilegible. Por eso el componente Boton siempre la pone. */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;
-  border-radius:var(--radio);text-decoration:none;font-weight:650;font-size:.97rem;letter-spacing:-.01em;
+  border-radius:var(--radio-ctl);text-decoration:none;font-weight:650;font-size:.97rem;letter-spacing:-.01em;
   border:1.5px solid transparent;cursor:pointer;white-space:nowrap;
-  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s var(--curva)}
-.btn-p{background:var(--verde);color:#fff}
-.btn-p:hover{background:var(--verde-hover)}
-.btn-s{background:transparent;color:var(--tinta);border-color:var(--tinta)}
-.btn-s:hover{background:var(--tinta);color:var(--cemento)}
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,
+    transform .15s var(--curva)}
+.btn-p{background:var(--verde);color:#fff;box-shadow:0 10px 22px -12px rgba(19,54,41,.7)}
+.btn-p:hover{background:var(--verde-hover);box-shadow:0 14px 26px -12px rgba(19,54,41,.75)}
+.btn-s{background:var(--placa);color:var(--tinta);border-color:var(--linea-fuerte)}
+.btn-s:hover{border-color:var(--tinta)}
 /* Sobre superficies oscuras (la pieza negra del mosaico, la barra de la lista). */
-.btn-claro{background:var(--cinta);color:var(--verde-noche)}
+.btn-claro{background:var(--placa);color:var(--verde-noche)}
 .btn-claro:hover{background:#fff}
 .btn svg{width:20px;height:20px;flex:none}
 .btn:active{transform:translateY(1px)}
@@ -196,64 +216,81 @@ header.pegado .nav{height:62px}
 .estado.cerrada .punto{background:var(--cerrado)}
 @keyframes latido{0%{transform:scale(.6);opacity:.9}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
 
-/* ---- hero ---- */
-.hero{padding:clamp(28px,4vw,52px) 0 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,4.6vw,64px);
-  align-items:center}
+/* ---- hero: parado adentro del local ----
+   La pared arriba y el piso abajo, en perspectiva, como se ve al entrar. La
+   foto y su placa quedan paradas sobre el piso: la columna derecha se mete
+   --solape píxeles adentro de él. El texto de la izquierda termina antes del
+   zócalo; sobre el piso no se lee nada. */
+.hero{--piso-alto:clamp(170px,19vw,250px);--solape:72px;position:relative;overflow:hidden;
+  padding:clamp(28px,3.6vw,48px) 0 calc(var(--piso-alto) - var(--solape))}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(32px,4.6vw,64px);align-items:end}
+.hero-texto{padding-bottom:calc(var(--solape) + clamp(24px,3vw,44px))}
 .lead{font-size:clamp(1.06rem,1.35vw,1.2rem);color:var(--tinta-2);margin:0 0 28px;max-width:44ch;line-height:1.55}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.hero-media{display:grid;gap:10px}
+.hero-media{display:grid;gap:12px}
+.foto-hero{box-shadow:0 2px 4px rgba(19,54,41,.08),0 34px 50px -28px rgba(19,54,41,.55)}
 
-/* La placa con dirección y horario, bajo la foto: los dos datos que la gente
-   vino a buscar, arriba del pliegue. La placa entera es el enlace a Maps.
-   Sin rótulos arriba de cada dato: el pin ya dice "dónde" y el reloj "cuándo".
-   Los textos se arman con plantillas en Hero.jsx: con expresiones JSX pegadas,
-   React mete un <!-- --> entre cada trozo y la dirección salía picada. */
+/* La placa con dirección y horario, bajo la foto y apoyada en el piso: los
+   dos datos que la gente vino a buscar, arriba del pliegue. La placa entera
+   es el enlace a Maps. Sin rótulos arriba de cada dato: el pin ya dice
+   "dónde" y el reloj "cuándo". Los textos se arman con plantillas en
+   Hero.jsx: con expresiones JSX pegadas, React mete un <!-- --> entre cada
+   trozo y la dirección salía picada. */
 .hero-datos{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;
-  background:var(--cinta);border:1px solid var(--linea);border-radius:var(--radio);padding:12px 18px;
-  text-decoration:none;color:var(--tinta);transition:border-color .2s ease}
-.hero-datos:hover{border-color:var(--verde)}
+  background:var(--placa);border-radius:var(--radio);padding:14px 20px;box-shadow:var(--sombra);
+  text-decoration:none;color:var(--tinta);transition:box-shadow .25s ease,transform .25s var(--curva)}
+.hero-datos:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(19,54,41,.07),0 24px 44px -18px rgba(19,54,41,.42)}
 .hero-dato{display:grid;grid-template-columns:18px 1fr;gap:11px;align-items:start;grid-column:1;padding:3px 0}
 .hero-dato svg{width:18px;height:18px;color:var(--verde);margin-top:2px}
 .hero-dato>span{font-size:.9rem;color:var(--tinta-2);line-height:1.45}
 .hero-datos-pie{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:6px;
-  font-size:.9rem;font-weight:650;color:var(--verde);white-space:nowrap}
+  font-size:.92rem;font-weight:650;color:var(--verde);white-space:nowrap}
 .hero-datos-pie svg{width:17px;height:17px;transition:transform .25s var(--curva)}
 .hero-datos:hover .hero-datos-pie svg{transform:translateX(4px)}
 
-/* ---- la franja de piso ----
-   El único momento animado del sitio: al cargar, las piezas se colocan una
-   por una desde el centro hacia los bordes, como se coloca un piso desde la
-   puerta. Las pone Piso.jsx (40 columnas, 2 hileras) con su distancia al
-   centro en --d. Es una animación de CSS y no depende de JavaScript: sin JS
-   también se colocan. Con "reducir movimiento" están puestas desde el
-   principio (ver el final del archivo). */
-.piso{--p:56px;display:grid;grid-template-columns:repeat(40,var(--p));grid-auto-rows:var(--p);
-  justify-content:center;height:calc(var(--p) * 2);overflow:hidden;background:#F4F5F0;
-  margin-top:clamp(36px,4.6vw,60px)}
-.piso i{display:block;background:var(--baldosa) 0 0/100% 100%;
-  animation:colocar .6s var(--curva) both;animation-delay:calc(80ms + var(--d,0) * 26ms)}
-@keyframes colocar{from{opacity:0;transform:translateY(-10px) scale(.86)}}
+/* ---- el piso en perspectiva ----
+   Piso.jsx pone un plano de 40 x 5 baldosas; acá se inclina con rotateX dentro
+   de un contenedor con perspectiva, con el borde de arriba contra la pared.
+   Las piezas de adelante salen más grandes que las del fondo, como en la foto.
+   El ::before es el zócalo de madera donde la pared se junta con el piso, y el
+   ::after, la sombra que deja la pared sobre las primeras hileras.
+   El único momento animado del sitio: al cargar, cada pieza baja a su lugar
+   (translateZ la levanta del plano) en el orden de --d, desde el fondo y el
+   centro. Es CSS puro, sin JavaScript. Con "reducir movimiento" ya están
+   puestas (ver el final del archivo). */
+.piso{--p:64px;position:absolute;left:0;right:0;bottom:0;z-index:0;height:var(--piso-alto);overflow:hidden;
+  perspective:620px;perspective-origin:50% 0;background:#E9ECE5}
+.piso::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:8px;background:var(--madera);
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset}
+.piso::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(28,29,26,.34),rgba(28,29,26,.08) 26%,rgba(28,29,26,0) 48%)}
+.piso-plano{position:absolute;top:8px;left:50%;width:calc(var(--p) * 40);margin-left:calc(var(--p) * -20);
+  display:grid;grid-template-columns:repeat(40,var(--p));grid-auto-rows:var(--p);
+  transform-origin:50% 0;transform:rotateX(63deg);transform-style:preserve-3d}
+.piso-plano i{display:block;background:var(--baldosa) 0 0/100% 100%;
+  animation:colocar .7s var(--curva) both;animation-delay:calc(120ms + var(--d,0) * 34ms)}
+@keyframes colocar{from{opacity:0;transform:translateZ(46px)}}
 
 /* La cenefa: una hilera de piezas chicas que marca un umbral. Estática. */
 .cenefa{height:28px;background:var(--baldosa) center 0/28px 28px repeat-x}
 
 /* ---- fotos ---- */
-.foto{position:relative;margin:0;overflow:hidden;border-radius:var(--radio);background:#E2E6DF;aspect-ratio:4/3}
+.foto{position:relative;margin:0;overflow:hidden;border-radius:var(--radio);background:#E2E6DF;aspect-ratio:4/3;
+  box-shadow:var(--sombra)}
 .foto img{width:100%;height:100%;object-fit:cover;transition:opacity .5s ease}
-/* El hueco que todavía no tiene foto: una placa lisa con la cámara y lo que
-   falta. Nada de rayas ni bordes punteados, que se leen como imagen rota.
-   El mecanismo es .sin-foto / .con-foto y el display:none de esta regla es lo
-   único que lo apaga. */
-.foto figcaption{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+/* Mientras carga, la placa lisa del fondo de .foto. Si un archivo declarado
+   falla, Foto.jsx agrega el figcaption con la cámara: es la red, porque las
+   fotos que no existen ni siquiera se dibujan (ver fotos.js). */
+.foto figcaption{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   justify-content:center;text-align:center;padding:22px;color:var(--tinta);font-weight:650;font-size:.88rem;
   line-height:1.45;background:#E4E8E1;border-radius:var(--radio)}
-.foto figcaption .marco{width:44px;height:44px;border-radius:var(--radio);background:var(--cinta);display:grid;
+.foto figcaption .marco{width:44px;height:44px;border-radius:var(--radio-ctl);background:var(--placa);display:grid;
   place-items:center;margin-bottom:12px;color:var(--verde)}
 .foto figcaption .marco svg{width:22px;height:22px}
 .foto figcaption span{display:block;font-weight:500;color:var(--tinta-2);font-size:.8rem;margin-top:5px;max-width:28ch}
+.foto.sin-foto{box-shadow:none}
 .foto.sin-foto img{opacity:0}       /* opacity, NO display:none: si no, las imágenes lazy nunca cargan */
-.foto.sin-foto figcaption{display:flex}
 .foto.con-foto{cursor:zoom-in}
 /* Al pasar el mouse la foto no se agranda: se oscurece apenas el borde de
    abajo, que alcanza para decir "esto se abre". */
@@ -276,17 +313,19 @@ header.pegado .nav{height:62px}
    pinta un cuadrado negro en cada una de sus cuatro esquinas, que caen justo
    en los cruces. Dos piezas vecinas pintan el mismo taco dos veces, del mismo
    color, y no se nota.
-   Tres columnas: medicamentos ocupa 2x2, dos rubros apilados a su derecha y
-   una hilera de tres abajo que cierra con domicilio en negro. Seis rubros,
-   seis celdas: si cambia la cantidad en RUBROS, hay que rehacer estas áreas
-   (acá y en los dos @media de abajo). */
-.rubros{--cinta-ancho:18px;display:grid;gap:var(--cinta-ancho);padding:var(--cinta-ancho);
-  background:var(--cinta);grid-template-columns:repeat(3,minmax(0,1fr));
-  grid-template-areas:"a a b" "a a c" "d e f"}
+   Tres columnas: medicamentos ocupa 2x2 con la foto de los estantes, dos
+   rubros apilados a su derecha y una hilera de tres abajo que cierra con
+   domicilio en negro. Seis rubros, seis celdas: si cambia la cantidad en
+   RUBROS, hay que rehacer estas áreas (acá y en los dos @media de abajo). */
+.rubros{--cinta-ancho:16px;display:grid;gap:var(--cinta-ancho);padding:var(--cinta-ancho);
+  background:var(--placa);grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-areas:"a a b" "a a c" "d e f";box-shadow:var(--sombra)}
 .rubro:nth-child(1){grid-area:a}.rubro:nth-child(2){grid-area:b}.rubro:nth-child(3){grid-area:c}
 .rubro:nth-child(4){grid-area:d}.rubro:nth-child(5){grid-area:e}.rubro:nth-child(6){grid-area:f}
-.rubro{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:18px;min-height:212px;
-  padding:26px 26px 28px;color:#fff;background:var(--grano) 0 0/360px,var(--ladrillo)}
+/* El brillo de arriba es el esmalte del ladrillo; el grano, el cemento. */
+.rubro{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:18px;min-height:220px;
+  padding:26px 26px 28px;color:#fff;
+  background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,0) 42%),var(--grano) 0 0/300px,var(--ladrillo)}
 .rubro::before{content:"";position:absolute;z-index:-1;inset:calc(var(--cinta-ancho) * -1);pointer-events:none;
   background:
     linear-gradient(var(--taco),var(--taco)) 0 0,
@@ -294,15 +333,23 @@ header.pegado .nav{height:62px}
     linear-gradient(var(--taco),var(--taco)) 0 100%,
     linear-gradient(var(--taco),var(--taco)) 100% 100%;
   background-size:var(--cinta-ancho) var(--cinta-ancho);background-repeat:no-repeat}
-.rubro-ico{width:30px;height:30px;color:#A9D6BF;flex:none}
-.rubro h3{font-size:1.24rem;font-weight:750;margin:0 0 8px}
+.rubro-ico{width:34px;height:34px;color:#A9D6BF;flex:none}
+.rubro h3{font-size:1.26rem;font-weight:750;margin:0 0 8px}
 .rubro p{margin:0;color:#E2EEE7;font-size:.98rem;line-height:1.5;max-width:40ch}
-.rubro-grande{padding:clamp(28px,3.2vw,44px)}
+.rubro-grande{padding:clamp(28px,3.2vw,44px);overflow:hidden}
 .rubro-grande .rubro-ico{width:56px;height:56px}
 .rubro-grande .rubro-txt{margin-top:auto}
 .rubro-grande h3{font-size:clamp(1.85rem,3.1vw,2.7rem);font-weight:800;letter-spacing:-.03em;line-height:1.04;
   margin-bottom:14px;max-width:13ch}
 .rubro-grande p{font-size:1.08rem;max-width:36ch}
+/* Con la foto de los estantes (las cartulinas de ABBOTT, FERRER, KARNEL): la
+   foto arriba, el ladrillo abajo, y el texto sobre el ladrillo. Es la prueba
+   de lo que dice la pieza. El degradado deja la foto a la vista en la mitad de
+   arriba y no la entierra. */
+.rubro-img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 22%}
+.rubro-grande.con-img{background:var(--ladrillo)}
+.rubro-grande.con-img::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(33,80,61,.98) 0%,rgba(33,80,61,.94) 38%,rgba(33,80,61,.45) 66%,rgba(33,80,61,.08) 100%)}
 .rubro-enlace{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:650;
   color:#fff;font-size:1rem;padding:6px 0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);
   transition:text-decoration-color .2s ease}
@@ -311,50 +358,68 @@ header.pegado .nav{height:62px}
 .rubro-enlace:hover svg{transform:translateX(4px)}
 /* El domicilio es lo único de la lista que se pide y no se compra en el
    mostrador: va en la pieza negra, la del taco, y con el botón de WhatsApp. */
-.rubro-domicilio{background:var(--grano) 0 0/360px,var(--taco)}
+.rubro-domicilio{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,0) 42%),var(--grano) 0 0/300px,var(--taco)}
 .rubro-domicilio .rubro-ico{color:var(--cartulina)}
 .rubro-domicilio p{color:#D9DCD6}
 .rubro-domicilio .btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 16px;font-size:.92rem}
 
-/* ---- razones, con la foto fija al hacer scroll ---- */
+/* ---- por qué la gente vuelve: la pared del local ----
+   Mostaza de borde a borde, con el zócalo de madera abajo. Sin la foto del
+   mostrador (todavía no existe), las cuatro razones van en una grilla de dos
+   columnas, grandes; cuando la foto exista, la lista va a la izquierda y la
+   foto queda fija a la derecha. */
+.pared{position:relative;background:var(--pared);color:var(--tinta);padding-bottom:calc(var(--aire) + 12px)}
+.pared::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--madera)}
+.pared .sec-head p{color:var(--pared-2)}
 .razones{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(34px,5vw,72px);align-items:start}
+.razones-solas{grid-template-columns:1fr}
 .lista{list-style:none;margin:0;padding:0}
-.lista li{padding:24px 0;border-top:1px solid var(--linea)}
-.lista li:last-child{border-bottom:1px solid var(--linea)}
-.lista strong{display:block;margin-bottom:6px;font-size:clamp(1.3rem,2.1vw,1.62rem);letter-spacing:-.028em;
-  font-weight:750;line-height:1.18}
-.lista p{margin:0;color:var(--tinta-2);font-size:1.02rem;max-width:50ch}
+.razones-solas .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px)}
+.lista li{padding:24px 0 28px;border-top:2px solid rgba(22,32,27,.8)}
+.lista strong{display:block;margin-bottom:8px;font-size:clamp(1.35rem,2.3vw,1.8rem);letter-spacing:-.03em;
+  font-weight:800;line-height:1.12}
+.lista p{margin:0;color:var(--pared-2);font-size:1.05rem;max-width:44ch}
 @media(min-width:981px){ .razones .foto-alta{position:sticky;top:100px} }
 
 /* ---- galería ----
-   Cuatro fotos, cuatro celdas: los estantes alto a la izquierda, la fachada
-   ancha arriba y dos chicas abajo. Si cambia MOSAICO en Galeria.jsx, cambian
-   estas áreas. */
-.galeria{display:grid;gap:12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows:repeat(2,clamp(180px,19vw,248px));grid-template-areas:"a b b" "a c d"}
+   Solo las fotos que existen (Galeria.jsx las cuenta y lo dice en data-n), y
+   la grilla se acomoda a cuántas son. Con dos, los estantes a la izquierda y
+   la fachada, más ancha, a la derecha. */
+.galeria{display:grid;gap:14px}
 .galeria .foto{aspect-ratio:auto;height:100%}
-.galeria .foto:nth-child(1){grid-area:a}.galeria .foto:nth-child(2){grid-area:b}
-.galeria .foto:nth-child(3){grid-area:c}.galeria .foto:nth-child(4){grid-area:d}
+.galeria[data-n="1"]{grid-template-rows:clamp(260px,36vw,500px)}
+.galeria[data-n="2"]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:clamp(260px,32vw,440px)}
+.galeria[data-n="3"]{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,clamp(160px,17vw,230px));grid-template-areas:"a b" "a c"}
+.galeria[data-n="4"]{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,clamp(180px,19vw,248px));grid-template-areas:"a b b" "a c d"}
+.galeria[data-n="3"] .foto:nth-child(1),.galeria[data-n="4"] .foto:nth-child(1){grid-area:a}
+.galeria[data-n="3"] .foto:nth-child(2),.galeria[data-n="4"] .foto:nth-child(2){grid-area:b}
+.galeria[data-n="3"] .foto:nth-child(3),.galeria[data-n="4"] .foto:nth-child(3){grid-area:c}
+.galeria[data-n="4"] .foto:nth-child(4){grid-area:d}
 
 /* ---- preguntas frecuentes ----
    Siempre abiertas: el texto de las respuestas es justamente lo que se quiere
-   que Google lea. El encabezado queda fijo a la izquierda en escritorio. */
+   que Google lea. El encabezado queda fijo a la izquierda en escritorio y las
+   preguntas van en una placa. */
 .faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(34px,5vw,72px);align-items:start}
 .faq-head{margin-bottom:0}
+.faq-head .btn{margin-top:24px}
 @media(min-width:981px){ .faq-head{position:sticky;top:100px} }
-.faq{margin:0}
-.faq-par{padding:22px 0;border-top:1px solid var(--linea)}
-.faq-par:last-child{border-bottom:1px solid var(--linea)}
+.faq{margin:0;padding:6px clamp(22px,3vw,36px);background:var(--placa);border-radius:var(--radio);box-shadow:var(--sombra)}
+.faq-par{padding:22px 0}
+.faq-par+.faq-par{border-top:1px solid var(--linea)}
 .faq dt{font-weight:750;font-size:1.14rem;letter-spacing:-.02em;line-height:1.3;margin-bottom:8px}
 .faq dd{margin:0;color:var(--tinta-2);font-size:1.02rem;max-width:62ch}
 
 /* ---- visitanos: la placa sobre el piso ----
-   El encabezado va sobre cemento (sobre el piso no se lee nada) y abajo el
-   piso de borde a borde, con los datos y el mapa en una placa encima. */
+   El encabezado va sobre el suelo (sobre el piso no se lee nada) y abajo el
+   piso de borde a borde, visto desde arriba como un plano, con los datos y el
+   mapa en una placa encima. */
 #visitanos{padding-bottom:0}
 .visita-piso{padding:clamp(20px,4vw,64px) 0;background:#F4F5F0 var(--baldosa) center 0/88px 88px repeat}
-.visita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--cinta);
-  border-radius:var(--radio);box-shadow:0 18px 40px -12px rgba(19,54,41,.38);overflow:hidden}
+.visita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--placa);
+  border-radius:var(--radio);box-shadow:0 2px 4px rgba(19,54,41,.1),0 28px 50px -18px rgba(19,54,41,.5);overflow:hidden}
 .info{padding:8px clamp(22px,3vw,40px)}
 .bloque{padding:24px 0}
 .bloque+.bloque{border-top:1px solid var(--linea)}
@@ -387,7 +452,7 @@ header.pegado .nav{height:62px}
 .lb-pie{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#DCE6E0;
   font-size:.92rem;padding:0 24px}
 .lb-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:0;cursor:pointer;
-  background:rgba(250,251,247,.1);border:1px solid rgba(250,251,247,.28);border-radius:var(--radio);color:#fff;
+  background:rgba(250,251,247,.1);border:1px solid rgba(250,251,247,.28);border-radius:var(--radio-ctl);color:#fff;
   transition:background-color .2s ease}
 .lb-btn svg{width:22px;height:22px}
 .lb-btn:hover{background:rgba(250,251,247,.22)}
@@ -398,13 +463,13 @@ header.pegado .nav{height:62px}
 @media(max-width:600px){.lb-prev{left:10px}.lb-sig{right:10px}.lb-btn{width:44px;height:44px}}
 
 /* ---- footer ----
-   Arranca con la cenefa, el borde del piso, y cierra con el nombre grande. */
+   Cierra con el nombre grande. En el catálogo arranca con la cenefa. */
 footer{background:var(--verde-noche);color:#E6EEE9}
 /* padding-block y no `padding`: el shorthand pisaba el lateral del .wrap, y
    en teléfono el .wrap de 20px pisaba a su vez el de arriba y abajo. */
 .f-cuerpo{padding-block:clamp(44px,5vw,72px) 28px}
 .f-logo{margin:0 0 clamp(32px,4vw,52px);font-size:clamp(2.6rem,8.2vw,7.4rem);font-weight:800;
-  letter-spacing:-.045em;line-height:.92;color:var(--cinta)}
+  letter-spacing:-.045em;line-height:.92;color:var(--placa)}
 .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;gap:34px;padding-bottom:32px;
   border-bottom:1px solid rgba(250,251,247,.16)}
 footer h4{margin:0 0 12px;font-size:1rem;font-weight:700;color:#fff}
@@ -417,20 +482,28 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 /* ---- responsive ---- */
 @media(max-width:980px){
-  .hero-grid{grid-template-columns:1fr}
+  /* Una columna: el texto, la foto y la placa, y el piso abajo. La placa es
+     lo que queda parado sobre el piso. */
+  .hero{--piso-alto:170px;--solape:56px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-texto{padding-bottom:0}
   .razones{grid-template-columns:1fr}
   .visita{grid-template-columns:1fr}
   .foto-alta{aspect-ratio:16/10}
   .mapa{min-height:340px}
   .rubros{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b c" "d e" "f f"}
-  .rubro-grande{min-height:300px}
+  .rubro-grande{min-height:340px}
   .faq-grid{grid-template-columns:1fr;gap:var(--aire-corto)}
   .f-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  .piso{--p:44px}
-  .galeria{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:200px 150px 150px;
-    grid-template-areas:"a a" "b b" "c d";gap:10px}
+  .hero{--piso-alto:150px;--solape:48px}
+  .piso{--p:48px;perspective:420px}
+  /* En el teléfono, una debajo de otra, del mismo alto. */
+  .galeria[data-n]{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:none;
+    grid-auto-rows:clamp(200px,58vw,260px);gap:10px}
+  .galeria[data-n] .foto:nth-child(n){grid-area:auto}
+  .razones-solas .lista{grid-template-columns:1fr}
   .f-grid{grid-template-columns:1fr;gap:28px}
   .visita-piso{background-size:64px 64px}
 }
@@ -439,13 +512,16 @@ footer a:hover{color:#fff;text-decoration:underline}
   .cta .btn{flex:1 1 100%}
   .rubros{--cinta-ancho:12px;grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}
   .rubro{min-height:0;padding:22px}
-  .rubro-grande{min-height:0;padding:26px 22px}
+  .rubro-grande{min-height:360px;padding:26px 22px}
   .hero-datos{grid-template-columns:1fr}
   .hero-datos-pie{grid-column:1;grid-row:auto;padding-top:8px;margin-top:4px;border-top:1px solid var(--linea)}
+  .faq{padding:4px 20px}
   .info{padding:4px 20px}
   .bloque-par{grid-template-columns:1fr}
-  .wrap{padding:0 20px}
-  .visita-piso .wrap{padding:0 14px}
+  /* padding-inline y no `padding`: el shorthand pisaba el aire de arriba y
+     abajo de cualquier .wrap que lo tuviera (el footer quedaba pegado al piso). */
+  .wrap{padding-inline:20px}
+  .visita-piso .wrap{padding-inline:14px}
 }
 
 /* =====================================================================
@@ -456,7 +532,7 @@ footer a:hover{color:#fff;text-decoration:underline}
    archivo de CSS único el segundo que se escriba pisa al primero.
 
    El catálogo es el estante, no el piso: acá no hay campos de ladrillo, solo
-   la cenefa del umbral. Lo que manda es la disciplina de tabla: renglones
+   la cenefa del umbral y el canto de madera bajo cada categoría. Lo que manda es la disciplina de tabla: renglones
    parejos, cuentas con números tabulares, nada de tarjetas flotando.
    ===================================================================== */
 
@@ -477,9 +553,9 @@ footer a:hover{color:#fff;text-decoration:underline}
    Quien se pega es .cat-barra y no la caja: `position:sticky` está limitado por
    su contenedor, y la barra es hija directa de #catalogo, que mide la página
    entera. El `top` es la altura del header compactado (62px, ver .nav). */
-.cat-barra{position:sticky;top:62px;z-index:40;background:var(--cemento);padding:12px 0}
-.cat-caja{display:flex;align-items:center;gap:12px;background:var(--cinta);border:1.5px solid var(--tinta);
-  border-radius:var(--radio);padding:0 8px 0 16px;transition:border-color .2s ease,box-shadow .2s ease}
+.cat-barra{position:sticky;top:62px;z-index:40;background:var(--suelo);padding:12px 0}
+.cat-caja{display:flex;align-items:center;gap:12px;background:var(--placa);border:1.5px solid var(--tinta);
+  border-radius:var(--radio-ctl);padding:0 8px 0 16px;transition:border-color .2s ease,box-shadow .2s ease}
 .cat-caja:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px rgba(34,96,74,.22)}
 .cat-caja-lupa{width:21px;height:21px;flex:none;color:var(--tinta)}
 .cat-caja input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.05rem;
@@ -488,7 +564,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 /* El navegador dibuja su propia crucecita en un input[type=search]: gana la
    nuestra, que además se ve igual en Firefox. */
 .cat-caja input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-#cat-limpiar{flex:none;width:36px;height:36px;border:0;border-radius:var(--radio);background:var(--verde-tenue);
+#cat-limpiar{flex:none;width:36px;height:36px;border:0;border-radius:var(--radio-ctl);background:var(--verde-tenue);
   color:var(--verde);cursor:pointer;display:grid;place-items:center;transition:background-color .2s ease}
 #cat-limpiar svg{width:17px;height:17px}
 #cat-limpiar:hover{background:#CBE0D4}
@@ -507,7 +583,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   .cat-chips{flex-wrap:wrap;overflow:visible;padding:2px 0 8px;-webkit-mask-image:none;mask-image:none}
 }
 .cat-chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;
-  border:1px solid var(--linea-fuerte);border-radius:var(--radio);background:var(--cinta);cursor:pointer;
+  border:1px solid var(--linea-fuerte);border-radius:var(--radio-ctl);background:var(--placa);cursor:pointer;
   font:inherit;font-size:.9rem;font-weight:550;color:var(--tinta);white-space:nowrap;
   transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .cat-chips button span{font-size:.8rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
@@ -539,9 +615,11 @@ footer a:hover{color:#fff;text-decoration:underline}
   contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * var(--fila) + 66px)}
 .cat-grupo[hidden]{display:none}
 
+/* El borde de abajo es el canto de madera del estante: cada categoría es un
+   estante del local. */
 .cat-titulo{display:flex;align-items:baseline;gap:12px;font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:800;
-  letter-spacing:-.025em;margin:0;padding:12px 0 10px;border-bottom:2px solid var(--tinta);
-  position:sticky;top:140px;background:var(--cemento);z-index:20}
+  letter-spacing:-.025em;margin:0;padding:12px 0 10px;border-bottom:4px solid var(--madera);
+  position:sticky;top:140px;background:var(--suelo);z-index:20}
 .cat-cuenta{font-size:.84rem;font-weight:650;color:var(--tinta-2);letter-spacing:0;font-variant-numeric:tabular-nums}
 
 /* Número fijo de columnas por corte, no `auto-fill`: la estimación de altura
@@ -578,8 +656,8 @@ footer a:hover{color:#fff;text-decoration:underline}
    lo que mide "Agregado": así el nombre no se corre al tocarlo. */
 .cat-item button::after{content:"Agregar";content:"Agregar" / "";flex:none;margin-left:auto;
   box-sizing:border-box;min-width:104px;padding:7px 10px 7px 30px;border:1.5px solid var(--linea-fuerte);
-  border-radius:var(--radio);font-size:.84rem;font-weight:650;line-height:1.2;color:var(--verde);
-  background:var(--cinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 10px 50%/14px no-repeat;
+  border-radius:var(--radio-ctl);font-size:.84rem;font-weight:650;line-height:1.2;color:var(--verde);
+  background:var(--placa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 10px 50%/14px no-repeat;
   transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .cat-item button[aria-pressed="true"]{background-color:var(--verde-tenue)}
 .cat-item button[aria-pressed="true"]::after{content:"Agregado";content:"Agregado" / "";color:#fff;border-color:var(--verde);
@@ -589,14 +667,14 @@ footer a:hover{color:#fff;text-decoration:underline}
 /* La foto del producto, cuando alguien la aprobó en el panel. Va entera
    (contain) y nunca recortada: un recorte puede comerse la concentración o el
    tamaño escritos en la caja. */
-.cat-item img{flex:none;width:48px;height:48px;object-fit:contain;border-radius:var(--radio);
+.cat-item img{flex:none;width:48px;height:48px;object-fit:contain;border-radius:var(--radio-ctl);
   background:#fff;border:1px solid var(--linea)}
 /* Sin foto, un recuadro liso con un frasco dibujado. Lo pone el CSS y no el
    HTML: repetir un SVG en 2.800 renglones pesaría más que la lista. */
-.cat-item button:not(:has(> img))::before{content:"";flex:none;width:48px;height:48px;border-radius:var(--radio);
+.cat-item button:not(:has(> img))::before{content:"";flex:none;width:48px;height:48px;border-radius:var(--radio-ctl);
   background:#E3E8E1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-opacity='.6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='10' height='4' rx='1'/%3E%3Cpath d='M8 7v2a3 3 0 0 0-2 3v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7a3 3 0 0 0-2-3V7'/%3E%3Cpath d='M9.5 15h5M12 12.5v5'/%3E%3C/svg%3E") center/24px no-repeat}
-.cat-item button[aria-pressed="true"]:not(:has(> img))::before{background-color:var(--cinta)}
-.cat-item button:hover{background-color:var(--cinta)}
+.cat-item button[aria-pressed="true"]:not(:has(> img))::before{background-color:var(--placa)}
+.cat-item button:hover{background-color:var(--placa)}
 .cat-item button:hover:not([aria-pressed="true"])::after{border-color:var(--verde)}
 .cat-item button[aria-pressed="true"]:hover{background-color:#D2E4D9}
 
@@ -623,7 +701,7 @@ html.con-lista #pie footer{padding-bottom:88px}
 .cat-bandeja-ver[aria-expanded="true"] .cat-bandeja-flecha{transform:rotate(180deg)}
 .cat-bandeja-enviar{flex:none;min-height:46px;padding:0 16px;font-size:.93rem}
 .cat-bandeja-detalle{margin-bottom:8px;padding:14px 12px 6px 18px;max-height:min(50vh,420px);overflow:auto;
-  background:var(--cinta);border:1px solid var(--linea);border-radius:var(--radio);
+  background:var(--placa);border:1px solid var(--linea);border-radius:var(--radio);
   box-shadow:0 14px 34px -12px rgba(12,32,24,.4)}
 .cat-bandeja-detalle[hidden]{display:none}
 .cat-bandeja-cabeza{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
@@ -636,7 +714,7 @@ html.con-lista #pie footer{padding-bottom:88px}
   line-height:1.3}
 .cat-bandeja-items li+li{border-top:1px solid var(--linea)}
 .cat-bandeja-items span{flex:1;min-width:0;overflow-wrap:anywhere}
-.cat-bandeja-quitar{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:var(--radio);
+.cat-bandeja-quitar{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:var(--radio-ctl);
   background:none;color:var(--tinta-2);cursor:pointer;transition:background-color .2s ease,color .2s ease}
 .cat-bandeja-quitar:hover{background:var(--verde-tenue);color:var(--verde)}
 .cat-bandeja-quitar svg{width:16px;height:16px}
@@ -644,7 +722,7 @@ html.con-lista #pie footer{padding-bottom:88px}
 /* ---- búsqueda sin resultados ----
    No es un callejón sin salida: la farmacia consigue lo que no tiene, así que
    el estado vacío termina en un botón de WhatsApp con lo que se buscó. */
-.cat-vacio{padding:clamp(30px,5vw,52px) clamp(20px,4vw,44px);background:var(--cinta);
+.cat-vacio{padding:clamp(30px,5vw,52px) clamp(20px,4vw,44px);background:var(--placa);
   border:1px solid var(--linea);border-radius:var(--radio);max-width:720px}
 .cat-vacio[hidden]{display:none}
 .cat-vacio h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:10px}
@@ -654,7 +732,7 @@ html.con-lista #pie footer{padding-bottom:88px}
 /* La salida cuando lo que estorba es el filtro de categoría y no la falta del
    producto. Va antes del "escribinos": el producto existe, en otra categoría. */
 .cat-vacio-todo{display:inline-flex;align-items:center;min-height:42px;margin:4px 0 14px;padding:0 15px;
-  border:1.5px solid var(--verde);border-radius:var(--radio);background:transparent;color:var(--verde);
+  border:1.5px solid var(--verde);border-radius:var(--radio-ctl);background:transparent;color:var(--verde);
   font:inherit;font-size:.93rem;font-weight:650;cursor:pointer;transition:background-color .2s ease}
 .cat-vacio-todo:hover{background:var(--verde-tenue)}
 .cat-vacio-todo[hidden]{display:none}

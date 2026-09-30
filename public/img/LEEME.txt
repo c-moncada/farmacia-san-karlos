@@ -19,13 +19,16 @@ Todo lo que va en public/ se copia tal cual a la raíz del sitio, así que
 public/img/fachada.jpg se sirve como /img/fachada.jpg. No hay que cambiar
 ninguna ruta.
 
-Mientras un archivo no exista, en su lugar se ve una placa con el icono de
-cámara. Apenas lo copiés, esa foto aparece sola y se puede ampliar haciendo
-clic. No hay que editar ningún componente.
+Mientras un archivo no exista, esa foto simplemente no aparece en la página
+(no queda un hueco vacío). Apenas lo copiés y vuelvas a publicar, aparece sola
+en su lugar y se puede ampliar haciendo clic. No hay que editar ningún
+componente: la compilación mira qué fotos hay en esta carpeta.
 
 Dónde va cada una: interior.jpg es la foto grande del hero (arriba de todo);
+estantes.jpg va en la pieza grande de "Qué encontrás" y en la galería;
 estantes, fachada, rotulo y cosmeticos forman la galería de "Conocé el local";
-mostrador.jpg es la foto alta y fija de "Por qué la gente vuelve".
+mostrador.jpg es la foto alta y fija de "Por qué la gente vuelve" (sin ella,
+esa sección va solo con texto).
 
 Después de copiarlas, volvé a publicar:
 

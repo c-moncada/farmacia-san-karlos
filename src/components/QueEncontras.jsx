@@ -1,3 +1,4 @@
+import { existe, FOTOS } from '../data/fotos.js';
 import { enlaceWhatsApp, mensajeGeneral, RUBROS } from '../data/negocio.js';
 import { Boton } from './Boton.jsx';
 import { Icono } from './Iconos.jsx';
@@ -8,7 +9,8 @@ import { Icono } from './Iconos.jsx';
    seis rubros no pesan lo mismo:
 
    - el primero (medicamentos) es la razón por la que se entra a una farmacia
-     y lo que más llena el catálogo, así que va grande y lleva al catálogo;
+     y lo que más llena el catálogo, así que va grande, con la foto de los
+     estantes de verdad, y lleva al catálogo;
    - el servicio a domicilio es lo único de la lista que se pide, no se
      compra en el mostrador, así que va en la pieza negra y con WhatsApp.
 
@@ -16,6 +18,12 @@ import { Icono } from './Iconos.jsx';
    orden, cambia el mosaico. Las piezas que no son enlaces no reaccionan al
    mouse: una caja que se mueve promete un clic. */
 export function QueEncontras() {
+  /* La foto de la pieza grande es la misma de la galería, recortada en la
+     parte de las cartulinas de los laboratorios. Va como <img> perezosa y no
+     como fondo de CSS, para que no se descargue antes de hacer falta; con
+     alt vacío, porque la galería ya la describe. */
+  const conFoto = existe(FOTOS.estantes);
+
   return (
     <section id="que-encontras">
       <div className="wrap">
@@ -31,13 +39,30 @@ export function QueEncontras() {
           {RUBROS.map((rubro, indice) => {
             const grande = indice === 0;
             const domicilio = rubro.ico === 'moto';
-            const clase = ['rubro', grande && 'rubro-grande', domicilio && 'rubro-domicilio']
+            const clase = [
+              'rubro',
+              grande && 'rubro-grande',
+              grande && conFoto && 'con-img',
+              domicilio && 'rubro-domicilio',
+            ]
               .filter(Boolean)
               .join(' ');
 
             return (
               <div key={rubro.titulo} className={clase}>
-                <Icono nombre={rubro.ico} className="rubro-ico" />
+                {grande && conFoto ? (
+                  <img
+                    className="rubro-img"
+                    src={FOTOS.estantes.src}
+                    alt=""
+                    width={FOTOS.estantes.w}
+                    height={FOTOS.estantes.h}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <Icono nombre={rubro.ico} className="rubro-ico" />
+                )}
                 <div className="rubro-txt">
                   <h3>{rubro.titulo}</h3>
                   <p>{rubro.texto}</p>
