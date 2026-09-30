@@ -7,15 +7,17 @@ colors:
   linea: "#DADFD6"
   linea-fuerte: "#B2BBB2"
   ladrillo: "#2F6B53"
-  ladrillo-piso: "#579B7F"
+  ladrillo-piso: "#84B89D"
+  ladrillo-claro: "#D6E7DD"
   verde: "#22604A"
   verde-hover: "#194B39"
   verde-noche: "#133629"
   verde-tenue: "#DDEAE2"
   taco: "#1C1D1A"
+  taco-suave: "#1F3E31"
   tinta: "#16201B"
   tinta-2: "#4A5851"
-  pared: "#E6CD6C"
+  pared: "#EAD37C"
   pared-2: "#4A4322"
   madera: "#9A3E22"
   cartulina: "#F5D13D"
@@ -111,8 +113,13 @@ tiene ese local; es lo que separa este sitio de la farmacia de catálogo en
 serie (blanco clínico, cruz verde, tarjetas con icono).
 
 La primera versión (30 de septiembre de 2026) tomó solo el piso y quedó gris,
-plana y vacía. Esta toma el local entero: piso, pared, madera y las fotos de
-verdad, con profundidad y esquinas más amables.
+plana y vacía. La segunda tomó el local entero: piso, pared, madera y las fotos
+de verdad. La tercera lo hizo profesional: el mismo local dibujado con oficio,
+los pisos en tonos suaves verde sobre verde en vez de negro y blanco a todo
+contraste, las fotos a todo color, las razones en tarjetas con icono.
+
+**The Craft Rule.** El local se cita, no se calca: los materiales van bajados de
+tono para acompañar a las fotos reales, nunca para competir con ellas.
 
 La portada persuade: en una pantalla dice que es una farmacia de barrio real,
 con estantes llenos, y deja a mano WhatsApp y el catálogo. El catálogo opera:
@@ -132,11 +139,12 @@ La paleta es la del local.
 
 ### Primary
 - **Ladrillo hondo** (#2F6B53): las piezas del mosaico de "Qué encontrás". Aguanta texto blanco (6,3:1).
-- **Ladrillo del piso** (#579B7F): el verde verdadero de la foto, solo en los pisos dibujados, donde no hay nada que leer.
+- **Ladrillo del piso** (#84B89D, con el taco en #325F4C): el piso del hero y la cenefa. El verde de la foto bajado de tono, con el taco en verde oscuro y no negro: a todo contraste parecía un render de videojuego.
+- **Ladrillo claro** (#D6E7DD): el piso pálido de Visitanos, que va detrás de una placa y no compite con ella.
 - **Verde acción** (#22604A): botones primarios, enlaces, lo elegido. Hover en #194B39.
 
 ### Secondary
-- **Pared mostaza** (#E6CD6C): la sección "Por qué la gente vuelve". Lleva tinta (10,6:1) y su secundario oliva #4A4322 (6,3:1).
+- **Pared mostaza** (#EAD37C): la sección "Por qué la gente vuelve", con las razones en tarjetas claras encima.
 - **Madera** (#9A3E22): el zócalo donde la pared se junta con el piso, y el canto del estante bajo cada categoría del catálogo.
 
 ### Neutral
@@ -147,7 +155,7 @@ La paleta es la del local.
 - **Verde noche** (#133629): el footer, el visor de fotos, la barra de la lista.
 
 ### Tertiary
-- **Taco** (#1C1D1A): los cuadritos negros del piso y la pieza de servicio a domicilio.
+- **Taco** (#1C1D1A): el oscuro de la pieza de servicio a domicilio (#1D2622, apenas verdoso). En la interfaz el taco se dibuja en **verde muy oscuro** (#1F3E31), no negro.
 - **Cartulina** (#F5D13D): el amarillo de los rótulos del estante. Marca, no decora: el trazo bajo el titular, la selección de texto, el subrayado del menú al pasar el mouse y el número de la lista de consulta.
 
 **The Legend Rule.** El piso va donde se habla del lugar (hero, "Qué encontrás", Visitanos); la pared, donde habla la gente del local ("Por qué la gente vuelve"); la madera, como zócalo y canto de estante; la cenefa, en los umbrales del catálogo. Fuera de ahí no aparecen.
@@ -210,11 +218,11 @@ del header, 6px. El punto de "Abierto ahora" es un taco: cuadrado.
 ## Components
 
 - **La baldosa** (`--baldosa` en `index.css`): una pieza del piso en SVG, con el cuadro verde, sus dos triángulos apenas marcados, la cinta y un cuarto de taco en cada esquina; repetida forma el piso entero. El manchado del cemento lo da un `feTurbulence` dentro del mismo SVG.
-- **El piso en perspectiva** (`Piso.jsx`): 40 x 5 baldosas en un plano inclinado al pie del hero, con el zócalo de madera arriba. Al cargar, cada pieza baja a su lugar desde el fondo y el centro. Es el único momento animado.
+- **El piso en perspectiva** (`Piso.jsx`): 40 x 5 baldosas en un plano inclinado al pie del hero, con un zócalo de madera de 5px arriba, la sombra suave de la pared y, abajo, un degradado que lo disuelve en el suelo de la página. Al cargar, cada pieza baja a su lugar desde el fondo y el centro. Es el único momento animado.
 - **La cenefa**: una hilera de baldosas chicas (28px) que marca un umbral. En el pie del encabezado del catálogo y arriba del footer del catálogo.
-- **El mosaico de rubros**: piezas de ladrillo con grano fino y un brillo de esmalte, separadas por cintas de 16px, con los tacos dibujados por el `::before` de cada pieza. Medicamentos ocupa 2x2 con la foto de los estantes (las cartulinas de los laboratorios) arriba y el ladrillo abajo; domicilio va en la pieza negra con WhatsApp.
-- **La pared**: sección mostaza de borde a borde con el zócalo de madera de 12px abajo.
-- **Botones**: primario verde con sombra corta, secundario sobre placa con borde que se oscurece al pasar el mouse, claro para superficies oscuras. 50px de alto; al apretar bajan 1px.
+- **El mosaico de rubros**: un parche de piso con las esquinas redondeadas (16px) y sin marco; piezas de ladrillo con un brillo de esmalte, separadas por cintas de 10px, y tacos verde oscuro solo en los cruces de adentro (`overflow:hidden` recorta los de la orilla, que se asomaban como marcas de corte). Medicamentos ocupa 2x2 con la foto de los estantes a todo color arriba a la derecha y un oscuro en diagonal abajo a la izquierda para el texto (en el teléfono, derecho desde abajo); domicilio va en la pieza oscura con WhatsApp.
+- **La pared**: sección mostaza de borde a borde con el zócalo de madera de 6px abajo, y las cuatro razones en tarjetas claras (sombra teñida de mostaza) con su icono al lado del título, nunca en una cajita encima.
+- **Botones**: primario verde con una sombra corta y pegada (no flotante), secundario sobre placa con borde que se oscurece al pasar el mouse, claro para superficies oscuras. 50px de alto; al apretar bajan 1px.
 - **Estado abierto/cerrado**: un taco de 10px verde (con latido, porque es un dato vivo) o ladrillo quemado, y el texto al lado.
 - **Placa**: superficie clara con la sombra de la casa, para la dirección del hero, el panel de Visitanos, las preguntas y el vacío del catálogo.
 - **Renglón de producto**: sin caja; una línea abajo, foto o frasco de 48px, el nombre y "Agregar" en un recuadro que al elegirlo pasa a verde con la tilde.
@@ -225,6 +233,7 @@ del header, 6px. El punto de "Abierto ahora" es un taco: cuadrado.
 
 - **Do** usar solo fotos reales del local. **Don't** dibujar huecos de fotos que faltan: las que no existen no se muestran.
 - **Do** respetar la leyenda (piso, pared, madera, cenefa). **Don't** usar el piso o la pared de fondo de adorno.
+- **Do** dibujar el piso en tonos suaves y el taco en verde oscuro. **Don't** volver al negro y blanco puros ni al verde saturado a todo contraste.
 - **Do** mantener el suelo claro (#F6F7F2). **Don't** volver al gris cemento ni pasar a crema.
 - **Do** usar Archivo en 800 para títulos y 400 para leer. **Don't** traer una segunda familia ni volver a Google Fonts.
 - **Do** dejar el titular del hero en tres renglones en escritorio. **Don't** subir el tope de 3.65rem.

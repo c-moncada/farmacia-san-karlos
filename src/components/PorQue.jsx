@@ -1,6 +1,7 @@
 import { existe, FOTOS } from '../data/fotos.js';
 import { RAZONES } from '../data/negocio.js';
 import { Foto } from './Foto.jsx';
+import { Icono } from './Iconos.jsx';
 
 /* La pared del local: mostaza, con el zócalo de madera abajo (.pared en
    index.css). Es la sección donde habla la gente del local, y la pared es lo
@@ -22,11 +23,16 @@ export function PorQue() {
           </div>
 
           {/* Sin 01, 02, 03: el orden no dice nada, son cuatro cosas que
-              pasan a la vez. La frase es lo que pesa, por eso va grande. */}
+              pasan a la vez. Cada una en una tarjeta clara sobre la pared, con
+              su icono al lado del título (no encima, en una cajita: ese es el
+              molde de tarjeta de plantilla). */}
           <ul className="lista">
             {RAZONES.map((razon) => (
               <li key={razon.titulo}>
-                <strong>{razon.titulo}</strong>
+                <strong>
+                  <Icono nombre={razon.ico} />
+                  {razon.titulo}
+                </strong>
                 <p>{razon.texto}</p>
               </li>
             ))}

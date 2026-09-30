@@ -192,20 +192,25 @@ export const PREGUNTAS = [
   },
 ];
 
+/* `ico` es un trazo de components/Iconos.jsx, como en RUBROS. */
 export const RAZONES = [
   {
+    ico: 'persona',
     titulo: 'Acá no sos un número de fila',
     texto: 'Nos tomamos el tiempo que haga falta. Preguntá con confianza, para eso estamos.',
   },
   {
+    ico: 'charla',
     titulo: 'Te explicamos cómo tomarlo',
     texto: 'Dosis, horarios y precauciones, las veces que necesités escucharlo.',
   },
   {
+    ico: 'capsula',
     titulo: 'Siempre te ofrecemos el genérico',
     texto: 'Si existe la alternativa equivalente más accesible, te la mostramos. Vos decidís.',
   },
   {
+    ico: 'corazon',
     titulo: 'Si volvés, te reconocemos',
     texto: 'Te atiende siempre la misma gente. Con el tiempo ya sabemos qué usás.',
   },

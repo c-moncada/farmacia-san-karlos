@@ -221,6 +221,24 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **Tipografía Archivo autoalojada** (`public/fonts/archivo.woff2`, 33 KB): la latina del eje de peso 400-850 a ancho normal, recortada con fontTools desde la de Google Fonts. El eje de ancho duplicaba el peso y se sacó. Va con `preload` en los dos HTML y `font-display:swap`. Ya no hay pedido a Google Fonts: lo único de afuera son el mapa embebido y el script de Analytics.
 - Bug de contraste corregido: `.nav a` (0-1-1) le ganaba a `.btn-p` (0-1-0) y el botón del header salía gris sobre verde (1.6:1, ilegible). Ahora `.nav a:not(.btn)`, contraste 9.36:1. Cualquier botón nuevo dentro del `.nav` tiene que llevar la clase `.btn` o vuelve el problema.
 
+### Tercera pasada: más profesional (30 de septiembre de 2026)
+
+Pedido del usuario: "que se vea visualmente más profesional, aún más bonita".
+La estructura quedó; lo casero estaba en la ejecución, y se corrigió ahí:
+
+- **Los pisos, bajados de tono.** El del hero y la cenefa usan el verde de la
+  foto más claro con el taco en verde oscuro (no negro), la sombra de la pared
+  más suave y un degradado abajo que lo disuelve en el suelo. A todo contraste
+  parecía un render de videojuego al lado de la foto real. El de Visitanos es
+  una versión pálida (`--baldosa-clara`) que ya no compite con el panel.
+- **El mosaico, sin marco**: esquinas redondeadas, cintas de 10px y tacos verde
+  oscuro solo en los cruces de adentro. La foto de los estantes va a todo
+  color; el oscuro sube en diagonal solo donde va el texto.
+- **Las razones, en tarjetas** claras sobre la pared, cada una con su icono
+  (`persona`, `charla`, `capsula`, `corazon` en `Iconos.jsx`, el nombre en
+  `RAZONES.ico`) al lado del título. Zócalo de 6px en vez de 12.
+- Sombras de botones cortas y pegadas; grano del ladrillo casi imperceptible.
+
 ### Segunda pasada: el local por dentro (30 de septiembre de 2026)
 
 El usuario vio la primera versión del piso y dijo que había quedado

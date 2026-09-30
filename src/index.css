@@ -45,11 +45,14 @@
   --verde-noche:#133629;    /* el footer */
   --verde-tenue:#DDEAE2;    /* fondo de lo elegido */
   --taco:#1C1D1A;           /* los cuadritos negros del piso */
+  /* El taco dibujado en la interfaz: verde muy oscuro y no negro. El negro
+     puro al lado del verde saturado se leía como un render de videojuego. */
+  --taco-suave:#1F3E31;
   --tinta:#16201B;
   --tinta-2:#4A5851;        /* texto secundario: 6,9:1 sobre el suelo */
   /* La pared del local: mostaza. Lleva tinta encima (10:1) y su propio
      secundario oliva (--pared-2, 6,2:1). */
-  --pared:#E6CD6C;
+  --pared:#EAD37C;
   --pared-2:#4A4322;
   /* La madera de los estantes y el zócalo: rojiza. */
   --madera:#9A3E22;
@@ -81,12 +84,17 @@
      alrededor y un cuarto de taco en cada esquina. Repetida, los cuartos se
      juntan y forman el taco entero en cada cruce. El feTurbulence mancha el
      verde como se mancha el cemento pigmentado; la pieza se rasteriza una vez
-     por tamaño, así que no cuesta nada al hacer scroll. */
-  --baldosa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .42 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23F4F5F0'/%3E%3Crect x='9' y='9' width='82' height='82' fill='%23579B7F'/%3E%3Cpath d='M9 9h82L50 50zM9 91h82L50 50z' fill='%234C9075'/%3E%3Crect x='9' y='9' width='82' height='82' filter='url(%23m)'/%3E%3Cpath d='M0 0h9v9H0zM91 0h9v9h-9zM0 91h9v9H0zM91 91h9v9h-9z' fill='%231C1D1A'/%3E%3C/svg%3E");
+     por tamaño, así que no cuesta nada al hacer scroll. Los colores son los de
+     la foto pero bajados de tono y con el taco en verde oscuro: la primera
+     versión, a todo contraste, gritaba más que la foto del local. */
+  --baldosa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .24 0 0 0 -.09'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23F2F5F0'/%3E%3Crect x='9' y='9' width='82' height='82' fill='%2384B89D'/%3E%3Cpath d='M9 9h82L50 50zM9 91h82L50 50z' fill='%237BB195'/%3E%3Crect x='9' y='9' width='82' height='82' filter='url(%23m)'/%3E%3Cpath d='M0 0h9v9H0zM91 0h9v9h-9zM0 91h9v9H0zM91 91h9v9h-9z' fill='%23325F4C'/%3E%3C/svg%3E");
+  /* La misma pieza, pálida: el piso visto desde arriba en "Visitanos", que va
+     detrás de una placa y no tiene que competir con ella. */
+  --baldosa-clara:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F4F7F3'/%3E%3Crect x='9' y='9' width='82' height='82' fill='%23D6E7DD'/%3E%3Cpath d='M9 9h82L50 50zM9 91h82L50 50z' fill='%23CFE2D7'/%3E%3Cpath d='M0 0h9v9H0zM91 0h9v9h-9zM0 91h9v9H0zM91 91h9v9h-9z' fill='%23A7C4B4'/%3E%3C/svg%3E");
   /* Un grano fino, solo, para las piezas grandes de "Qué encontrás": textura
      de cemento, no manchas (la primera versión, más gruesa, se leía como
      camuflaje). stitchTiles lo hace repetir sin costura. */
-  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0 0 0 -.07'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0 0 0 -.045'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box}
@@ -193,8 +201,8 @@ header.pegado .nav{height:62px}
   border:1.5px solid transparent;cursor:pointer;white-space:nowrap;
   transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,
     transform .15s var(--curva)}
-.btn-p{background:var(--verde);color:#fff;box-shadow:0 10px 22px -12px rgba(19,54,41,.7)}
-.btn-p:hover{background:var(--verde-hover);box-shadow:0 14px 26px -12px rgba(19,54,41,.75)}
+.btn-p{background:var(--verde);color:#fff;box-shadow:0 1px 2px rgba(19,54,41,.18),0 6px 14px -8px rgba(19,54,41,.55)}
+.btn-p:hover{background:var(--verde-hover);box-shadow:0 1px 2px rgba(19,54,41,.2),0 10px 20px -10px rgba(19,54,41,.6)}
 .btn-s{background:var(--placa);color:var(--tinta);border-color:var(--linea-fuerte)}
 .btn-s:hover{border-color:var(--tinta)}
 /* Sobre superficies oscuras (la pieza negra del mosaico, la barra de la lista). */
@@ -229,7 +237,7 @@ header.pegado .nav{height:62px}
 .lead{font-size:clamp(1.06rem,1.35vw,1.2rem);color:var(--tinta-2);margin:0 0 28px;max-width:44ch;line-height:1.55}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .hero-media{display:grid;gap:12px}
-.foto-hero{box-shadow:0 2px 4px rgba(19,54,41,.08),0 34px 50px -28px rgba(19,54,41,.55)}
+.foto-hero{box-shadow:0 2px 4px rgba(19,54,41,.08),0 30px 50px -30px rgba(19,54,41,.5)}
 
 /* La placa con dirección y horario, bajo la foto y apoyada en el piso: los
    dos datos que la gente vino a buscar, arriba del pliegue. La placa entera
@@ -261,11 +269,13 @@ header.pegado .nav{height:62px}
    puestas (ver el final del archivo). */
 .piso{--p:64px;position:absolute;left:0;right:0;bottom:0;z-index:0;height:var(--piso-alto);overflow:hidden;
   perspective:620px;perspective-origin:50% 0;background:#E9ECE5}
-.piso::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:8px;background:var(--madera);
-  box-shadow:0 1px 0 rgba(255,255,255,.18) inset}
+.piso::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:5px;background:var(--madera)}
+/* Arriba, la sombra suave que deja la pared; abajo, el piso se disuelve en el
+   suelo de la página en vez de cortarse en seco. */
 .piso::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(28,29,26,.34),rgba(28,29,26,.08) 26%,rgba(28,29,26,0) 48%)}
-.piso-plano{position:absolute;top:8px;left:50%;width:calc(var(--p) * 40);margin-left:calc(var(--p) * -20);
+  background:linear-gradient(to bottom,rgba(28,29,26,.16),rgba(28,29,26,0) 34%),
+    linear-gradient(to top,var(--suelo) 0%,rgba(246,247,242,.55) 26%,rgba(246,247,242,0) 58%)}
+.piso-plano{position:absolute;top:5px;left:50%;width:calc(var(--p) * 40);margin-left:calc(var(--p) * -20);
   display:grid;grid-template-columns:repeat(40,var(--p));grid-auto-rows:var(--p);
   transform-origin:50% 0;transform:rotateX(63deg);transform-style:preserve-3d}
 .piso-plano i{display:block;background:var(--baldosa) 0 0/100% 100%;
@@ -317,21 +327,24 @@ header.pegado .nav{height:62px}
    rubros apilados a su derecha y una hilera de tres abajo que cierra con
    domicilio en negro. Seis rubros, seis celdas: si cambia la cantidad en
    RUBROS, hay que rehacer estas áreas (acá y en los dos @media de abajo). */
-.rubros{--cinta-ancho:16px;display:grid;gap:var(--cinta-ancho);padding:var(--cinta-ancho);
-  background:var(--placa);grid-template-columns:repeat(3,minmax(0,1fr));
+/* Sin marco alrededor: el parche de piso termina en sus piezas, con las
+   esquinas redondeadas, y overflow:hidden recorta los tacos de la orilla (que
+   se asomaban afuera como marcas de corte). Quedan solo los de adentro. */
+.rubros{--cinta-ancho:10px;display:grid;gap:var(--cinta-ancho);overflow:hidden;border-radius:16px;
+  background:#F2F5F0;grid-template-columns:repeat(3,minmax(0,1fr));
   grid-template-areas:"a a b" "a a c" "d e f";box-shadow:var(--sombra)}
 .rubro:nth-child(1){grid-area:a}.rubro:nth-child(2){grid-area:b}.rubro:nth-child(3){grid-area:c}
 .rubro:nth-child(4){grid-area:d}.rubro:nth-child(5){grid-area:e}.rubro:nth-child(6){grid-area:f}
 /* El brillo de arriba es el esmalte del ladrillo; el grano, el cemento. */
 .rubro{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:18px;min-height:220px;
   padding:26px 26px 28px;color:#fff;
-  background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,0) 42%),var(--grano) 0 0/300px,var(--ladrillo)}
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,0) 50%,rgba(0,0,0,.06)),var(--grano) 0 0/300px,var(--ladrillo)}
 .rubro::before{content:"";position:absolute;z-index:-1;inset:calc(var(--cinta-ancho) * -1);pointer-events:none;
   background:
-    linear-gradient(var(--taco),var(--taco)) 0 0,
-    linear-gradient(var(--taco),var(--taco)) 100% 0,
-    linear-gradient(var(--taco),var(--taco)) 0 100%,
-    linear-gradient(var(--taco),var(--taco)) 100% 100%;
+    linear-gradient(var(--taco-suave),var(--taco-suave)) 0 0,
+    linear-gradient(var(--taco-suave),var(--taco-suave)) 100% 0,
+    linear-gradient(var(--taco-suave),var(--taco-suave)) 0 100%,
+    linear-gradient(var(--taco-suave),var(--taco-suave)) 100% 100%;
   background-size:var(--cinta-ancho) var(--cinta-ancho);background-repeat:no-repeat}
 .rubro-ico{width:34px;height:34px;color:#A9D6BF;flex:none}
 .rubro h3{font-size:1.26rem;font-weight:750;margin:0 0 8px}
@@ -348,8 +361,13 @@ header.pegado .nav{height:62px}
    arriba y no la entierra. */
 .rubro-img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 22%}
 .rubro-grande.con-img{background:var(--ladrillo)}
+/* La foto va a todo color arriba a la derecha, donde están las cartulinas; el
+   oscuro sube en diagonal desde abajo a la izquierda, que es donde va el
+   texto. Antes un velo verde cubría la foto entera y la apagaba. */
 .rubro-grande.con-img::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:linear-gradient(to top,rgba(33,80,61,.98) 0%,rgba(33,80,61,.94) 38%,rgba(33,80,61,.45) 66%,rgba(33,80,61,.08) 100%)}
+  background:linear-gradient(to top right,rgba(16,40,30,.97) 0%,rgba(16,40,30,.9) 30%,rgba(16,40,30,.55) 52%,
+    rgba(16,40,30,.12) 72%,rgba(16,40,30,0) 86%)}
+.rubro-grande.con-img h3,.rubro-grande.con-img p{text-shadow:0 1px 14px rgba(8,24,18,.45)}
 .rubro-enlace{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:650;
   color:#fff;font-size:1rem;padding:6px 0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);
   transition:text-decoration-color .2s ease}
@@ -358,7 +376,7 @@ header.pegado .nav{height:62px}
 .rubro-enlace:hover svg{transform:translateX(4px)}
 /* El domicilio es lo único de la lista que se pide y no se compra en el
    mostrador: va en la pieza negra, la del taco, y con el botón de WhatsApp. */
-.rubro-domicilio{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,0) 42%),var(--grano) 0 0/300px,var(--taco)}
+.rubro-domicilio{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%),var(--grano) 0 0/300px,#1D2622}
 .rubro-domicilio .rubro-ico{color:var(--cartulina)}
 .rubro-domicilio p{color:#D9DCD6}
 .rubro-domicilio .btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 16px;font-size:.92rem}
@@ -368,17 +386,21 @@ header.pegado .nav{height:62px}
    mostrador (todavía no existe), las cuatro razones van en una grilla de dos
    columnas, grandes; cuando la foto exista, la lista va a la izquierda y la
    foto queda fija a la derecha. */
-.pared{position:relative;background:var(--pared);color:var(--tinta);padding-bottom:calc(var(--aire) + 12px)}
-.pared::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--madera)}
+.pared{position:relative;background:var(--pared);color:var(--tinta);padding-bottom:calc(var(--aire) + 6px)}
+.pared::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--madera)}
 .pared .sec-head p{color:var(--pared-2)}
 .razones{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(34px,5vw,72px);align-items:start}
 .razones-solas{grid-template-columns:1fr}
 .lista{list-style:none;margin:0;padding:0}
-.razones-solas .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px)}
-.lista li{padding:24px 0 28px;border-top:2px solid rgba(22,32,27,.8)}
-.lista strong{display:block;margin-bottom:8px;font-size:clamp(1.35rem,2.3vw,1.8rem);letter-spacing:-.03em;
-  font-weight:800;line-height:1.12}
-.lista p{margin:0;color:var(--pared-2);font-size:1.05rem;max-width:44ch}
+.lista{display:grid;gap:16px}
+.razones-solas .lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Tarjetas claras apoyadas en la pared, con la sombra teñida del mostaza. */
+.lista li{padding:26px 28px 28px;background:var(--placa);border-radius:var(--radio);
+  box-shadow:0 1px 2px rgba(74,67,34,.1),0 18px 34px -20px rgba(74,67,34,.55)}
+.lista strong{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:clamp(1.2rem,1.9vw,1.45rem);
+  letter-spacing:-.025em;font-weight:800;line-height:1.15}
+.lista strong svg{width:28px;height:28px;flex:none;color:var(--verde)}
+.lista p{margin:0 0 0 42px;color:var(--tinta-2);font-size:1.02rem;max-width:44ch}
 @media(min-width:981px){ .razones .foto-alta{position:sticky;top:100px} }
 
 /* ---- galería ----
@@ -417,9 +439,9 @@ header.pegado .nav{height:62px}
    piso de borde a borde, visto desde arriba como un plano, con los datos y el
    mapa en una placa encima. */
 #visitanos{padding-bottom:0}
-.visita-piso{padding:clamp(20px,4vw,64px) 0;background:#F4F5F0 var(--baldosa) center 0/88px 88px repeat}
+.visita-piso{padding:clamp(20px,4vw,64px) 0;background:#F4F7F3 var(--baldosa-clara) center 0/88px 88px repeat}
 .visita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--placa);
-  border-radius:var(--radio);box-shadow:0 2px 4px rgba(19,54,41,.1),0 28px 50px -18px rgba(19,54,41,.5);overflow:hidden}
+  border-radius:var(--radio);box-shadow:0 2px 4px rgba(19,54,41,.08),0 26px 50px -22px rgba(19,54,41,.42);overflow:hidden}
 .info{padding:8px clamp(22px,3vw,40px)}
 .bloque{padding:24px 0}
 .bloque+.bloque{border-top:1px solid var(--linea)}
@@ -504,15 +526,21 @@ footer a:hover{color:#fff;text-decoration:underline}
     grid-auto-rows:clamp(200px,58vw,260px);gap:10px}
   .galeria[data-n] .foto:nth-child(n){grid-area:auto}
   .razones-solas .lista{grid-template-columns:1fr}
+  .lista li{padding:22px 22px 24px}
+  .lista p{margin-left:0}
   .f-grid{grid-template-columns:1fr;gap:28px}
   .visita-piso{background-size:64px 64px}
 }
 @media(max-width:560px){
   /* Los dos botones del hero, apilados y del mismo ancho. */
   .cta .btn{flex:1 1 100%}
-  .rubros{--cinta-ancho:12px;grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}
+  .rubros{--cinta-ancho:8px;border-radius:14px;grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}
   .rubro{min-height:0;padding:22px}
-  .rubro-grande{min-height:360px;padding:26px 22px}
+  /* En el teléfono la pieza es angosta: más alta, con la foto arriba y el
+     oscuro subiendo desde abajo, derecho, para que el título quede sobre él. */
+  .rubro-grande{min-height:460px;padding:26px 22px}
+  .rubro-grande.con-img::after{background:linear-gradient(to top,rgba(16,40,30,.97) 0%,rgba(16,40,30,.9) 46%,
+    rgba(16,40,30,.45) 62%,rgba(16,40,30,0) 80%)}
   .hero-datos{grid-template-columns:1fr}
   .hero-datos-pie{grid-column:1;grid-row:auto;padding-top:8px;margin-top:4px;border-top:1px solid var(--linea)}
   .faq{padding:4px 20px}
