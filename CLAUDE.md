@@ -221,6 +221,28 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **Tipografía Archivo autoalojada** (`public/fonts/archivo.woff2`, 33 KB): la latina del eje de peso 400-850 a ancho normal, recortada con fontTools desde la de Google Fonts. El eje de ancho duplicaba el peso y se sacó. Va con `preload` en los dos HTML y `font-display:swap`. Ya no hay pedido a Google Fonts: lo único de afuera son el mapa embebido y el script de Analytics.
 - Bug de contraste corregido: `.nav a` (0-1-1) le ganaba a `.btn-p` (0-1-0) y el botón del header salía gris sobre verde (1.6:1, ilegible). Ahora `.nav a:not(.btn)`, contraste 9.36:1. Cualquier botón nuevo dentro del `.nav` tiene que llevar la clase `.btn` o vuelve el problema.
 
+### El catálogo, al nivel de la portada (1 de octubre de 2026)
+
+Pedido: "mejorá el catálogo para que se vea igual de bonito". Mismo
+funcionamiento, mismo HTML de la lista (ni un cambio en `buscar.js` ni en
+`lista-consulta.js`); cambió cómo se ve:
+
+- **Encabezado con la foto de los estantes** al lado del titular, sobre una
+  banda verde muy clara, y abajo el **canto de madera** del estante (reemplaza
+  la cenefa, que a 28px se leía como un cierre de cremallera). La foto es
+  perezosa y en ≤760px no se muestra: en el teléfono el buscador tiene que
+  quedar a la vista sin bajar, y así ni se descarga.
+- **Cada categoría es una placa clara** con su título adentro (pegado arriba,
+  con el fondo de la placa), como las preguntas de la portada.
+- **Color e icono por tipo de producto** en las miniaturas sin foto y en el
+  título: `lista-html.js` escribe `data-tipo` en cada `<section>` deduciéndolo
+  del nombre de la categoría con reglas (`TIPOS`), y el CSS
+  (`.cat-grupo[data-tipo]`) pone `--tono` e `--ico`. Cuatro tonos de la
+  paleta del local (verde, mostaza, madera, agua). Una categoría que no
+  coincida con ninguna regla cae en "otros" (una bolsa, en gris verdoso).
+- Buscador con borde fino y sombra suave, filtros con la cuenta en una
+  pastillita, "Agregar" como pastilla verde clara sin borde.
+
 ### Tercera pasada: más profesional (30 de septiembre de 2026)
 
 Pedido del usuario: "que se vea visualmente más profesional, aún más bonita".
@@ -277,8 +299,9 @@ de la dirección, en `.impeccable/briefs/sitio.md`.
 
 - **Leyenda estricta**: el piso aparece solo donde se habla del lugar físico
   (el hero, el mosaico de "Qué encontrás", la placa de "Visitanos"). La cenefa, una hilera de baldosas chicas, marca un umbral: el
-  pie del encabezado del catálogo y el borde del footer del catálogo (en la
-  portada el footer va sin cenefa porque viene pegado al piso de Visitanos).
+  borde del footer del catálogo (en la portada el footer va sin cenefa porque
+  viene pegado al piso de Visitanos). El encabezado del catálogo termina en el
+  canto de madera del estante.
 - La baldosa es un SVG en `--baldosa` (`index.css`), dibujado de la foto: el
   cuadro verde con su X apenas marcada, la cinta y un cuarto de taco en cada
   esquina; repetida, los cuartos forman los tacos. El manchado del cemento es un
@@ -423,9 +446,10 @@ Dos razones, las dos medidas:
    medía ~500px de una página de 215.000, así que **el header y el buscador se
    despegaban a los dos scrolls**. Ahora `#root` tiene el header solo y se pega
    contra el `<body>`; el buscador vive dentro de `#catalogo` y se pega contra
-   la lista entera. Verificado: los dos se quedan en `[0,63]` y `[62,144]` a
-   cualquier altura de scroll, y el título de la categoría abajo, en 140, con
-   el canto de madera del estante.
+   la lista entera. Verificado: los dos se quedan en `[0,63]` y `[62,150]` a
+   cualquier altura de scroll (`[62,144.8]` en el teléfono), y el título de la
+   categoría abajo, en 149 (144 en el teléfono): 1px montado sobre la barra,
+   porque con el borde justo se asomaba una rayita de renglones.
 
 También se descartó escribir el `href` de `wa.me` en cada producto: la URL lleva
 el mensaje entero codificado y el HTML pasaba de **178 KB a 674 KB**. Cada
@@ -522,9 +546,10 @@ saltea. Con un valor fijo para las quince secciones la cuenta era un disparate
 —"Tabletas y cápsulas" mide 49.094px y "Cuidado femenino" 1.259—: la página se
 declaraba de 18.000px y terminaba en 215.000, con la barra de desplazamiento
 cambiando de tamaño a cada scroll. Ahora cada `<section>` trae su cantidad de
-productos en `--items` y el CSS estima `--items / --columnas * --fila + 66px`,
-con `--fila` de 69px (63px en el teléfono), lo que mide un renglón. Medido
-sobre el catálogo real, en escritorio la estimación da la altura exacta.
+productos en `--items` y el CSS estima `--items / --columnas * --fila + --resto`,
+con `--fila` de 69px (63px en el teléfono), lo que mide un renglón, y `--resto`
+de 76px (71 en el teléfono), el título y el aire de la placa. Medido sobre el
+catálogo real, la estimación queda a menos del 1%.
 
 Por eso **las columnas de `.cat-lista` son un número fijo por corte y no
 `auto-fill`**: con auto-fill no hay forma de saber en el CSS cuántas van a ser y

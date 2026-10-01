@@ -145,7 +145,10 @@ La paleta es la del local.
 
 ### Secondary
 - **Pared mostaza** (#EAD37C): la sección "Por qué la gente vuelve", con las razones en tarjetas claras encima.
-- **Madera** (#9A3E22): el zócalo donde la pared se junta con el piso, y el canto del estante bajo cada categoría del catálogo.
+- **Madera** (#9A3E22): el zócalo donde la pared se junta con el piso, y el canto del estante al pie del encabezado del catálogo.
+
+### Tonos de producto (catálogo)
+Cuatro tonos claros de la paleta del local, cada uno con su icono en el mismo tono oscuro, para las miniaturas sin foto y el título de cada categoría: verde (#E1EEE6 / #2F6B53), mostaza (#F5EBC8 / #7F620F), madera (#F4E1D6 / #9A3E22) y agua (#DAECEC / #23656A). Lo que no tiene tipo va en gris verdoso (#E8ECE6 / #56635C).
 
 ### Neutral
 - **Suelo** (#F6F7F2): blanco de cal, apenas verdoso como las cintas del piso. Ni gris cemento ni crema.
@@ -158,7 +161,7 @@ La paleta es la del local.
 - **Taco** (#1C1D1A): el oscuro de la pieza de servicio a domicilio (#1D2622, apenas verdoso). En la interfaz el taco se dibuja en **verde muy oscuro** (#1F3E31), no negro.
 - **Cartulina** (#F5D13D): el amarillo de los rótulos del estante. Marca, no decora: el trazo bajo el titular, la selección de texto, el subrayado del menú al pasar el mouse y el número de la lista de consulta.
 
-**The Legend Rule.** El piso va donde se habla del lugar (hero, "Qué encontrás", Visitanos); la pared, donde habla la gente del local ("Por qué la gente vuelve"); la madera, como zócalo y canto de estante; la cenefa, en los umbrales del catálogo. Fuera de ahí no aparecen.
+**The Legend Rule.** El piso va donde se habla del lugar (hero, "Qué encontrás", Visitanos); la pared, donde habla la gente del local ("Por qué la gente vuelve"); la madera, como zócalo y canto de estante (el pie del encabezado del catálogo); la cenefa, en el borde del footer del catálogo. Fuera de ahí no aparecen.
 
 **The Cartulina Rule.** El amarillo nunca es un botón ni un fondo de sección. Si aparece en más de tres lugares por pantalla, dejó de marcar.
 
@@ -225,8 +228,11 @@ del header, 6px. El punto de "Abierto ahora" es un taco: cuadrado.
 - **Botones**: primario verde con una sombra corta y pegada (no flotante), secundario sobre placa con borde que se oscurece al pasar el mouse, claro para superficies oscuras. 50px de alto; al apretar bajan 1px.
 - **Estado abierto/cerrado**: un taco de 10px verde (con latido, porque es un dato vivo) o ladrillo quemado, y el texto al lado.
 - **Placa**: superficie clara con la sombra de la casa, para la dirección del hero, el panel de Visitanos, las preguntas y el vacío del catálogo.
-- **Renglón de producto**: sin caja; una línea abajo, foto o frasco de 48px, el nombre y "Agregar" en un recuadro que al elegirlo pasa a verde con la tilde.
-- **Título de categoría del catálogo**: pegado arriba, con el canto de madera de 4px abajo, como el borde de un estante.
+- **Renglón de producto**: sin caja propia, dentro de la placa de su categoría; una línea abajo, la foto o la miniatura del tipo, el nombre y "Agregar" en una pastilla verde clara sin borde, que al elegirlo pasa a verde lleno con la tilde.
+- **Encabezado del catálogo**: banda verde muy clara con el titular y la foto de los estantes al lado (no en el teléfono), y abajo el canto de madera de 6px con su sombra.
+- **Categoría del catálogo**: una placa clara (14px) con el título adentro, pegado arriba con el fondo de la placa, abierto por el icono del tipo de producto en su tono, y la cuenta en una pastillita.
+- **Miniatura sin foto**: el icono del tipo de producto sobre su tono claro (`.cat-grupo[data-tipo]`), 48px (42 en el teléfono).
+- **Filtros del catálogo**: chips blancos de borde fino con la cuenta en una pastillita verde clara; el elegido, verde lleno.
 - **Barra de la lista**: verde noche, con el número en un cuadrito de cartulina y "Enviar por WhatsApp" en botón claro.
 
 ## Do's and Don'ts

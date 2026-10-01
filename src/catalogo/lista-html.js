@@ -19,6 +19,8 @@
  * publicar.
  */
 
+import { existe, FOTOS } from '../data/fotos.js';
+
 /* El nombre de un producto sale de la base de datos de la farmacia y lleva
    comillas adentro más de una vez: Aceite Carminativo 25 ml "G". Sin escapar,
    eso rompe el HTML. */
@@ -28,6 +30,33 @@ function escapar(texto) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+/* El tipo de producto de una categoría, deducido de su nombre como deduce el
+   backend la categoría de un producto (backend/src/categorias.js): por reglas,
+   gana la primera que coincide. Le da a cada sección su color y su icono en
+   las miniaturas sin foto (.cat-grupo[data-tipo] en index.css), para que la
+   lista tenga ritmo y se recorra a ojo. Una categoría nueva que no coincida
+   con ninguna cae en "otros" y se ve igual de bien. */
+const TIPOS = [
+  [/tableta|c[aá]psula/i, 'tableta'],
+  [/jarabe|suspensi/i, 'jarabe'],
+  [/crema|ung[uü]ento|gel/i, 'crema'],
+  [/higiene|aseo/i, 'higiene'],
+  [/inyectable|ampolla/i, 'inyectable'],
+  [/gota|colirio/i, 'gota'],
+  [/auxilio|material m[eé]dico|curaci/i, 'auxilio'],
+  [/beb[eé]/i, 'bebe'],
+  [/sobre|polvo/i, 'sobre'],
+  [/spray|inhalador/i, 'spray'],
+  [/cosm[eé]tic|piel/i, 'cosmetico'],
+  [/vitamina|suplemento/i, 'vitamina'],
+  [/[oó]vulo|supositorio/i, 'ovulo'],
+  [/femenin/i, 'femenino'],
+];
+function tipoDeCategoria(nombre) {
+  for (const [regla, tipo] of TIPOS) if (regla.test(nombre)) return tipo;
+  return 'otros';
 }
 
 /* Separador de miles escrito a mano; el mismo criterio que en buscar.js.
@@ -91,14 +120,25 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
      ni escuchador— y sacándolo del árbol de React, el contenedor #root queda
      con el header y nada más, que es lo que permite pegarlo arriba durante
      toda la página. Ver el comentario de .cat-cabecera en index.css. */
-  let html = '<section class="cat-hero"><div class="wrap">';
+  let html = '<section class="cat-hero"><div class="wrap cat-hero-grid"><div>';
   html += `<h1>${escapar(textos.titulo)} <span class="destaca">${escapar(textos.tituloDestacado)}</span></h1>`;
   /* La cantidad de productos abre el párrafo y no va en un rótulo en
      mayúsculas sobre el titular: es un dato, se lee mejor como frase. */
   html += `<p class="lead">Son ${miles(productos.length)} productos. ${escapar(textos.comoPedir)}</p>`;
-  /* La cenefa, la hilera de borde del piso, marca el umbral: de acá para
-     abajo es el estante. Es solo un fondo repetido (ver .cenefa en index.css). */
-  html += '</div><div class="cenefa" aria-hidden="true"></div></section>';
+  html += '</div>';
+  /* "En el estante", con el estante de verdad al lado: la foto de las
+     cartulinas de los laboratorios, como en la portada. Solo si el archivo
+     existe (fotos.js, sellado al compilar), y en el teléfono no va: ahí el
+     buscador tiene que quedar a la vista sin bajar. */
+  if (existe(FOTOS.estantes)) {
+    const { src, alt, w, h } = FOTOS.estantes;
+    html +=
+      `<figure class="cat-hero-foto"><img src="${escapar(src)}" alt="${escapar(alt)}"` +
+      ` width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`;
+  }
+  /* Abajo, el canto de madera del estante: de acá para abajo es el estante.
+     Lo dibuja el ::after de .cat-hero. */
+  html += '</div></section>';
 
   html += `<div class="wrap"><p class="cat-sinjs">${escapar(textos.sinJs)}</p>`;
 
@@ -168,7 +208,9 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
        cambiaba de tamaño todo el tiempo y no se podía calcular dónde soltar.
        Con la cantidad de productos, el CSS estima la altura real de cada una
        (ver contain-intrinsic-size en index.css). */
-    html += `<section class="cat-grupo" id="${escapar(ancla)}" style="--items:${grupo.length}">`;
+    html +=
+      `<section class="cat-grupo" id="${escapar(ancla)}" data-tipo="${tipoDeCategoria(nombre)}"` +
+      ` style="--items:${grupo.length}">`;
     html += `<h2 class="cat-titulo">${escapar(nombre)} <span class="cat-cuenta">${grupo.length}</span></h2>`;
     html += '<ul class="cat-lista">';
 
