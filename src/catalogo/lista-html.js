@@ -20,7 +20,7 @@
  */
 
 import { existe, FOTOS } from '../data/fotos.js';
-import { rutaCategoria } from './rutas.js';
+import { rutaCategoria, rutaProducto } from './rutas.js';
 
 /* El nombre de un producto sale de la base de datos de la farmacia y lleva
    comillas adentro más de una vez: Aceite Carminativo 25 ml "G". Sin escapar,
@@ -105,20 +105,44 @@ export function htmlDeBandeja(textos) {
 
 /* La foto de un producto, si alguien la aprobó en el panel.
 
-   Va DENTRO del botón (o del enlace, en las páginas de categoría) y con alt
-   vacío. Adentro, porque así el textContent sigue siendo exactamente el
-   nombre (una <img> no aporta texto), que es lo que indexa el buscador y lo
-   que se manda por WhatsApp. Alt vacío, porque el nombre ya está escrito al
-   lado: un lector de pantalla lo leería dos veces.
+   Va DENTRO del enlace con el nombre y con alt vacío. Adentro, porque así el
+   textContent sigue siendo exactamente el nombre (una <img> no aporta texto),
+   que es lo que indexa el buscador y lo que se manda por WhatsApp. Alt
+   vacío, porque el nombre ya está escrito al lado: un lector de pantalla lo
+   leería dos veces.
 
    loading="lazy" no es opcional: son hasta 2.860 fotos y en pantalla entran
    diez. width/height reservan el lugar, así la lista no salta cuando llegan.
    Sin foto aprobada no hay <img>: el CSS dibuja el recuadro vacío (ver
-   .cat-item>button:only-child::before). */
+   .cat-item>a::before). */
 export function htmlDeMiniatura(foto) {
   return foto
     ? `<img src="${escapar(foto)}" alt="" width="56" height="56" loading="lazy" decoding="async">`
     : '';
+}
+
+/* Un producto en cualquier lista del sitio: /catalogo, la página de una
+   categoría o los vecinos en la página de un producto. Como en las tiendas
+   en línea, el renglón tiene dos blancos: la foto y el nombre son un enlace a
+   la página del producto (/producto/…), y el botón de la derecha lo suma a la
+   lista de consulta sin salir de donde se está.
+
+   El botón va vacío: "Agregar" lo pone el CSS con ::after, porque repetir la
+   palabra 2.860 veces son 20 KB para decir siempre lo mismo.
+   lista-consulta.js le completa la etiqueta con el nombre del producto al
+   arrancar.
+
+   Cada renglón es un enlace y no solo un botón desde octubre de 2026. Cuesta
+   peso —/catalogo pasó de 32 a 53 KB comprimidos—, pero así se llega a cada
+   producto desde la lista, como en cualquier tienda, y Google encuentra las
+   2.860 páginas desde la página más fuerte del sitio. Lo que sigue sin ir es
+   el enlace de WhatsApp de cada producto: con el mensaje entero codificado,
+   el HTML pasaba de 178 KB a 674 KB. Se arma recién al enviar la lista. */
+export function htmlDeProducto(nombre, foto, textos) {
+  return (
+    `<li class="cat-item"><a href="${rutaProducto(nombre)}">${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
+    `<button type="button" class="cat-agregar" aria-label="${escapar(textos.listaAgregar)}"></button></li>`
+  );
 }
 
 /* EL BUSCADOR, pegado a la vista mientras se recorre la lista. Va fuera del
@@ -171,18 +195,20 @@ export function htmlDeBuscador(placeholder, etiqueta) {
    productos, el CSS estima la altura real de cada una (ver
    contain-intrinsic-size en index.css).
 
-   `titulo` ya viene escrito como HTML: en /catalogo es un enlace a la página
-   de la categoría, y en esa página es el nombre solo. `clase` y `pie` los usa
-   la página de un producto, para sus vecinos (catalogo/fichas-html.js), que
-   van sin la cuenta: "Más en Cuidado del bebé 12" se leía como si la
+   `titulo` ya viene escrito como HTML. `enlace`, si viene, hace del título
+   entero un enlace a esa dirección: en /catalogo, a la página de la
+   categoría (el CSS le pone la flechita a la derecha). `clase` y `pie` los
+   usa la página de un producto, para sus vecinos (catalogo/fichas-html.js),
+   que van sin la cuenta: "Más en Cuidado del bebé 12" se leía como si la
    categoría tuviera doce. */
-export function htmlDeGrupo({ ancla, nombre, titulo, cuantos, items, clase = '', pie = '', contar = true }) {
+export function htmlDeGrupo({ ancla, nombre, titulo, enlace, cuantos, items, clase = '', pie = '', contar = true }) {
   const id = ancla ? ` id="${escapar(ancla)}"` : '';
   const clases = clase ? `cat-grupo ${clase}` : 'cat-grupo';
   const cuenta = contar ? ` <span class="cat-cuenta">${cuantos}</span>` : '';
+  const cabeza = enlace ? `<a href="${enlace}">${titulo}${cuenta}</a>` : `${titulo}${cuenta}`;
   return (
     `<section class="${clases}"${id} data-tipo="${tipoDeCategoria(nombre)}" style="--items:${cuantos}">` +
-    `<h2 class="cat-titulo">${titulo}${cuenta}</h2>` +
+    `<h2 class="cat-titulo">${cabeza}</h2>` +
     `<ul class="cat-lista">${items}</ul>${pie}</section>`
   );
 }
@@ -277,35 +303,15 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
     if (!grupo.length) continue;
     const { nombre, ancla } = categorias[i];
 
-    /* Un <button> y no un <a href="https://wa.me/…">. Tocar un producto lo
-       suma a la lista de consulta (catalogo/lista-consulta.js), y el enlace de
-       WhatsApp se arma recién al enviar la lista. Escribirlo en cada
-       producto, además, llevaba el HTML de 178 KB a 674 KB.
-
-       La palabra "Agregar" la pone el CSS con ::after. No está en el HTML
-       porque repetirla 2.860 veces son 20 KB para decir lo mismo, y porque así
-       el textContent del botón es exactamente el nombre del producto, que es
-       lo que el buscador indexa y lo que va al mensaje de WhatsApp.
-
-       Tampoco lleva el enlace a la página del producto (/producto/…), que sí
-       lo lleva en la página de cada categoría: acá serían 2.860 direcciones
-       más dentro de la página que más pesa, y Google ya llega a cada producto
-       por su categoría (el enlace del título) y por el sitemap. */
-    let items = '';
-    for (const [nombreProducto, foto] of grupo) {
-      items +=
-        `<li class="cat-item"><button type="button">${htmlDeMiniatura(foto)}` +
-        `${escapar(nombreProducto)}</button></li>`;
-    }
-
-    /* El título de cada categoría lleva a su página (/catalogo/…): es el
-       camino por el que Google llega desde acá a la página de cada producto. */
+    /* El título lleva a la página de la categoría (/catalogo/…), con su
+       introducción y su propia dirección para Google. */
     html += htmlDeGrupo({
       ancla,
       nombre,
-      titulo: `<a href="${rutaCategoria(nombre)}">${escapar(nombre)}</a>`,
+      titulo: escapar(nombre),
+      enlace: rutaCategoria(nombre),
       cuantos: grupo.length,
-      items,
+      items: grupo.map(([producto, foto]) => htmlDeProducto(producto, foto, textos)).join(''),
     });
   }
 
@@ -317,8 +323,9 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
   html += htmlDeAvisos(textos, creditos);
   html += '</div>';
 
-  /* Lo que un lector de pantalla dice de cada producto además del nombre.
-     Uno solo para los 2.860: cada botón lo apunta con aria-describedby. */
+  /* Lo que un lector de pantalla dice de cada botón "Agregar" además de su
+     nombre. Uno solo para los 2.860: cada botón lo apunta con
+     aria-describedby. */
   html += `<p id="cat-ayuda" class="sr">${escapar(textos.ayudaProducto)}</p>`;
   html += htmlDeBandeja(textos);
 

@@ -6,7 +6,7 @@
  * Eso evita mandar los 2.860 nombres una segunda vez dentro del bundle y evita
  * reconciliar un árbol de 2.860 hijos en cada tecla.
  *
- * Qué pasa al tocar un producto no es cosa de este archivo: eso lo maneja
+ * El "Agregar" de cada producto no es cosa de este archivo: eso lo maneja
  * catalogo/lista-consulta.js.
  */
 import { enlaceWhatsApp, mensajeBusquedaSinResultados } from '../data/negocio.js';
@@ -113,8 +113,9 @@ export function iniciarBuscador(contenedor) {
   const vacioTodo = vacio?.querySelector('.cat-vacio-todo');
 
   /* El índice se arma leyendo el HTML que ya está en la página. El
-     textContent de cada botón es exactamente el nombre del producto: la
-     palabra "Agregar" la pinta el CSS con ::after y no cuenta como texto.
+     textContent de cada renglón es exactamente el nombre del producto: es el
+     texto del enlace, y el botón de al lado va vacío (la palabra "Agregar" la
+     pinta el CSS con ::after y no cuenta como texto).
      `palabras` es la misma clave entre espacios, para buscar abreviaturas
      como palabra entera. */
   const items = [];

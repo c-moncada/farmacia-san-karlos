@@ -41,7 +41,7 @@ import {
   htmlDeBuscador,
   htmlDeFotoEstantes,
   htmlDeGrupo,
-  htmlDeMiniatura,
+  htmlDeProducto,
   htmlDeVacio,
   icono,
   ICONO_WHATSAPP,
@@ -116,21 +116,6 @@ const MIGAS_BASE = [
   ['Inicio', '/'],
   ['Catálogo', '/catalogo'],
 ];
-
-/* Un producto en la lista de una categoría o entre los vecinos de otro.
-
-   A diferencia de /catalogo, acá el renglón tiene dos blancos: el nombre es
-   un enlace a la página del producto, y el botón de la derecha lo suma a la
-   lista de consulta. El enlace con el nombre adentro es lo que le dice a
-   Google qué hay del otro lado. El botón va vacío: "Agregar" lo pone el CSS,
-   como en /catalogo, y lista-consulta.js le agrega el nombre del producto a
-   la etiqueta al arrancar. */
-function htmlDeEnlace(nombre, foto) {
-  return (
-    `<li class="cat-item"><a href="${rutaProducto(nombre)}">${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
-    `<button type="button" class="cat-agregar" aria-label="${escapar(CATALOGO.listaAgregar)}"></button></li>`
-  );
-}
 
 /* Las fotos que aparecen en una página son de una fuente o de la otra; el
    crédito nombra solo las que de verdad se ven. Se reconoce por el dominio de
@@ -249,7 +234,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
     nombre,
     titulo: escapar(nombre),
     cuantos: grupo.length,
-    items: grupo.map(([producto, foto]) => htmlDeEnlace(producto, foto)).join(''),
+    items: grupo.map(([producto, foto]) => htmlDeProducto(producto, foto, CATALOGO)).join(''),
   });
 
   /* Si no está acá, puede estar en otra categoría: el buscador escribe la
@@ -341,7 +326,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       nombre: categoria.nombre,
       titulo: escapar(FICHAS.masEn(categoria.nombre)),
       cuantos: cerca.length,
-      items: cerca.map(([otro, fotoOtro]) => htmlDeEnlace(otro, fotoOtro)).join(''),
+      items: cerca.map(([otro, fotoOtro]) => htmlDeProducto(otro, fotoOtro, CATALOGO)).join(''),
       clase: 'ficha-vecinos',
       contar: false,
       pie:

@@ -105,9 +105,9 @@ buscan en Google ni en sitios de fabricantes**: tienen derechos de autor.
   (cada producto queda marcado como buscado).
 - El buscador viejo de Open Food Facts (`/cgi/search.pl`) responde 503: ahí se
   usa `search.openfoodfacts.org` y la foto se pide a la ficha del candidato.
-- En el sitio la foto va **dentro** del botón con `alt=""` y `loading="lazy"`:
-  el `textContent` del botón sigue siendo el nombre exacto (lo que indexa el
-  buscador y lo que va a WhatsApp). Sin foto, el recuadro vacío lo dibuja el CSS
+- En el sitio la foto va **dentro** del enlace del producto con `alt=""` y
+  `loading="lazy"`: el `textContent` del enlace sigue siendo el nombre exacto
+  (lo que indexa el buscador y lo que va a WhatsApp). Sin foto, el recuadro vacío lo dibuja el CSS
   (`::before`), no el HTML.
 - Las fotos se sirven desde los servidores de esas bases (no se copian). Si
   algún día hace falta, se copian a un almacenamiento propio y se cambia la URL
@@ -125,7 +125,7 @@ Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadena
 3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo, y las páginas de cada categoría y cada producto.
 4. `node scripts/prerender.js` → los renderiza a texto y los escribe dentro de sus contenedores; copia la plantilla una vez por categoría, por producto y para la 404; escribe el sitemap entero. Borra la plantilla y los dos `.ssr*` al terminar.
 
-El resultado son 28 KB de HTML en la portada, 252 KB (33 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
+El resultado son 28 KB de HTML en la portada, 522 KB (53 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
 
 `scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
 
@@ -387,9 +387,10 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 ## El catálogo (`/catalogo`)
 
 Una segunda página con los **2.860 productos** que la farmacia tiene cargados en
-su sistema. No hay precios ni existencias: tocar un producto lo suma a una
-**lista de consulta**, que se manda entera por WhatsApp en un solo mensaje, y
-el precio y la disponibilidad los contesta la farmacia. Fue una decisión del dueño, y es la correcta: un precio publicado
+su sistema. No hay precios ni existencias: el "Agregar" de cada producto lo
+suma a una **lista de consulta**, que se manda entera por WhatsApp en un solo
+mensaje, y el precio y la disponibilidad los contesta la farmacia. Tocar el
+nombre o la foto abre la página del producto, como en cualquier tienda. Fue una decisión del dueño, y es la correcta: un precio publicado
 se queda viejo solo, y el corte de inventario del que sale la lista es de un mes
 puntual — decir "hay 3" sería mentir a los pocos días.
 
@@ -461,20 +462,32 @@ Dos razones, las dos medidas:
    categoría abajo, en 149 (144 en el teléfono): 1px montado sobre la barra,
    porque con el borde justo se asomaba una rayita de renglones.
 
-También se descartó escribir el `href` de `wa.me` en cada producto: la URL lleva
-el mensaje entero codificado y el HTML pasaba de **178 KB a 674 KB**. Cada
-producto es un `<button>` y el enlace se arma recién al enviar la lista. Por lo
-mismo, la palabra "Agregar" la pone el CSS con `::after`: repetirla 2.860
-veces son 20 KB, y así el `textContent` del botón es exactamente el nombre del
-producto, que es lo que el buscador indexa y lo que se manda por WhatsApp. El
+**Cada renglón es un enlace a la página del producto más un botón "Agregar"**
+(`htmlDeProducto`, `lista-html.js`), igual en `/catalogo`, en cada categoría y
+entre los vecinos de cada producto. Hasta octubre de 2026 el renglón entero de
+`/catalogo` era un botón que sumaba a la lista y no había forma de llegar a la
+página de un producto desde ahí. El usuario lo pidió "como lo hacen las
+páginas de ventas famosas": la foto y el nombre abren el producto, el botón lo
+suma. Costó peso, medido: el catálogo pasó de 245 KB (32 comprimidos) a 522 KB
+(53 comprimidos). A cambio, Google encuentra las 2.860 páginas desde la página
+más fuerte del sitio.
+
+Lo que sigue descartado es escribir el `href` de `wa.me` en cada producto: la
+URL lleva el mensaje entero codificado y el HTML pasaba de **178 KB a 674 KB**.
+El enlace se arma recién al enviar la lista. Por lo mismo, la palabra
+"Agregar" la pone el CSS con `::after` y el botón va vacío: repetirla 2.860
+veces son 20 KB. El `textContent` de cada renglón es así exactamente el nombre
+del producto (el del enlace), que es lo que el buscador indexa y lo que se
+manda por WhatsApp. El
 `::after` lleva `box-sizing:border-box` escrito a mano: el `*{box-sizing}`
 global no alcanza a los pseudoelementos, y sin eso el ancho mínimo se sumaba
 al relleno.
 
-Costo asumido: **sin JavaScript los botones no hacen nada.** La lista se lee
-completa igual (está escrita en el HTML, que es lo que le importa a Google), y
-un `<noscript>` esconde el buscador, la barra de la lista y los "Agregar", y
-muestra el teléfono en su lugar.
+**Sin JavaScript no se puede armar la lista**, pero lo demás funciona: la lista
+se lee completa (está escrita en el HTML, que es lo que le importa a Google) y
+cada producto lleva a su página, donde "Preguntar por WhatsApp" es un enlace de
+verdad. Un `<noscript>` esconde el buscador, la barra de la lista y los
+"Agregar", y muestra el teléfono.
 
 **Las columnas de `.cat-lista` son `minmax(0,1fr)`, no `1fr`.** Una columna
 `1fr` no se achica por debajo de su contenido más ancho, y entre 2.860 nombres
@@ -488,8 +501,8 @@ botón no se sale ninguno.
 
 `src/catalogo/lista-consulta.js`. Antes, tocar un producto abría WhatsApp con
 ese producto solo: quien venía con una receta de tres medicamentos mandaba tres
-mensajes. Ahora cada producto es un interruptor (`aria-pressed`) que lo suma o
-lo quita; la barra de abajo (`#cat-bandeja`, escrita en el HTML por
+mensajes. Ahora el "Agregar" de cada producto (`.cat-agregar`) es un
+interruptor (`aria-pressed`) que lo suma o lo quita; la barra de abajo (`#cat-bandeja`, escrita en el HTML por
 `lista-html.js`, fuera de React) cuenta cuántos hay, despliega el detalle con
 un botón para quitar cada uno, y "Enviar por WhatsApp" arma un solo mensaje
 con un producto por renglón (`mensajeLista` en `negocio.js`).
@@ -514,7 +527,7 @@ con un producto por renglón (`mensajeLista` en `negocio.js`).
 ### El buscador
 
 `src/catalogo/buscar.js`, ~270 líneas, sin dependencias. Arma su índice leyendo
-el `textContent` de los botones que ya están en la página, así que los nombres
+el `textContent` de los renglones que ya están en la página, así que los nombres
 no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
 
 - Sin tildes y sin importar el orden de las palabras: `esteril gasa` encuentra
@@ -618,15 +631,9 @@ se hidrate sin saber en qué página está.
 misma lista y la misma barra, con una introducción escrita a mano
 (`INTRO_CATEGORIAS`, `negocio.js`: solo nombra lo que estaba en el inventario
 al escribirla; si un día se ocultan todos los de un tipo, hay que sacarlo de
-la frase). Dos diferencias, las dos a propósito:
+la frase). Los renglones son los mismos que en `/catalogo` (el nombre abre el
+producto, el "Agregar" lo suma). Una diferencia, a propósito:
 
-- **El renglón tiene dos blancos**: el nombre es un enlace a la página del
-  producto y el "Agregar" es un botón aparte (`.cat-agregar`). En `/catalogo`
-  sigue siendo el renglón entero el que suma: ponerle a cada uno el enlace
-  serían 2.860 direcciones más en la página que más pesa. Medido sobre el
-  catálogo real: de 245 KB (32 comprimidos) a 522 KB (53 comprimidos).
-  Google llega a cada producto desde el título de su categoría en
-  `/catalogo`, que ahora es un enlace, y desde el sitemap.
 - **Los chips son enlaces** a las otras categorías, no filtros. Si la búsqueda
   no encuentra nada en la categoría, el vacío ofrece "Buscar «…» en todo el
   catálogo", que lleva a `/catalogo?q=…` (el buscador lee `?q=` al cargar).

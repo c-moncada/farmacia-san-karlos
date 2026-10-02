@@ -29,10 +29,10 @@
      esconden en vez de quedar ahí engañando. La lista completa se lee igual:
      está escrita en el HTML, que es justamente el punto del proyecto. */
   .cat-barra,.cat-chips,.cat-conteo,.cat-bandeja{display:none!important}
-  /* Tampoco se puede armar la lista: sin el "Agregar" los productos se
-     leen como lo que son en ese caso, una lista. */
-  .cat-item>button:only-child::after{display:none!important}
-  .cat-item>button:only-child{cursor:default}
+  /* Tampoco se puede armar la lista: sin el "Agregar" queda la lista de
+     enlaces, y cada uno lleva a la página del producto, donde "Preguntar por
+     WhatsApp" es un enlace de verdad que funciona sin JavaScript. */
+  .cat-agregar{display:none!important}
   .cat-sinjs{display:block!important}
 </style></noscript>
 <!-- Vercel Web Analytics, sin el paquete @vercel/analytics (las dependencias

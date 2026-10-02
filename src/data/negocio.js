@@ -243,7 +243,7 @@ export const CATALOGO = {
   /* Lo que se lee debajo del titular. `entrada` de arriba va también al
      JSON-LD, donde no tiene sentido decir "tocá": por eso son dos textos. */
   comoPedir:
-    'Tocá los que necesitás para armar tu lista y mandánosla por WhatsApp: te decimos al momento si los tenemos y cuánto cuestan. El precio no lo publicamos porque cambia seguido.',
+    'Agregá los que necesitás a tu lista y mandánosla por WhatsApp: te decimos al momento si los tenemos y cuánto cuestan. El precio no lo publicamos porque cambia seguido.',
   /* Corto a propósito: en un teléfono de 375px entran unos 30 caracteres y
      el anterior se cortaba a la mitad de un ejemplo. */
   placeholder: 'Buscá: gasa, jarabe, pañales…',
@@ -268,9 +268,10 @@ export const CATALOGO = {
   aviso:
     'Esta lista sale del inventario de la farmacia y es solo informativa: no es una venta en línea ni reemplaza la indicación de tu médico. Para los medicamentos que la requieren, traé tu receta.',
   /* Solo se ve con JavaScript desactivado. La lista se lee igual —está escrita
-     en el HTML—, lo que no funciona son los botones. */
+     en el HTML— y cada producto lleva a su página, donde "Preguntar por
+     WhatsApp" es un enlace de verdad; lo que no funciona es armar la lista. */
   sinJs:
-    `Tenés JavaScript desactivado, así que el buscador y los botones de consulta no funcionan. La lista se lee completa igual; para preguntar por un producto escribinos al ${NEGOCIO.telefono.visible}.`,
+    `Tenés JavaScript desactivado, así que el buscador y la lista de consulta no funcionan. Tocá un producto para ver su página y preguntarnos por WhatsApp, o escribinos al ${NEGOCIO.telefono.visible}.`,
 };
 
 /* ---------------------------------------------------------------------------

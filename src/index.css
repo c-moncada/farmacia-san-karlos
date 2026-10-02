@@ -677,10 +677,16 @@ footer a:hover{color:#fff;text-decoration:underline}
   position:sticky;top:149px;background:var(--placa);z-index:20}
 .cat-titulo::before{content:"";flex:none;width:34px;height:34px;border-radius:var(--radio-ctl);
   background:var(--tono) var(--ico) center/21px no-repeat}
-/* En /catalogo el nombre lleva a la página de la categoría. Se subraya al
-   pasar, con el amarillo de cartulina, como los enlaces del menú. */
-.cat-titulo a{color:inherit;text-decoration:none;text-decoration-thickness:2px;text-underline-offset:.2em}
-.cat-titulo a:hover{text-decoration-line:underline;text-decoration-color:var(--cartulina)}
+/* En /catalogo el título entero lleva a la página de la categoría, con una
+   flechita a la derecha que lo dice, como la cabecera de una sección en
+   cualquier tienda. La flecha se corre un poco al pasar el mouse. */
+.cat-titulo a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;
+  transition:color .15s ease}
+.cat-titulo a::after{content:"";flex:none;width:32px;height:32px;margin-left:auto;border-radius:var(--radio-ctl);
+  background:var(--verde-tenue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center/18px no-repeat;
+  transition:transform .2s var(--curva),background-color .15s ease}
+.cat-titulo a:hover{color:var(--verde)}
+.cat-titulo a:hover::after{transform:translateX(3px);background-color:#CFE3D7}
 .cat-cuenta{padding:3px 8px;border-radius:6px;background:var(--suelo);font-size:.8rem;font-weight:650;
   color:var(--tinta-2);letter-spacing:0;font-variant-numeric:tabular-nums}
 
@@ -700,45 +706,47 @@ footer a:hover{color:#fff;text-decoration:underline}
   .cat-lista{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cat-grupo{--columnas:3}
 }
-.cat-item{margin:0;border-bottom:1px solid #E8ECE5}
+/* El renglón, como en las tiendas en línea: la foto y el nombre son un
+   enlace a la página del producto, y el botón de la derecha (.cat-agregar) lo
+   suma o lo quita de la lista de consulta sin salir de la lista
+   (catalogo/lista-consulta.js, que escribe `aria-pressed`). Es el mismo en
+   /catalogo, en cada categoría y entre los vecinos de cada producto. */
+.cat-item{display:flex;align-items:stretch;margin:0;border-bottom:1px solid #E8ECE5}
 .cat-item[hidden]{display:none}
-
-/* El renglón. En /catalogo es un <button> que suma o quita el producto de la
-   lista de consulta (catalogo/lista-consulta.js, que escribe `aria-pressed`).
-   En las páginas de cada categoría y de cada producto es un enlace a la
-   página del producto, y el botón que lo suma va aparte, a la derecha
-   (.cat-agregar): el <li> los pone en fila.
-
-   `> button:only-child` es el botón de /catalogo y no el .cat-agregar, que
-   tiene al enlace de hermano. Todas las reglas del renglón llevan ese
-   selector, también las del teléfono más abajo: con uno más débil en algún
-   lado, la regla de escritorio le gana a la del teléfono. */
-.cat-item:has(> a){display:flex;align-items:center;gap:4px}
-.cat-item>button:only-child,.cat-item>a{width:100%;height:100%;min-height:68px;display:flex;align-items:center;gap:14px;
-  text-align:left;background:transparent;border:0;border-radius:var(--radio-ctl);padding:10px 6px;cursor:pointer;
-  font:inherit;font-size:1rem;font-weight:550;color:var(--tinta);line-height:1.3;overflow-wrap:anywhere;
+.cat-item>a{flex:1;min-width:0;height:100%;min-height:68px;display:flex;align-items:center;gap:14px;
+  border-radius:var(--radio-ctl);padding:10px 6px;
+  font-size:1rem;font-weight:550;color:var(--tinta);line-height:1.3;overflow-wrap:anywhere;
   text-decoration:none;transition:background-color .15s ease}
-.cat-item>a{flex:1;min-width:0}
+/* Al pasar, el renglón se aclara y el nombre se subraya: dice que lleva a
+   otra página. */
+.cat-item>a:hover{background-color:#F6F9F5;text-decoration:underline;text-decoration-color:var(--linea-fuerte)}
 /* "Agregar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
-   20 KB para decir siempre lo mismo, y así el textContent del botón es
-   exactamente el nombre del producto, que es lo que indexa el buscador y lo
-   que se manda por WhatsApp. El `/ ""` le dice al lector de pantalla que no
-   lo lea: el estado ya lo dice aria-pressed. El box-sizing va explícito
+   20 KB para decir siempre lo mismo. El `/ ""` le dice al lector de pantalla
+   que no lo lea: el botón ya tiene su etiqueta ("Agregar Pedialyte… a tu
+   lista") y el estado lo dice aria-pressed. El box-sizing va explícito
    porque el `*{box-sizing}` de arriba no alcanza a los ::after. Los 104px son
    lo que mide "Agregado": así el nombre no se corre al tocarlo. Sin borde:
    una pastilla verde clara que invita, no un campo de formulario. */
-.cat-item>button:only-child::after,.cat-agregar::after{content:"Agregar";content:"Agregar" / "";flex:none;margin-left:auto;
+.cat-agregar::after{content:"Agregar";content:"Agregar" / "";flex:none;
   box-sizing:border-box;min-width:104px;padding:8px 12px 8px 31px;border:0;
   border-radius:var(--radio-ctl);font-size:.84rem;font-weight:650;line-height:1.2;color:var(--verde);
   background:var(--verde-tenue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
   transition:background-color .15s ease,color .15s ease}
-/* El botón aparte es solo la pastilla, con el renglón entero de alto para que
-   sea fácil de tocar. */
-.cat-agregar{flex:none;display:flex;align-items:center;align-self:stretch;min-height:68px;padding:0 6px 0 2px;
-  border:0;border-radius:var(--radio-ctl);background:none;font:inherit;cursor:pointer}
-.cat-item>button:only-child[aria-pressed="true"],
-.cat-item:has(> .cat-agregar[aria-pressed="true"])>a{background-color:#EEF6F1}
-.cat-item>button:only-child[aria-pressed="true"]::after,.cat-agregar[aria-pressed="true"]::after{
+/* El botón es solo la pastilla, con el renglón entero de alto para que sea
+   fácil de tocar sin errarle y abrir la página por accidente. Sin el
+   resaltado azul que pone el teléfono al tocar: el cambio de la pastilla ya
+   es la respuesta. */
+.cat-agregar{flex:none;display:flex;align-items:center;min-height:68px;padding:0 6px;
+  border:0;border-radius:var(--radio-ctl);background:none;font:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color .15s ease}
+.cat-agregar:hover:not([aria-pressed="true"])::after{background-color:#CFE3D7}
+/* Elegido: el renglón entero se tiñe —el enlace y el botón, como una sola
+   pieza— y la pastilla pasa a verde lleno. */
+.cat-item:has(> .cat-agregar[aria-pressed="true"])>a{background-color:#EEF6F1;
+  border-radius:var(--radio-ctl) 0 0 var(--radio-ctl)}
+.cat-item>.cat-agregar[aria-pressed="true"]{background-color:#EEF6F1;border-radius:0 var(--radio-ctl) var(--radio-ctl) 0}
+.cat-item:has(> .cat-agregar[aria-pressed="true"]):hover>*{background-color:#E4F0E8}
+.cat-agregar[aria-pressed="true"]::after{
   content:"Agregado";content:"Agregado" / "";color:#fff;
   background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
   animation:marcar .3s var(--curva)}
@@ -751,16 +759,9 @@ footer a:hover{color:#fff;text-decoration:underline}
 /* Sin foto, el recuadro con el icono del tipo de producto en su color
    (--tono e --ico, de [data-tipo] más abajo). Lo pone el CSS y no el HTML:
    repetir un SVG en 2.800 renglones pesaría más que la lista. */
-.cat-item>button:only-child:not(:has(> img))::before,.cat-item>a:not(:has(> img))::before{
+.cat-item>a:not(:has(> img))::before{
   content:"";flex:none;width:48px;height:48px;border-radius:var(--radio-ctl);
   background:var(--tono) var(--ico) center/24px no-repeat}
-.cat-item>button:only-child:hover,.cat-item>a:hover{background-color:#F6F9F5}
-/* El nombre que lleva a otra página se subraya al pasar: es lo que lo
-   distingue del renglón de /catalogo, que suma a la lista. */
-.cat-item>a:hover{text-decoration:underline;text-decoration-color:var(--linea-fuerte)}
-.cat-item>button:only-child:hover:not([aria-pressed="true"])::after,
-.cat-agregar:hover:not([aria-pressed="true"])::after{background-color:#CFE3D7}
-.cat-item>button:only-child[aria-pressed="true"]:hover{background-color:#E4F0E8}
 
 /* El color y el icono de cada tipo de producto, en las miniaturas sin foto y
    en el título. lista-html.js escribe data-tipo en cada <section> deduciéndolo
@@ -868,12 +869,10 @@ html.con-lista #pie footer{padding-bottom:88px}
      signo, sin la palabra. */
   .cat-grupo{--fila:63px;--resto:71px;padding:0 12px 6px}
   .cat-titulo{top:144px}
-  .cat-item>button:only-child,.cat-item>a{gap:12px;min-height:62px;font-size:.98rem;padding:10px 4px}
+  .cat-item>a{gap:12px;min-height:62px;font-size:.98rem;padding:10px 4px}
   .cat-agregar{min-height:62px;padding-right:4px}
-  .cat-item img,.cat-item>button:only-child:not(:has(> img))::before,
-  .cat-item>a:not(:has(> img))::before{width:42px;height:42px}
-  .cat-item>button:only-child:not(:has(> img))::before,.cat-item>a:not(:has(> img))::before{background-size:22px}
-  .cat-item>button:only-child::after,.cat-item>button:only-child[aria-pressed="true"]::after,
+  .cat-item img,.cat-item>a:not(:has(> img))::before{width:42px;height:42px}
+  .cat-item>a:not(:has(> img))::before{background-size:22px}
   .cat-agregar::after,.cat-agregar[aria-pressed="true"]::after{content:"";min-width:0;width:36px;
     height:36px;padding:0;background-position:center}
 }
