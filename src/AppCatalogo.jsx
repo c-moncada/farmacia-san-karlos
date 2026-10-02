@@ -1,6 +1,6 @@
 import { Header } from './components/Header.jsx';
 import { SchemaOrgCatalogo } from './components/catalogo/SchemaOrgCatalogo.jsx';
-import { enlaceWhatsApp, mensajeGeneral, NAV_CATALOGO } from './data/negocio.js';
+import { enlaceWhatsApp, mensajeGeneral, NAV_CATALOGO, NAV_FICHA } from './data/negocio.js';
 import { useMarcaCargado } from './hooks/useScroll.js';
 
 /* La página del catálogo está partida en tres pedazos de HTML, y ninguno de los
@@ -42,6 +42,38 @@ export function ParteAlta() {
           queda pegado arriba, está a mano en cualquier punto de la lista. */}
       <Header
         nav={NAV_CATALOGO}
+        inicio="/"
+        cta={{
+          href: enlaceWhatsApp(mensajeGeneral()),
+          texto: 'Escribinos por WhatsApp',
+          externo: true,
+        }}
+      />
+    </>
+  );
+}
+
+/* Lo mismo para las páginas de cada categoría y de cada producto
+ * (catalogo/fichas-html.js), con dos diferencias:
+ *
+ * - El JSON-LD no va acá sino en el <head>, escrito por el pre-renderizado.
+ *   Cada página lleva el suyo, con el nombre del producto, y si estuviera en
+ *   este árbol el navegador tendría que recibir los datos de esa página para
+ *   hidratarlo igual. Así este componente es idéntico en todas las páginas y
+ *   main-ficha.jsx lo hidrata sin saber en cuál está.
+ * - El menú suma "Catálogo": desde un producto, la vuelta natural es al
+ *   buscador.
+ */
+export function ParteAltaFicha() {
+  useMarcaCargado();
+
+  return (
+    <>
+      <a className="sr" href="#catalogo">
+        Saltar al contenido
+      </a>
+      <Header
+        nav={NAV_FICHA}
         inicio="/"
         cta={{
           href: enlaceWhatsApp(mensajeGeneral()),

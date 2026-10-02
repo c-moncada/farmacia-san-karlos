@@ -20,11 +20,12 @@
  */
 
 import { existe, FOTOS } from '../data/fotos.js';
+import { rutaCategoria } from './rutas.js';
 
 /* El nombre de un producto sale de la base de datos de la farmacia y lleva
    comillas adentro más de una vez: Aceite Carminativo 25 ml "G". Sin escapar,
    eso rompe el HTML. */
-function escapar(texto) {
+export function escapar(texto) {
   return texto
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -35,7 +36,7 @@ function escapar(texto) {
 /* El tipo de producto de una categoría, deducido de su nombre como deduce el
    backend la categoría de un producto (backend/src/categorias.js): por reglas,
    gana la primera que coincide. Le da a cada sección su color y su icono en
-   las miniaturas sin foto (.cat-grupo[data-tipo] en index.css), para que la
+   las miniaturas sin foto ([data-tipo] en index.css), para que la
    lista tenga ritmo y se recorra a ojo. Una categoría nueva que no coincida
    con ninguna cae en "otros" y se ve igual de bien. */
 const TIPOS = [
@@ -54,27 +55,27 @@ const TIPOS = [
   [/[oó]vulo|supositorio/i, 'ovulo'],
   [/femenin/i, 'femenino'],
 ];
-function tipoDeCategoria(nombre) {
+export function tipoDeCategoria(nombre) {
   for (const [regla, tipo] of TIPOS) if (regla.test(nombre)) return tipo;
   return 'otros';
 }
 
 /* Separador de miles escrito a mano; el mismo criterio que en buscar.js.
    Honduras usa la coma: 2,860. */
-function miles(numero) {
+export function miles(numero) {
   return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 /* Los iconos de la barra de la lista, con el mismo trazo que Iconos.jsx
    (rejilla 24, grosor 1.75, currentColor). Van como texto porque esta parte
    de la página no pasa por React. */
-function icono(clase, trazos) {
+export function icono(clase, trazos) {
   return (
     `<svg class="${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"` +
     ` stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${trazos}</svg>`
   );
 }
-const ICONO_WHATSAPP =
+export const ICONO_WHATSAPP =
   '<path d="M20.5 12a8.5 8.5 0 0 1-12.8 7.3L3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 12Z"/>' +
   '<path d="M9.4 8.9c.6-.2 1 0 1.2.5l.4 1.2c.1.3 0 .5-.2.7l-.4.4c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2 2 .2.2.4.2.6 0l.4-.4c.2-.2.4-.3.7-.2l1.2.5c.5.2.7.5.5 1-.2.7-.9 1.2-1.7 1.1a7.7 7.7 0 0 1-6.3-6.3c-.1-.7.3-1.5 1-1.7Z"/>';
 const ICONO_SUBIR = '<path d="m6 15 6-6 6 6"/>';
@@ -83,7 +84,7 @@ const ICONO_SUBIR = '<path d="m6 15 6-6 6 6"/>';
    llena y la muestra catalogo/lista-consulta.js cuando alguien elige el
    primer producto. Se escribe acá, en el HTML, por lo mismo que el buscador:
    ni un nodo de esta pantalla pertenece a React. */
-function htmlDeBandeja(textos) {
+export function htmlDeBandeja(textos) {
   let html = '<div id="cat-bandeja" class="cat-bandeja" role="region" aria-label="Tu lista de consulta">';
   html += '<div id="cat-bandeja-detalle" class="cat-bandeja-detalle" hidden>';
   html += `<div class="cat-bandeja-cabeza"><strong>${escapar(textos.listaTitulo)}</strong>`;
@@ -102,6 +103,125 @@ function htmlDeBandeja(textos) {
   return html;
 }
 
+/* La foto de un producto, si alguien la aprobó en el panel.
+
+   Va DENTRO del botón (o del enlace, en las páginas de categoría) y con alt
+   vacío. Adentro, porque así el textContent sigue siendo exactamente el
+   nombre (una <img> no aporta texto), que es lo que indexa el buscador y lo
+   que se manda por WhatsApp. Alt vacío, porque el nombre ya está escrito al
+   lado: un lector de pantalla lo leería dos veces.
+
+   loading="lazy" no es opcional: son hasta 2.860 fotos y en pantalla entran
+   diez. width/height reservan el lugar, así la lista no salta cuando llegan.
+   Sin foto aprobada no hay <img>: el CSS dibuja el recuadro vacío (ver
+   .cat-item>button:only-child::before). */
+export function htmlDeMiniatura(foto) {
+  return foto
+    ? `<img src="${escapar(foto)}" alt="" width="56" height="56" loading="lazy" decoding="async">`
+    : '';
+}
+
+/* EL BUSCADOR, pegado a la vista mientras se recorre la lista. Va fuera del
+   titular por una razón muy concreta: `position:sticky` no puede salirse de
+   su contenedor. Cuando el buscador vivía en el hero —un bloque de unos 500px
+   dentro de una página de 45.000— se despegaba a los dos scrolls y había que
+   volver hasta arriba para cambiar la búsqueda. Como hijo directo de
+   #catalogo, su contenedor es la lista entera, así que se queda donde tiene
+   que estar sin una sola línea de JavaScript.
+
+   De paso deja de ser un nodo de React, y eso saca de encima el riesgo de que
+   el buscador y la hidratación se peleen por los mismos nodos.
+
+   Pegado se queda solo el campo de texto. Los chips y el contador no: los tres
+   juntos son ~124px, que en un teléfono de 812px es el 15% de la pantalla
+   ocupado de forma permanente. */
+export function htmlDeBuscador(placeholder, etiqueta) {
+  let html = '<div class="cat-barra"><div class="wrap"><div class="cat-caja" role="search">';
+  html +=
+    '<svg class="cat-caja-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+    ' stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
+    ' focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>';
+  html +=
+    `<input id="cat-buscador" type="search" autocomplete="off" spellcheck="false"` +
+    ` enterkeyhint="search" placeholder="${escapar(placeholder)}"` +
+    ` aria-label="${escapar(etiqueta)}">`;
+  html +=
+    '<button id="cat-limpiar" type="button" aria-label="Borrar la búsqueda" hidden>' +
+    icono('', '<path d="M6 6l12 12M18 6 6 18"/>') +
+    '</button>';
+  html += '</div></div></div>';
+  return html;
+}
+
+/* Una categoría: la placa con su título y sus productos.
+
+   content-visibility:auto (en el CSS, sobre .cat-grupo) hace que el navegador
+   se saltee el layout y el pintado de las secciones que están fuera de
+   pantalla. Medido en esta misma página: un relayout completo pasa de 332 ms
+   a 9 ms. Sin eso, 2.860 botones son casi un segundo de hilo principal
+   bloqueado en un teléfono de gama media. El HTML los sigue llevando todos:
+   Google lee el catálogo completo igual.
+
+   El `--items` es la otra mitad del truco. Mientras una sección está saltada,
+   el navegador necesita que alguien le diga cuánto mide, y con un valor fijo
+   para todas la cuenta salía disparatada: "Tabletas y cápsulas" mide 49.094px
+   y "Cuidado femenino" 1.259. La página decía medir 18.000px y terminaba
+   midiendo 215.000, o sea que la barra de desplazamiento cambiaba de tamaño
+   todo el tiempo y no se podía calcular dónde soltar. Con la cantidad de
+   productos, el CSS estima la altura real de cada una (ver
+   contain-intrinsic-size en index.css).
+
+   `titulo` ya viene escrito como HTML: en /catalogo es un enlace a la página
+   de la categoría, y en esa página es el nombre solo. `clase` y `pie` los usa
+   la página de un producto, para sus vecinos (catalogo/fichas-html.js), que
+   van sin la cuenta: "Más en Cuidado del bebé 12" se leía como si la
+   categoría tuviera doce. */
+export function htmlDeGrupo({ ancla, nombre, titulo, cuantos, items, clase = '', pie = '', contar = true }) {
+  const id = ancla ? ` id="${escapar(ancla)}"` : '';
+  const clases = clase ? `cat-grupo ${clase}` : 'cat-grupo';
+  const cuenta = contar ? ` <span class="cat-cuenta">${cuantos}</span>` : '';
+  return (
+    `<section class="${clases}"${id} data-tipo="${tipoDeCategoria(nombre)}" style="--items:${cuantos}">` +
+    `<h2 class="cat-titulo">${titulo}${cuenta}</h2>` +
+    `<ul class="cat-lista">${items}</ul>${pie}</section>`
+  );
+}
+
+/* El estado vacío se escribe siempre y arranca escondido. Vive en el HTML, y
+   no en un componente de React, porque quien lo muestra es el buscador, que
+   trabaja sobre el DOM: si fuera un componente habría que cruzar la frontera
+   entre los dos mundos para prender y apagar un cartel.
+
+   `salida` es lo que se ofrece antes del "escribinos": en /catalogo, quitar
+   el filtro de categoría; en la página de una categoría, la misma búsqueda en
+   el catálogo entero. */
+export function htmlDeVacio(textos, salida) {
+  let html = '<div class="cat-vacio" hidden>';
+  html += `<h2>${escapar(textos.vacioTitulo)}</h2>`;
+  html += `<p class="cat-vacio-eco"></p>`;
+  html += salida;
+  html += `<p>${escapar(textos.vacioTexto)}</p>`;
+  html += `<a class="btn btn-p" href="#" target="_blank" rel="noopener">${escapar(textos.vacioBoton)}</a>`;
+  html += '</div>';
+  return html;
+}
+
+/* El aviso de que esto no es una venta en línea, y el crédito de las fotos.
+   Las fotos salen de bases con licencia CC BY-SA, que permiten publicarlas a
+   cambio de nombrar de dónde son. Sin fotos, no hay línea. */
+export function htmlDeAvisos(textos, creditos) {
+  let html = `<p class="cat-aviso">${escapar(textos.aviso)}</p>`;
+  if (creditos.length) {
+    const fuentes = creditos.map(
+      (c) =>
+        `<a href="${escapar(c.url)}" target="_blank" rel="noopener">${escapar(c.fuente)}</a>` +
+        ` (${escapar(c.licencia)})`,
+    );
+    html += `<p class="cat-creditos">Fotos de productos: ${fuentes.join(' y ')}.</p>`;
+  }
+  return html;
+}
+
 /**
  * @param {{nombre: string, cuenta: number, ancla: string}[]} categorias
  * @param {[string, number, string|null][]} productos  [nombre, categoría, miniatura]
@@ -112,10 +232,6 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
   const porCategoria = categorias.map(() => []);
   for (const [nombre, categoria, foto] of productos) porCategoria[categoria]?.push([nombre, foto]);
 
-  /* Escondido por CSS y mostrado por el <noscript> de catalogo.html. Sin
-     JavaScript los botones no abren nada, y decirlo es mejor que dejar a
-     alguien tocando una lista que no responde. La lista en sí se lee perfecto:
-     está escrita en el HTML. */
   /* El titular tampoco pasa por React. Es texto fijo —no tiene un solo estado
      ni escuchador— y sacándolo del árbol de React, el contenedor #root queda
      con el header y nada más, que es lo que permite pegarlo arriba durante
@@ -126,50 +242,18 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
      mayúsculas sobre el titular: es un dato, se lee mejor como frase. */
   html += `<p class="lead">Son ${miles(productos.length)} productos. ${escapar(textos.comoPedir)}</p>`;
   html += '</div>';
-  /* "En el estante", con el estante de verdad al lado: la foto de las
-     cartulinas de los laboratorios, como en la portada. Solo si el archivo
-     existe (fotos.js, sellado al compilar), y en el teléfono no va: ahí el
-     buscador tiene que quedar a la vista sin bajar. */
-  if (existe(FOTOS.estantes)) {
-    const { src, alt, w, h } = FOTOS.estantes;
-    html +=
-      `<figure class="cat-hero-foto"><img src="${escapar(src)}" alt="${escapar(alt)}"` +
-      ` width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`;
-  }
+  html += htmlDeFotoEstantes();
   /* Abajo, el canto de madera del estante: de acá para abajo es el estante.
      Lo dibuja el ::after de .cat-hero. */
   html += '</div></section>';
 
-  html += `<div class="wrap"><p class="cat-sinjs">${escapar(textos.sinJs)}</p>`;
+  /* Escondido por CSS y mostrado por el <noscript> de catalogo.html. Sin
+     JavaScript los botones no abren nada, y decirlo es mejor que dejar a
+     alguien tocando una lista que no responde. La lista en sí se lee perfecto:
+     está escrita en el HTML. */
+  html += `<div class="wrap"><p class="cat-sinjs">${escapar(textos.sinJs)}</p></div>`;
 
-  /* EL BUSCADOR VA ACÁ ADENTRO, y no arriba con el titular, por una razón muy
-     concreta: tiene que quedarse pegado a la vista mientras se recorre la
-     lista, y `position:sticky` no puede salirse de su contenedor. Cuando el
-     buscador vivía en el hero —un bloque de unos 500px dentro de una página de
-     45.000— se despegaba a los dos scrolls y había que volver hasta arriba
-     para cambiar la búsqueda. Acá su contenedor es la lista entera, así que se
-     queda donde tiene que estar sin una sola línea de JavaScript.
-
-     De paso deja de ser un nodo de React, y eso saca de encima el riesgo de
-     que el buscador y la hidratación se peleen por los mismos nodos.
-
-     Pegado se queda solo el campo de texto. Los chips y el contador no: los
-     tres juntos son ~124px, que en un teléfono de 812px es el 15% de la
-     pantalla ocupado de forma permanente. */
-  html += '</div><div class="cat-barra"><div class="wrap"><div class="cat-caja" role="search">';
-  html +=
-    '<svg class="cat-caja-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
-    ' stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
-    ' focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>';
-  html +=
-    `<input id="cat-buscador" type="search" autocomplete="off" spellcheck="false"` +
-    ` enterkeyhint="search" placeholder="${escapar(textos.placeholder)}"` +
-    ` aria-label="${escapar(textos.etiquetaBuscador)}">`;
-  html +=
-    '<button id="cat-limpiar" type="button" aria-label="Borrar la búsqueda" hidden>' +
-    icono('', '<path d="M6 6l12 12M18 6 6 18"/>') +
-    '</button>';
-  html += '</div></div></div>';
+  html += htmlDeBuscador(textos.placeholder, textos.etiquetaBuscador);
 
   html += '<div class="wrap">';
 
@@ -193,85 +277,44 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
     if (!grupo.length) continue;
     const { nombre, ancla } = categorias[i];
 
-    /* content-visibility:auto (en el CSS, sobre .cat-grupo) hace que el
-       navegador se saltee el layout y el pintado de las secciones que están
-       fuera de pantalla. Medido en esta misma página: un relayout completo
-       pasa de 332 ms a 9 ms. Sin eso, 2.860 botones son casi un segundo de
-       hilo principal bloqueado en un teléfono de gama media. El HTML los sigue
-       llevando todos: Google lee el catálogo completo igual.
+    /* Un <button> y no un <a href="https://wa.me/…">. Tocar un producto lo
+       suma a la lista de consulta (catalogo/lista-consulta.js), y el enlace de
+       WhatsApp se arma recién al enviar la lista. Escribirlo en cada
+       producto, además, llevaba el HTML de 178 KB a 674 KB.
 
-       El `--items` es la otra mitad del truco. Mientras una sección está
-       saltada, el navegador necesita que alguien le diga cuánto mide, y con un
-       valor fijo para todas la cuenta salía disparatada: "Tabletas y cápsulas"
-       mide 49.094px y "Cuidado femenino" 1.259. La página decía medir 18.000px
-       y terminaba midiendo 215.000, o sea que la barra de desplazamiento
-       cambiaba de tamaño todo el tiempo y no se podía calcular dónde soltar.
-       Con la cantidad de productos, el CSS estima la altura real de cada una
-       (ver contain-intrinsic-size en index.css). */
-    html +=
-      `<section class="cat-grupo" id="${escapar(ancla)}" data-tipo="${tipoDeCategoria(nombre)}"` +
-      ` style="--items:${grupo.length}">`;
-    html += `<h2 class="cat-titulo">${escapar(nombre)} <span class="cat-cuenta">${grupo.length}</span></h2>`;
-    html += '<ul class="cat-lista">';
+       La palabra "Agregar" la pone el CSS con ::after. No está en el HTML
+       porque repetirla 2.860 veces son 20 KB para decir lo mismo, y porque así
+       el textContent del botón es exactamente el nombre del producto, que es
+       lo que el buscador indexa y lo que va al mensaje de WhatsApp.
 
+       Tampoco lleva el enlace a la página del producto (/producto/…), que sí
+       lo lleva en la página de cada categoría: acá serían 2.860 direcciones
+       más dentro de la página que más pesa, y Google ya llega a cada producto
+       por su categoría (el enlace del título) y por el sitemap. */
+    let items = '';
     for (const [nombreProducto, foto] of grupo) {
-      /* Un <button> y no un <a href="https://wa.me/…">. Tocar un producto lo
-         suma a la lista de consulta (catalogo/lista-consulta.js), y el enlace
-         de WhatsApp se arma recién al enviar la lista. Escribirlo en cada
-         producto, además, llevaba el HTML de 178 KB a 674 KB.
-
-         La palabra "Agregar" la pone el CSS con ::after. No está en el HTML
-         porque repetirla 2.860 veces son 20 KB para decir lo mismo, y porque
-         así el textContent del botón es exactamente el nombre del producto,
-         que es lo que el buscador indexa y lo que va al mensaje de WhatsApp. */
-
-      /* La foto va DENTRO del botón y con alt vacío. Adentro, porque así el
-         textContent del botón sigue siendo exactamente el nombre (una <img> no
-         aporta texto), que es lo que indexa el buscador y lo que se manda por
-         WhatsApp. Alt vacío, porque el nombre ya está escrito al lado: un
-         lector de pantalla lo leería dos veces.
-
-         loading="lazy" no es opcional: son hasta 2.860 fotos y en pantalla
-         entran diez. width/height reservan el lugar, así la lista no salta
-         cuando llegan. Sin foto aprobada no hay <img>: el CSS dibuja el
-         recuadro vacío (ver .cat-item button::before). */
-      const imagen = foto
-        ? `<img src="${escapar(foto)}" alt="" width="56" height="56" loading="lazy" decoding="async">`
-        : '';
-      html += `<li class="cat-item"><button type="button">${imagen}${escapar(nombreProducto)}</button></li>`;
+      items +=
+        `<li class="cat-item"><button type="button">${htmlDeMiniatura(foto)}` +
+        `${escapar(nombreProducto)}</button></li>`;
     }
 
-    html += '</ul></section>';
+    /* El título de cada categoría lleva a su página (/catalogo/…): es el
+       camino por el que Google llega desde acá a la página de cada producto. */
+    html += htmlDeGrupo({
+      ancla,
+      nombre,
+      titulo: `<a href="${rutaCategoria(nombre)}">${escapar(nombre)}</a>`,
+      cuantos: grupo.length,
+      items,
+    });
   }
 
-  /* El estado vacío se escribe siempre y arranca escondido. Vive acá adentro,
-     y no en el React de arriba, porque quien lo muestra es el buscador, que
-     trabaja sobre el DOM: si fuera un componente habría que cruzar la frontera
-     entre los dos mundos para prender y apagar un cartel. */
-  html += '<div class="cat-vacio" hidden>';
-  html += `<h2>${escapar(textos.vacioTitulo)}</h2>`;
-  html += `<p class="cat-vacio-eco"></p>`;
   /* Salida cuando la búsqueda no da nada por el filtro de categoría y no
      porque el producto no exista. Sin esto, alguien que filtró por "Tabletas y
      cápsulas" y buscó "crema" leía "no lo tenemos" siendo que sí lo hay, tres
      categorías más abajo. Lo prende y lo escribe el buscador. */
-  html += '<button class="cat-vacio-todo" type="button" hidden></button>';
-  html += `<p>${escapar(textos.vacioTexto)}</p>`;
-  html += `<a class="btn btn-p" href="#" target="_blank" rel="noopener">${escapar(textos.vacioBoton)}</a>`;
-  html += '</div>';
-
-  html += `<p class="cat-aviso">${escapar(textos.aviso)}</p>`;
-
-  /* Las fotos salen de bases con licencia CC BY-SA, que permiten publicarlas
-     a cambio de nombrar de dónde son. Sin fotos, no hay línea. */
-  if (creditos.length) {
-    const fuentes = creditos.map(
-      (c) =>
-        `<a href="${escapar(c.url)}" target="_blank" rel="noopener">${escapar(c.fuente)}</a>` +
-        ` (${escapar(c.licencia)})`,
-    );
-    html += `<p class="cat-creditos">Fotos de productos: ${fuentes.join(' y ')}.</p>`;
-  }
+  html += htmlDeVacio(textos, '<button class="cat-vacio-todo" type="button" hidden></button>');
+  html += htmlDeAvisos(textos, creditos);
   html += '</div>';
 
   /* Lo que un lector de pantalla dice de cada producto además del nombre.
@@ -280,4 +323,17 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
   html += htmlDeBandeja(textos);
 
   return html;
+}
+
+/* "En el estante", con el estante de verdad al lado: la foto de las
+   cartulinas de los laboratorios, como en la portada. Solo si el archivo
+   existe (fotos.js, sellado al compilar), y en el teléfono no va: ahí el
+   buscador tiene que quedar a la vista sin bajar. */
+export function htmlDeFotoEstantes() {
+  if (!existe(FOTOS.estantes)) return '';
+  const { src, alt, w, h } = FOTOS.estantes;
+  return (
+    `<figure class="cat-hero-foto"><img src="${escapar(src)}" alt="${escapar(alt)}"` +
+    ` width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`
+  );
 }

@@ -1,0 +1,35 @@
+/* La dirección de cada página del catálogo.
+ *
+ *   /catalogo                        todo, con el buscador
+ *   /catalogo/vitaminas-y-suplementos una categoría
+ *   /producto/pedialyte-coco-500-ml   un producto
+ *
+ * POR QUÉ LA DIRECCIÓN SALE DEL NOMBRE NORMALIZADO
+ * Es la misma cuenta que arma la `clave` de cada producto en la base
+ * (backend/src/categorias.js), y esa columna es `unique`: dos productos no
+ * pueden dar la misma dirección, porque la base no los deja existir. De paso,
+ * corregir una tilde o escribir "500 ml" en vez de "500ml" no cambia la
+ * dirección: las dos dan la misma clave.
+ *
+ * Lo que sí la cambia es renombrar el producto de verdad. La dirección vieja
+ * pasa a dar 404 (la página 404 ofrece buscarlo por nombre) y Google cambia
+ * una por otra en unos días. Por eso el producto va en /producto/… y no
+ * dentro de su categoría: cambiarlo de categoría en el panel no le mueve la
+ * dirección.
+ *
+ * Los dos lados —el pre-renderizado y el sitemap— la sacan de acá. Si cada uno
+ * la armara a su manera, un día el sitemap apuntaría a páginas que no existen.
+ */
+import { normalizar } from './buscar.js';
+
+export function slug(texto) {
+  return normalizar(texto).toLowerCase().replace(/ /g, '-');
+}
+
+export function rutaCategoria(nombre) {
+  return `/catalogo/${slug(nombre)}`;
+}
+
+export function rutaProducto(nombre) {
+  return `/producto/${slug(nombre)}`;
+}

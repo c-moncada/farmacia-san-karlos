@@ -228,11 +228,13 @@ del header, 6px. El punto de "Abierto ahora" es un taco: cuadrado.
 - **Botones**: primario verde con una sombra corta y pegada (no flotante), secundario sobre placa con borde que se oscurece al pasar el mouse, claro para superficies oscuras. 50px de alto; al apretar bajan 1px.
 - **Estado abierto/cerrado**: un taco de 10px verde (con latido, porque es un dato vivo) o ladrillo quemado, y el texto al lado.
 - **Placa**: superficie clara con la sombra de la casa, para la dirección del hero, el panel de Visitanos, las preguntas y el vacío del catálogo.
-- **Renglón de producto**: sin caja propia, dentro de la placa de su categoría; una línea abajo, la foto o la miniatura del tipo, el nombre y "Agregar" en una pastilla verde clara sin borde, que al elegirlo pasa a verde lleno con la tilde.
+- **Renglón de producto**: sin caja propia, dentro de la placa de su categoría; una línea abajo, la foto o la miniatura del tipo, el nombre y "Agregar" en una pastilla verde clara sin borde, que al elegirlo pasa a verde lleno con la tilde. En `/catalogo` el renglón entero es el botón; en las páginas de categoría y de producto el nombre es un enlace (se subraya al pasar) y la pastilla es un botón aparte, igual de alto que el renglón.
 - **Encabezado del catálogo**: banda verde muy clara con el titular y la foto de los estantes al lado (no en el teléfono), y abajo el canto de madera de 6px con su sombra.
 - **Categoría del catálogo**: una placa clara (14px) con el título adentro, pegado arriba con el fondo de la placa, abierto por el icono del tipo de producto en su tono, y la cuenta en una pastillita.
-- **Miniatura sin foto**: el icono del tipo de producto sobre su tono claro (`.cat-grupo[data-tipo]`), 48px (42 en el teléfono).
-- **Filtros del catálogo**: chips blancos de borde fino con la cuenta en una pastillita verde clara; el elegido, verde lleno.
+- **Miniatura sin foto**: el icono del tipo de producto sobre su tono claro (`[data-tipo]`), 48px (42 en el teléfono). En grande (220px, 88 en el teléfono) es el recuadro de la página de un producto sin foto.
+- **Filtros del catálogo**: chips blancos de borde fino con la cuenta en una pastillita verde clara; el elegido, verde lleno. En la página de una categoría son enlaces a las otras, con la actual en verde lleno.
+- **Migas de pan**: arriba del titular en las páginas de categoría y de producto, en el gris de leer, 0.92rem y en minúscula, separadas por una flechita. No son un rótulo: son el camino de vuelta.
+- **Cabecera de un producto**: el mismo encabezado del catálogo (banda verde clara, canto de madera), con la foto o el recuadro del tipo a la izquierda y el nombre (más chico que el display: es un nombre, no una frase), qué hacer, "Preguntar por WhatsApp" y "Agregar a tu lista" a la derecha. Abajo, sus vecinos en una placa de categoría con el título quieto.
 - **Barra de la lista**: verde noche, con el número en un cuadrito de cartulina y "Enviar por WhatsApp" en botón claro.
 
 ## Do's and Don'ts

@@ -29,14 +29,17 @@ producción. `npx vercel --prod --yes` sigue funcionando para publicar sin commi
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm run build        # compila + pre-renderiza las dos páginas a dist/
+npm run build        # compila + pre-renderiza todas las páginas a dist/
 npm run preview      # sirve dist/ en http://localhost:4173
 npm run catalogo     # vuelve a traer src/data/catalogo-*.js desde la API
 git push             # publica en producción
 ```
 
-Son **dos páginas**: la portada (`/`) y el catálogo (`/catalogo`). El catálogo
-tiene su sección propia más abajo.
+Son **dos páginas** escritas a mano, la portada (`/`) y el catálogo
+(`/catalogo`), y **2.875 generadas** al compilar desde la base: una por
+categoría (`/catalogo/vitaminas-y-suplementos`) y una por producto
+(`/producto/pedialyte-coco-500-ml`), más la 404. El catálogo y las generadas
+tienen sus secciones propias más abajo.
 
 ## Frontend y backend
 
@@ -117,14 +120,14 @@ El objetivo del proyecto es que **Google entienda que acá hay una farmacia, dó
 Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadenados:
 
 0. `node scripts/traer-catalogo.js` → le pide los productos a la API del backend y escribe `src/data/catalogo-*.js`.
-1. `vite build` → los bundles del navegador y los dos HTML con los contenedores vacíos.
+1. `vite build` → los bundles del navegador, los dos HTML con los contenedores vacíos y la plantilla `ficha.html`.
 2. `vite build --ssr src/entry-server.jsx --outDir .ssr` → la portada compilada para Node.
-3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo.
-4. `node scripts/prerender.js` → los renderiza a texto y los escribe dentro de sus contenedores. Borra los dos `.ssr*` al terminar.
+3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo, y las páginas de cada categoría y cada producto.
+4. `node scripts/prerender.js` → los renderiza a texto y los escribe dentro de sus contenedores; copia la plantilla una vez por categoría, por producto y para la 404; escribe el sitemap entero. Borra la plantilla y los dos `.ssr*` al terminar.
 
-El resultado son 28 KB de HTML en la portada y 252 KB (33 KB comprimidos) en el catálogo, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está.
+El resultado son 28 KB de HTML en la portada, 252 KB (33 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
 
-`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
+`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
 
 Esto es lo primero que se pierde si alguien agrega un router, mueve contenido a `useEffect` o trae una librería que solo corre en el navegador. Cualquier cosa que se dibuje únicamente después de montar **no la ve Google**.
 
@@ -150,24 +153,28 @@ Las fotos que faltan ya no se piden: la página no genera ningún 404 por ellas.
 ```
 index.html                    portada: cabecera, meta, JSON-LD del <head>, <noscript>
 catalogo.html                 catálogo: lo mismo, y sus tres contenedores
+ficha.html                    PLANTILLA de las páginas de categoría, de producto y la 404; no se publica
 src/main.jsx                  portada: hidrata si el HTML vino escrito, monta de cero en dev
 src/main-catalogo.jsx         catálogo: ídem, arma la lista en dev y engancha el buscador
+src/main-ficha.jsx            categoría/producto/404: hidrata header y footer, engancha lista y buscador
 src/entry-server.jsx          lo que usa el pre-renderizado de la portada
-src/entry-server-catalogo.jsx ídem del catálogo; devuelve las tres partes por separado
+src/entry-server-catalogo.jsx ídem del catálogo (las tres partes por separado) y renderFichas()
 src/App.jsx                   el orden de las secciones de la portada, nada más
-src/AppCatalogo.jsx           el header del catálogo y por qué la página está partida
-src/data/negocio.js           textos y datos del negocio, los dos menús, WhatsApp
+src/AppCatalogo.jsx           el header del catálogo, el de las fichas y por qué la página está partida
+src/data/negocio.js           textos y datos del negocio, los menús, WhatsApp, FICHAS, INTRO_CATEGORIAS
 src/data/fotos.js             las 6 fotos
 src/data/catalogo-*.js        GENERADOS al compilar desde la API, no versionados
-src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React
+src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React (y sus piezas)
+src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
+src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
 src/hooks/                    useEstadoTienda, useScroll (header compacto, <body class=cargado>)
 src/index.css                 todo el CSS, en un archivo
 scripts/traer-catalogo.js     el primer paso del build: la API → src/data/catalogo-*.js
-scripts/prerender.js          el último paso del build, las dos páginas
-public/                       favicon.svg, robots.txt, sitemap.xml, img/, fonts/archivo.woff2
+scripts/prerender.js          el último paso del build: todas las páginas y el sitemap
+public/                       favicon.svg, robots.txt, img/, fonts/archivo.woff2
 DESIGN.md                     el sistema visual: el piso del local (tokens, reglas)
 PRODUCT.md                    la verdad del producto, resumida para trabajo de diseño
 .impeccable/briefs/sitio.md   el contrato de la dirección visual (solo desarrollo)
@@ -179,8 +186,10 @@ backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes
 render.yaml                   el Blueprint de Render
 ```
 
-Sigue **sin haber router**: son dos HTML de entrada en `vite.config.js` y
-`cleanUrls` de Vercel sirve `catalogo.html` en `/catalogo`. Quien entra a ver el
+Sigue **sin haber router**: son dos HTML de entrada en `vite.config.js` (más
+la plantilla) y `cleanUrls` de Vercel sirve `catalogo.html` en `/catalogo`,
+`catalogo/inyectables.html` en `/catalogo/inyectables` y
+`producto/abrilar-jbe-100-ml.html` en `/producto/abrilar-jbe-100-ml`. Quien entra a ver el
 horario no descarga 2.860 productos, y quien busca un producto no espera la
 galería de fotos.
 
@@ -192,7 +201,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **Segunda página `/catalogo`** con los 2.860 productos reales y consulta por WhatsApp. Tiene su propia sección más abajo.
 - `Header.jsx` recibe `nav`, `inicio` y `cta`, porque el header se usa en las dos páginas y no dicen lo mismo: en la portada el logo lleva al tope y el botón es "Cómo llegar"; en el catálogo el logo vuelve a la portada y el botón es WhatsApp.
 - JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
-- `favicon.svg`, `robots.txt` y `sitemap.xml` en `public/`. **La fecha del sitemap la sella el build**, como el año del footer: escrita a mano se queda vieja sola (decía 2026-08-29 después de varios despliegues) y un `<lastmod>` viejo es justo lo que le dice a un rastreador que no vale la pena volver a pasar.
+- `favicon.svg` y `robots.txt` en `public/`. **El sitemap lo escribe entero el build** (`scripts/prerender.js`), con las 2.877 direcciones. El `<lastmod>` va solo en la portada y en `/catalogo`, con la fecha del build, como el año del footer: escrita a mano se quedaba vieja sola (decía 2026-08-29 después de varios despliegues). En las páginas generadas no va: la base no dice cuándo cambió cada producto, y estampar la fecha del build en casi tres mil direcciones en cada publicación es lo que hace que Google deje de creerle a la fecha del sitemap entero.
 - Menú hamburguesa en móvil (≤760px): `aria-expanded`, cierra con Escape devolviendo el foco, cierra al tocar un enlace, y con el panel cerrado va en `visibility:hidden` para que los enlaces no queden tabulables.
 - **CTA duplicado a propósito**: "Cómo llegar" está en el header (escritorio) y en el `<li class="solo-movil">` (panel móvil), porque logo + CTA + hamburguesa no caben en 375px. La URL de Maps sale de `negocio.js`, así que se cambia en un solo lugar.
 - **Un solo momento animado: el piso en perspectiva del hero** (`Piso.jsx`), 200 baldosas en un plano inclinado que bajan a su lugar al cargar, desde el fondo y el centro, más el trazo amarillo bajo "de verdad". Es una animación de CSS: corre sin JavaScript y con `prefers-reduced-motion` las piezas ya están puestas. Ya no hay `Rev`, `Cortina`, `Split` ni parallax: todo el contenido está visible desde el primer cuadro, y los huecos en blanco que se llenaban tarde al hacer scroll en el teléfono no pueden volver.
@@ -371,8 +380,9 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 
 1. **Faltan 3 de las 6 fotos** (`rotulo`, `cosmeticos`, `mostrador`). Ya están `fachada.jpg`, `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow; el interior va en el hero, los estantes en la pieza de medicamentos y en la galería, y la fachada en la galería y en el `og:image`. Las que faltan no se ven (no hay huecos); cuando lleguen, se copian y se vuelve a compilar. `mostrador.jpg` es la que más suma: vuelve la foto fija al lado de "Por qué la gente vuelve". Ver `public/img/LEEME.txt`.
 2. Agregar `https://farmacia-san-karlos.vercel.app` al campo "Sitio web" del Perfil de Empresa de Google.
-3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios".
-4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google.
+3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios". **Con las páginas por producto esto pesa más**: cada ficha muerta es ahora una página que Google puede indexar y mostrar. Ocultarla en el panel y publicar la saca del sitio y del sitemap (su dirección pasa a la 404).
+4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google. **Con las páginas por producto cada uno de esos medicamentos tiene ahora su propio resultado en Google** ("Tramacet en Tegucigalpa"), así que la consulta es más urgente que antes. Si hiciera falta sacarlos, lo más simple es ocultarlos en el panel; si hiciera falta dejarlos en la lista pero sin página propia, se filtra en `paginasDeFichas` (`fichas-html.js`) y el sitemap y los controles se acomodan solos.
+5. **Mandar el sitemap en Search Console** (Sitemaps → `sitemap.xml`) después del primer despliegue con las páginas por producto, y mirar en unas semanas el informe de páginas: es normal que Google indexe primero las categorías y los productos más buscados, y que deje parte de los demás en "Rastreada, sin indexar".
 
 ## El catálogo (`/catalogo`)
 
@@ -487,7 +497,14 @@ con un producto por renglón (`mensajeLista` en `negocio.js`).
 - Se guarda en `localStorage` (`farmacia-san-karlos:lista`) para que recargar o
   ir a la portada y volver no la borre. Es una comodidad: todo va en
   `try/catch` y sin almacenamiento la lista funciona igual mientras la página
-  esté abierta. Los nombres que ya no están en el catálogo se descartan al leer.
+  esté abierta. Los nombres que ya no están en el catálogo se descartan al leer
+  (solo en `/catalogo`, que los tiene todos: `descartar` en
+  `iniciarListaConsulta`).
+- **Es la misma lista en las páginas de cada categoría y de cada producto**, y
+  como ahora varias páginas la cambian, se vuelve a leer de lo guardado al
+  volver con "Atrás" (`pageshow` con `persisted`: el navegador restaura la
+  página de su caché con la lista vieja en memoria, y el siguiente toque pisaba
+  lo agregado en la otra página) y cuando cambia en otra pestaña (`storage`).
 - Con la barra a la vista, `html.con-lista` agranda el relleno del footer para
   que la barra no tape lo último de la página.
 - En el teléfono el "Agregar" queda como un cuadrito con el signo, y la foto
@@ -556,6 +573,79 @@ Por eso **las columnas de `.cat-lista` son un número fijo por corte y no
 la estimación volvería a errar por un factor de cuatro. Si se tocan las columnas
 hay que tocar `--columnas` en el mismo `@media`.
 
+## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
+
+Pedido: "que el catálogo se pueda indexar por producto". Con los 2.860 en una
+sola página, para Google había un resultado: "Catálogo de Farmacia San Karlos".
+Quien buscaba "Pedialyte en Tegucigalpa" no tenía adónde llegar. Ahora:
+
+```
+/catalogo/vitaminas-y-suplementos   15 páginas, una por categoría
+/producto/pedialyte-coco-500-ml     2.860 páginas, una por producto
+/404                                lo que sirve Vercel para lo que no existe
+```
+
+Las arma `src/catalogo/fichas-html.js` al compilar, como texto (igual que la
+lista: nadie las hidrata), y `scripts/prerender.js` las mete en la plantilla
+`ficha.html`. Header y footer son los de React de siempre, renderizados una
+vez e hidratados por `main-ficha.jsx`; el JSON-LD de cada una va en su
+`<head>` y no en el árbol de React, para que el header sea idéntico en todas y
+se hidrate sin saber en qué página está.
+
+**Cada página de producto** lleva:
+
+- Título "Pedialyte Coco 500ml en Tegucigalpa — Farmacia San Karlos" y una
+  descripción con el nombre, el barrio, el WhatsApp y el horario (todo en
+  `FICHAS`, `negocio.js`).
+- Las migas visibles (Inicio › Catálogo › Cuidado del bebé) y en `BreadcrumbList`.
+- El nombre exacto como titular. **No se "limpia"** ("x 1 Tab. Uni." queda):
+  es lo que la farmacia reconoce cuando le llega por WhatsApp.
+- "Está en el catálogo", nunca "lo tenemos": la base no dice si hoy queda en
+  el estante.
+- **"Preguntar por WhatsApp" es un enlace de verdad**, con el producto ya
+  escrito, que funciona sin JavaScript. En `/catalogo` no se hace porque eran
+  2.860 enlaces largos; acá es uno.
+- "Agregar a tu lista", la misma lista de `/catalogo`.
+- La foto si alguien la aprobó: la de 200px como base y la de 400 como 2x
+  (es la misma dirección con `.400.` en vez de `.200.`; Open Food Facts genera
+  siempre los dos tamaños). Sin foto, el recuadro grande del tipo de producto.
+- Sus doce vecinos en la lista de la categoría ("Más en Cuidado del bebé").
+  Como la lista va en orden alfabético, casi siempre son el mismo producto en
+  otra presentación. De paso, cada producto queda enlazado desde los de al
+  lado: Google puede recorrer una categoría entera de página en página.
+
+**Cada página de categoría** es `/catalogo` recortado: el mismo buscador, la
+misma lista y la misma barra, con una introducción escrita a mano
+(`INTRO_CATEGORIAS`, `negocio.js`: solo nombra lo que estaba en el inventario
+al escribirla; si un día se ocultan todos los de un tipo, hay que sacarlo de
+la frase). Dos diferencias, las dos a propósito:
+
+- **El renglón tiene dos blancos**: el nombre es un enlace a la página del
+  producto y el "Agregar" es un botón aparte (`.cat-agregar`). En `/catalogo`
+  sigue siendo el renglón entero el que suma: ponerle a cada uno el enlace
+  serían 2.860 direcciones más en la página que más pesa. Medido sobre el
+  catálogo real: de 245 KB (32 comprimidos) a 522 KB (53 comprimidos).
+  Google llega a cada producto desde el título de su categoría en
+  `/catalogo`, que ahora es un enlace, y desde el sitemap.
+- **Los chips son enlaces** a las otras categorías, no filtros. Si la búsqueda
+  no encuentra nada en la categoría, el vacío ofrece "Buscar «…» en todo el
+  catálogo", que lleva a `/catalogo?q=…` (el buscador lee `?q=` al cargar).
+
+**La dirección sale del nombre** (`rutas.js`): la misma cuenta que arma la
+`clave` única de cada producto en la base, así que dos productos no pueden dar
+la misma dirección. Corregir una tilde o "500ml" → "500 ml" no la cambia;
+renombrar de verdad, sí: la vieja pasa a la 404, que trae el buscador con el
+nombre ya escrito (lo saca de la dirección). Por eso el producto va en
+`/producto/…` y no dentro de su categoría: cambiarlo de categoría no le mueve
+la dirección.
+
+**Lo que no llevan**: precio, existencia y marcado `Product` (ver las reglas).
+El `og:image` sigue siendo la fachada: la foto del producto es de una base con
+licencia que pide crédito, y una vista previa de WhatsApp no lo muestra.
+
+En `npm run dev` se ven con `/ficha.html?p=pedialyte-coco-500-ml` o
+`/ficha.html?c=cuidado-del-bebe` (sin parámetro, la 404).
+
 ## Contexto: el Perfil de Empresa de Google
 
 Este proyecto nació de un problema mayor: la farmacia no aparecía en Google Maps.
@@ -572,7 +662,9 @@ Ya aplicado al perfil:
 ## Reglas que NO se pueden romper
 
 - **El HTML tiene que salir pre-renderizado.** Si el build deja de escribir las páginas dentro de sus contenedores, el sitio pierde su razón de existir.
-- **La lista del catálogo no vuelve a React**, ni el buscador tampoco. Los motivos —peso y `position:sticky`— están medidos y anotados en "El catálogo".
+- **La lista del catálogo no vuelve a React**, ni el buscador tampoco. Los motivos —peso y `position:sticky`— están medidos y anotados en "El catálogo". Lo mismo vale para el contenido de las páginas de categoría y de producto.
+- **La dirección de un producto sale de su nombre** (`rutas.js`), con la misma cuenta que la clave única de la base. No inventar direcciones a mano ni guardarlas aparte: dejarían de coincidir con la base.
+- **Nada de `Product` ni `Offer` en el JSON-LD.** Google los exige con precio o reseñas, y sin eso son un error por página en Search Console; con precio, se rompe la regla de no publicar precios.
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
 - **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie).
 - **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE` y `VERCEL_DEPLOY_HOOK` viven en Render (y en `backend/.env` en local, que git ignora).

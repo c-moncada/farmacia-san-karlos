@@ -106,6 +106,16 @@ export const NAV_CATALOGO = [
   { href: '/#visitanos', texto: 'Dónde estamos' },
 ];
 
+/* El menú de las páginas de cada categoría y de cada producto. Lleva
+   "Catálogo" porque desde ahí la vuelta natural es al buscador, no a la
+   portada. Son cuatro enlaces: entran de sobra antes del corte de 1040px. */
+export const NAV_FICHA = [
+  { href: '/', texto: 'Inicio' },
+  { href: '/catalogo', texto: 'Catálogo' },
+  { href: '/#preguntas', texto: 'Preguntas' },
+  { href: '/#visitanos', texto: 'Dónde estamos' },
+];
+
 export const CATEGORIAS = [
   'Medicamentos de marca',
   'Genéricos',
@@ -242,6 +252,10 @@ export const CATALOGO = {
   /* La lista de consulta: la barra que aparece abajo cuando se elige algo. */
   ayudaProducto: 'Suma o quita el producto de tu lista de consulta.',
   listaTitulo: 'Tu lista',
+  /* El nombre del botón que suma un producto a la lista en las páginas de
+     categoría y de producto, donde el nombre es un enlace y no el botón. Lo
+     que se ve ("Agregar" o "Agregado") lo pone el CSS según aria-pressed. */
+  listaAgregar: 'Agregar a tu lista',
   listaVaciar: 'Vaciar la lista',
   listaEnviar: 'Enviar por WhatsApp',
   /* Lo que se ve cuando la búsqueda no encuentra nada. No es un callejón sin
@@ -258,6 +272,94 @@ export const CATALOGO = {
   sinJs:
     `Tenés JavaScript desactivado, así que el buscador y los botones de consulta no funcionan. La lista se lee completa igual; para preguntar por un producto escribinos al ${NEGOCIO.telefono.visible}.`,
 };
+
+/* ---------------------------------------------------------------------------
+   Las páginas de cada categoría (/catalogo/…) y de cada producto (/producto/…)
+
+   Existen para que Google encuentre la farmacia cuando alguien busca un
+   producto concreto ("Pedialyte en Tegucigalpa"): con los 2.860 en una sola
+   página, Google veía una página y no 2.860 resultados. Las arma
+   catalogo/fichas-html.js al compilar.
+
+   Ningún código del navegador lee este objeto, y tiene que seguir así: lo
+   que usa el navegador viaja en el bundle que comparten las tres páginas,
+   portada incluida, y estos textos ya van escritos en el HTML.
+--------------------------------------------------------------------------- */
+export const FICHAS = {
+  /* El título de la pestaña y del resultado de Google. El nombre del negocio
+     va al final y sin agregados: esa regla es del Perfil de Empresa. */
+  tituloProducto: (producto) => `${producto} en Tegucigalpa — ${NEGOCIO.nombre}`,
+  tituloCategoria: (categoria) => `${categoria} en Tegucigalpa — ${NEGOCIO.nombre}`,
+  /* Lo que Google muestra debajo del título. El nombre y el barrio van
+     primero porque se cortan después de unos 155 caracteres. */
+  descripcionProducto: (producto) =>
+    `${producto} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Consultá el precio y si hay disponible por WhatsApp al ${NEGOCIO.telefono.visible}. Abrimos de lunes a sábado de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}`,
+  descripcionCategoria: (categoria, cuantos, intro) =>
+    `${cuantos} productos de ${categoria.toLowerCase()} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${intro} Consultá precio y disponibilidad por WhatsApp.`,
+
+  /* "Está en el catálogo" y no "lo tenemos": el catálogo sale del sistema de
+     la farmacia y no dice si hoy queda en el estante. Eso lo contesta la
+     farmacia, igual que el precio. */
+  productoLead: `Está en el catálogo de ${NEGOCIO.nombre}, sobre la ${NEGOCIO.direccion.calle.split(',')[0]}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Escribinos y te decimos al momento si lo tenemos y cuánto cuesta: el precio no lo publicamos porque cambia seguido.`,
+  productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y llevamos pedidos a domicilio.`,
+  productoPreguntar: 'Preguntar por WhatsApp',
+  /* Los vecinos en la lista de su categoría: otras presentaciones del mismo
+     producto casi siempre, porque la lista va en orden alfabético. */
+  masEn: (categoria) => `Más en ${categoria}`,
+  verTodos: (cuantos, categoria) => `Ver los ${cuantos} productos de ${categoria}`,
+
+  categoriaComoPedir:
+    'Agregá los que necesitás a tu lista y mandánosla por WhatsApp: te decimos al momento si los tenemos y cuánto cuestan.',
+  placeholderCategoria: 'Buscá en esta categoría…',
+
+  /* La 404. Casi siempre llega acá alguien que tenía guardada la dirección
+     de un producto que después se renombró o se ocultó en el panel: la
+     dirección sale del nombre. Por eso lo primero es el buscador, con el
+     nombre ya escrito (lo saca de la dirección main-ficha.jsx). */
+  noEncontradaTitulo: `Página no encontrada — ${NEGOCIO.nombre}`,
+  noEncontradaH1: 'No encontramos',
+  noEncontradaDestacado: 'esta página',
+  noEncontradaTexto:
+    'Puede que el producto haya cambiado de nombre o que ya no esté en el catálogo. Buscalo por su nombre: y si no lo tenemos, lo conseguimos.',
+  noEncontradaBoton: 'Buscar',
+};
+
+/* Una o dos frases por categoría, arriba de su lista. Es lo único escrito a
+   mano en esas páginas, y lo que hace que no sean todas iguales con otro
+   título. Cada cosa nombrada acá estaba en el inventario al escribirlo
+   (contado sobre los 2.860, octubre de 2026); si un día se ocultan todos los
+   de un tipo, hay que sacarlo de la frase. Una categoría nueva sin texto acá
+   usa el de `introCategoria` de abajo. */
+export const INTRO_CATEGORIAS = {
+  'Tabletas y cápsulas':
+    'Tabletas, cápsulas y grageas de marca y genéricas. Muchas se venden sueltas: son las que dicen "Uni." en el nombre.',
+  'Jarabes y suspensiones':
+    'Jarabes, suspensiones y elixires de marca y genéricos. En la lista vas a ver "Jbe" por jarabe y "Susp" por suspensión: así están cargados en el sistema de la farmacia.',
+  'Cremas, ungüentos y geles': 'Cremas, ungüentos, geles y pomadas, de marca y genéricos.',
+  'Higiene y cuidado personal':
+    'Pasta y cepillos de dientes, jabones, champú, talco, desodorantes y lo de todos los días para toda la familia.',
+  Inyectables:
+    'Ampollas y viales de marca y genéricos. Para los que la requieren, traé la receta de tu médico.',
+  'Gotas y colirios': 'Colirios y gotas para los ojos, los oídos y la nariz, y gotas orales.',
+  'Primeros auxilios y material médico':
+    'Gasas, vendas, curitas, alcohol, agua oxigenada, algodón, jeringas, guantes y termómetros: lo básico para el botiquín de la casa.',
+  'Cuidado del bebé':
+    'Pañales, toallitas, mamaderas, fórmulas infantiles y sueros orales como Pedialyte, para el cuidado de todos los días.',
+  'Sobres y polvos': 'Medicamentos en sobre, en polvo y efervescentes, y sales de rehidratación.',
+  'Sprays e inhaladores': 'Sprays, inhaladores y aerosoles de marca y genéricos.',
+  'Cosméticos y cuidado de la piel':
+    'Bloqueadores solares, cremas faciales y humectantes, y cuidado de la piel de marcas como Nivea y Pond\'s.',
+  'Vitaminas y suplementos':
+    'Multivitamínicos, complejo B, zinc, magnesio, omega y suplementos nutricionales como Ensure.',
+  'Óvulos y supositorios': 'Óvulos y supositorios de marca y genéricos.',
+  'Cuidado femenino': 'Toallas sanitarias, protectores diarios, tampones y pruebas de embarazo.',
+  'Otros productos':
+    'Aceites, aguas, sales y todo lo que no entra en las otras categorías. Si no encontrás algo, preguntanos: puede estar cargado con otro nombre.',
+};
+
+export function introCategoria(categoria) {
+  return INTRO_CATEGORIAS[categoria] ?? `Todo lo de ${categoria.toLowerCase()} que tenemos en el catálogo.`;
+}
 
 /* El texto con el que se abre WhatsApp. Va en primera persona del cliente —es
    él quien escribe— así que no lleva el voseo del sitio. */

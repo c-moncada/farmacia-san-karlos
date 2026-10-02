@@ -109,7 +109,7 @@ export function iniciarBuscador(contenedor) {
   const grupos = [...contenedor.querySelectorAll('.cat-grupo')];
   const vacio = contenedor.querySelector('.cat-vacio');
   const vacioEco = vacio?.querySelector('.cat-vacio-eco');
-  const vacioBoton = vacio?.querySelector('a');
+  const vacioBoton = vacio?.querySelector('a.btn');
   const vacioTodo = vacio?.querySelector('.cat-vacio-todo');
 
   /* El índice se arma leyendo el HTML que ya está en la página. El
@@ -183,9 +183,16 @@ export function iniciarBuscador(contenedor) {
 
       /* Antes de decir "no lo tenemos", hay que descartar que lo único que
          pasa es que está en otra categoría. Recorrer los 2.860 otra vez cuesta
-         nada y solo ocurre cuando la pantalla ya quedó vacía. */
-      let enOtras = 0;
-      if (vacioTodo) {
+         nada y solo ocurre cuando la pantalla ya quedó vacía.
+
+         En la página de una categoría las otras no están cargadas: ahí la
+         salida es un enlace que repite la búsqueda en /catalogo. */
+      if (vacioTodo?.tagName === 'A') {
+        vacioTodo.hidden = !buscado;
+        vacioTodo.href = `/catalogo?q=${encodeURIComponent(buscado)}`;
+        vacioTodo.textContent = `Buscar «${buscado}» en todo el catálogo`;
+      } else if (vacioTodo) {
+        let enOtras = 0;
         if (categoriaActiva !== TODAS && consulta.length) {
           for (const item of items) if (coincide(item, consulta)) enOtras++;
         }
@@ -254,6 +261,12 @@ export function iniciarBuscador(contenedor) {
     const chipTodas = botonesChip.find((b) => b.dataset.cat === TODAS);
     if (chipTodas) chipTodas.click();
   }
+
+  /* /catalogo?q=jarabe llega con la búsqueda hecha. Lo usan la 404 (que
+     busca el producto que traía la dirección) y el estado vacío de cada
+     categoría, que sigue la búsqueda en el catálogo entero. */
+  const pedida = new URLSearchParams(window.location.search).get('q');
+  if (pedida && !entrada.value) entrada.value = pedida;
 
   entrada.addEventListener('input', pedirFiltrado);
   entrada.addEventListener('keydown', alTeclear);

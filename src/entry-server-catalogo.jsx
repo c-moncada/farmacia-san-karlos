@@ -1,5 +1,6 @@
 import { renderToString } from 'react-dom/server';
-import { ParteAlta } from './AppCatalogo.jsx';
+import { ParteAlta, ParteAltaFicha } from './AppCatalogo.jsx';
+import { paginaNoEncontrada, paginasDeFichas } from './catalogo/fichas-html.js';
 import { htmlDeLista } from './catalogo/lista-html.js';
 import { Footer } from './components/Footer.jsx';
 import { CATEGORIAS_CATALOGO, CREDITOS_FOTOS } from './data/catalogo-categorias.js';
@@ -22,5 +23,20 @@ export function render() {
     arriba: renderToString(<ParteAlta />),
     lista: htmlDeLista(CATEGORIAS_CATALOGO, PRODUCTOS, CATALOGO, CREDITOS_FOTOS),
     pie: renderToString(<Footer />),
+  };
+}
+
+/* Las páginas de cada categoría y de cada producto, y la 404. Usan las tres
+   la plantilla ficha.html, con los mismos tres contenedores que catalogo.html.
+
+   El header y el footer se renderizan una sola vez: son idénticos en todas
+   (ver ParteAltaFicha). Lo que cambia de página en página —el <head> y el
+   contenido— lo arma catalogo/fichas-html.js como texto. */
+export function renderFichas() {
+  return {
+    arriba: renderToString(<ParteAltaFicha />),
+    pie: renderToString(<Footer />),
+    paginas: paginasDeFichas(CATEGORIAS_CATALOGO, PRODUCTOS, CREDITOS_FOTOS),
+    noEncontrada: paginaNoEncontrada(),
   };
 }

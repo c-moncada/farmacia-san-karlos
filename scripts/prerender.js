@@ -1,7 +1,9 @@
 /* Último paso de `npm run build`.
  *
  * Toma cada App ya compilada para Node (.ssr/…), la renderiza a texto y la
- * escribe dentro de los contenedores vacíos de su HTML en dist/.
+ * escribe dentro de los contenedores vacíos de su HTML en dist/. Después arma,
+ * con la plantilla ficha.html, una página por cada categoría y por cada
+ * producto, y la 404. Por último escribe el sitemap con todas.
  *
  * POR QUÉ EXISTE ESTE ARCHIVO
  * El objetivo del sitio es que Google entienda que acá hay una farmacia, dónde
@@ -14,14 +16,18 @@
  * Si este paso falla, la compilación falla. Publicar un HTML vacío sin
  * enterarse sería peor que no compilar.
  */
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { TOTAL_PRODUCTOS } from '../src/data/catalogo-categorias.js';
+import { CATEGORIAS_CATALOGO, TOTAL_PRODUCTOS } from '../src/data/catalogo-categorias.js';
+import { NEGOCIO } from '../src/data/negocio.js';
 
 const raiz = process.cwd();
+const dist = path.join(raiz, 'dist');
+const SITIO = NEGOCIO.url.replace(/\/$/, '');
+const SSR_CATALOGO = '.ssr-catalogo/entry-server-catalogo.js';
 
-/* Las dos páginas del sitio.
+/* Las dos páginas del sitio que tienen su propio HTML de entrada.
  *
  * `huecos` empareja cada contenedor vacío del HTML con la parte del render que
  * le toca. La portada tiene uno solo y su render() devuelve una cadena; el
@@ -31,10 +37,13 @@ const raiz = process.cwd();
  * `controles` es lo que tiene que aparecer sí o sí en el HTML final. Si algo
  * falta, la compilación se cae a propósito: no aflojar estos controles para
  * "que pase el build", porque si fallan es que algo se rompió de verdad.
+ *
+ * `sitemap` es lo que va en su <url>, además de la dirección.
  */
 const PAGINAS = [
   {
     nombre: 'portada',
+    ruta: '/',
     html: 'index.html',
     ssr: '.ssr/entry-server.js',
     huecos: [['<div id="root"></div>', (render) => render]],
@@ -47,11 +56,13 @@ const PAGINAS = [
       ['las preguntas frecuentes', '"@type": "FAQPage"'],
       ['el enlace al catálogo', 'href="/catalogo"'],
     ],
+    sitemap: { changefreq: 'monthly', priority: '1.0' },
   },
   {
     nombre: 'catálogo',
+    ruta: '/catalogo',
     html: 'catalogo.html',
-    ssr: '.ssr-catalogo/entry-server-catalogo.js',
+    ssr: SSR_CATALOGO,
     huecos: [
       ['<div id="root" class="cat-cabecera"></div>', (render) => render.arriba],
       ['<main id="catalogo"></main>', (render) => render.lista],
@@ -71,11 +82,16 @@ const PAGINAS = [
       ['un producto conocido', 'Acetaminofen'],
       ['el aviso de que no es venta en línea', 'no es una venta en línea'],
       ['el footer', 'Barrio Guanacaste'],
+      /* El camino de Google desde acá hasta la página de cada producto. */
+      ['el enlace a la página de una categoría', 'href="/catalogo/'],
     ],
     /* Control aparte, con número: cuenta los productos escritos en el HTML y
        los compara con los que dice el archivo de datos. Es lo que atrapa una
        lista a medias, que los controles de texto no verían. */
     cuenta: ['productos en la lista', /class="cat-item"/g, TOTAL_PRODUCTOS],
+    /* El catálogo cambia cuando la farmacia edita productos en el panel, que
+       es más seguido que la dirección y el horario de la portada. */
+    sitemap: { changefreq: 'weekly', priority: '0.9' },
   },
 ];
 
@@ -84,36 +100,54 @@ function morir(mensaje) {
   process.exit(1);
 }
 
+/* Cambia la primera aparición de `hueco` por `contenido`, cortando y pegando
+   la cadena. No con replace(): aunque el patrón sea una cadena, el texto de
+   reemplazo interpreta "$&", "$'" y compañía, y un nombre de producto con un
+   signo de pesos adentro haría cosas raras. */
+function poner(html, hueco, contenido) {
+  const donde = html.indexOf(hueco);
+  if (donde === -1) return null;
+  return html.slice(0, donde) + contenido + html.slice(donde + hueco.length);
+}
+
 /* Mete `contenido` dentro de un contenedor vacío como <div id="root"></div>,
-   sin tocar la etiqueta. Se hace cortando la cadena y no con replace() porque
-   un nombre de producto con un "$&" adentro haría cosas raras en el reemplazo
-   de una expresión regular. */
+   sin tocar la etiqueta. */
 function rellenar(vacio, contenido) {
   const corte = vacio.indexOf('></') + 1;
   return vacio.slice(0, corte) + contenido + vacio.slice(corte);
 }
 
-for (const pagina of PAGINAS) {
-  const archivoHtml = path.join(raiz, 'dist', pagina.html);
-  const moduloSsr = pathToFileURL(path.join(raiz, pagina.ssr)).href;
+function revisar(html, controles, quien) {
+  for (const [nombre, aguja] of controles) {
+    if (!html.includes(aguja)) morir(`falta ${nombre} en ${quien} (buscaba ${aguja})`);
+  }
+}
 
-  const { render } = await import(moduloSsr);
+/* Lo mismo que hace escapar() en src/catalogo/lista-html.js, para comparar
+   el nombre de un producto con lo que quedó escrito en su página. */
+function escapar(texto) {
+  return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+const kb = (texto) => (Buffer.byteLength(texto) / 1024).toFixed(1);
+
+/* ---------------------------------------------------------------------------
+   La portada y el catálogo
+--------------------------------------------------------------------------- */
+for (const pagina of PAGINAS) {
+  const archivoHtml = path.join(dist, pagina.html);
+  const { render } = await import(pathToFileURL(path.join(raiz, pagina.ssr)).href);
   const resultado = render();
 
   let html = await readFile(archivoHtml, 'utf8');
 
   for (const [hueco, tomar] of pagina.huecos) {
-    if (!html.includes(hueco)) morir(`no encontré ${hueco} en dist/${pagina.html}`);
     const contenido = tomar(resultado);
     if (!contenido) morir(`el render de ${pagina.nombre} no devolvió nada para ${hueco}`);
-    html = html.replace(hueco, rellenar(hueco, contenido));
+    html = poner(html, hueco, rellenar(hueco, contenido)) ?? morir(`no encontré ${hueco} en dist/${pagina.html}`);
   }
 
-  for (const [nombre, aguja] of pagina.controles) {
-    if (!html.includes(aguja)) {
-      morir(`falta ${nombre} en el HTML de ${pagina.nombre} (buscaba ${aguja})`);
-    }
-  }
+  revisar(html, pagina.controles, `el HTML de ${pagina.nombre}`);
 
   if (pagina.cuenta) {
     const [nombre, patron, esperados] = pagina.cuenta;
@@ -124,30 +158,172 @@ for (const pagina of PAGINAS) {
   }
 
   await writeFile(archivoHtml, html);
-
-  const kb = (Buffer.byteLength(html) / 1024).toFixed(1);
-  console.log(`  prerender: dist/${pagina.html} con la página escrita, ${kb} KB`);
+  console.log(`  prerender: dist/${pagina.html} con la página escrita, ${kb(html)} KB`);
 }
 
-/* La fecha del sitemap se sella al compilar, igual que el año del footer.
-   Escrita a mano se queda vieja sola: decía 2026-08-29 después de varios
-   despliegues, y un <lastmod> viejo es justo lo que le dice a un rastreador
-   que no vale la pena volver a pasar. */
-const archivoSitemap = path.join(raiz, 'dist', 'sitemap.xml');
+/* ---------------------------------------------------------------------------
+   Una página por categoría y por producto, y la 404
+
+   Para que Google encuentre la farmacia cuando alguien busca un producto
+   concreto ("Pedialyte en Tegucigalpa"). Lo que llevan y por qué está en
+   src/catalogo/fichas-html.js. Acá solo se meten en la plantilla y se
+   controlan, con el mismo criterio que arriba: si una sale mal, no se publica
+   ninguna.
+--------------------------------------------------------------------------- */
+const { renderFichas } = await import(pathToFileURL(path.join(raiz, SSR_CATALOGO)).href);
+const fichas = renderFichas();
+const archivoPlantilla = path.join(dist, 'ficha.html');
+const plantilla = await readFile(archivoPlantilla, 'utf8');
+
+const HUECO_CABEZA = '<!--ficha:cabeza-->';
+const HUECOS_FICHA = [
+  ['<div id="root" class="cat-cabecera"></div>', fichas.arriba],
+  ['<main id="catalogo"></main>', null],
+  ['<div id="pie"></div>', fichas.pie],
+];
+for (const hueco of [HUECO_CABEZA, ...HUECOS_FICHA.map(([h]) => h)]) {
+  if (!plantilla.includes(hueco)) morir(`no encontré ${hueco} en dist/ficha.html`);
+}
+if (!fichas.arriba || !fichas.pie) morir('el render de las fichas no devolvió el header o el footer');
+
+function armarFicha({ cabeza, contenido }) {
+  let html = poner(plantilla, HUECO_CABEZA, cabeza);
+  for (const [hueco, fijo] of HUECOS_FICHA) html = poner(html, hueco, rellenar(hueco, fijo ?? contenido));
+  return html;
+}
+
+/* Lo que tiene que estar en todas. */
+const CONTROLES_FICHA = [
+  ['el header', 'class="logo"'],
+  ['el footer', 'Barrio Guanacaste'],
+  ['el titular', '<h1>'],
+  ['las migas de pan', '"@type": "BreadcrumbList"'],
+  ['el aviso de que no es venta en línea', 'no es una venta en línea'],
+  ['la barra de la lista de consulta', 'id="cat-bandeja"'],
+];
+
+const { paginas } = fichas;
+const rutas = new Set(paginas.map((p) => p.ruta));
+if (rutas.size !== paginas.length) {
+  /* No puede pasar: la dirección sale de la misma cuenta que la clave única
+     de la base (ver src/catalogo/rutas.js). Si pasa, esas dos cuentas dejaron
+     de ser iguales, y una página pisaría a otra sin avisar. */
+  const vistas = new Set();
+  const repetida = paginas.find((p) => (vistas.has(p.ruta) ? true : (vistas.add(p.ruta), false)));
+  morir(`dos páginas quieren la misma dirección: ${repetida.ruta} ("${repetida.nombre}")`);
+}
+const malFormada = paginas.find((p) => !/^\/(catalogo|producto)\/[a-z0-9]+(-[a-z0-9]+)*$/.test(p.ruta));
+if (malFormada) morir(`"${malFormada.nombre}" da una dirección que no sirve: "${malFormada.ruta}"`);
+
+/* Toda dirección a la que apunta una página tiene que existir. */
+const existentes = new Set(['/', '/catalogo', ...rutas]);
+const ENLACE_INTERNO = /href="(\/(?:catalogo|producto)\/[^"#?]*)"/g;
+
+let bytes = 0;
+const cuenta = { categoria: 0, producto: 0 };
+for (const pagina of paginas) {
+  const html = armarFicha(pagina);
+  const quien = `la página de "${pagina.nombre}" (${pagina.ruta})`;
+
+  revisar(html, CONTROLES_FICHA, quien);
+  revisar(html, [['la dirección canónica', `<link rel="canonical" href="${SITIO}${pagina.ruta}">`]], quien);
+
+  if (pagina.tipo === 'producto') {
+    revisar(
+      html,
+      [
+        ['el nombre del producto como titular', `<h1>${escapar(pagina.nombre)}</h1>`],
+        ['el enlace a WhatsApp', 'href="https://wa.me/'],
+      ],
+      quien,
+    );
+  } else {
+    revisar(html, [['el buscador', 'id="cat-buscador"']], quien);
+    /* Como en /catalogo: que la lista esté entera. */
+    const escritos = (html.match(/class="cat-item"/g) ?? []).length;
+    if (escritos !== pagina.cuantos) morir(`${quien} trae ${escritos} productos y esperaba ${pagina.cuantos}`);
+  }
+
+  for (const [, destino] of html.matchAll(ENLACE_INTERNO)) {
+    if (!existentes.has(destino)) morir(`${quien} enlaza a ${destino}, que no existe`);
+  }
+
+  const archivo = path.join(dist, `${pagina.ruta}.html`);
+  await mkdir(path.dirname(archivo), { recursive: true });
+  await writeFile(archivo, html);
+  bytes += Buffer.byteLength(html);
+  cuenta[pagina.tipo]++;
+}
+
+/* Una por producto y una por categoría con productos. */
+const categoriasConProductos = CATEGORIAS_CATALOGO.filter((c) => c.cuenta > 0).length;
+if (cuenta.producto !== TOTAL_PRODUCTOS) {
+  morir(`se escribieron ${cuenta.producto} páginas de producto y el catálogo tiene ${TOTAL_PRODUCTOS}`);
+}
+if (cuenta.categoria !== categoriasConProductos) {
+  morir(`se escribieron ${cuenta.categoria} páginas de categoría y hay ${categoriasConProductos}`);
+}
+/* El mismo producto conocido que se controla en /catalogo. */
+if (![...rutas].some((ruta) => ruta.startsWith('/producto/acetaminofen'))) {
+  morir('no hay página para ningún Acetaminofen');
+}
+
+/* La 404. Vercel sirve dist/404.html para cualquier dirección que no existe:
+   es lo que ve quien llega por un producto que se renombró o se ocultó. */
+const html404 = armarFicha(fichas.noEncontrada);
+revisar(
+  html404,
+  [
+    ['el aviso a Google de que no la indexe', '<meta name="robots" content="noindex">'],
+    ['el buscador', 'action="/catalogo"'],
+    ['el header', 'class="logo"'],
+  ],
+  'la 404',
+);
+await writeFile(path.join(dist, '404.html'), html404);
+
+/* La plantilla no es una página: publicada, se vería en /ficha con el título
+   vacío. */
+await rm(archivoPlantilla);
+
+console.log(
+  `  prerender: ${cuenta.producto} páginas de producto, ${cuenta.categoria} de categoría y la 404,` +
+    ` ${(bytes / 1024 / 1024).toFixed(1)} MB`,
+);
+
+/* ---------------------------------------------------------------------------
+   El sitemap
+
+   Se escribe entero acá y no a mano en public/: son casi tres mil direcciones
+   y salen de la base.
+
+   El <lastmod> va solo en la portada y en /catalogo, con la fecha del build
+   (escrita a mano se quedaba vieja sola: decía 2026-08-29 después de varios
+   despliegues). En las páginas de cada producto no va: la base no dice cuándo
+   cambió cada uno, y poner la fecha del build en las casi tres mil en cada
+   publicación sería mentirle a Google, que con eso deja de creerle a la fecha
+   del sitemap entero.
+--------------------------------------------------------------------------- */
 const hoy = new Date().toISOString().slice(0, 10);
-let sitemap = await readFile(archivoSitemap, 'utf8');
-const fechas = sitemap.match(/<lastmod>[^<]*<\/lastmod>/g) ?? [];
-/* Una por página. Si alguien agrega una URL al sitemap y se olvida del
-   <lastmod>, esto lo dice en vez de dejar publicada una fecha vieja. */
-if (fechas.length !== PAGINAS.length) {
-  morir(
-    `dist/sitemap.xml tiene ${fechas.length} <lastmod> y el sitio tiene ${PAGINAS.length} páginas`,
-  );
-}
-sitemap = sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${hoy}</lastmod>`);
-await writeFile(archivoSitemap, sitemap);
+const urls = [
+  ...PAGINAS.map(
+    (p) =>
+      `  <url><loc>${SITIO}${p.ruta}</loc><lastmod>${hoy}</lastmod>` +
+      `<changefreq>${p.sitemap.changefreq}</changefreq><priority>${p.sitemap.priority}</priority></url>`,
+  ),
+  ...paginas.filter((p) => p.tipo === 'categoria').map((p) => `  <url><loc>${SITIO}${p.ruta}</loc></url>`),
+  ...paginas.filter((p) => p.tipo === 'producto').map((p) => `  <url><loc>${SITIO}${p.ruta}</loc></url>`),
+];
+const esperadas = PAGINAS.length + paginas.length;
+if (urls.length !== esperadas) morir(`el sitemap tiene ${urls.length} direcciones y el sitio ${esperadas} páginas`);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`;
+await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
 await rm(path.join(raiz, '.ssr'), { recursive: true, force: true });
 await rm(path.join(raiz, '.ssr-catalogo'), { recursive: true, force: true });
 
-console.log(`  prerender: dist/sitemap.xml con lastmod ${hoy}`);
+console.log(`  prerender: dist/sitemap.xml con ${urls.length} direcciones, lastmod ${hoy}`);
