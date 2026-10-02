@@ -31,8 +31,8 @@
   .cat-barra,.cat-chips,.cat-conteo,.cat-bandeja{display:none!important}
   /* Tampoco se puede armar la lista: sin el "Agregar" los productos se
      leen como lo que son en ese caso, una lista. */
-  .cat-item button::after{display:none!important}
-  .cat-item button{cursor:default}
+  .cat-item>button:only-child::after{display:none!important}
+  .cat-item>button:only-child{cursor:default}
   .cat-sinjs{display:block!important}
 </style></noscript>
 <!-- Vercel Web Analytics, sin el paquete @vercel/analytics (las dependencias

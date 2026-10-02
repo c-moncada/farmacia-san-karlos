@@ -10,6 +10,12 @@
  * por React: los botones de los productos y la barra los escribe
  * catalogo/lista-html.js al compilar.
  *
+ * Corre también en la página de cada categoría y de cada producto
+ * (catalogo/fichas-html.js). Ahí el nombre del producto es un enlace a su
+ * página y el botón va aparte, a la derecha (.cat-agregar); en la de un
+ * producto, además, el botón grande lleva el nombre en data-nombre. La lista
+ * es la misma en todas: se guarda en el mismo lugar del navegador.
+ *
  * No hay precios ni existencias en ningún lado: la lista es solo de nombres,
  * y lo demás lo contesta la farmacia.
  */
@@ -39,12 +45,29 @@ function guardar(nombres) {
   }
 }
 
+/* Los botones que suman o quitan un producto: el renglón entero en
+   /catalogo, el "Agregar" de la derecha en las otras páginas y el botón
+   grande de la página de un producto. */
+const BOTONES = '.cat-item button, .ficha-agregar';
+
+/* El nombre del producto de cada botón. En /catalogo es el texto del botón
+   (la palabra "Agregar" la pone el CSS, así que no cuenta); en las otras
+   páginas, el del enlace que va al lado, o el que trae escrito el botón. */
+function nombreDe(boton) {
+  if (boton.dataset.nombre) return boton.dataset.nombre;
+  const enlace = boton.closest('.cat-item')?.querySelector('a');
+  return (enlace ?? boton).textContent.trim();
+}
+
 const ICONO_QUITAR =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"' +
   ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
   '<path d="M6 6l12 12M18 6 6 18"/></svg>';
 
-export function iniciarListaConsulta(contenedor) {
+/* `descartar`: si los nombres guardados que no aparecen en la página se
+   sacan de la lista. Solo en /catalogo, que los tiene todos; la página de una
+   categoría no tiene los de las demás, y no por eso dejaron de existir. */
+export function iniciarListaConsulta(contenedor, { descartar = true } = {}) {
   const bandeja = document.getElementById('cat-bandeja');
   if (!contenedor || !bandeja) return () => {};
 
@@ -54,13 +77,15 @@ export function iniciarListaConsulta(contenedor) {
   const cuenta = bandeja.querySelector('.cat-bandeja-num');
   const enviar = bandeja.querySelector('.cat-bandeja-enviar');
   const vaciar = bandeja.querySelector('.cat-bandeja-vaciar');
-  const buscador = document.getElementById('cat-buscador');
+  /* Adónde va el foco cuando la lista se vacía: al buscador, o al botón
+     grande en la página de un producto, que no tiene buscador. */
+  const vuelta = document.getElementById('cat-buscador') ?? contenedor.querySelector('.ficha-agregar');
 
   /* Nombre → botones. Casi siempre es uno, pero el inventario tiene algún
      nombre repetido en dos categorías, y los dos tienen que marcarse. */
   const botones = new Map();
-  for (const boton of contenedor.querySelectorAll('.cat-item button')) {
-    const nombre = boton.textContent.trim();
+  for (const boton of contenedor.querySelectorAll(BOTONES)) {
+    const nombre = nombreDe(boton);
     if (!botones.has(nombre)) botones.set(nombre, []);
     botones.get(nombre).push(boton);
     /* Sin JavaScript el botón no hace nada, así que hasta acá no dice que se
@@ -68,12 +93,17 @@ export function iniciarListaConsulta(contenedor) {
        pantalla dice el nombre del producto y si está en la lista o no. */
     boton.setAttribute('aria-pressed', 'false');
     boton.setAttribute('aria-describedby', 'cat-ayuda');
+    /* Donde el botón va aparte del nombre, su etiqueta dice de qué producto
+       es: si no, el lector de pantalla repite "Agregar a tu lista" en cada
+       renglón sin decir de cuál. */
+    if (boton.matches('.cat-item .cat-agregar')) boton.setAttribute('aria-label', `Agregar ${nombre} a tu lista`);
   }
 
   /* En el orden en que se eligieron: así sale en el mensaje. Los nombres que
      ya no están en el catálogo (se ocultó el producto desde el panel y se
-     publicó) se descartan al leer. */
-  let elegidos = leerGuardada().filter((nombre) => botones.has(nombre));
+     publicó) se descartan al leer, en /catalogo. */
+  let elegidos = leerGuardada();
+  if (descartar) elegidos = elegidos.filter((nombre) => botones.has(nombre));
 
   function marcar(nombre, elegido) {
     for (const boton of botones.get(nombre) ?? []) {
@@ -132,9 +162,9 @@ export function iniciarListaConsulta(contenedor) {
   }
 
   function alTocarProducto(evento) {
-    const boton = evento.target.closest('.cat-item button');
+    const boton = evento.target.closest(BOTONES);
     if (!boton) return;
-    const nombre = boton.textContent.trim();
+    const nombre = nombreDe(boton);
     const posicion = elegidos.indexOf(nombre);
     if (posicion === -1) elegidos.push(nombre);
     else elegidos.splice(posicion, 1);
@@ -156,14 +186,35 @@ export function iniciarListaConsulta(contenedor) {
     const siguiente = itemsLista.querySelectorAll('.cat-bandeja-quitar')[
       Math.min(posicion, elegidos.length - 1)
     ];
-    (siguiente ?? buscador)?.focus();
+    (siguiente ?? vuelta)?.focus();
   }
 
   function alVaciar() {
     for (const nombre of elegidos) marcar(nombre, false);
     elegidos = [];
     actualizar();
-    buscador?.focus();
+    vuelta?.focus();
+  }
+
+  /* La lista vuelve a leerse de lo guardado cuando pudo cambiar desde otra
+     página. Pasa sobre todo al volver con "Atrás": el navegador restaura la
+     página de su caché tal como estaba, con la lista de antes en memoria, y
+     el próximo toque guardaría esa lista vieja encima de lo que se agregó en
+     la página de un producto. También cuando cambia en otra pestaña. */
+  function releer() {
+    for (const nombre of elegidos) marcar(nombre, false);
+    elegidos = leerGuardada();
+    if (descartar) elegidos = elegidos.filter((nombre) => botones.has(nombre));
+    for (const nombre of elegidos) marcar(nombre, true);
+    actualizar();
+  }
+
+  function alVolver(evento) {
+    if (evento.persisted) releer();
+  }
+
+  function alCambiarGuardado(evento) {
+    if (evento.key === CLAVE_GUARDADO) releer();
   }
 
   function alVer() {
@@ -182,6 +233,8 @@ export function iniciarListaConsulta(contenedor) {
   vaciar.addEventListener('click', alVaciar);
   ver.addEventListener('click', alVer);
   bandeja.addEventListener('keydown', alTeclear);
+  window.addEventListener('pageshow', alVolver);
+  window.addEventListener('storage', alCambiarGuardado);
 
   for (const nombre of elegidos) marcar(nombre, true);
   actualizar();
@@ -192,5 +245,7 @@ export function iniciarListaConsulta(contenedor) {
     vaciar.removeEventListener('click', alVaciar);
     ver.removeEventListener('click', alVer);
     bandeja.removeEventListener('keydown', alTeclear);
+    window.removeEventListener('pageshow', alVolver);
+    window.removeEventListener('storage', alCambiarGuardado);
   };
 }

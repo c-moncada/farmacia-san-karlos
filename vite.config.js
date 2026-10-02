@@ -30,11 +30,17 @@ export default defineConfig({
        2.860 productos, y quien busca un producto no tiene por qué esperar la
        galería de fotos. Cada entrada carga lo suyo.
        En Vercel, `cleanUrls: true` (vercel.json) hace que catalogo.html se
-       sirva en /catalogo. */
+       sirva en /catalogo.
+
+       La tercera, ficha.html, no es una página: es la plantilla de las de
+       cada categoría y cada producto, y de la 404. scripts/prerender.js la
+       copia una vez por página y la borra de dist/. Pasa por acá para que
+       Vite le ponga sus <script> y <link> con los nombres con hash. */
     rollupOptions: {
       input: {
         portada: resolve(import.meta.dirname, 'index.html'),
         catalogo: resolve(import.meta.dirname, 'catalogo.html'),
+        ficha: resolve(import.meta.dirname, 'ficha.html'),
       },
     },
     // Cada página es una sola pantalla: partir más el bundle solo agrega

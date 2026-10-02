@@ -627,16 +627,16 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media(min-width:1000px){
   .cat-chips{flex-wrap:wrap;overflow:visible;padding:2px 0 8px;-webkit-mask-image:none;mask-image:none}
 }
-.cat-chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 8px 0 12px;
+.cat-chips button,.cat-chips a{flex:none;display:inline-flex;text-decoration:none;align-items:center;gap:8px;min-height:38px;padding:0 8px 0 12px;
   border:1px solid var(--linea);border-radius:var(--radio-ctl);background:#fff;cursor:pointer;
   font:inherit;font-size:.88rem;font-weight:550;color:var(--tinta);white-space:nowrap;
   box-shadow:0 1px 2px rgba(19,54,41,.05);
   transition:background-color .2s ease,border-color .2s ease,color .2s ease}
-.cat-chips button span{padding:2px 6px;border-radius:6px;background:var(--verde-tenue);color:var(--verde);
+.cat-chips button span,.cat-chips a span{padding:2px 6px;border-radius:6px;background:var(--verde-tenue);color:var(--verde);
   font-size:.76rem;font-weight:650;font-variant-numeric:tabular-nums}
-.cat-chips button:hover{border-color:var(--linea-fuerte)}
-.cat-chips button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
-.cat-chips button[aria-pressed="true"] span{background:rgba(255,255,255,.18);color:#fff}
+.cat-chips button:hover,.cat-chips a:hover{border-color:var(--linea-fuerte)}
+.cat-chips button[aria-pressed="true"],.cat-chips a[aria-current="page"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.cat-chips button[aria-pressed="true"] span,.cat-chips a[aria-current="page"] span{background:rgba(255,255,255,.18);color:#fff}
 
 .cat-conteo{margin:6px 0 18px;font-size:.92rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 
@@ -677,6 +677,10 @@ footer a:hover{color:#fff;text-decoration:underline}
   position:sticky;top:149px;background:var(--placa);z-index:20}
 .cat-titulo::before{content:"";flex:none;width:34px;height:34px;border-radius:var(--radio-ctl);
   background:var(--tono) var(--ico) center/21px no-repeat}
+/* En /catalogo el nombre lleva a la página de la categoría. Se subraya al
+   pasar, con el amarillo de cartulina, como los enlaces del menú. */
+.cat-titulo a{color:inherit;text-decoration:none;text-decoration-thickness:2px;text-underline-offset:.2em}
+.cat-titulo a:hover{text-decoration-line:underline;text-decoration-color:var(--cartulina)}
 .cat-cuenta{padding:3px 8px;border-radius:6px;background:var(--suelo);font-size:.8rem;font-weight:650;
   color:var(--tinta-2);letter-spacing:0;font-variant-numeric:tabular-nums}
 
@@ -699,12 +703,22 @@ footer a:hover{color:#fff;text-decoration:underline}
 .cat-item{margin:0;border-bottom:1px solid #E8ECE5}
 .cat-item[hidden]{display:none}
 
-/* Cada producto es un <button> que lo suma o lo quita de la lista de
-   consulta (catalogo/lista-consulta.js), que escribe `aria-pressed`. */
-.cat-item button{width:100%;height:100%;min-height:68px;display:flex;align-items:center;gap:14px;
+/* El renglón. En /catalogo es un <button> que suma o quita el producto de la
+   lista de consulta (catalogo/lista-consulta.js, que escribe `aria-pressed`).
+   En las páginas de cada categoría y de cada producto es un enlace a la
+   página del producto, y el botón que lo suma va aparte, a la derecha
+   (.cat-agregar): el <li> los pone en fila.
+
+   `> button:only-child` es el botón de /catalogo y no el .cat-agregar, que
+   tiene al enlace de hermano. Todas las reglas del renglón llevan ese
+   selector, también las del teléfono más abajo: con uno más débil en algún
+   lado, la regla de escritorio le gana a la del teléfono. */
+.cat-item:has(> a){display:flex;align-items:center;gap:4px}
+.cat-item>button:only-child,.cat-item>a{width:100%;height:100%;min-height:68px;display:flex;align-items:center;gap:14px;
   text-align:left;background:transparent;border:0;border-radius:var(--radio-ctl);padding:10px 6px;cursor:pointer;
   font:inherit;font-size:1rem;font-weight:550;color:var(--tinta);line-height:1.3;overflow-wrap:anywhere;
-  transition:background-color .15s ease}
+  text-decoration:none;transition:background-color .15s ease}
+.cat-item>a{flex:1;min-width:0}
 /* "Agregar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
    20 KB para decir siempre lo mismo, y así el textContent del botón es
    exactamente el nombre del producto, que es lo que indexa el buscador y lo
@@ -713,13 +727,19 @@ footer a:hover{color:#fff;text-decoration:underline}
    porque el `*{box-sizing}` de arriba no alcanza a los ::after. Los 104px son
    lo que mide "Agregado": así el nombre no se corre al tocarlo. Sin borde:
    una pastilla verde clara que invita, no un campo de formulario. */
-.cat-item button::after{content:"Agregar";content:"Agregar" / "";flex:none;margin-left:auto;
+.cat-item>button:only-child::after,.cat-agregar::after{content:"Agregar";content:"Agregar" / "";flex:none;margin-left:auto;
   box-sizing:border-box;min-width:104px;padding:8px 12px 8px 31px;border:0;
   border-radius:var(--radio-ctl);font-size:.84rem;font-weight:650;line-height:1.2;color:var(--verde);
   background:var(--verde-tenue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
   transition:background-color .15s ease,color .15s ease}
-.cat-item button[aria-pressed="true"]{background-color:#EEF6F1}
-.cat-item button[aria-pressed="true"]::after{content:"Agregado";content:"Agregado" / "";color:#fff;
+/* El botón aparte es solo la pastilla, con el renglón entero de alto para que
+   sea fácil de tocar. */
+.cat-agregar{flex:none;display:flex;align-items:center;align-self:stretch;min-height:68px;padding:0 6px 0 2px;
+  border:0;border-radius:var(--radio-ctl);background:none;font:inherit;cursor:pointer}
+.cat-item>button:only-child[aria-pressed="true"],
+.cat-item:has(> .cat-agregar[aria-pressed="true"])>a{background-color:#EEF6F1}
+.cat-item>button:only-child[aria-pressed="true"]::after,.cat-agregar[aria-pressed="true"]::after{
+  content:"Agregado";content:"Agregado" / "";color:#fff;
   background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
   animation:marcar .3s var(--curva)}
 @keyframes marcar{from{transform:scale(.9)}}
@@ -729,35 +749,41 @@ footer a:hover{color:#fff;text-decoration:underline}
 .cat-item img{flex:none;width:48px;height:48px;object-fit:contain;border-radius:var(--radio-ctl);
   background:#fff;border:1px solid var(--linea)}
 /* Sin foto, el recuadro con el icono del tipo de producto en su color
-   (--tono e --ico, de .cat-grupo[data-tipo] más abajo). Lo pone el CSS y no
-   el HTML: repetir un SVG en 2.800 renglones pesaría más que la lista. */
-.cat-item button:not(:has(> img))::before{content:"";flex:none;width:48px;height:48px;border-radius:var(--radio-ctl);
+   (--tono e --ico, de [data-tipo] más abajo). Lo pone el CSS y no el HTML:
+   repetir un SVG en 2.800 renglones pesaría más que la lista. */
+.cat-item>button:only-child:not(:has(> img))::before,.cat-item>a:not(:has(> img))::before{
+  content:"";flex:none;width:48px;height:48px;border-radius:var(--radio-ctl);
   background:var(--tono) var(--ico) center/24px no-repeat}
-.cat-item button:hover{background-color:#F6F9F5}
-.cat-item button:hover:not([aria-pressed="true"])::after{background-color:#CFE3D7}
-.cat-item button[aria-pressed="true"]:hover{background-color:#E4F0E8}
+.cat-item>button:only-child:hover,.cat-item>a:hover{background-color:#F6F9F5}
+/* El nombre que lleva a otra página se subraya al pasar: es lo que lo
+   distingue del renglón de /catalogo, que suma a la lista. */
+.cat-item>a:hover{text-decoration:underline;text-decoration-color:var(--linea-fuerte)}
+.cat-item>button:only-child:hover:not([aria-pressed="true"])::after,
+.cat-agregar:hover:not([aria-pressed="true"])::after{background-color:#CFE3D7}
+.cat-item>button:only-child[aria-pressed="true"]:hover{background-color:#E4F0E8}
 
 /* El color y el icono de cada tipo de producto, en las miniaturas sin foto y
    en el título. lista-html.js escribe data-tipo en cada <section> deduciéndolo
    del nombre de la categoría; lo que no coincide con ningún tipo usa el de
    arriba de todo (una bolsa, en gris verdoso). Cuatro tonos claros sacados de
    la paleta del local (verde, mostaza, madera, agua) con el icono en el mismo
-   tono, oscuro. */
-.cat-grupo{--tono:#E8ECE6;--tinta-tono:#56635C;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356635C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8h13l-1 11.6a1.5 1.5 0 0 1-1.5 1.4H8a1.5 1.5 0 0 1-1.5-1.4Z'/%3E%3Cpath d='M9 10V6.5a3 3 0 0 1 6 0V10'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="tableta"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate%2845 12 12%29'%3E%3Crect x='7.5' y='3' width='9' height='18' rx='4.5'/%3E%3Cpath d='M7.5 12h9'/%3E%3C/g%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="jarabe"]{--tono:#F5EBC8;--tinta-tono:#7F620F;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237F620F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 3h5v3.2l1.6 1.9c.6.7.9 1.6.9 2.5V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8.4c0-.9.3-1.8.9-2.5l1.6-1.9Z'/%3E%3Cpath d='M7 13h10'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="crema"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6v3.5H9Z'/%3E%3Cpath d='M8.5 6.5h7l1 12.2a2 2 0 0 1-2 2.3h-5a2 2 0 0 1-2-2.3Z'/%3E%3Cpath d='M9.8 11.5h4.4'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="higiene"]{--tono:#DAECEC;--tinta-tono:#23656A;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323656A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.5' cy='14' r='5'/%3E%3Ccircle cx='16.5' cy='7' r='3'/%3E%3Ccircle cx='18' cy='15.5' r='1.6'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="inyectable"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17.5 2.5 4 4'/%3E%3Cpath d='M19.5 4.5 16 8'/%3E%3Cpath d='M16.5 5.5 18.5 7.5 9 17H7v-2Z'/%3E%3Cpath d='M7 17l-4 4'/%3E%3Cpath d='m12.5 9.5 1.5 1.5M10 12l1.5 1.5'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="gota"]{--tono:#DAECEC;--tinta-tono:#23656A;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323656A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5c3.5 3.6 5.5 6.3 5.5 9a5.5 5.5 0 0 1-11 0c0-2.7 2-5.4 5.5-9Z'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="auxilio"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6V4.75A1.75 1.75 0 0 1 10.75 3h2.5A1.75 1.75 0 0 1 15 4.75V6'/%3E%3Crect x='2.75' y='6' width='18.5' height='14.25' rx='2.75'/%3E%3Cpath d='M12 10.5v5.25M9.375 13.125h5.25'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="bebe"]{--tono:#F5EBC8;--tinta-tono:#7F620F;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237F620F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2.5h4l.5 3h-5Z'/%3E%3Cpath d='M9 5.5h6v1.8l1 1.4V19a2.5 2.5 0 0 1-2.5 2.5h-3A2.5 2.5 0 0 1 8 19V8.7l1-1.4Z'/%3E%3Cpath d='M8 12h3M8 15.5h3'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="sobre"]{--tono:#F5EBC8;--tinta-tono:#7F620F;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237F620F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='3.5' width='12' height='17' rx='1.5'/%3E%3Cpath d='M6 7.5h12M6 16.5h12M9.5 12h5'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="spray"]{--tono:#DAECEC;--tinta-tono:#23656A;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323656A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 10h6v9.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5Z'/%3E%3Cpath d='M10 10V6.5h3V10'/%3E%3Cpath d='M13 6.5h2.2l1.3-1.5'/%3E%3Cpath d='M18.5 6h2M18 9l1.6.9M18 3.3l1.6-.9'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="cosmetico"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='9' width='13' height='11' rx='2.5'/%3E%3Crect x='7' y='5' width='10' height='4' rx='1.2'/%3E%3Cpath d='M9 14.5h6'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="vitamina"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 18.5C4 14 6 6.5 19.5 5c0 0 1 11-6.5 14.5-3.5 1.6-7.5-1-7.5-1Z'/%3E%3Cpath d='M5.5 18.5C7 13 10.5 8.5 15.5 6'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="ovulo"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='12' rx='5' ry='8.5'/%3E%3Cpath d='M9 9.5c.6-1.6 1.6-2.5 3-2.8'/%3E%3C/svg%3E")}
-.cat-grupo[data-tipo="femenino"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8.2C10.3 6.4 10.6 3.8 12 3.2c1.4.6 1.7 3.2 0 5ZM12 13.8c-1.7 1.8-1.4 4.4 0 5 1.4-.6 1.7-3.2 0-5ZM9.2 11C7.4 9.3 4.8 9.6 4.2 11c.6 1.4 3.2 1.7 5 0ZM14.8 11c1.8-1.7 4.4-1.4 5 0-.6 1.4-3.2 1.7-5 0Z'/%3E%3Ccircle cx='12' cy='11' r='1.6'/%3E%3C/svg%3E")}
+   tono, oscuro. Va sobre [data-tipo] y no sobre .cat-grupo porque también lo
+   usa el recuadro grande de la página de un producto sin foto. */
+[data-tipo]{--tono:#E8ECE6;--tinta-tono:#56635C;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356635C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8h13l-1 11.6a1.5 1.5 0 0 1-1.5 1.4H8a1.5 1.5 0 0 1-1.5-1.4Z'/%3E%3Cpath d='M9 10V6.5a3 3 0 0 1 6 0V10'/%3E%3C/svg%3E")}
+[data-tipo="tableta"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate%2845 12 12%29'%3E%3Crect x='7.5' y='3' width='9' height='18' rx='4.5'/%3E%3Cpath d='M7.5 12h9'/%3E%3C/g%3E%3C/svg%3E")}
+[data-tipo="jarabe"]{--tono:#F5EBC8;--tinta-tono:#7F620F;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237F620F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 3h5v3.2l1.6 1.9c.6.7.9 1.6.9 2.5V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8.4c0-.9.3-1.8.9-2.5l1.6-1.9Z'/%3E%3Cpath d='M7 13h10'/%3E%3C/svg%3E")}
+[data-tipo="crema"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6v3.5H9Z'/%3E%3Cpath d='M8.5 6.5h7l1 12.2a2 2 0 0 1-2 2.3h-5a2 2 0 0 1-2-2.3Z'/%3E%3Cpath d='M9.8 11.5h4.4'/%3E%3C/svg%3E")}
+[data-tipo="higiene"]{--tono:#DAECEC;--tinta-tono:#23656A;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323656A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.5' cy='14' r='5'/%3E%3Ccircle cx='16.5' cy='7' r='3'/%3E%3Ccircle cx='18' cy='15.5' r='1.6'/%3E%3C/svg%3E")}
+[data-tipo="inyectable"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17.5 2.5 4 4'/%3E%3Cpath d='M19.5 4.5 16 8'/%3E%3Cpath d='M16.5 5.5 18.5 7.5 9 17H7v-2Z'/%3E%3Cpath d='M7 17l-4 4'/%3E%3Cpath d='m12.5 9.5 1.5 1.5M10 12l1.5 1.5'/%3E%3C/svg%3E")}
+[data-tipo="gota"]{--tono:#DAECEC;--tinta-tono:#23656A;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323656A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5c3.5 3.6 5.5 6.3 5.5 9a5.5 5.5 0 0 1-11 0c0-2.7 2-5.4 5.5-9Z'/%3E%3C/svg%3E")}
+[data-tipo="auxilio"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6V4.75A1.75 1.75 0 0 1 10.75 3h2.5A1.75 1.75 0 0 1 15 4.75V6'/%3E%3Crect x='2.75' y='6' width='18.5' height='14.25' rx='2.75'/%3E%3Cpath d='M12 10.5v5.25M9.375 13.125h5.25'/%3E%3C/svg%3E")}
+[data-tipo="bebe"]{--tono:#F5EBC8;--tinta-tono:#7F620F;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237F620F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2.5h4l.5 3h-5Z'/%3E%3Cpath d='M9 5.5h6v1.8l1 1.4V19a2.5 2.5 0 0 1-2.5 2.5h-3A2.5 2.5 0 0 1 8 19V8.7l1-1.4Z'/%3E%3Cpath d='M8 12h3M8 15.5h3'/%3E%3C/svg%3E")}
+[data-tipo="sobre"]{--tono:#F5EBC8;--tinta-tono:#7F620F;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237F620F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='3.5' width='12' height='17' rx='1.5'/%3E%3Cpath d='M6 7.5h12M6 16.5h12M9.5 12h5'/%3E%3C/svg%3E")}
+[data-tipo="spray"]{--tono:#DAECEC;--tinta-tono:#23656A;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323656A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 10h6v9.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5Z'/%3E%3Cpath d='M10 10V6.5h3V10'/%3E%3Cpath d='M13 6.5h2.2l1.3-1.5'/%3E%3Cpath d='M18.5 6h2M18 9l1.6.9M18 3.3l1.6-.9'/%3E%3C/svg%3E")}
+[data-tipo="cosmetico"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='9' width='13' height='11' rx='2.5'/%3E%3Crect x='7' y='5' width='10' height='4' rx='1.2'/%3E%3Cpath d='M9 14.5h6'/%3E%3C/svg%3E")}
+[data-tipo="vitamina"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 18.5C4 14 6 6.5 19.5 5c0 0 1 11-6.5 14.5-3.5 1.6-7.5-1-7.5-1Z'/%3E%3Cpath d='M5.5 18.5C7 13 10.5 8.5 15.5 6'/%3E%3C/svg%3E")}
+[data-tipo="ovulo"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='12' rx='5' ry='8.5'/%3E%3Cpath d='M9 9.5c.6-1.6 1.6-2.5 3-2.8'/%3E%3C/svg%3E")}
+[data-tipo="femenino"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8.2C10.3 6.4 10.6 3.8 12 3.2c1.4.6 1.7 3.2 0 5ZM12 13.8c-1.7 1.8-1.4 4.4 0 5 1.4-.6 1.7-3.2 0-5ZM9.2 11C7.4 9.3 4.8 9.6 4.2 11c.6 1.4 3.2 1.7 5 0ZM14.8 11c1.8-1.7 4.4-1.4 5 0-.6 1.4-3.2 1.7-5 0Z'/%3E%3Ccircle cx='12' cy='11' r='1.6'/%3E%3C/svg%3E")}
 
 /* ---- la lista de consulta ----
    La barra que aparece abajo cuando se elige el primer producto. Flota sobre
@@ -811,7 +837,7 @@ html.con-lista #pie footer{padding-bottom:88px}
 .cat-vacio-eco:empty{display:none}
 /* La salida cuando lo que estorba es el filtro de categoría y no la falta del
    producto. Va antes del "escribinos": el producto existe, en otra categoría. */
-.cat-vacio-todo{display:inline-flex;align-items:center;min-height:42px;margin:4px 0 14px;padding:0 15px;
+.cat-vacio-todo{display:inline-flex;align-items:center;min-height:42px;text-decoration:none;margin:4px 0 14px;padding:0 15px;
   border:0;border-radius:var(--radio-ctl);background:var(--verde-tenue);color:var(--verde);
   font:inherit;font-size:.93rem;font-weight:650;cursor:pointer;transition:background-color .2s ease}
 .cat-vacio-todo:hover{background:#CFE3D7}
@@ -842,10 +868,13 @@ html.con-lista #pie footer{padding-bottom:88px}
      signo, sin la palabra. */
   .cat-grupo{--fila:63px;--resto:71px;padding:0 12px 6px}
   .cat-titulo{top:144px}
-  .cat-item button{gap:12px;min-height:62px;font-size:.98rem;padding:10px 4px}
-  .cat-item img,.cat-item button:not(:has(> img))::before{width:42px;height:42px}
-  .cat-item button:not(:has(> img))::before{background-size:22px}
-  .cat-item button::after,.cat-item button[aria-pressed="true"]::after{content:"";min-width:0;width:36px;
+  .cat-item>button:only-child,.cat-item>a{gap:12px;min-height:62px;font-size:.98rem;padding:10px 4px}
+  .cat-agregar{min-height:62px;padding-right:4px}
+  .cat-item img,.cat-item>button:only-child:not(:has(> img))::before,
+  .cat-item>a:not(:has(> img))::before{width:42px;height:42px}
+  .cat-item>button:only-child:not(:has(> img))::before,.cat-item>a:not(:has(> img))::before{background-size:22px}
+  .cat-item>button:only-child::after,.cat-item>button:only-child[aria-pressed="true"]::after,
+  .cat-agregar::after,.cat-agregar[aria-pressed="true"]::after{content:"";min-width:0;width:36px;
     height:36px;padding:0;background-position:center}
 }
 @media(max-width:420px){
@@ -860,6 +889,79 @@ html.con-lista #pie footer{padding-bottom:88px}
 }
 @media(max-width:380px){
   .cat-bandeja-flecha{display:none}
+}
+
+/* =====================================================================
+   LAS PÁGINAS DE CADA CATEGORÍA Y DE CADA PRODUCTO  (/catalogo/…, /producto/…)
+
+   Las arma catalogo/fichas-html.js al compilar, y son el mismo estante que
+   /catalogo: la banda verde clara con el canto de madera arriba, las placas
+   claras abajo. Lo único nuevo son las migas de pan, la cabecera del producto
+   y la 404.
+   ===================================================================== */
+
+/* Las migas: el camino de vuelta, chico y en el gris de leer. No son un
+   rótulo en mayúsculas sobre el título (eso no va, ver CLAUDE.md): son
+   enlaces, en minúscula, separados por una flechita. */
+.migas{margin:0 0 16px;font-size:.92rem;font-weight:550}
+.migas ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;list-style:none;margin:0;padding:0}
+.migas li{display:flex;align-items:center;color:var(--tinta-2)}
+.migas li+li::before{content:"";flex:none;width:14px;height:14px;margin:0 7px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A5851' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.migas a{color:var(--tinta-2);text-decoration:none}
+.migas a:hover{color:var(--verde);text-decoration:underline}
+
+/* ---- la cabecera de un producto ----
+   A la izquierda la foto (si alguien la aprobó en el panel) o, sin foto, el
+   recuadro con el icono del tipo de producto en su color, el mismo de las
+   miniaturas de la lista en grande. A la derecha el nombre, qué hacer y los
+   dos botones. */
+.ficha-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
+.ficha-foto{width:clamp(150px,17vw,220px);aspect-ratio:1;border-radius:var(--radio);background:#fff;
+  box-shadow:var(--sombra);overflow:hidden}
+.ficha-foto img{width:100%;height:100%;object-fit:contain;padding:12px}
+.ficha-foto:empty{background:var(--tono) var(--ico) center/46% no-repeat;box-shadow:none}
+/* Más chico que el titular de las otras páginas: es un nombre de producto,
+   a veces de cuarenta letras, no una frase. */
+.ficha-texto h1{font-size:clamp(1.9rem,3.6vw,2.85rem);max-width:24ch;margin-bottom:14px;overflow-wrap:anywhere}
+.ficha-texto .lead{max-width:60ch;margin:0}
+.ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+/* El botón que lo suma a la lista, al lado de WhatsApp. Como el "Agregar" de
+   cada renglón, lo que se ve lo pone el CSS según aria-pressed; el nombre
+   para el lector de pantalla es su aria-label. */
+.ficha-agregar{font:inherit;font-weight:650;font-size:.97rem}
+.ficha-agregar::before{content:"";width:18px;height:18px;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201B' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/16px no-repeat}
+.ficha-agregar::after{content:"Agregar a tu lista";content:"Agregar a tu lista" / ""}
+.ficha-agregar[aria-pressed="true"]{background:var(--verde-tenue);border-color:var(--verde);color:var(--verde)}
+.ficha-agregar[aria-pressed="true"]::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ficha-agregar[aria-pressed="true"]::after{content:"Agregado a tu lista";content:"Agregado a tu lista" / ""}
+.ficha-horario{margin:18px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
+.ficha-horario a{font-weight:650;white-space:nowrap}
+
+/* Los vecinos en la lista de su categoría: la misma placa, pero con el
+   título quieto (acá no hay buscador debajo del cual pegarse) y un enlace
+   al final a la categoría entera. */
+.ficha-vecinos{margin-top:clamp(28px,4vw,48px)}
+.ficha-vecinos .cat-titulo{position:static}
+.ficha-todos{margin:0;padding:16px 6px 8px;font-weight:650}
+
+/* ---- la 404 ----
+   El buscador va primero y es un formulario de verdad: manda a
+   /catalogo?q=…, sin JavaScript. */
+.ficha-404{padding-top:clamp(24px,3vw,36px)}
+.ficha-404 .cat-caja{max-width:640px;padding-right:6px}
+.ficha-404 .cat-caja .btn{min-height:44px;padding:0 18px}
+.ficha-salidas{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 0;font-weight:650}
+
+@media(max-width:640px){
+  /* En el teléfono, la foto o el recuadro arriba, chicos, como el icono de
+     una aplicación: el nombre y los botones tienen que entrar en la primera
+     pantalla. */
+  .ficha-grid{grid-template-columns:1fr;gap:18px}
+  .ficha-foto{width:88px}
+  .ficha-acciones .btn{flex:1 1 100%}
 }
 
 /* ---- accesibilidad: respeta "reducir movimiento" del sistema ----

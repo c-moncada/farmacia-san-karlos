@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PLANTILLA de las páginas de cada categoría (/catalogo/…), de cada
+     producto (/producto/…) y de la 404. No se publica: scripts/prerender.js
+     la copia una vez por página, cambia este comentario por el título, la
+     descripción, la canónica y el JSON-LD de esa página, y al terminar la
+     borra de dist/. Ver src/catalogo/fichas-html.js. -->
+<!--ficha:cabeza-->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_HN">
+<!-- La misma miniatura que las otras páginas: JPG, que el SVG no lo leen
+     WhatsApp ni Facebook. -->
+<meta property="og:image" content="https://farmacia-san-karlos.vercel.app/img/fachada.jpg">
+<meta property="og:image:alt" content="Fachada de Farmacia San Karlos sobre la Avenida Gutemberg, Barrio Guanacaste, Tegucigalpa">
+<meta name="theme-color" content="#EFF1EB">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>
+  .destaca{background-size:100% .42em!important}
+  /* Sin JavaScript no hay buscador ni lista de consulta: se esconden en vez
+     de quedar ahí sin responder. Lo demás funciona igual: los productos y los
+     chips son enlaces, y "Preguntar por WhatsApp" es un enlace de verdad con
+     el producto ya escrito. */
+  .cat-barra,.cat-conteo,.cat-bandeja,.cat-agregar,.ficha-agregar{display:none!important}
+</style></noscript>
+<!-- Vercel Web Analytics, igual que en index.html y catalogo.html. -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<!-- Los mismos tres contenedores que catalogo.html, por lo mismo: el header
+     solo en #root, para que se pegue arriba durante toda la página. -->
+<div id="root" class="cat-cabecera"></div>
+<main id="catalogo"></main>
+<div id="pie"></div>
+<script type="module" src="/src/main-ficha.jsx"></script>
+</body>
+</html>

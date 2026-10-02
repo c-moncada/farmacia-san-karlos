@@ -1,3 +1,4 @@
+import { rutaCategoria } from '../../catalogo/rutas.js';
 import { CATEGORIAS_CATALOGO, TOTAL_PRODUCTOS } from '../../data/catalogo-categorias.js';
 import { CATALOGO, NEGOCIO } from '../../data/negocio.js';
 
@@ -43,7 +44,9 @@ export function SchemaOrgCatalogo() {
       position: indice + 1,
       name: categoria.nombre,
       numberOfItems: categoria.cuenta,
-      url: `${url}#${categoria.ancla}`,
+      /* Cada categoría tiene su página (/catalogo/…): la dirección es esa y
+         no el ancla de su sección acá. */
+      url: `${NEGOCIO.url.replace(/\/$/, '')}${rutaCategoria(categoria.nombre)}`,
     })),
   };
 

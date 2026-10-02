@@ -27,7 +27,9 @@ medicamento, siempre te ofrecen el genérico equivalente y, si volvés, te
 reconocen. El catálogo muestra los productos reales del inventario, sin precios.
 
 ## Capabilities and Constraints
-- Dos páginas: portada y catálogo (2.860 productos), las dos pre-renderizadas.
+- Portada y catálogo (2.860 productos), más una página por categoría
+  (/catalogo/…) y una por producto (/producto/…) para que Google los
+  encuentre por separado. Todas pre-renderizadas.
 - Consulta de precio y disponibilidad solo por WhatsApp; servicio a domicilio.
 - No se publican precios ni existencias.
 - El sitio no llama a la API desde el navegador.
