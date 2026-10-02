@@ -2,19 +2,20 @@
  *
  * Antes, tocar un producto abría WhatsApp con ese producto y nada más. Quien
  * venía con una receta de tres medicamentos tenía que mandar tres mensajes, y
- * volver a buscar en la lista entre uno y otro. Ahora tocar un producto lo
- * suma a una lista, la barra de abajo la muestra, y "Enviar por WhatsApp"
- * manda todo junto en un mensaje, un producto por renglón.
+ * volver a buscar en la lista entre uno y otro. Ahora el "Agregar" de cada
+ * producto lo suma a una lista, la barra de abajo la muestra, y "Enviar por
+ * WhatsApp" manda todo junto en un mensaje, un producto por renglón.
  *
  * Como el buscador, trabaja sobre el HTML que ya está en la página y no pasa
  * por React: los botones de los productos y la barra los escribe
  * catalogo/lista-html.js al compilar.
  *
- * Corre también en la página de cada categoría y de cada producto
- * (catalogo/fichas-html.js). Ahí el nombre del producto es un enlace a su
- * página y el botón va aparte, a la derecha (.cat-agregar); en la de un
- * producto, además, el botón grande lleva el nombre en data-nombre. La lista
- * es la misma en todas: se guarda en el mismo lugar del navegador.
+ * Corre en /catalogo, en la página de cada categoría y en la de cada producto
+ * (catalogo/fichas-html.js). En las listas, el nombre del producto es un
+ * enlace a su página y el botón va aparte, a la derecha (.cat-agregar); en la
+ * página de un producto, además, el botón grande lleva el nombre en
+ * data-nombre. La lista es la misma en todas: se guarda en el mismo lugar del
+ * navegador.
  *
  * No hay precios ni existencias en ningún lado: la lista es solo de nombres,
  * y lo demás lo contesta la farmacia.
@@ -45,18 +46,16 @@ function guardar(nombres) {
   }
 }
 
-/* Los botones que suman o quitan un producto: el renglón entero en
-   /catalogo, el "Agregar" de la derecha en las otras páginas y el botón
-   grande de la página de un producto. */
-const BOTONES = '.cat-item button, .ficha-agregar';
+/* Los botones que suman o quitan un producto: el "Agregar" de cada renglón
+   y el botón grande de la página de un producto. */
+const BOTONES = '.cat-agregar, .ficha-agregar';
 
-/* El nombre del producto de cada botón. En /catalogo es el texto del botón
-   (la palabra "Agregar" la pone el CSS, así que no cuenta); en las otras
-   páginas, el del enlace que va al lado, o el que trae escrito el botón. */
+/* El nombre del producto de cada botón: el del enlace que va al lado en el
+   renglón, o el que trae escrito el botón grande. El botón del renglón va
+   vacío ("Agregar" lo pone el CSS) para no repetir el nombre 2.860 veces. */
 function nombreDe(boton) {
   if (boton.dataset.nombre) return boton.dataset.nombre;
-  const enlace = boton.closest('.cat-item')?.querySelector('a');
-  return (enlace ?? boton).textContent.trim();
+  return boton.closest('.cat-item').querySelector('a').textContent.trim();
 }
 
 const ICONO_QUITAR =
@@ -88,15 +87,15 @@ export function iniciarListaConsulta(contenedor, { descartar = true } = {}) {
     const nombre = nombreDe(boton);
     if (!botones.has(nombre)) botones.set(nombre, []);
     botones.get(nombre).push(boton);
-    /* Sin JavaScript el botón no hace nada, así que hasta acá no dice que se
-       puede apretar. aria-pressed lo vuelve un interruptor: el lector de
-       pantalla dice el nombre del producto y si está en la lista o no. */
+    /* Sin JavaScript el botón no hace nada (el <noscript> lo esconde), así
+       que hasta acá no dice que se puede apretar. aria-pressed lo vuelve un
+       interruptor: el lector de pantalla dice si está en la lista o no. */
     boton.setAttribute('aria-pressed', 'false');
     boton.setAttribute('aria-describedby', 'cat-ayuda');
-    /* Donde el botón va aparte del nombre, su etiqueta dice de qué producto
-       es: si no, el lector de pantalla repite "Agregar a tu lista" en cada
-       renglón sin decir de cuál. */
-    if (boton.matches('.cat-item .cat-agregar')) boton.setAttribute('aria-label', `Agregar ${nombre} a tu lista`);
+    /* La etiqueta del botón del renglón dice de qué producto es: si no, el
+       lector de pantalla repite "Agregar a tu lista" en cada renglón sin decir
+       de cuál. */
+    if (boton.matches('.cat-agregar')) boton.setAttribute('aria-label', `Agregar ${nombre} a tu lista`);
   }
 
   /* En el orden en que se eligieron: así sale en el mensaje. Los nombres que

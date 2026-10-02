@@ -82,8 +82,11 @@ const PAGINAS = [
       ['un producto conocido', 'Acetaminofen'],
       ['el aviso de que no es venta en línea', 'no es una venta en línea'],
       ['el footer', 'Barrio Guanacaste'],
-      /* El camino de Google desde acá hasta la página de cada producto. */
+      /* Los caminos de Google (y de la gente) desde acá hasta la página de
+         cada categoría y de cada producto. Que lleven a páginas que existen
+         se controla más abajo, cuando ya están armadas. */
       ['el enlace a la página de una categoría', 'href="/catalogo/'],
+      ['el enlace a la página de un producto', 'href="/producto/'],
     ],
     /* Control aparte, con número: cuenta los productos escritos en el HTML y
        los compara con los que dice el archivo de datos. Es lo que atrapa una
@@ -253,6 +256,18 @@ for (const pagina of paginas) {
   await writeFile(archivo, html);
   bytes += Buffer.byteLength(html);
   cuenta[pagina.tipo]++;
+}
+
+/* Los de /catalogo también: son 2.860 enlaces a páginas de producto y 15 a
+   las de categoría, y se escribieron antes de que esas páginas existieran. */
+const htmlCatalogo = await readFile(path.join(dist, 'catalogo.html'), 'utf8');
+let enlacesCatalogo = 0;
+for (const [, destino] of htmlCatalogo.matchAll(ENLACE_INTERNO)) {
+  if (!existentes.has(destino)) morir(`el catálogo enlaza a ${destino}, que no existe`);
+  enlacesCatalogo++;
+}
+if (enlacesCatalogo < TOTAL_PRODUCTOS) {
+  morir(`el catálogo trae ${enlacesCatalogo} enlaces a páginas y tiene ${TOTAL_PRODUCTOS} productos`);
 }
 
 /* Una por producto y una por categoría con productos. */
