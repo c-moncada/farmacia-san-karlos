@@ -382,7 +382,7 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 2. Agregar `https://farmacia-san-karlos.vercel.app` al campo "Sitio web" del Perfil de Empresa de Google.
 3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios". **Con las páginas por producto esto pesa más**: cada ficha muerta es ahora una página que Google puede indexar y mostrar. Ocultarla en el panel y publicar la saca del sitio y del sitemap (su dirección pasa a la 404).
 4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google. **Con las páginas por producto cada uno de esos medicamentos tiene ahora su propio resultado en Google** ("Tramacet en Tegucigalpa"), así que la consulta es más urgente que antes. Si hiciera falta sacarlos, lo más simple es ocultarlos en el panel; si hiciera falta dejarlos en la lista pero sin página propia, se filtra en `paginasDeFichas` (`fichas-html.js`) y el sitemap y los controles se acomodan solos.
-5. **Mandar el sitemap en Search Console** (Sitemaps → `sitemap.xml`) después del primer despliegue con las páginas por producto, y mirar en unas semanas el informe de páginas: es normal que Google indexe primero las categorías y los productos más buscados, y que deje parte de los demás en "Rastreada, sin indexar".
+5. **Mandar el sitemap en Search Console** (Sitemaps → `sitemap.xml`) después del primer despliegue con las páginas por producto, y mirar en unas semanas el informe de páginas: es normal que Google indexe primero las categorías y los productos más buscados, y que deje parte de los demás en "Rastreada, sin indexar". Al enviarlo, las URLs descubiertas tienen que dar unas 2.877 (las dos páginas, las 15 categorías y los productos visibles); si dan 2, en producción sigue el sitemap viejo, el de antes de las páginas por producto. La primera lectura de Search Console está en su sección, más abajo.
 
 ## El catálogo (`/catalogo`)
 
@@ -665,6 +665,40 @@ Ya aplicado al perfil:
 - Descripción (texto abajo).
 - Categorías: Farmacia (principal) + Tienda de cosméticos + Tienda de salud y belleza.
 - Opciones de servicio: entrega a domicilio, compras en la tienda.
+
+## Search Console
+
+Propiedad de prefijo de URL (`https://farmacia-san-karlos.vercel.app`),
+verificada el 29 de septiembre de 2026 con el archivo
+`public/googlea38405ca9f30a0d7.html`. **No borrarlo ni renombrarlo**: Google
+vuelve a buscarlo cada tanto y, si no está, se pierde el acceso a la propiedad
+hasta volver a verificar. `robots.txt` anuncia el sitemap, así que Google lo
+encuentra solo; enviarlo en Sitemaps lo apura y muestra cuántas direcciones leyó.
+
+**Línea de base** (exportada el 3 de octubre de 2026): los únicos días con
+datos son el 28 y el 29 de septiembre, antes de las páginas por producto. 23
+impresiones, 2 clics, posición media 3,8; todo en la portada, todo desde
+Honduras, 19 de 23 en el teléfono. Con tan pocas búsquedas no hay tendencia que
+leer, y pueden pesar las de la familia probando el sitio (el 29 fue el día de
+la verificación).
+
+- La consulta con más impresiones fue **"farmacia san carlos"**, con C, y el
+  sitio salió primero: Google ya junta las dos grafías solo. **No escribir
+  "San Carlos" en el sitio ni ponerlo de `alternateName` en el JSON-LD**: hay
+  otra farmacia con ese nombre y Google empezaría a mezclarlas.
+- Las genéricas son la pelea de verdad: "farmacia tegucigalpa" salió en 4 y
+  "farmacias en tegucigalpa" en 17. "farmacias abiertas 24 horas tegucigalpa"
+  (en 10) no hay que perseguirla: la farmacia no abre de noche.
+- 12 de las 23 impresiones y los 2 clics vinieron de consultas que Google
+  oculta por privacidad. En un sitio chico es lo normal.
+- "Aparición en búsquedas" vacía es lo esperado: desde agosto de 2023 Google
+  muestra las preguntas desplegables (`FAQPage`) solo en sitios de gobierno y
+  de salud muy reconocidos. El marcado no estorba; lo que sirve es el texto
+  visible de las preguntas.
+- Search Console mide el sitio, no el perfil. Las llamadas, los pedidos de
+  indicaciones y las búsquedas que mostraron la ficha de Maps están en el
+  Perfil de Empresa (Rendimiento), que es donde se mide el objetivo del
+  proyecto.
 
 ## Reglas que NO se pueden romper
 
