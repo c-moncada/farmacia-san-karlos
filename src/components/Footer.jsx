@@ -1,23 +1,29 @@
 import { conMayuscula, enlaceWhatsApp, mensajeGeneral, NEGOCIO } from '../data/negocio.js';
 
-/* Cierra con el nombre grande: la página termina donde termina el local.
+/* Cierra con el logo grande, en claro: la página termina donde termina el
+   local.
 
    `cenefa` es la hilera de borde del piso que marca el umbral. En el catálogo
    el footer viene después de la lista, sobre cemento, y la lleva; en la
    portada viene justo después del piso de "Visitanos", y una hilera de piezas
    chicas pegada a un piso de piezas grandes se leía como dos pisos distintos. */
 export function Footer({ cenefa = true }) {
-  const { direccion, horario, instagram, nombreCorto, telefono } = NEGOCIO;
+  const { direccion, horario, instagram, telefono } = NEGOCIO;
   const anio = __ANIO__; // lo inyecta vite.config.js al compilar
 
   return (
     <footer>
       {cenefa && <div className="cenefa" aria-hidden="true" />}
       <div className="wrap f-cuerpo">
-        {/* Dos trozos que no se parten por dentro: en el teléfono queda
-            "Farmacia / San Karlos" y no "Farmacia San / Karlos". */}
         <p className="f-logo">
-          <span>{nombreCorto[0]}</span> <span>{nombreCorto[1]}</span>
+          <img
+            src="/logo-claro.svg"
+            alt={NEGOCIO.nombre}
+            width={588}
+            height={155}
+            loading="lazy"
+            decoding="async"
+          />
         </p>
 
         <div className="f-grid">

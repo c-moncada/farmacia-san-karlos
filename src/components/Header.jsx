@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { NAV, NEGOCIO } from '../data/negocio.js';
 import { useHeaderPegado } from '../hooks/useScroll.js';
 import { Boton } from './Boton.jsx';
-import { Icono } from './Iconos.jsx';
 
 /* El ancho a partir del cual el menú pasa a hamburguesa. Tiene que ser el
    mismo que el @media del bloque "menú hamburguesa" en index.css: acá cierra
@@ -49,8 +48,13 @@ export function Header({ nav = NAV, inicio = '#', cta }) {
   return (
     <header className={pegado ? 'pegado' : undefined}>
       <div className="wrap nav">
+        {/* El logo de la farmacia (public/logo.svg) va como <img> y no
+            escrito en el HTML: son 13 KB de trazos que, repetidos en casi
+            tres mil páginas, pesarían tanto como cada página. Así se baja una
+            vez y queda en caché. El alt es el nombre: es el texto del enlace
+            para un lector de pantalla y para Google. */}
         <a className="logo" href={inicio}>
-          <span className="mark"><Icono nombre="copa" /></span> <b>{NEGOCIO.nombre}</b>
+          <img src="/logo.svg" alt={NEGOCIO.nombre} width={588} height={155} />
         </a>
 
         <button

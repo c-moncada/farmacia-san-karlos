@@ -36,7 +36,7 @@ reconocen. El catálogo muestra los productos reales del inventario, sin precios
 
 ## Brand Commitments
 - Nombre exacto "Farmacia San Karlos", con K. No se le agregan palabras.
-- Emblema: la copa de Higía que la farmacia ya usa en su logo.
+- Logo: el de la farmacia (public/logo.svg), con la copa de Higía haciendo de "S" de "San".
 - Voz: español de Honduras con voseo, cálido y concreto, sin superlativos.
 
 ## Evidence on Hand

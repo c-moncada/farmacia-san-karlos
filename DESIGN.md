@@ -55,7 +55,6 @@ typography:
 rounded:
   placa: 10px
   control: 8px
-  marca: 6px
 spacing:
   aire: clamp(44px, 6.2vw, 92px)
   aire-corto: clamp(22px, 3vw, 40px)
@@ -215,11 +214,12 @@ hileras.
 
 Dos radios y una regla: las piezas del piso y los tacos son cuadrados (son
 material, no interfaz); las fotos, placas y tarjetas llevan 10px y los
-controles (botones, campos, chips, las miniaturas del catálogo) 8px. La marca
-del header, 6px. El punto de "Abierto ahora" es un taco: cuadrado.
+controles (botones, campos, chips, las miniaturas del catálogo) 8px. El logo
+va sin caja. El punto de "Abierto ahora" es un taco: cuadrado.
 
 ## Components
 
+- **El logo**: el de la farmacia, con la copa de Higía haciendo de "S" de "San" (`public/logo.svg`). En tinta y sin caja en el header, a 48px de alto; en claro (`logo-claro.svg`) y grande en el footer, hasta 640px de ancho, donde cierra la página. No se recolorea en verde ni se le agregan fondos: es la marca del local, no una pieza del sistema.
 - **La baldosa** (`--baldosa` en `index.css`): una pieza del piso en SVG, con el cuadro verde, sus dos triángulos apenas marcados, la cinta y un cuarto de taco en cada esquina; repetida forma el piso entero. El manchado del cemento lo da un `feTurbulence` dentro del mismo SVG.
 - **El piso en perspectiva** (`Piso.jsx`): 40 x 5 baldosas en un plano inclinado al pie del hero, con un zócalo de madera de 5px arriba, la sombra suave de la pared y, abajo, un degradado que lo disuelve en el suelo de la página. Al cargar, cada pieza baja a su lugar desde el fondo y el centro. Es el único momento animado.
 - **La cenefa**: una hilera de baldosas chicas (28px) que marca un umbral. En el pie del encabezado del catálogo y arriba del footer del catálogo.

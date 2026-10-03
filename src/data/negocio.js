@@ -16,7 +16,6 @@ export const NEGOCIO = {
       url: `https://wa.me/${this.telefono.tel.replace(/\D/g, '')}`,
     };
   },
-  nombreCorto: ['Farmacia', 'San Karlos'],
   url: 'https://farmacia-san-karlos.vercel.app/',
   instagram: {
     usuario: '@farmaciasankarlos',
