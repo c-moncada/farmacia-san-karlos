@@ -55,6 +55,9 @@ const PAGINAS = [
       ['el enlace a Google Maps', 'google.com/maps'],
       ['las preguntas frecuentes', '"@type": "FAQPage"'],
       ['el enlace al catálogo', 'href="/catalogo"'],
+      /* Los rubros del mosaico llevan a su categoría. Que esas páginas
+         existan se controla más abajo, cuando ya están armadas. */
+      ['el enlace a la página de una categoría', 'href="/catalogo/'],
     ],
     sitemap: { changefreq: 'monthly', priority: '1.0' },
   },
@@ -268,6 +271,13 @@ for (const [, destino] of htmlCatalogo.matchAll(ENLACE_INTERNO)) {
 }
 if (enlacesCatalogo < TOTAL_PRODUCTOS) {
   morir(`el catálogo trae ${enlacesCatalogo} enlaces a páginas y tiene ${TOTAL_PRODUCTOS} productos`);
+}
+
+/* Y los de la portada: los rubros llevan a la página de su categoría, que
+   deja de existir si la categoría se queda sin productos visibles. */
+const htmlPortada = await readFile(path.join(dist, 'index.html'), 'utf8');
+for (const [, destino] of htmlPortada.matchAll(ENLACE_INTERNO)) {
+  if (!existentes.has(destino)) morir(`la portada enlaza a ${destino}, que no existe`);
 }
 
 /* Una por producto y una por categoría con productos. */

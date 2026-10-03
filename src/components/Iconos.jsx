@@ -96,22 +96,6 @@ const ICONOS = {
     </>
   ),
 
-  /* --- el logo del negocio --- */
-  /* Copa de Higía: es el emblema que ya usa la farmacia en su logo, donde
-     hace de "S" de "San". El archivo que existe de ese logo mide 150x150 y
-     el emblema ocupa ~19x38 px reales: metido en el cuadro de 36px del
-     header se veía sucio, y al doble de densidad peor. Redibujado acá queda
-     nítido en cualquier tamaño, sale escrito en el HTML pre-renderizado y
-     toma el color del texto como los demás. Si algún día aparece el logo
-     vectorial o un PNG grande, este trazo se reemplaza y nada más cambia. */
-  copa: (
-    <>
-      <path d="M6.75 11.25a5.25 5.25 0 0 0 10.5 0Z" />
-      <path d="M12 16.5v3.75M8.25 20.25h7.5" />
-      <path d="M15.75 11.25C15.75 9 12.5 9.3 12.5 7.4c0-1.5 1.8-2.2 3.1-1.2" />
-    </>
-  ),
-
   /* --- el hueco de foto que todavía no tiene foto --- */
   /* --- catálogo --- */
   lupa: (

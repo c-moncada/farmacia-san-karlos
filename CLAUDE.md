@@ -125,9 +125,9 @@ Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadena
 3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo, y las páginas de cada categoría y cada producto.
 4. `node scripts/prerender.js` → los renderiza a texto y los escribe dentro de sus contenedores; copia la plantilla una vez por categoría, por producto y para la 404; escribe el sitemap entero. Borra la plantilla y los dos `.ssr*` al terminar.
 
-El resultado son 28 KB de HTML en la portada, 522 KB (53 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
+El resultado son 31 KB de HTML en la portada, 522 KB (53 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
 
-`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
+`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo y los de las categorías; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
 
 Esto es lo primero que se pierde si alguien agrega un router, mueve contenido a `useEffect` o trae una librería que solo corre en el navegador. Cualquier cosa que se dibuje únicamente después de montar **no la ve Google**.
 
@@ -168,13 +168,14 @@ src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin Reac
 src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM
+src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
 src/hooks/                    useEstadoTienda, useScroll (header compacto, <body class=cargado>)
 src/index.css                 todo el CSS, en un archivo
 scripts/traer-catalogo.js     el primer paso del build: la API → src/data/catalogo-*.js
 scripts/prerender.js          el último paso del build: todas las páginas y el sitemap
-public/                       favicon.svg, robots.txt, img/, fonts/archivo.woff2
+public/                       logo.svg, logo-claro.svg, favicon.svg, apple-touch-icon.png, robots.txt, img/, fonts/
 DESIGN.md                     el sistema visual: el piso del local (tokens, reglas)
 PRODUCT.md                    la verdad del producto, resumida para trabajo de diseño
 .impeccable/briefs/sitio.md   el contrato de la dirección visual (solo desarrollo)
@@ -201,6 +202,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **Segunda página `/catalogo`** con los 2.860 productos reales y consulta por WhatsApp. Tiene su propia sección más abajo.
 - `Header.jsx` recibe `nav`, `inicio` y `cta`, porque el header se usa en las dos páginas y no dicen lo mismo: en la portada el logo lleva al tope y el botón es "Cómo llegar"; en el catálogo el logo vuelve a la portada y el botón es WhatsApp.
 - JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
+- **El logo es el de la farmacia** (3 de octubre de 2026), en lugar del cuadrito verde con una copa redibujada y el nombre en Archivo, que el usuario llamó "logo genérico". La única versión que había era la foto de perfil (una captura de 1054×918 donde el logo mide 588×155 px), así que se vectorizó con potrace (ampliada 8 veces, suavizada y con umbral en 130, que es donde la tinta del trazo iguala la del original) y se corrigió una sola cosa: "an Karlos" estaba 2,5 px más arriba que "Farmacia" y ahora comparten la línea base. **No se compuso con una fuente**: se probaron unas 40 serifas de Google Fonts y las más parecidas (Andada Pro, PT Serif) fallan en alguna letra. Son cuatro archivos en `public/`: `logo.svg` (tinta, el header, 48 px de alto y 182 de ancho, lo mismo que la marca de antes, así que la cuenta del corte de la hamburguesa no cambia), `logo-claro.svg` (el footer, hasta 640 px de ancho, en lugar del nombre grande), `favicon.svg` (la copa sola sobre un círculo blanco, como la foto de perfil) y `apple-touch-icon.png` (180 px, para el iPhone). **Van como `<img>`, no escritos en el HTML**: son 13 KB de trazos y, repetidos en casi tres mil páginas, pesarían tanto como cada página. El `alt` es el nombre del negocio, que queda como texto del enlace. Si algún día aparece el archivo original del logo, se reemplazan esos cuatro archivos y nada más cambia.
 - `favicon.svg` y `robots.txt` en `public/`. **El sitemap lo escribe entero el build** (`scripts/prerender.js`), con las 2.877 direcciones. El `<lastmod>` va solo en la portada y en `/catalogo`, con la fecha del build, como el año del footer: escrita a mano se quedaba vieja sola (decía 2026-08-29 después de varios despliegues). En las páginas generadas no va: la base no dice cuándo cambió cada producto, y estampar la fecha del build en casi tres mil direcciones en cada publicación es lo que hace que Google deje de creerle a la fecha del sitemap entero.
 - Menú hamburguesa en móvil (≤760px): `aria-expanded`, cierra con Escape devolviendo el foco, cierra al tocar un enlace, y con el panel cerrado va en `visibility:hidden` para que los enlaces no queden tabulables.
 - **CTA duplicado a propósito**: "Cómo llegar" está en el header (escritorio) y en el `<li class="solo-movil">` (panel móvil), porque logo + CTA + hamburguesa no caben en 375px. La URL de Maps sale de `negocio.js`, así que se cambia en un solo lugar.
@@ -347,9 +349,11 @@ sigue afuera, y **no hay que volver a ponerlo**:
   ni siquiera hay lavado: el suelo es cemento liso.
 - **Sin seis tarjetas iguales con el icono en una cajita.** "Qué encontrás" es
   un mosaico (`.rubros`, áreas de grilla): medicamentos grande y con enlace al
-  catálogo, domicilio en la pieza negra con WhatsApp, el resto iguales. Las cajas que no
-  son enlaces no se mueven al pasar el mouse. El mosaico depende del orden de
-  `RUBROS`; si cambia la cantidad, hay que rehacer las `grid-template-areas`.
+  catálogo, domicilio en la pieza negra con WhatsApp, el resto iguales y cada
+  uno con enlace a su categoría (ver "Las páginas de cada categoría"). Ninguna
+  pieza se mueve al pasar el mouse: en las enlazadas se mueve la flecha. El
+  mosaico depende del orden de `RUBROS`; si cambia la cantidad, hay que rehacer
+  las `grid-template-areas`.
 - **Sin 01/02/03** en "Por qué la gente vuelve": la frase va grande.
 - **Sin marquesina.** Repetía las categorías que el mosaico ya dice, y el `✚`
   era un carácter de la fuente, no un icono.
@@ -432,8 +436,8 @@ Un detalle que costó encontrar: los nombres traen el número pegado a la palabr
 (`x 1Tab. Uni.`, `Jbe 120ml`). Sin separarlos, `1TAB` no coincide con `TAB` y
 cientos de medicamentos se quedaban fuera de su categoría. La normalización mete
 un espacio entre dígito y letra, y **tiene que ser idéntica en
-`backend/src/categorias.js` y en `src/catalogo/buscar.js`**: una arma la clave
-de cada producto y la otra la consulta.
+`backend/src/categorias.js` y en `src/catalogo/normalizar.js`**: una arma la clave
+de cada producto y la otra la consulta del buscador y la dirección de cada página.
 
 ### Por qué la lista no pasa por React
 
@@ -626,6 +630,21 @@ se hidrate sin saber en qué página está.
   Como la lista va en orden alfabético, casi siempre son el mismo producto en
   otra presentación. De paso, cada producto queda enlazado desde los de al
   lado: Google puede recorrer una categoría entera de página en página.
+
+**Desde la portada** (3 de octubre de 2026): cuatro piezas del mosaico de
+"Qué encontrás" llevan a su categoría (cosméticos, vitaminas, higiene,
+primeros auxilios; `categoria` en `RUBROS`). La portada es la única página que
+Google mostraba en la primera lectura de Search Console, y un enlace desde ahí
+es el camino más corto hasta las categorías. El título es el enlace, con el
+nombre del rubro como texto, y su `::after` cubre la pieza entera: en el
+teléfono se toca en cualquier lado. El mismo enlace va como `url` en el
+`hasOfferCatalog` del JSON-LD. Si una de esas categorías se queda sin
+productos visibles, su página deja de existir y **la compilación se cae**
+(`la portada enlaza a …, que no existe`): hay que sacarle la `categoria` al
+rubro. `normalizar()` se mudó de `buscar.js` a `normalizar.js` por esto: la
+portada la necesita para armar la dirección, y desde `buscar.js` se llevaba
+el buscador entero: el JavaScript de la portada crecía 1,7 KB comprimidos.
+Así crece 0,3.
 
 **Cada página de categoría** es `/catalogo` recortado: el mismo buscador, la
 misma lista y la misma barra, con una introducción escrita a mano

@@ -1,3 +1,4 @@
+import { rutaCategoria } from '../catalogo/rutas.js';
 import { existe, FOTOS } from '../data/fotos.js';
 import { enlaceWhatsApp, mensajeGeneral, RUBROS } from '../data/negocio.js';
 import { Boton } from './Boton.jsx';
@@ -12,11 +13,16 @@ import { Icono } from './Iconos.jsx';
      y lo que más llena el catálogo, así que va grande, con la foto de los
      estantes de verdad, y lleva al catálogo;
    - el servicio a domicilio es lo único de la lista que se pide, no se
-     compra en el mostrador, así que va en la pieza negra y con WhatsApp.
+     compra en el mostrador, así que va en la pieza negra y con WhatsApp;
+   - los otros cuatro llevan a la página de su categoría (`categoria` en
+     RUBROS). El título es el enlace y su ::after cubre la pieza entera, así
+     que en el teléfono se toca en cualquier lado. La portada es la página que
+     Google ya muestra, y estos enlaces son el camino más corto desde ahí
+     hasta las categorías; el texto del enlace es el nombre del rubro.
 
    Cuál es cuál sale de `ico` y del orden de RUBROS en negocio.js: si cambia el
-   orden, cambia el mosaico. Las piezas que no son enlaces no reaccionan al
-   mouse: una caja que se mueve promete un clic. */
+   orden, cambia el mosaico. Ninguna pieza se mueve al pasar el mouse: en las
+   que son enlaces, lo que se mueve es la flecha del título. */
 export function QueEncontras() {
   /* La foto de la pieza grande es la misma de la galería, recortada en la
      parte de las cartulinas de los laboratorios. Va como <img> perezosa y no
@@ -39,6 +45,7 @@ export function QueEncontras() {
           {RUBROS.map((rubro, indice) => {
             const grande = indice === 0;
             const domicilio = rubro.ico === 'moto';
+            const enlace = rubro.categoria && rutaCategoria(rubro.categoria);
             const clase = [
               'rubro',
               grande && 'rubro-grande',
@@ -64,7 +71,15 @@ export function QueEncontras() {
                   <Icono nombre={rubro.ico} className="rubro-ico" />
                 )}
                 <div className="rubro-txt">
-                  <h3>{rubro.titulo}</h3>
+                  <h3>
+                    {enlace ? (
+                      <a className="rubro-titulo" href={enlace}>
+                        <TituloConFlecha texto={rubro.titulo} />
+                      </a>
+                    ) : (
+                      rubro.titulo
+                    )}
+                  </h3>
                   <p>{rubro.texto}</p>
                 </div>
                 {grande && (
@@ -85,5 +100,20 @@ export function QueEncontras() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* La flecha va pegada a la última palabra: suelta, cuando el título se parte
+   en dos renglones podía quedar sola en el de abajo. */
+function TituloConFlecha({ texto }) {
+  const corte = texto.lastIndexOf(' ') + 1;
+  return (
+    <>
+      {corte > 0 && texto.slice(0, corte)}
+      <span className="rubro-titulo-fin">
+        {texto.slice(corte)}
+        <Icono nombre="flecha" />
+      </span>
+    </>
   );
 }

@@ -16,7 +16,6 @@ export const NEGOCIO = {
       url: `https://wa.me/${this.telefono.tel.replace(/\D/g, '')}`,
     };
   },
-  nombreCorto: ['Farmacia', 'San Karlos'],
   url: 'https://farmacia-san-karlos.vercel.app/',
   instagram: {
     usuario: '@farmaciasankarlos',
@@ -128,7 +127,12 @@ export const CATEGORIAS = [
 
 /* `ico` es el nombre de un trazo de components/Iconos.jsx, no un emoji:
    el emoji lo dibuja cada sistema operativo a su manera y salía con un
-   color y un peso distintos en cada teléfono. */
+   color y un peso distintos en cada teléfono.
+
+   `categoria` es el nombre exacto de una categoría del catálogo
+   (backend/src/categorias.js): el título del rubro lleva a su página. Si un
+   día no coincide, o la categoría se queda sin productos, la compilación se
+   cae, porque el enlace apuntaría a una página que no existe. */
 export const RUBROS = [
   {
     ico: 'capsula',
@@ -139,22 +143,26 @@ export const RUBROS = [
   {
     ico: 'gota',
     titulo: 'Cosméticos y cuidado de la piel',
+    categoria: 'Cosméticos y cuidado de la piel',
     texto:
       'Te asesoramos según tu tipo de piel, con honestidad y sin empujarte productos que no necesitás.',
   },
   {
     ico: 'hoja',
     titulo: 'Vitaminas y suplementos',
+    categoria: 'Vitaminas y suplementos',
     texto: 'Multivitamínicos, hierro, calcio y suplementos para acompañar tu día a día.',
   },
   {
     ico: 'frasco',
     titulo: 'Cuidado personal',
+    categoria: 'Higiene y cuidado personal',
     texto: 'Higiene, cuidado del bebé, productos de uso diario para toda la familia.',
   },
   {
     ico: 'botiquin',
     titulo: 'Primeros auxilios',
+    categoria: 'Primeros auxilios y material médico',
     texto: 'Vendas, gasas, antisépticos y todo lo básico para tener el botiquín de la casa listo.',
   },
   {

@@ -20,7 +20,7 @@
  * Los dos lados —el pre-renderizado y el sitemap— la sacan de acá. Si cada uno
  * la armara a su manera, un día el sitemap apuntaría a páginas que no existen.
  */
-import { normalizar } from './buscar.js';
+import { normalizar } from './normalizar.js';
 
 export function slug(texto) {
   return normalizar(texto).toLowerCase().replace(/ /g, '-');

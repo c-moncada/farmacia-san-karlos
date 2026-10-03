@@ -15,9 +15,10 @@
 /* Sin tildes, en mayúscula, sin puntuación y con el número separado de la
    letra que le sigue ("1Tab" → "1 TAB", "120ml" → "120 ML").
 
-   TIENE QUE SER IDÉNTICA a la de src/catalogo/buscar.js del sitio: esta arma
-   la clave y las reglas, y aquella la consulta del buscador. Si difieren, hay
-   búsquedas que no encuentran nada. */
+   TIENE QUE SER IDÉNTICA a la de src/catalogo/normalizar.js del sitio: esta
+   arma la clave y las reglas, y aquella la consulta del buscador y la
+   dirección de cada página. Si difieren, hay búsquedas que no encuentran
+   nada. */
 export function normalizar(texto) {
   return texto
     .normalize('NFD')

@@ -1,3 +1,4 @@
+import { rutaCategoria } from '../catalogo/rutas.js';
 import { NEGOCIO, PREGUNTAS, RUBROS } from '../data/negocio.js';
 
 /* JSON-LD schema.org/Pharmacy. Es lo que lee Google para entender qué es
@@ -55,13 +56,15 @@ export function SchemaOrg() {
     knowsLanguage: 'es-HN',
     currenciesAccepted: 'HNL',
     /* El catálogo sale de los mismos RUBROS que se ven en pantalla: no hay
-       una lista de categorías para Google y otra para la gente. */
+       una lista de categorías para Google y otra para la gente. Los que
+       tienen página propia llevan su dirección, la misma del enlace. */
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `Productos de ${NEGOCIO.nombre}`,
       itemListElement: RUBROS.map((rubro) => ({
         '@type': 'OfferCatalog',
         name: rubro.titulo,
+        ...(rubro.categoria && { url: new URL(rutaCategoria(rubro.categoria), NEGOCIO.url).href }),
       })),
     },
   };

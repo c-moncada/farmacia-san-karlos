@@ -10,20 +10,7 @@
  * catalogo/lista-consulta.js.
  */
 import { enlaceWhatsApp, mensajeBusquedaSinResultados } from '../data/negocio.js';
-
-/* TIENE que ser idéntica a la de backend/src/categorias.js: aquella arma la
-   clave de cada producto y las reglas de categoría, y esta la consulta. Se
-   separa el número de la letra ("x 1Tab." → "X 1 TAB") porque los nombres del
-   sistema de la farmacia vienen pegados, y "1TAB" no coincidiría con "TAB". */
-export function normalizar(texto) {
-  return texto
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toUpperCase()
-    .replace(/[^A-Z0-9]+/g, ' ')
-    .replace(/(\d)([A-Z])/g, '$1 $2')
-    .trim();
-}
+import { normalizar } from './normalizar.js';
 
 /* Cómo escribe la gente contra cómo está cargado en el sistema de la
    farmacia. Contado sobre el catálogo real: 180 jarabes dicen "Jbe" y solo 27
