@@ -375,6 +375,22 @@ header.pegado .nav{height:62px}
 .rubro-enlace svg{width:18px;height:18px;transition:transform .25s var(--curva)}
 .rubro-enlace:hover{text-decoration-color:#fff}
 .rubro-enlace:hover svg{transform:translateX(4px)}
+/* Los rubros que llevan a su categoría: el título es el enlace y su ::after se
+   estira sobre la pieza entera (la .rubro es su bloque contenedor), así que en
+   el teléfono se toca en cualquier lado. La pieza no se mueve; se mueve la
+   flecha, como en "Ver el catálogo". El anillo de foco va adentro de la pieza
+   y en cartulina: el verde del :focus-visible general no se ve sobre el
+   ladrillo. */
+.rubro-titulo{color:inherit;text-decoration:none;text-underline-offset:4px;
+  text-decoration-color:rgba(255,255,255,.45)}
+.rubro-titulo::after{content:"";position:absolute;inset:0}
+.rubro-titulo-fin{white-space:nowrap}
+.rubro-titulo svg{display:inline-block;width:18px;height:18px;margin-left:8px;vertical-align:-2px;
+  color:#A9D6BF;transition:transform .25s var(--curva)}
+.rubro-titulo:hover{text-decoration-line:underline}
+.rubro-titulo:hover svg{transform:translateX(4px)}
+.rubro-titulo:focus-visible{outline:none}
+.rubro-titulo:focus-visible::after{outline:2px solid var(--cartulina);outline-offset:-8px;border-radius:8px}
 /* El domicilio es lo único de la lista que se pide y no se compra en el
    mostrador: va en la pieza negra, la del taco, y con el botón de WhatsApp. */
 .rubro-domicilio{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%),var(--grano) 0 0/300px,#1D2622}
