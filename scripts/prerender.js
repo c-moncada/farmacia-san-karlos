@@ -27,6 +27,18 @@ const dist = path.join(raiz, 'dist');
 const SITIO = NEGOCIO.url.replace(/\/$/, '');
 const SSR_CATALOGO = '.ssr-catalogo/entry-server-catalogo.js';
 
+/* Un enlace de verdad: un <a> con la dirección en su href, escrito en el HTML.
+ * Es lo único que Google sigue para llegar a otra página. Un botón que lleve a
+ * otra página con JavaScript (un onClick con location.href, o el router.push
+ * de otros frameworks) no le abre ningún camino, y buscar `href="/catalogo"`
+ * como texto suelto no alcanza: también aparece dentro de un data-href.
+ *
+ * Como en los controles de texto, la comilla decide: '/catalogo"' es esa
+ * dirección y '/catalogo/' cualquiera que empiece así. */
+function enlaceA(direccion) {
+  return new RegExp(`<a\\s(?:[^>]*\\s)?href="${direccion}`);
+}
+
 /* Las dos páginas del sitio que tienen su propio HTML de entrada.
  *
  * `huecos` empareja cada contenedor vacío del HTML con la parte del render que
@@ -54,10 +66,10 @@ const PAGINAS = [
       ['el titular del hero', 'farmacia'],
       ['el enlace a Google Maps', 'google.com/maps'],
       ['las preguntas frecuentes', '"@type": "FAQPage"'],
-      ['el enlace al catálogo', 'href="/catalogo"'],
+      ['el enlace al catálogo', enlaceA('/catalogo"')],
       /* Los rubros del mosaico llevan a su categoría. Que esas páginas
          existan se controla más abajo, cuando ya están armadas. */
-      ['el enlace a la página de una categoría', 'href="/catalogo/'],
+      ['el enlace a la página de una categoría', enlaceA('/catalogo/')],
     ],
     sitemap: { changefreq: 'monthly', priority: '1.0' },
   },
@@ -88,8 +100,8 @@ const PAGINAS = [
       /* Los caminos de Google (y de la gente) desde acá hasta la página de
          cada categoría y de cada producto. Que lleven a páginas que existen
          se controla más abajo, cuando ya están armadas. */
-      ['el enlace a la página de una categoría', 'href="/catalogo/'],
-      ['el enlace a la página de un producto', 'href="/producto/'],
+      ['el enlace a la página de una categoría', enlaceA('/catalogo/')],
+      ['el enlace a la página de un producto', enlaceA('/producto/')],
     ],
     /* Control aparte, con número: cuenta los productos escritos en el HTML y
        los compara con los que dice el archivo de datos. Es lo que atrapa una
@@ -125,8 +137,21 @@ function rellenar(vacio, contenido) {
 
 function revisar(html, controles, quien) {
   for (const [nombre, aguja] of controles) {
-    if (!html.includes(aguja)) morir(`falta ${nombre} en ${quien} (buscaba ${aguja})`);
+    const esta = typeof aguja === 'string' ? html.includes(aguja) : aguja.test(html);
+    if (!esta) morir(`falta ${nombre} en ${quien} (buscaba ${aguja})`);
   }
+}
+
+/* Cada producto de una lista (en /catalogo, en la página de su categoría y
+   entre los vecinos de otro producto) es un enlace a su página: el renglón
+   empieza con un <a href="/producto/…"> (htmlDeProducto, en
+   src/catalogo/lista-html.js). Es el camino de Google hasta cada producto. Un
+   renglón que llevara a su página con JavaScript seguiría siendo un .cat-item,
+   y la cuenta de productos no se enteraría. */
+const RENGLON = /class="cat-item"/g;
+const RENGLON_CON_ENLACE = /<li class="cat-item"><a\s(?:[^>]*\s)?href="\/producto\/[^"]+"/g;
+function renglonesSinEnlace(html) {
+  return (html.match(RENGLON) ?? []).length - (html.match(RENGLON_CON_ENLACE) ?? []).length;
 }
 
 /* Lo mismo que hace escapar() en src/catalogo/lista-html.js, para comparar
@@ -162,6 +187,9 @@ for (const pagina of PAGINAS) {
       morir(`${nombre}: el HTML de ${pagina.nombre} trae ${encontrados} y esperaba ${esperados}`);
     }
   }
+
+  const sinEnlace = renglonesSinEnlace(html);
+  if (sinEnlace) morir(`el HTML de ${pagina.nombre} trae ${sinEnlace} productos que no son un enlace a su página`);
 
   await writeFile(archivoHtml, html);
   console.log(`  prerender: dist/${pagina.html} con la página escrita, ${kb(html)} KB`);
@@ -234,6 +262,9 @@ for (const pagina of paginas) {
   revisar(html, CONTROLES_FICHA, quien);
   revisar(html, [['la dirección canónica', `<link rel="canonical" href="${SITIO}${pagina.ruta}">`]], quien);
 
+  const sinEnlace = renglonesSinEnlace(html);
+  if (sinEnlace) morir(`${quien} trae ${sinEnlace} productos que no son un enlace a su página`);
+
   if (pagina.tipo === 'producto') {
     revisar(
       html,
@@ -264,13 +295,8 @@ for (const pagina of paginas) {
 /* Los de /catalogo también: son 2.860 enlaces a páginas de producto y 15 a
    las de categoría, y se escribieron antes de que esas páginas existieran. */
 const htmlCatalogo = await readFile(path.join(dist, 'catalogo.html'), 'utf8');
-let enlacesCatalogo = 0;
 for (const [, destino] of htmlCatalogo.matchAll(ENLACE_INTERNO)) {
   if (!existentes.has(destino)) morir(`el catálogo enlaza a ${destino}, que no existe`);
-  enlacesCatalogo++;
-}
-if (enlacesCatalogo < TOTAL_PRODUCTOS) {
-  morir(`el catálogo trae ${enlacesCatalogo} enlaces a páginas y tiene ${TOTAL_PRODUCTOS} productos`);
 }
 
 /* Y los de la portada: los rubros llevan a la página de su categoría, que

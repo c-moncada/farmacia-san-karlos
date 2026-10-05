@@ -127,7 +127,7 @@ Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadena
 
 El resultado son 31 KB de HTML en la portada, 522 KB (53 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
 
-`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo y los de las categorías; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
+`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo y los de las categorías; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. Los enlaces los busca como `<a href>` de verdad y no como un `href="…"` suelto, que también está dentro de un `data-href`; y en todas las páginas cada renglón de producto tiene que empezar con su `<a href="/producto/…">`, porque un renglón que llevara a su página con JavaScript seguiría contando como `.cat-item`. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
 
 Esto es lo primero que se pierde si alguien agrega un router, mueve contenido a `useEffect` o trae una librería que solo corre en el navegador. Cualquier cosa que se dibuje únicamente después de montar **no la ve Google**.
 
@@ -193,6 +193,12 @@ la plantilla) y `cleanUrls` de Vercel sirve `catalogo.html` en `/catalogo`,
 `producto/abrilar-jbe-100-ml.html` en `/producto/abrilar-jbe-100-ml`. Quien entra a ver el
 horario no descarga 2.860 productos, y quien busca un producto no espera la
 galería de fotos.
+
+Las páginas se enlazan con `<a href>` comunes, escritos en el HTML: es lo
+único que Google sigue. No hace falta `<Link>`: el de Next y el de React Router
+terminan escribiendo ese mismo `<a>`. Un botón que navegue con `onClick` o
+`router.push` dejaría a Google sin camino. Por eso los controles de
+`prerender.js` buscan el `<a>` y no un `href` suelto.
 
 Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una sola página y cada round-trip extra se paga en datos móviles. Las dos únicas dependencias del sitio son `react` y `react-dom`; la del backend es `pg`.
 
