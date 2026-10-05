@@ -37,16 +37,32 @@ export const NEGOCIO = {
      abajo buscaban por texto ("Farmacia San Karlos Avenida Gutemberg..."), y
      eso es ambiguo: existe una "Farmacia San Carlos" (con C) sin ninguna
      relación, y una búsqueda por nombre puede mezclar las dos. Con el
-     Place ID no hay ambigüedad posible, siempre es esta ficha exacta. */
+     Place ID no hay ambigüedad posible, siempre es esta ficha exacta.
+     Es la misma ficha del mapa embebido: el Place ID es base64 y, decodificado,
+     trae el par 0x8f6fa3706e2731b7:0xc31647d9f9b1f235 que va en el `!1s` de
+     mapaEmbed, donde Google la rotula "Farmacia San Karlos". */
   placeId: 'ChIJtzEnbnCjb48RNfKx-dlHFsM',
-  /* Un solo enlace de Maps para toda la página. En el sitio estático anterior
-     esta URL estaba escrita dos veces (header y panel móvil) y había que
-     acordarse de cambiar las dos.
+  /* Un solo enlace de Maps para toda la página: el "Cómo llegar" del header,
+     de Visitanos y de cada página de producto, la placa del hero y el
+     `hasMap` del JSON-LD. Se arma con el Place ID de arriba, que así queda
+     escrito una sola vez.
      Antes eran búsquedas por texto y el mapa embebido mostraba un pin
      genérico con "No hay opiniones" en vez del perfil real (reseñas,
-     fotos, horario). Con `place_id:` en la `q` de Maps, el mapa muestra la
-     ficha verificada de verdad. */
-  mapaBusqueda: 'https://www.google.com/maps/place/?q=place_id:ChIJtzEnbnCjb48RNfKx-dlHFsM',
+     fotos, horario).
+     Es el formato que documenta Google (Maps URLs: `api=1`, `query` y
+     `query_place_id`), el que Google promete que abre igual en el navegador y
+     en la app de Maps del teléfono, que es donde lo toca casi todo el que
+     entra. Hasta octubre de 2026 era `/maps/place/?q=place_id:…`, un atajo
+     que Google no documenta; el mismo atajo ya falló una vez en este sitio,
+     en el mapa embebido (ver abajo).
+     Maps abre la ficha del Place ID y solo usa `query` si no la encuentra.
+     Por eso `query` son las coordenadas y no el nombre: si un día falla, cae
+     un pin donde está la farmacia y no una búsqueda por texto que podría dar
+     con la "San Carlos". */
+  get mapaBusqueda() {
+    const { lat, lng } = this.geo;
+    return `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}&query_place_id=${this.placeId}`;
+  },
   /* Este es el código de inserción oficial, sacado de "Compartir > Incorporar
      un mapa" en el propio Maps. OJO: `...?q=place_id:XXX&output=embed` NO
      sirve — ese endpoint se traga el place_id y cae a la vista del mundo
