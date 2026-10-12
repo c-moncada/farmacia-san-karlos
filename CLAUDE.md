@@ -726,6 +726,34 @@ la verificación).
   Perfil de Empresa (Rendimiento), que es donde se mide el objetivo del
   proyecto.
 
+**Segunda lectura** (exportada el 12 de octubre de 2026, con datos hasta el
+10): 1.284 impresiones y 8 clics. Las impresiones por día pasaron de ~11 a 511
+entre el 4 y el 10 de octubre, y casi todo el salto lo explican las páginas por
+producto.
+
+- **Indexación de páginas va atrasada respecto de Rendimiento.** Ese 12 de
+  octubre Search Console daba por indexadas solo la portada, `/catalogo` y
+  `/catalogo/higiene-y-cuidado-personal`, pero Rendimiento ya tenía **461
+  direcciones con impresiones** (455 productos, 4 categorías, la portada y
+  `/catalogo`). Una dirección que tuvo impresiones está indexada. Para saber
+  cuántas hay, se mira Rendimiento › Páginas y no el contador de Indexación.
+  No hace falta pedir la indexación de a una: la inspección permite unas 10
+  por día y son 2.877.
+- Los productos se llevaron el 86% de las impresiones (1.103), con posición
+  media 9,3 (el fondo de la primera página) y 362 de los 455 dentro de la
+  primera página. Hubo 3 clics (CTR 0,27%). 29 de las 154 consultas visibles
+  piden "precio" ("nexium 40 mg precio honduras"); la descripción ya responde
+  "Consultá el precio… por WhatsApp" y el precio no se publica (ver las reglas).
+- La portada tuvo 182 impresiones, 5 clics y posición 5,2. "farmacia san
+  carlos" sigue en 1. Las genéricas no se movieron: "farmacias en tegucigalpa"
+  está en 12 y "farmacias tegucigalpa" en 17,7.
+- El 90% fue en el teléfono (1.151). En computadora la posición media es 16,8,
+  contra 7,7 en el teléfono. Honduras puso 1.062 impresiones, Estados Unidos
+  94 y España 45.
+- Los medicamentos con receta ya tienen su propio resultado (escitalopram,
+  metotrexato, antibióticos como dicloxacilina y ampicilina). El pendiente 4
+  dejó de ser hipotético.
+
 ## Reglas que NO se pueden romper
 
 - **El HTML tiene que salir pre-renderizado.** Si el build deja de escribir las páginas dentro de sus contenedores, el sitio pierde su razón de existir.
