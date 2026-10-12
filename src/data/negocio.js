@@ -315,10 +315,11 @@ export const FICHAS = {
      va al final y sin agregados: esa regla es del Perfil de Empresa. */
   tituloProducto: (producto) => `${producto} en Tegucigalpa — ${NEGOCIO.nombre}`,
   tituloCategoria: (categoria) => `${categoria} en Tegucigalpa — ${NEGOCIO.nombre}`,
-  /* Lo que Google muestra debajo del título. El nombre y el barrio van
-     primero porque se cortan después de unos 155 caracteres. */
+  /* Lo que Google muestra debajo del título; en el teléfono corta a ~120
+     caracteres. El precio va primero porque es lo que más se busca junto al
+     nombre ("nexium 40 mg precio honduras", Search Console, octubre 2026). */
   descripcionProducto: (producto) =>
-    `${producto} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Consultá el precio y si hay disponible por WhatsApp al ${NEGOCIO.telefono.visible}. Abrimos de lunes a sábado de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}`,
+    `${producto}: preguntá el precio por WhatsApp al ${NEGOCIO.telefono.visible} y te lo decimos al momento. ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Llevamos pedidos a domicilio.`,
   descripcionCategoria: (categoria, cuantos, intro) =>
     `${cuantos} productos de ${categoria.toLowerCase()} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${intro} Consultá precio y disponibilidad por WhatsApp.`,
 

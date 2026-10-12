@@ -619,8 +619,12 @@ se hidrate sin saber en qué página está.
 **Cada página de producto** lleva:
 
 - Título "Pedialyte Coco 500ml en Tegucigalpa — Farmacia San Karlos" y una
-  descripción con el nombre, el barrio, el WhatsApp y el horario (todo en
-  `FICHAS`, `negocio.js`).
+  descripción que abre con el nombre y "preguntá el precio por WhatsApp", y
+  después el barrio y el domicilio (todo en `FICHAS`, `negocio.js`). El
+  precio va primero desde la segunda lectura de Search Console: es lo que más
+  se busca junto al nombre, y el teléfono corta a ~120 caracteres. La portada
+  lleva un `WebSite` en el JSON-LD para que Google escriba "Farmacia San
+  Karlos" arriba de cada resultado y no la dirección de vercel.app.
 - Las migas visibles (Inicio › Catálogo › Cuidado del bebé) y en `BreadcrumbList`.
 - El nombre exacto como titular. **No se "limpia"** ("x 1 Tab. Uni." queda):
   es lo que la farmacia reconoce cuando le llega por WhatsApp.

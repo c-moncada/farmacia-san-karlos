@@ -61,6 +61,7 @@ const PAGINAS = [
     huecos: [['<div id="root"></div>', (render) => render]],
     controles: [
       ['el JSON-LD de la farmacia', '"@type": "Pharmacy"'],
+      ['el nombre del sitio para Google', '"@type": "WebSite"'],
       ['la dirección', 'Avenida Gutemberg'],
       ['el horario de apertura', '"opens": "08:00"'],
       ['el titular del hero', 'farmacia'],

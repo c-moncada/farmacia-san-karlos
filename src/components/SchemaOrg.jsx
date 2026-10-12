@@ -83,7 +83,17 @@ export function SchemaOrg() {
     })),
   };
 
-  const datos = { '@context': 'https://schema.org', '@graph': [farmacia, faq] };
+  /* El nombre que Google escribe arriba de cada resultado, en todas las
+     páginas del sitio. Sin esto lo adivina, y puede poner la dirección de
+     vercel.app en vez del nombre. */
+  const sitio = {
+    '@type': 'WebSite',
+    '@id': `${NEGOCIO.url}#sitio`,
+    name: NEGOCIO.nombre,
+    url: NEGOCIO.url,
+  };
+
+  const datos = { '@context': 'https://schema.org', '@graph': [sitio, farmacia, faq] };
 
   return (
     <script
