@@ -21,12 +21,14 @@
  *
  * La URL sale de CATALOGO_API; sin eso, la del servicio en Render.
  */
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { slug } from '../src/catalogo/rutas.js';
 
 const API = (process.env.CATALOGO_API ?? 'https://farmacia-san-karlos-api.onrender.com').replace(/\/$/, '');
 const SALIDA_CATEGORIAS = path.resolve(process.cwd(), 'src/data/catalogo-categorias.js');
 const SALIDA_PRODUCTOS = path.resolve(process.cwd(), 'src/data/catalogo-productos.js');
+const FOTOS_PROPIAS = path.resolve(process.cwd(), 'public/img/productos');
 
 function morir(mensaje) {
   console.error(`\n  traer-catalogo: ${mensaje}\n`);
@@ -65,6 +67,40 @@ if (productos.length !== total) morir(`la API dice ${total} productos y mandó $
 const fueraDeRango = productos.find(([, c]) => !categorias[c]);
 if (fueraDeRango) morir(`"${fueraDeRango[0]}" apunta a una categoría que no existe`);
 
+/* Las fotos propias: las que la farmacia le sacó al producto en el local (las
+   de sus estados de WhatsApp, por ejemplo). Viven en public/img/productos/ y
+   el nombre del archivo es la dirección del producto, en dos tamaños:
+   griin-skin-x-14-sobres.200.jpg y griin-skin-x-14-sobres.400.jpg, igual que
+   las de Open Food Facts (fichas-html.js arma la 2x cambiando .200. por
+   .400.). Le ganan a la foto de la base: son el producto que está en el
+   estante, no uno parecido.
+
+   Una foto que no encuentra su producto no tumba la compilación: si alguien
+   renombra u oculta el producto en el panel, "Publicar cambios" tiene que
+   seguir funcionando. Se avisa en el registro y la foto no sale. */
+const propias = new Map();
+const sinUsar = [];
+if (existsSync(FOTOS_PROPIAS)) {
+  const archivos = new Set(readdirSync(FOTOS_PROPIAS));
+  for (const archivo of archivos) {
+    const [, direccion, lado] = archivo.match(/^(.+)\.(200|400)\.jpg$/) ?? [];
+    const otro = `${direccion}.${lado === '200' ? 400 : 200}.jpg`;
+    if (!direccion) sinUsar.push(`${archivo} (el nombre tiene que terminar en .200.jpg o .400.jpg)`);
+    else if (!archivos.has(otro)) sinUsar.push(`${archivo} (falta ${otro})`);
+    else if (lado === '200') propias.set(direccion, `/img/productos/${archivo}`);
+  }
+}
+let conFotoPropia = 0;
+for (const producto of productos) {
+  const direccion = slug(producto[0]);
+  if (!propias.has(direccion)) continue;
+  producto[2] = propias.get(direccion);
+  propias.delete(direccion);
+  conFotoPropia++;
+}
+for (const direccion of propias.keys()) sinUsar.push(`${direccion}.200.jpg (ningún producto visible tiene esa dirección)`);
+for (const archivo of sinUsar) console.warn(`  traer-catalogo: AVISO, foto propia sin usar: public/img/productos/${archivo}`);
+
 const AVISO = `/* GENERADO POR scripts/traer-catalogo.js AL COMPILAR — NO EDITAR A MANO.
  *
  * Sale de la API del backend (${API}/api/catalogo), que lo lee de la base.
@@ -102,7 +138,8 @@ const archivoProductos = `${AVISO}
 
 /* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null, nota o null].
    Ordenados alfabéticamente. La miniatura solo existe si alguien la aprobó en
-   el panel; la nota, si alguien la escribió ahí. */
+   el panel o si es una foto propia de public/img/productos/; la nota, si
+   alguien la escribió en el panel. */
 export const PRODUCTOS = [
 ${productos.map((p) => JSON.stringify(p)).join(',\n')},
 ];
@@ -113,5 +150,6 @@ writeFileSync(SALIDA_PRODUCTOS, archivoProductos);
 
 const conFoto = productos.filter((p) => p[2]).length;
 console.log(
-  `  traer-catalogo: ${total} productos en ${categorias.length} categorías, ${conFoto} con foto (de ${API})`,
+  `  traer-catalogo: ${total} productos en ${categorias.length} categorías, ${conFoto} con foto` +
+    ` (${conFotoPropia} propias) (de ${API})`,
 );

@@ -124,6 +124,38 @@ buscan en Google ni en sitios de fabricantes**: tienen derechos de autor.
   algún día hace falta, se copian a un almacenamiento propio y se cambia la URL
   en la base.
 
+**Fotos propias** (13 de octubre de 2026): las que la farmacia le saca al
+producto en el local, como las de sus estados de WhatsApp. Van en
+`public/img/productos/`, en dos tamaños, y **el nombre del archivo es la
+dirección del producto** (lo que va después de `/producto/`):
+`griin-skin-x-14-sobres.200.jpg` y `griin-skin-x-14-sobres.400.jpg`. Al
+compilar, `scripts/traer-catalogo.js` las cruza con el catálogo y **le ganan a
+la foto de la base**: son el producto que está en el estante, no uno parecido.
+
+- No pasan por el panel: el panel no las ve y "Quitar foto" no las saca. Para
+  sacar una se borran sus dos archivos.
+- Una foto que no encuentra su producto (se renombró, se ocultó, el archivo
+  está mal nombrado o le falta el otro tamaño) **no tumba la compilación**: el
+  registro del build dice `AVISO, foto propia sin usar` y la foto no sale. Si
+  tumbara el build, ocultar un producto en el panel dejaría de publicar sin que
+  nadie se entere.
+- No llevan crédito: `creditosDe` (`fichas-html.js`) las salta.
+- **Antes de subir una se borran las etiquetas de precio** que traiga
+  (las del local tienen el precio escrito a mano): es la misma regla de no
+  publicar precios. Se recorta solo el producto (sin la barra de WhatsApp ni el
+  texto del estado), el lado largo a 200 y a 400 px, sin agrandar, JPG ~80.
+  En las primeras siete, el "220" de la Omega 3 y la etiqueta de la tapa del
+  Nivea Sun.
+- La misma regla de las otras: **la presentación tiene que coincidir**. La
+  Keri del estado era de 20 oz y el catálogo tiene la de 15: no se usó.
+
+Las primeras siete salieron de los estados del 13 de octubre de 2026: Griin
+Skin, Depilex Avena, Nivea Sun 50+, Nivea Crema Bote 400 ml, Vitamina E bote
+x 50 (Procaps), Omega 3 bote x 100 (Vesa) y Blancoderma (la original). Se
+cruzaron con la copia del catálogo del 29 de septiembre (la red de la sesión
+de Claude no llegaba a la API): si alguno se renombró desde entonces, el
+aviso aparece en el build de Vercel. Ver el pendiente 7.
+
 ## La regla que sostiene todo: el HTML sale escrito
 
 El objetivo del proyecto es que **Google entienda que acá hay una farmacia, dónde queda y a qué hora abre**. Una SPA normal entrega un `<div id="root">` vacío y deja que el rastreador ejecute JavaScript para enterarse.
@@ -187,6 +219,7 @@ src/index.css                 todo el CSS, en un archivo
 scripts/traer-catalogo.js     el primer paso del build: la API → src/data/catalogo-*.js
 scripts/prerender.js          el último paso del build: todas las páginas y el sitemap
 public/                       logo.svg, logo-claro.svg, favicon.svg, apple-touch-icon.png, robots.txt, img/, fonts/
+public/img/productos/         las fotos propias de producto, con la dirección del producto como nombre
 DESIGN.md                     el sistema visual: el piso del local (tokens, reglas)
 PRODUCT.md                    la verdad del producto, resumida para trabajo de diseño
 .impeccable/briefs/sitio.md   el contrato de la dirección visual (solo desarrollo)
@@ -423,6 +456,18 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
    CTR.
+7. **Fotos de los estados de WhatsApp que no tienen producto** (13 de octubre
+   de 2026). No estaban en el catálogo del 29 de septiembre: CeraVe Hydrating
+   Cleanser 236 ml, Keri Original 20 oz (el catálogo tiene la de 15),
+   Bifonaderm solución 30 ml, Vitamina E Kurantis 1000 UI y 400 UI (cajas de
+   60), Gummi Kids multivitamínico, Fitamin Magnesio x 60, Fitamin Melatonina
+   x 60 gomitas (el catálogo tiene "Melatonina Bote x 60 Tab", que no dice la
+   marca), Fitamin Myo D-Chiro Inositol x 120, Pharmatek Colágeno con ácido
+   hialurónico x 100 y Omega 3-6-9 Vesa. Si ya están cargados en el panel, o
+   cuando se carguen, hay que pasar la dirección de cada uno y volver a mandar
+   las capturas. Y **confirmar con la farmacia** que "Nivea Crema Bote 400 ml"
+   es la Regeneración Intensiva de la foto: el nombre no dice cuál de las
+   cremas Nivea de 400 ml es.
 
 ## El catálogo (`/catalogo`)
 
@@ -817,7 +862,7 @@ producto.
 - **La dirección de un producto sale de su nombre** (`rutas.js`), con la misma cuenta que la clave única de la base. No inventar direcciones a mano ni guardarlas aparte: dejarían de coincidir con la base.
 - **Nada de `Product` ni `Offer` en el JSON-LD.** Google los exige con precio o reseñas, y sin eso son un error por página en Search Console; con precio, se rompe la regla de no publicar precios.
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
-- **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie).
+- **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista. La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
 - **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE` y `VERCEL_DEPLOY_HOOK` viven en Render (y en `backend/.env` en local, que git ignora).
 - **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido.
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.

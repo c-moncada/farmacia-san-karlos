@@ -121,7 +121,8 @@ const MIGAS_BASE = [
    crédito nombra solo las que de verdad se ven. Se reconoce por el dominio de
    la foto (images.openfoodfacts.org → world.openfoodfacts.org). Si alguna no
    coincide con ninguna fuente conocida, se nombran todas: sobra un crédito
-   antes que faltar uno. */
+   antes que faltar uno. Las propias (/img/productos/…, del mismo sitio) las
+   sacó la farmacia y no le deben crédito a nadie. */
 function creditosDe(fotos, creditos) {
   const dominio = (url) => {
     try {
@@ -132,7 +133,7 @@ function creditosDe(fotos, creditos) {
   };
   const usados = new Set();
   for (const foto of fotos) {
-    if (!foto) continue;
+    if (!foto || foto.startsWith('/')) continue;
     const credito = creditos.find((c) => dominio(c.url) === dominio(foto));
     if (!credito) return creditos;
     usados.add(credito);
@@ -158,6 +159,7 @@ function vecinos(grupo, indice) {
 /* La foto grande del producto. En la base se guarda la miniatura de 200px
    (image_front_small_url de Open Food Facts); la de 400 es la misma dirección
    con .400. en vez de .200., y esas bases generan siempre los dos tamaños.
+   Las fotos propias (public/img/productos/) se guardan con la misma forma.
    Va como 2x, para pantallas densas. Si la dirección no tiene esa forma, va
    la miniatura sola. */
 function htmlDeFotoGrande(nombre, foto, tipo) {
