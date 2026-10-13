@@ -56,3 +56,20 @@ og:image
 Las dos líneas de og:image en index.html apuntan a fachada.jpg: esa es la
 miniatura que sale al compartir el enlace por WhatsApp. Si algún día hay una
 foto mejor del frente, se reemplaza el archivo y no hay que tocar el HTML.
+
+
+FOTOS DE PRODUCTO (public/img/productos)
+----------------------------------------
+Son otra cosa: la foto de UN producto del catálogo, sacada en el local.
+Cada una va en dos tamaños y se llama como la dirección del producto, lo
+que va después de /producto/ en su página:
+
+  farmacia-san-karlos.vercel.app/producto/griin-skin-x-14-sobres
+  → productos/griin-skin-x-14-sobres.200.jpg   (200 px de lado largo)
+  → productos/griin-skin-x-14-sobres.400.jpg   (400 px de lado largo)
+
+Antes de copiarla: recortar solo el producto y borrar cualquier etiqueta
+con el precio. Que sea la misma presentación (la Keri de 20 oz no es la de
+15). Al volver a publicar aparece sola, en la lista y en su página, y le
+gana a la foto de Open Food Facts si el producto tenía una. Si el nombre no
+coincide con ningún producto, la compilación lo avisa y la foto no sale.
