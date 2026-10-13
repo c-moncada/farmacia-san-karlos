@@ -77,3 +77,12 @@ create table if not exists publicaciones (
 -- 2026: los productos se quedan en la posición 9). La escribe una persona,
 -- no una búsqueda automática: es información de salud.
 alter table productos add column if not exists nota text;
+
+-- Los productos que se dieron de alta desde el repositorio (db/altas.js) y no
+-- desde el panel. `npm run migrar` aplica cada alta una sola vez y la anota
+-- acá: si después se renombra u oculta en el panel, el próximo arranque no la
+-- vuelve a crear con el nombre del repositorio.
+create table if not exists altas (
+  nombre   text primary key,
+  aplicada timestamptz not null default now()
+);

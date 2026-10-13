@@ -79,6 +79,20 @@ hook* de Vercel (`VERCEL_DEPLOY_HOOK`). Sin publicar, lo editado está en la bas
 pero no en el sitio: el sitio es estático.
 
 - Ocultar en vez de borrar: el panel no borra productos a propósito.
+- **Altas desde el repositorio** (13 de octubre de 2026): para cuando quien
+  carga no tiene el panel a mano (una sesión de Claude en la nube no llega a
+  la base ni a la API), los productos nuevos se escriben en
+  `backend/db/altas.js` (nombre y categoría) y `npm run migrar`, que Render
+  corre en cada arranque, los inserta. Llegan a la base cuando el cambio
+  llega a `main` y Render redespliega el backend. **Cada alta se aplica una
+  sola vez** (tabla `altas`): si después se renombra u oculta en el panel, el
+  arranque siguiente no la vuelve a crear; si la clave ya existía, no la
+  toca. Si entró alguna, `migrar` llama al deploy hook de Vercel (lo mismo
+  que "Publicar cambios") y lo anota en `publicaciones`. Una alta mal escrita
+  se avisa y se saltea: si `migrar` fallara, no arrancaría la API y con ella
+  se caería cada compilación del sitio. Después de entrar, el producto se
+  edita en el panel como cualquier otro; esa lista no sirve para corregir
+  nombres.
 - **La nota** ("Agregar nota", debajo del nombre) son dos o tres renglones
   que la farmacia escribe sobre el producto: qué es, la presentación, si pide
   receta. Sale en la página del producto, debajo del titular, un párrafo por
@@ -147,14 +161,20 @@ la foto de la base**: son el producto que está en el estante, no uno parecido.
   En las primeras siete, el "220" de la Omega 3 y la etiqueta de la tapa del
   Nivea Sun.
 - La misma regla de las otras: **la presentación tiene que coincidir**. La
-  Keri del estado era de 20 oz y el catálogo tiene la de 15: no se usó.
+  Keri del estado era de 20 oz y el catálogo tenía la de 15: no se le puso a
+  esa, se dio de alta la de 20 como producto aparte.
+- Para tapar una etiqueta sin dejar un manchón se usó *inpainting* (OpenCV,
+  `cv2.inpaint` con Telea) sobre la forma de la etiqueta, en un entorno de
+  Python aparte: no es dependencia del proyecto.
 
-Las primeras siete salieron de los estados del 13 de octubre de 2026: Griin
-Skin, Depilex Avena, Nivea Sun 50+, Nivea Crema Bote 400 ml, Vitamina E bote
-x 50 (Procaps), Omega 3 bote x 100 (Vesa) y Blancoderma (la original). Se
-cruzaron con la copia del catálogo del 29 de septiembre (la red de la sesión
-de Claude no llegaba a la API): si alguno se renombró desde entonces, el
-aviso aparece en el build de Vercel. Ver el pendiente 7.
+Las primeras 18 salieron de los estados del 13 de octubre de 2026. Siete
+eran de productos que ya estaban: Griin Skin, Depilex Avena, Nivea Sun 50+,
+Nivea Crema Bote 400 ml, Vitamina E bote x 50 (Procaps), Omega 3 bote x 100
+(Vesa) y Blancoderma (la original). Las otras once son de los productos que
+se dieron de alta ese día desde `backend/db/altas.js` (ver "El panel").
+Se cruzaron con la copia del catálogo del 29 de septiembre (la red de la
+sesión de Claude no llegaba a la API): si alguno se renombró desde entonces,
+el aviso aparece en el build de Vercel. Ver el pendiente 7.
 
 ## La regla que sostiene todo: el HTML sale escrito
 
@@ -227,6 +247,7 @@ backend/src/servidor.js       la API y las rutas del panel (node:http, sin frame
 backend/src/admin.html        el panel, HTML y JS sin dependencias
 backend/src/categorias.js     normalizar() y las reglas de categoría
 backend/db/esquema.sql        productos, candidatos (fotos), publicaciones
+backend/db/altas.js           productos dados de alta desde el repositorio (los inserta migrar, una vez)
 backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes
 render.yaml                   el Blueprint de Render
 ```
@@ -456,18 +477,21 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
    CTR.
-7. **Fotos de los estados de WhatsApp que no tienen producto** (13 de octubre
-   de 2026). No estaban en el catálogo del 29 de septiembre: CeraVe Hydrating
-   Cleanser 236 ml, Keri Original 20 oz (el catálogo tiene la de 15),
-   Bifonaderm solución 30 ml, Vitamina E Kurantis 1000 UI y 400 UI (cajas de
-   60), Gummi Kids multivitamínico, Fitamin Magnesio x 60, Fitamin Melatonina
-   x 60 gomitas (el catálogo tiene "Melatonina Bote x 60 Tab", que no dice la
-   marca), Fitamin Myo D-Chiro Inositol x 120, Pharmatek Colágeno con ácido
-   hialurónico x 100 y Omega 3-6-9 Vesa. Si ya están cargados en el panel, o
-   cuando se carguen, hay que pasar la dirección de cada uno y volver a mandar
-   las capturas. Y **confirmar con la farmacia** que "Nivea Crema Bote 400 ml"
-   es la Regeneración Intensiva de la foto: el nombre no dice cuál de las
-   cremas Nivea de 400 ml es.
+7. **Revisar con la farmacia los productos de los estados de WhatsApp** (13
+   de octubre de 2026). Se dieron de alta once desde `backend/db/altas.js`,
+   con nombres escritos a partir de la caja: CeraVe Hydrating Cleanser 236ml,
+   Crema Keri Original 20 Oz., Bifonaderm Solucion Topica 30ml, Vitamina "E"
+   Kurantis 1000 UI y 400 UI x 60 Cap, Gummi Kids Multivitaminico x 60
+   Gomitas, Magnesio, Melatonina (gomitas) y Myo D-Chiro Inositol Fitamin,
+   Colageno C/Acido Hialuronico Pharmatek x 100 Cap y Omega 3-6-9 Vesa x 100
+   Cap (el "100" de esta no se lee entero en la foto: sale de que pesa 120 g
+   en cápsulas de 1200 mg). Entran a la base cuando el cambio llega a `main`.
+   Lo que falta: que el dueño mire los nombres en el panel y los deje como
+   los tiene en su sistema (renombrar ahí no rompe nada: la foto se pierde
+   hasta renombrar también sus dos archivos); confirmar si "Melatonina Bote x
+   60 Tab", que ya estaba y no dice la marca, es la misma Fitamin en gomitas
+   (si lo es, ocultar uno de los dos), y confirmar que "Nivea Crema Bote 400
+   ml" es la Regeneración Intensiva de la foto.
 
 ## El catálogo (`/catalogo`)
 
@@ -862,7 +886,7 @@ producto.
 - **La dirección de un producto sale de su nombre** (`rutas.js`), con la misma cuenta que la clave única de la base. No inventar direcciones a mano ni guardarlas aparte: dejarían de coincidir con la base.
 - **Nada de `Product` ni `Offer` en el JSON-LD.** Google los exige con precio o reseñas, y sin eso son un error por página en Search Console; con precio, se rompe la regla de no publicar precios.
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
-- **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista. La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
+- **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
 - **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE` y `VERCEL_DEPLOY_HOOK` viven en Render (y en `backend/.env` en local, que git ignora).
 - **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido.
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
