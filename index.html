@@ -31,7 +31,9 @@
 <!-- Vercel Web Analytics, sin el paquete @vercel/analytics (las dependencias
      siguen siendo solo react y react-dom). El script lo sirve Vercel desde el
      mismo dominio y no usa cookies. En local da 404: es normal. -->
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+/* Las visitas de la familia y de las pruebas no cuentan: un navegador entra una vez con ?no-contar y queda fuera; con ?contar vuelve. */
+try{if(/[?&]no-contar\b/.test(location.search))localStorage.setItem('va-disable','1');else if(/[?&]contar\b/.test(location.search))localStorage.removeItem('va-disable');if(localStorage.getItem('va-disable'))va('beforeSend',function(){return null})}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
