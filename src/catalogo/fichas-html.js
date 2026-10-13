@@ -174,14 +174,14 @@ function htmlDeFotoGrande(nombre, foto, tipo) {
  * Todas las páginas de categoría y de producto.
  *
  * @param {{nombre: string, cuenta: number}[]} categorias
- * @param {[string, number, string|null][]} productos  [nombre, categoría, miniatura]
+ * @param {[string, number, string|null, string|null][]} productos  [nombre, categoría, miniatura, nota]
  * @param {{fuente: string, licencia: string, url: string}[]} creditos
  * @returns {{tipo: 'categoria'|'producto', ruta: string, nombre: string, cuantos?: number,
  *            cabeza: string, contenido: string}[]}
  */
 export function paginasDeFichas(categorias, productos, creditos = []) {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria, foto] of productos) porCategoria[categoria]?.push([nombre, foto]);
+  for (const [nombre, categoria, foto, nota] of productos) porCategoria[categoria]?.push([nombre, foto, nota]);
 
   const paginas = [];
   categorias.forEach((categoria, i) => {
@@ -288,7 +288,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
 }
 
 function paginaDeProducto(categoria, grupo, indice, creditos) {
-  const [nombre, foto] = grupo[indice];
+  const [nombre, foto, nota] = grupo[indice];
   const ruta = rutaProducto(nombre);
   const rutaCat = rutaCategoria(categoria.nombre);
   const tipo = tipoDeCategoria(categoria.nombre);
@@ -300,6 +300,10 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   html += htmlDeFotoGrande(nombre, foto, tipo);
   html += '<div class="ficha-texto">';
   html += `<h1>${escapar(nombre)}</h1>`;
+  /* Lo que la farmacia escribió sobre este producto en el panel, si lo hizo:
+     es lo único de la página que no se repite en las otras 2.859. Cada
+     renglón de la nota es un párrafo. */
+  if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
   html += `<p class="lead">${escapar(FICHAS.productoLead)}</p>`;
   html += '<div class="ficha-acciones">';
   /* Un enlace de verdad a WhatsApp, con el producto ya escrito: funciona sin

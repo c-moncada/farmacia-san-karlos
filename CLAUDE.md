@@ -71,12 +71,22 @@ y, sin eso, de `https://farmacia-san-karlos-api.onrender.com`.
 ### El panel (`/admin` del backend)
 
 Una clave (`ADMIN_CLAVE`, la genera Render: se lee en Environment). Deja
-buscar, editar el nombre (doble clic), cambiar la categoría, ocultar/mostrar,
+buscar, editar el nombre (doble clic), escribir la nota de cada producto,
+cambiar la categoría, ocultar/mostrar,
 agregar productos, revisar fotos y **"Publicar cambios"**, que llama al *deploy
 hook* de Vercel (`VERCEL_DEPLOY_HOOK`). Sin publicar, lo editado está en la base
 pero no en el sitio: el sitio es estático.
 
 - Ocultar en vez de borrar: el panel no borra productos a propósito.
+- **La nota** ("Agregar nota", debajo del nombre) son dos o tres renglones
+  que la farmacia escribe sobre el producto: qué es, la presentación, si pide
+  receta. Sale en la página del producto, debajo del titular, un párrafo por
+  renglón. 500 caracteres como máximo, y el servidor **rechaza la que trae un
+  precio** (`L. 150`, `Lps`, `lempiras`, `$`): la nota es texto libre y es por
+  donde un precio se publicaría sin querer. **No se escriben con una búsqueda
+  automática ni con IA**: es información de salud, y para Google una página de
+  medicamentos con datos inventados es peor que una sin nota. La descripción
+  del resultado de Google no la usa (ver `FICHAS.descripcionProducto`).
 - 10 claves erradas desde una IP la dejan afuera 15 minutos.
 - Todo lo que viene de la base o de las fuentes de fotos se escribe con
   `textContent`, nunca `innerHTML`: los títulos de Open Food Facts los carga
@@ -394,6 +404,14 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre. Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios". **Con las páginas por producto esto pesa más**: cada ficha muerta es ahora una página que Google puede indexar y mostrar. Ocultarla en el panel y publicar la saca del sitio y del sitemap (su dirección pasa a la 404).
 4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google. **Con las páginas por producto cada uno de esos medicamentos tiene ahora su propio resultado en Google** ("Tramacet en Tegucigalpa"), así que la consulta es más urgente que antes. Si hiciera falta sacarlos, lo más simple es ocultarlos en el panel; si hiciera falta dejarlos en la lista pero sin página propia, se filtra en `paginasDeFichas` (`fichas-html.js`) y el sitemap y los controles se acomodan solos.
 5. **Mandar el sitemap en Search Console** (Sitemaps → `sitemap.xml`) después del primer despliegue con las páginas por producto, y mirar en unas semanas el informe de páginas: es normal que Google indexe primero las categorías y los productos más buscados, y que deje parte de los demás en "Rastreada, sin indexar". Al enviarlo, las URLs descubiertas tienen que dar unas 2.877 (las dos páginas, las 15 categorías y los productos visibles); si dan 2, en producción sigue el sitemap viejo, el de antes de las páginas por producto. La primera lectura de Search Console está en su sección, más abajo.
+6. **Escribir las notas de los productos con más impresiones** (ver "El
+   panel"), empezando por los dos Ultimox Plus (100 impresiones entre los
+   dos, posición 9-10), Dermicosis, Rubadol Forte y Mencetamol. La lista
+   sale de Search Console › Rendimiento › Páginas. Las escribe el dueño.
+   **No tocar el título ni la descripción de las páginas de producto hasta
+   principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
+   octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
+   CTR.
 
 ## El catálogo (`/catalogo`)
 
@@ -420,7 +438,8 @@ e553aea). Ese CSV ya no se usa: los productos se editan en el panel.
 | `src/data/catalogo-productos.js` | ~99 KB | Solo el pre-renderizado y el modo dev |
 
 La base guarda nombre, categoría, unidades vendidas (ordenan la cola de fotos,
-no se publican), visible y la foto aprobada. **No guarda costo, existencia ni
+no se publican), visible, la foto aprobada y la nota. Cada producto viaja como
+`[nombre, categoría, miniatura, nota]`. **No guarda costo, existencia ni
 margen**: lo que no está en la base no se puede publicar por descuido.
 
 ### Las categorías se deducen del nombre
@@ -628,6 +647,10 @@ se hidrate sin saber en qué página está.
 - Las migas visibles (Inicio › Catálogo › Cuidado del bebé) y en `BreadcrumbList`.
 - El nombre exacto como titular. **No se "limpia"** ("x 1 Tab. Uni." queda):
   es lo que la farmacia reconoce cuando le llega por WhatsApp.
+- La nota de la farmacia, si la escribió en el panel, debajo del titular
+  (`.ficha-nota`). Es lo único de la página que no se repite en las otras
+  2.859: sin ella, para Google todas dicen lo mismo salvo el nombre, y la
+  segunda lectura de Search Console las dejó en la posición 9.
 - "Está en el catálogo", nunca "lo tenemos": la base no dice si hoy queda en
   el estante.
 - **"Preguntar por WhatsApp" es un enlace de verdad**, con el producto ya

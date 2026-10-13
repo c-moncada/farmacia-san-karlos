@@ -69,3 +69,11 @@ create table if not exists publicaciones (
   ok      boolean not null,
   detalle text
 );
+
+-- Dos o tres líneas sobre el producto, escritas por la farmacia: qué es, la
+-- presentación, si pide receta. Va en su página, debajo del nombre. Sin
+-- ella, las 2.860 páginas dicen lo mismo salvo el nombre, y Google no tiene
+-- de dónde sacar que esa página responde algo (Search Console, octubre
+-- 2026: los productos se quedan en la posición 9). La escribe una persona,
+-- no una búsqueda automática: es información de salud.
+alter table productos add column if not exists nota text;

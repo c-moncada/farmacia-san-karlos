@@ -124,7 +124,7 @@ function exigirClave(req) {
 --------------------------------------------------------------------------- */
 async function catalogo() {
   const { rows } = await consulta(
-    `select nombre, categoria, imagen_miniatura, imagen_fuente
+    `select nombre, categoria, imagen_miniatura, imagen_fuente, nota
        from productos where visible`,
   );
   rows.sort((a, b) => orden.compare(a.nombre, b.nombre));
@@ -154,9 +154,9 @@ async function catalogo() {
          sea un enlace que se puede compartir. */
       ancla: `c${i}-${normalizar(nombre).toLowerCase().replace(/ /g, '-')}`,
     })),
-    /* [nombre, índice de categoría, miniatura o null]. Arreglos y no objetos:
-       repetir las claves 2.860 veces no dice nada nuevo. */
-    productos: rows.map((r) => [r.nombre, indice.get(r.categoria), r.imagen_miniatura ?? null]),
+    /* [nombre, índice de categoría, miniatura o null, nota o null]. Arreglos y
+       no objetos: repetir las claves 2.860 veces no dice nada nuevo. */
+    productos: rows.map((r) => [r.nombre, indice.get(r.categoria), r.imagen_miniatura ?? null, r.nota ?? null]),
     creditos: [...creditos].map(([fuente, n]) => ({ fuente, cuenta: n, ...FUENTES[fuente] })),
   };
 }
@@ -195,7 +195,7 @@ async function listarProductos(parametros) {
 
   const [{ rows }, { rows: total }] = await Promise.all([
     consulta(
-      `select id, nombre, categoria, visible, imagen_miniatura, imagen_fuente
+      `select id, nombre, categoria, visible, imagen_miniatura, imagen_fuente, nota
          from productos ${filtro}
         order by clave
         limit ${POR_PAGINA} offset ${(pagina - 1) * POR_PAGINA}`,
@@ -218,6 +218,23 @@ function validarCategoria(categoria) {
   return categoria;
 }
 
+/* Vacía queda en null: el producto vuelve a no tener nota. Los saltos de
+   línea se guardan (cada uno es un párrafo en la página), y un precio no
+   entra: la regla del dueño es no publicarlos, y una nota es texto libre
+   donde uno se puede escapar sin querer. */
+const PRECIO = /\b(?:L|Lps?)\.?\s?\d|lempira|\$\s?\d/i;
+
+function validarNota(nota) {
+  const limpia = String(nota ?? '')
+    .split('\n')
+    .map((linea) => linea.trim().replace(/\s+/g, ' '))
+    .filter(Boolean)
+    .join('\n');
+  if (limpia.length > 500) throw new Fallo(400, 'La nota es demasiado larga: 500 caracteres como máximo.');
+  if (PRECIO.test(limpia)) throw new Fallo(400, 'La nota no puede llevar precios: el precio se da por WhatsApp.');
+  return limpia || null;
+}
+
 /* Postgres avisa con el código 23505 cuando la clave ya existe. */
 function repetido(error) {
   if (error.code === '23505') throw new Fallo(409, 'Ya hay un producto con ese nombre.');
@@ -229,7 +246,7 @@ async function crearProducto(datos) {
   const categoria = datos.categoria ? validarCategoria(datos.categoria) : categorizar(nombre);
   const { rows } = await consulta(
     `insert into productos (nombre, clave, categoria) values ($1, $2, $3)
-     returning id, nombre, categoria, visible, imagen_miniatura, imagen_fuente`,
+     returning id, nombre, categoria, visible, imagen_miniatura, imagen_fuente, nota`,
     [nombre, normalizar(nombre), categoria],
   ).catch(repetido);
   return rows[0];
@@ -250,13 +267,14 @@ async function editarProducto(id, datos) {
   }
   if ('categoria' in datos) poner('categoria', validarCategoria(datos.categoria));
   if ('visible' in datos) poner('visible', Boolean(datos.visible));
+  if ('nota' in datos) poner('nota', validarNota(datos.nota));
   if (!cambios.length) throw new Fallo(400, 'No hay nada que cambiar.');
 
   valores.push(id);
   const { rows } = await consulta(
     `update productos set ${cambios.join(', ')}, actualizado = now()
       where id = $${valores.length}
-      returning id, nombre, categoria, visible, imagen_miniatura, imagen_fuente`,
+      returning id, nombre, categoria, visible, imagen_miniatura, imagen_fuente, nota`,
     valores,
   ).catch(repetido);
   if (!rows.length) throw new Fallo(404, 'Ese producto no existe.');

@@ -100,8 +100,9 @@ export const CREDITOS_FOTOS = ${JSON.stringify(creditos, null, 2)};
 
 const archivoProductos = `${AVISO}
 
-/* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null]. Ordenados
-   alfabéticamente. La miniatura solo existe si alguien la aprobó en el panel. */
+/* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null, nota o null].
+   Ordenados alfabéticamente. La miniatura solo existe si alguien la aprobó en
+   el panel; la nota, si alguien la escribió ahí. */
 export const PRODUCTOS = [
 ${productos.map((p) => JSON.stringify(p)).join(',\n')},
 ];
