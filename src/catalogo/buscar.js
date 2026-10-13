@@ -23,10 +23,15 @@ import { normalizar } from './normalizar.js';
    como pedazo: "UNG" suelto encontraría "FUNGICIDA" al buscar "ungüento". */
 const EQUIVALENCIAS = [
   { palabras: ['JARABE'], abreviatura: 'JBE' },
-  { palabras: ['TABLETA'], abreviatura: 'TAB' },
+  /* "Pastillas" es como se pide en el mostrador; en el sistema son "Tab." o
+     "Comp.", y ninguna dice "pastilla". */
+  { palabras: ['TABLETA', 'PASTILLA'], abreviatura: 'TAB' },
+  { palabras: ['COMPRIMIDO', 'PASTILLA'], abreviatura: 'COMP' },
   { palabras: ['CAPSULA'], abreviatura: 'CAP' },
   { palabras: ['SUSPENSION'], abreviatura: 'SUSP' },
-  { palabras: ['AMPOLLA'], abreviatura: 'AMP' },
+  /* Los inyectables dicen "Amp." (112) o "Vial" (39); "inyección", ninguno. */
+  { palabras: ['AMPOLLA', 'INYECCION', 'INYECTABLE'], abreviatura: 'AMP' },
+  { palabras: ['VIAL', 'INYECCION', 'INYECTABLE'] },
   { palabras: ['UNGUENTO'], abreviatura: 'UNG' },
   { palabras: ['ACETAMINOFEN', 'PARACETAMOL'] },
 ];
@@ -38,9 +43,22 @@ const PALABRAS_VACIAS = new Set([
   'A', 'AL', 'CON', 'DE', 'DEL', 'EL', 'EN', 'LA', 'LAS', 'LOS', 'PARA', 'POR', 'UN', 'UNA', 'Y',
 ]);
 
+/* En el sistema casi todo está en singular ("Pañal", "Crema", "Gasa") y la
+   gente busca en plural: "pañales", "cremas", "vitaminas" y "jabones" daban
+   cero, contra 7, 172, 8 y 39 en singular. Se busca también la raíz, que
+   como pedazo del nombre encuentra las dos formas. Con cuatro letras como
+   mínimo: "bebes" queda en "bebe" y no en "beb", que es "bebible". */
+function singular(termino) {
+  if (termino.endsWith('ES') && termino.length >= 6) return termino.slice(0, -2);
+  if (termino.endsWith('S') && termino.length >= 5) return termino.slice(0, -1);
+  return null;
+}
+
 /* Las formas en que puede aparecer un término dentro de un nombre. */
 function variantes(termino) {
   const salida = [{ texto: termino, entera: false }];
+  const raiz = singular(termino);
+  if (raiz) salida.push({ texto: raiz, entera: false });
   for (const { palabras, abreviatura } of EQUIVALENCIAS) {
     const reconocida =
       termino === abreviatura ||
@@ -57,7 +75,7 @@ function variantes(termino) {
 
 /* De lo que se escribió, la lista de términos con sus variantes. Vacía si no
    hay nada escrito. */
-function armarConsulta(texto) {
+export function armarConsulta(texto) {
   const terminos = normalizar(texto).split(' ').filter(Boolean);
   const utiles = terminos.filter((termino) => !PALABRAS_VACIAS.has(termino));
   return (utiles.length ? utiles : terminos).map(variantes);
@@ -66,12 +84,148 @@ function armarConsulta(texto) {
 /* Todos los términos tienen que aparecer, en cualquier orden y en cualquier
    parte del nombre: "jbe niño" encuentra "Ambroxol Jbe Niño 120ml", y "amox"
    encuentra "Amoxicilina" sin que haya que escribirla entera. */
-function coincide(item, consulta) {
+export function coincide(item, consulta) {
   return consulta.every((opciones) =>
     opciones.some((opcion) =>
       opcion.entera ? item.palabras.includes(` ${opcion.texto} `) : item.clave.includes(opcion.texto),
     ),
   );
+}
+
+/* ---------------------------------------------------------------------------
+   Errores de tipeo
+
+   En el teléfono y con nombres de medicamento, la gente escribe como suena:
+   "omeprasol", "acitromicina", "setirizina", "jarave", "pedialite". Todas
+   daban cero, y cero se lee como "no lo tienen". Cuando una búsqueda no
+   encuentra nada, cada palabra que no aparece en ningún nombre se cambia por
+   la más parecida del catálogo y se muestra eso, avisando qué se cambió.
+
+   "Parecida" es: igual una vez plegados los sonidos que el español escribe
+   de dos maneras (s/z/c, b/v, y/ll/i, la h muda, c/qu/k, g/j), o a una
+   letra de distancia (dos, en palabras de 8 o más) contando una letra de
+   más, de menos, cambiada o dos letras dadas vuelta. También contra el
+   principio de cada palabra, porque se busca mientras se escribe: "omepras"
+   ya encuentra "omeprazol". Entre dos igual de parecidas gana la que está en
+   más productos.
+
+   Sin DOM, para que se pueda probar en Node (buscar.test.js).
+--------------------------------------------------------------------------- */
+function plegar(palabra) {
+  return palabra
+    .replace(/CH/g, '#')
+    .replace(/H/g, '')
+    .replace(/QU([EI])/g, 'K$1')
+    .replace(/C([EI])/g, 'S$1')
+    .replace(/C/g, 'K')
+    .replace(/Z/g, 'S')
+    .replace(/G([EI])/g, 'J$1')
+    .replace(/V/g, 'B')
+    .replace(/LL|Y/g, 'I')
+    .replace(/(.)\1+/g, '$1')
+    .replace(/#/g, 'CH');
+}
+
+/* Distancia entre dos palabras (letras de más, de menos, cambiadas o dos
+   vecinas dadas vuelta), cortando apenas pasa del tope. */
+function distancia(a, b, tope) {
+  if (Math.abs(a.length - b.length) > tope) return tope + 1;
+  let antes = [];
+  let fila = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const nueva = [i];
+    let minimo = i;
+    for (let j = 1; j <= b.length; j++) {
+      const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+      let d = Math.min(fila[j] + 1, nueva[j - 1] + 1, fila[j - 1] + costo);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, antes[j - 2] + 1);
+      nueva.push(d);
+      minimo = Math.min(minimo, d);
+    }
+    if (minimo > tope) return tope + 1;
+    antes = fila;
+    fila = nueva;
+  }
+  return fila[b.length];
+}
+
+/**
+ * @param {string[]} nombres  los nombres de los productos de la página
+ * @returns {(texto: string) => string|null}  lo buscado con las palabras
+ *   corregidas, o null si no hay nada que corregir
+ */
+export function crearCorrector(nombres) {
+  const items = nombres.map((nombre) => {
+    const clave = normalizar(nombre);
+    return { clave, palabras: ` ${clave} ` };
+  });
+
+  /* Las palabras del catálogo, cada una con cómo se escribe en el nombre (para
+     mostrarla con su tilde o su eñe) y en cuántos productos aparece. */
+  const vocabulario = new Map();
+  for (const nombre of nombres) {
+    const vistas = new Set();
+    for (const cruda of nombre.split(/[^\p{L}]+/u)) {
+      const palabra = normalizar(cruda);
+      if (!/^[A-Z]{4,}$/.test(palabra) || vistas.has(palabra)) continue;
+      vistas.add(palabra);
+      const entrada = vocabulario.get(palabra);
+      if (entrada) entrada.cuantos++;
+      else vocabulario.set(palabra, { escrita: cruda.toLocaleLowerCase('es'), plegada: plegar(palabra), cuantos: 1 });
+    }
+  }
+  /* "Jarabe" o "tableta" casi no están escritas, pero se buscan bien por sus
+     equivalencias: "jarave" tiene que llevar a "jarabe" y de ahí a los Jbe. */
+  for (const { palabras } of EQUIVALENCIAS) {
+    for (const palabra of palabras) {
+      if (vocabulario.has(palabra)) continue;
+      const cuantos = items.filter((item) => coincide(item, [variantes(palabra)])).length;
+      if (cuantos) vocabulario.set(palabra, { escrita: palabra.toLowerCase(), plegada: plegar(palabra), cuantos });
+    }
+  }
+
+  const aparece = (termino) => items.some((item) => coincide(item, [variantes(termino)]));
+
+  const recordadas = new Map();
+  function masParecida(termino) {
+    if (recordadas.has(termino)) return recordadas.get(termino);
+    const tope = termino.length >= 8 ? 2 : termino.length >= 5 ? 1 : 0;
+    const buscada = plegar(termino);
+    let mejor = null;
+    for (const [, palabra] of vocabulario) {
+      const entera = distancia(buscada, palabra.plegada, tope);
+      const principio =
+        palabra.plegada.length > buscada.length
+          ? distancia(buscada, palabra.plegada.slice(0, buscada.length), tope)
+          : entera;
+      const d = Math.min(entera, principio);
+      if (d > tope) continue;
+      if (!mejor || d < mejor.d || (d === mejor.d && palabra.cuantos > mejor.palabra.cuantos)) {
+        mejor = { d, palabra };
+      }
+    }
+    const resultado = mejor ? mejor.palabra.escrita : null;
+    recordadas.set(termino, resultado);
+    return resultado;
+  }
+
+  return function corregir(texto) {
+    let cambio = false;
+    /* Palabra por palabra de lo que se escribió, para devolver intacto lo que
+       no hacía falta tocar ("500mg", las palabras de relleno, lo que sí está). */
+    const salida = texto
+      .trim()
+      .split(/\s+/)
+      .map((cruda) => {
+        const termino = normalizar(cruda);
+        if (!/^[A-Z]{4,}$/.test(termino) || PALABRAS_VACIAS.has(termino) || aparece(termino)) return cruda;
+        const parecida = masParecida(termino);
+        if (!parecida) return cruda;
+        cambio = true;
+        return parecida;
+      });
+    return cambio ? salida.join(' ') : null;
+  };
 }
 
 const TODAS = 'todas';
@@ -135,11 +289,12 @@ export function iniciarBuscador(contenedor) {
     }
   }
 
-  function aplicar() {
-    pendiente = false;
-    const consulta = armarConsulta(entrada.value);
-    const visiblesPorGrupo = new Array(grupos.length).fill(0);
+  /* Se arma la primera vez que una búsqueda da cero: quien encuentra lo que
+     busca nunca paga el vocabulario. */
+  let corregir = null;
 
+  function filtrar(consulta) {
+    const visiblesPorGrupo = new Array(grupos.length).fill(0);
     for (const item of items) {
       const porCategoria = categoriaActiva === TODAS || item.grupo === categoriaActiva;
       const visible = porCategoria && (!consulta.length || coincide(item, consulta));
@@ -149,6 +304,32 @@ export function iniciarBuscador(contenedor) {
          que se siente pegajoso en un teléfono. */
       if (item.li.hidden === visible) item.li.hidden = !visible;
       if (visible) visiblesPorGrupo[item.grupo]++;
+    }
+    return visiblesPorGrupo;
+  }
+
+  const sumar = (cuentas) => cuentas.reduce((a, b) => a + b, 0);
+
+  function aplicar() {
+    pendiente = false;
+    let consulta = armarConsulta(entrada.value);
+    let visiblesPorGrupo = filtrar(consulta);
+
+    /* Cero resultados: antes de decir que no está, se prueba con las palabras
+       corregidas. Si así aparece algo, se muestra y el contador avisa. */
+    let corregida = null;
+    if (consulta.length && sumar(visiblesPorGrupo) === 0) {
+      corregir ??= crearCorrector(items.map((item) => item.li.textContent.trim()));
+      const propuesta = corregir(entrada.value);
+      if (propuesta) {
+        const otra = armarConsulta(propuesta);
+        const conOtra = filtrar(otra);
+        if (sumar(conOtra) > 0) {
+          corregida = propuesta;
+          consulta = otra;
+          visiblesPorGrupo = conOtra;
+        }
+      }
     }
 
     let total = 0;
@@ -196,9 +377,12 @@ export function iniciarBuscador(contenedor) {
 
     /* El contador es lo que le dice a alguien que usa lector de pantalla que
        la lista cambió: el <p> lleva aria-live="polite". */
-    conteo.textContent = consulta.length
-      ? `${formatearNumero(total)} ${total === 1 ? 'resultado' : 'resultados'}`
-      : `${formatearNumero(total)} productos`;
+    const resultados = `${formatearNumero(total)} ${total === 1 ? 'resultado' : 'resultados'}`;
+    conteo.textContent = corregida
+      ? `No encontramos «${entrada.value.trim()}». Te mostramos ${resultados} de «${corregida}».`
+      : consulta.length
+        ? resultados
+        : `${formatearNumero(total)} productos`;
 
     if (llevarAlPrincipio) {
       llevarAlPrincipio = false;

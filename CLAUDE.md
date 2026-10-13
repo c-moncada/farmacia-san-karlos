@@ -32,6 +32,7 @@ npm run dev          # http://localhost:5173
 npm run build        # compila + pre-renderiza todas las páginas a dist/
 npm run preview      # sirve dist/ en http://localhost:4173
 npm run catalogo     # vuelve a traer src/data/catalogo-*.js desde la API
+npm test             # el buscador contra el catálogo real
 git push             # publica en producción
 ```
 
@@ -405,9 +406,12 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google. **Con las páginas por producto cada uno de esos medicamentos tiene ahora su propio resultado en Google** ("Tramacet en Tegucigalpa"), así que la consulta es más urgente que antes. Si hiciera falta sacarlos, lo más simple es ocultarlos en el panel; si hiciera falta dejarlos en la lista pero sin página propia, se filtra en `paginasDeFichas` (`fichas-html.js`) y el sitemap y los controles se acomodan solos.
 5. **Mandar el sitemap en Search Console** (Sitemaps → `sitemap.xml`) después del primer despliegue con las páginas por producto, y mirar en unas semanas el informe de páginas: es normal que Google indexe primero las categorías y los productos más buscados, y que deje parte de los demás en "Rastreada, sin indexar". Al enviarlo, las URLs descubiertas tienen que dar unas 2.877 (las dos páginas, las 15 categorías y los productos visibles); si dan 2, en producción sigue el sitemap viejo, el de antes de las páginas por producto. La primera lectura de Search Console está en su sección, más abajo.
 6. **Escribir las notas de los productos con más impresiones** (ver "El
-   panel"), empezando por los dos Ultimox Plus (100 impresiones entre los
-   dos, posición 9-10), Dermicosis, Rubadol Forte y Mencetamol. La lista
-   sale de Search Console › Rendimiento › Páginas. Las escribe el dueño.
+   panel"). Las 10 primeras de Search Console (los dos Ultimox Plus,
+   Dermicosis, Rubadol Forte, Mencetamol, Enantyum, Sulfadiazina, Kemicol,
+   Mirticir, Irbesartan) se cargaron el 13 de octubre de 2026 con un texto que
+   pasó el usuario. **Falta que el dueño las lea en el panel** y confirme cada
+   principio activo y cada advertencia: es lo que la farmacia dice de un
+   medicamento con su nombre. Las siguientes, de Rendimiento › Páginas.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
@@ -578,6 +582,24 @@ no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
 - **Ignora las palabras de relleno** (`PALABRAS_VACIAS`: para, de, la, con…).
   Como cada palabra tiene que aparecer en el nombre, "jarabe para la tos" daba
   cero; ahora da 11.
+- **Entiende el plural** (`singular`): en el sistema casi todo está en
+  singular, y "pañales", "cremas", "vitaminas", "gasas" y "jabones" daban
+  cero contra 7, 172, 8, 5 y 39. Se busca también la raíz ("PANAL"), con
+  cuatro letras como mínimo para que "bebes" no termine en "beb" (Bebible).
+  "Pastillas" lleva a "Tab." y "Comp." (642), e "inyección" a "Amp." y
+  "Vial" (166).
+- **Corrige errores de tipeo** (`crearCorrector`), solo cuando la búsqueda
+  da cero: "omeprasol", "acitromicina", "setirizina", "jarave", "pedialite",
+  "amoxicilna", "salbutamon" daban cero teniendo el producto. Cada palabra
+  que no aparece en ningún nombre se cambia por la más parecida del
+  vocabulario de la página (los sonidos que el español escribe de dos
+  maneras plegados, y una letra de distancia, dos desde las 8 letras), y el
+  contador lo dice: "No encontramos «omeprasol». Te mostramos 3 resultados
+  de «omeprazol»." Si la corregida tampoco encuentra nada, queda el vacío de
+  siempre con WhatsApp. El vocabulario se arma la primera vez que algo da
+  cero (~36 ms en escritorio), no al cargar.
+- **`npm test`** prueba todo esto contra el catálogo real
+  (`src/catalogo/buscar.test.js`, con `node --test`, sin dependencias).
 - **Si la búsqueda se hace desde la mitad de la lista**, la vista vuelve al
   principio de los resultados. Antes la página se acortaba y lo que quedaba a
   la vista era el pie, con los resultados arriba, fuera de pantalla.
