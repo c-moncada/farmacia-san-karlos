@@ -755,9 +755,16 @@ se hidrate sin saber en qué página está.
   escrito, que funciona sin JavaScript. En `/catalogo` no se hace porque eran
   2.860 enlaces largos; acá es uno.
 - "Agregar a tu lista", la misma lista de `/catalogo`.
-- La foto si alguien la aprobó: la de 200px como base y la de 400 como 2x
-  (es la misma dirección con `.400.` en vez de `.200.`; Open Food Facts genera
-  siempre los dos tamaños). Sin foto, el recuadro grande del tipo de producto.
+- La foto si alguien la aprobó: siempre la de 400 (es la misma dirección
+  con `.400.` en vez de `.200.`; Open Food Facts genera siempre los dos
+  tamaños). **Con foto, el recuadro es grande** (13 de octubre de 2026): de
+  240 a 360px en la computadora y todo el ancho en el teléfono, con la altura
+  topada en `clamp(220px,36vh,300px)`. Antes era de 150-220px y de 88 en el
+  teléfono, y con el margen un frasco alto quedaba de 25px de ancho: el
+  usuario las vio "muy chiquitas". Medido en un teléfono de 393×760, el
+  botón de WhatsApp sigue entrando en la primera pantalla (termina en 739).
+  Sin foto, el recuadro del tipo de producto sigue chico (`:empty`): un icono
+  no dice nada que el nombre no diga.
 - Sus doce vecinos en la lista de la categoría ("Más en Cuidado del bebé").
   Como la lista va en orden alfabético, casi siempre son el mismo producto en
   otra presentación. De paso, cada producto queda enlazado desde los de al

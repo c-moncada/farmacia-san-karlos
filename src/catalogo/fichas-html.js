@@ -160,15 +160,16 @@ function vecinos(grupo, indice) {
    (image_front_small_url de Open Food Facts); la de 400 es la misma dirección
    con .400. en vez de .200., y esas bases generan siempre los dos tamaños.
    Las fotos propias (public/img/productos/) se guardan con la misma forma.
-   Va como 2x, para pantallas densas. Si la dirección no tiene esa forma, va
-   la miniatura sola. */
+   Acá va siempre la de 400: la foto se ve de 240 a 360px de ancho (en el
+   teléfono, todo el ancho), y la de 200 se veía borrosa hasta en una
+   pantalla común. La de 200 queda para las listas. Si la dirección no tiene
+   esa forma, va la que hay. */
 function htmlDeFotoGrande(nombre, foto, tipo) {
   if (!foto) return `<div class="ficha-foto" data-tipo="${tipo}"></div>`;
-  const doble = /\.200\.(jpe?g|png|webp)$/i.test(foto) ? foto.replace(/\.200\.(\w+)$/, '.400.$1') : '';
-  const srcset = doble ? ` srcset="${escapar(foto)} 1x, ${escapar(doble)} 2x"` : '';
+  const grande = foto.replace(/\.200\.(jpe?g|png|webp)$/i, '.400.$1');
   return (
-    `<div class="ficha-foto" data-tipo="${tipo}"><img src="${escapar(foto)}"${srcset}` +
-    ` alt="${escapar(nombre)}" width="200" height="200" decoding="async"></div>`
+    `<div class="ficha-foto" data-tipo="${tipo}"><img src="${escapar(grande)}"` +
+    ` alt="${escapar(nombre)}" width="400" height="400" decoding="async"></div>`
   );
 }
 
