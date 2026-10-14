@@ -13,9 +13,9 @@
  * Pasan por las mismas reglas que el panel (src/notas.js): 500 caracteres
  * como máximo y ningún precio. Cada renglón es un párrafo en la página.
  *
- * Las de abajo son las "Lista para revisar" de los lotes 1 a 6 (puestos 201
- * a 500 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
- * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -6). El
+ * Las de abajo son las "Lista para revisar" de los lotes 1 a 7 (puestos 201
+ * a 550 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
+ * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -7). El
  * usuario aprobó subirlas el 14 de octubre sin esperar la lectura del dueño:
  * está en el pendiente 6 de CLAUDE.md. Las dudosas no están acá.
  *
@@ -321,4 +321,46 @@ export const NOTAS = [
   { nombre: "Cateter # 24 Amarillo", nota: "Catéter intravenoso (cánula) calibre 24, color amarillo, por unidad.\nEs el más fino: se usa para canalizar venas chicas, como las de bebés y niños.\nLo coloca un profesional de la salud. Es estéril y de un solo uso." },
   // 497
   { nombre: "Durex Extraseguro x 1Cart.", nota: "Condones Durex Extra Seguro, de látex, un poco más gruesos y con más lubricante.\nBien usados de principio a fin, ayudan a prevenir el embarazo y las infecciones de transmisión sexual, incluido el VIH.\nUsá uno nuevo cada vez y no lo combines con lubricantes de aceite, que debilitan el látex." },
+  // 503
+  { nombre: "Gerber Paso 2 Pera", nota: "Papilla Gerber de pera, etapa 2, frasco.\nPara bebés desde los 6 meses: es un poco más espesa que la etapa 1, para ir pasando a la comida sólida.\nHecha de fruta, sin azúcar agregada ni conservantes." },
+  // 507
+  { nombre: "Ilacox 15mg x 1 Cap. Uni.", nota: "Ilacox, cápsula de meloxicam 15 mg, de laboratorios Unipharm.\nAntiinflamatorio (AINE) para el dolor y la inflamación de la artrosis y la artritis.\nSe vende por cápsula. No se usa en el embarazo ni si tuviste úlcera o sangrado del estómago." },
+  // 508
+  { nombre: "Levofloxacina Calox 750mg x 5 Tab", nota: "Levofloxacina 750 mg, caja de 5 tabletas, de laboratorios Calox.\nAntibiótico (quinolona) para infecciones como la neumonía, la sinusitis y las de la piel o las vías urinarias.\nUsala solo si te la indicó tu médico. Puede dañar los tendones: si te duele un tendón, dejala y llamá a tu médico." },
+  // 509
+  { nombre: "Lioton 1000 Gel 30G.", nota: "Lioton 1000, gel de heparina sódica, tubo de 30 g, de Menarini.\nSe aplica en la piel sobre várices inflamadas, flebitis superficiales y moretones por golpes.\nNo se pone en heridas abiertas, úlceras ni zonas que sangran." },
+  // 510
+  { nombre: "Loratadina ASOL Jbe 100ml", nota: "Loratadina en jarabe, frasco de 100 ml, genérico de ASOL.\nAntihistamínico para la alergia: estornudos, moqueo, picazón de ojos y nariz, y ronchas.\nCasi no da sueño, pero puede dar dolor de cabeza o cansancio. Para niños, la dosis va según la edad." },
+  // 511
+  { nombre: "Medicasp 130ml Shampoo", nota: "Medicasp, champú anticaspa de ketoconazol, frasco de 130 ml.\nPara quitar y prevenir la caspa.\nNo lo uses sobre la piel lastimada o con heridas, y evitá los ojos." },
+  // 518
+  { nombre: "Off Spray Plastico 177ml", nota: "Off, repelente de insectos en spray con DEET, frasco de 177 ml.\nProtege de las picaduras de zancudos, que transmiten el dengue, el zika y el chikungunya.\nPonelo solo en la piel expuesta, no en heridas ni en las manos de los niños. Si usás protector solar, primero el protector." },
+  // 519
+  { nombre: "Panadol Gotas 15ml", nota: "Panadol gotas para niños: paracetamol (acetaminofén), frasco de 15 ml.\nPara la fiebre y el dolor en bebés y niños.\nLa dosis va según el peso y la edad: medila con el gotero de la caja y no lo juntes con otros productos con paracetamol." },
+  // 521
+  { nombre: "Povidine Espuma 60ml", nota: "Povidine espuma (yodopovidona), frasco de 60 ml.\nAntiséptico jabonoso: para lavar heridas y raspones, y las manos antes de una curación.\nEs de uso externo. No lo uses si sos alérgico al yodo." },
+  // 522
+  { nombre: "Povidine Externa 240ml", nota: "Povidine, solución antiséptica de yodopovidona, frasco de 240 ml.\nPara desinfectar la piel y las heridas chicas.\nEs de uso externo. No lo uses si sos alérgico al yodo." },
+  // 527
+  { nombre: "Solucion Salina Bolsa 250ml", nota: "Solución salina (suero fisiológico), bolsa de 250 ml.\nSe usa en la vena para hidratar o para diluir medicamentos, y también para lavar heridas.\nSi es para la vena, la coloca un profesional de la salud con un equipo de venoclisis." },
+  // 529
+  { nombre: "Tintura de Arnica 1 Oz.", nota: "Tintura de árnica, frasco de 1 onza.\nSe usa en la piel sana sobre golpes y moretones.\nEs de uso externo: no se toma ni se pone en heridas abiertas. Si irrita la piel, dejá de usarla." },
+  // 532
+  { nombre: "Umbrella Crema 50 60G.", nota: "Umbrella, protector solar en crema FPS 50, tubo de 60 g.\nProtege la piel de los rayos UVA y UVB.\nPonelo 30 minutos antes de salir al sol y repetí cada 2 horas, y después de nadar o sudar." },
+  // 535
+  { nombre: "Venda Elast. 2 x 5", nota: "Venda elástica de 2 pulgadas de ancho por 5 yardas de largo.\nPara sujetar y dar soporte a una torcedura o un golpe, o para sostener un apósito.\nNo la apretés de más: si los dedos se ponen fríos, morados o dormidos, aflojala." },
+  // 536
+  { nombre: "Venda Elast. 6 x 5", nota: "Venda elástica de 6 pulgadas de ancho por 5 yardas de largo.\nPara sujetar y dar soporte a una torcedura o un golpe, o para sostener un apósito.\nNo la apretés de más: si los dedos se ponen fríos, morados o dormidos, aflojala." },
+  // 540
+  { nombre: "Acetaminofen MK Jbe 90ml", nota: "Acetaminofén (paracetamol) en jarabe, frasco de 90 ml, de laboratorios MK.\nPara la fiebre y el dolor, también en niños.\nMedí la dosis con el vasito del frasco. No lo juntes con otros productos que lleven acetaminofén: de más daña el hígado." },
+  // 543
+  { nombre: "Aciclovir ASOL Crema 15G.", nota: "Aciclovir en crema, tubo de 15 g, genérico de ASOL.\nAntiviral para los fuegos o calenturas de los labios (herpes labial).\nFunciona mejor si la ponés apenas empieza la molestia. No cura el herpes ni evita que se contagie." },
+  // 544
+  { nombre: "Advil x 12 Tab.", nota: "Advil, tabletas de ibuprofeno 200 mg, caja de 12.\nPara dolores de cabeza, musculares, de muelas y menstruales, y para la fiebre.\nNo lo tomes desde las 20 semanas de embarazo ni si tenés úlcera, salvo que te lo indique el médico." },
+  // 547
+  { nombre: "Aldactone 25mg x 30 Tab.", nota: "Aldactone, tabletas de espironolactona 25 mg, de Pfizer, caja de 30.\nDiurético que ahorra potasio: se usa en la insuficiencia cardíaca, la hinchazón (edema), la presión alta y el exceso de aldosterona.\nSolo con indicación médica. Avisá si tomás antiinflamatorios como el ibuprofeno, y no uses sal con potasio sin consultar." },
+  // 549
+  { nombre: "Algodon Bolsa 100 G. (60.00)", nota: "Algodón en bolsa de 100 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 549, el mismo sin el precio viejo
+  { nombre: "Algodon Bolsa 100 G.", nota: "Algodón en bolsa de 100 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
 ];

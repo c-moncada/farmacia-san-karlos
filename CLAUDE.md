@@ -544,8 +544,17 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    Rebasin, Sukrol, Trimetose, Fastlax…). La sulfadiazina de plata va
    aunque "Sulfadiazina" sea de los 10 de Search Console: si ese producto ya
    tiene nota, `migrar` no la pisa.
+   **Puestos 501 a 550** (14 de octubre de 2026, `notas-propuestas-lote-7.xlsx`):
+   **20 listas**, aprobadas igual (Ilacox, levofloxacina, Lioton, loratadina,
+   aciclovir, Advil, Aldactone, acetaminofén MK, Panadol gotas, Gerber,
+   Povidine espuma y externa, Medicasp, Umbrella, Off, árnica y el material:
+   vendas, solución salina, algodón); **9 dudosas** (Fineuron, Fosfocil, que es de México,
+   Ibutec, Nostrila spray, Pressar 150, Suerox, Unicil 6.3.3 y los dos Acetan)
+   y **21 sin datos** (Hidroxyl-Q, Hilip, Mycozol NF, Neocortand, Relaflex en
+   ampolla, Tusilexil, Uromicina Plus, los lubricantes Vive…). Con el de 100 g
+   ya tienen nota los cinco "Algodon Bolsa" que traían el precio pegado.
    El orden por ventas sale de la copia del catálogo del 29 de septiembre;
-   el siguiente lote empieza en el puesto 501.
+   el siguiente lote empieza en el puesto 551.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
