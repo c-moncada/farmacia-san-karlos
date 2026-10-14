@@ -523,8 +523,16 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    (Citrolax, Complevit, KoldGrip, Litodex, Muksolve DX, Pressar,
    Mesygest…). "Enantyum C" quedó aparte: Enantyum es de los 10 de Search
    Console y no se sabe si esa nota es de esta presentación.
+   **Puestos 401 a 450** (14 de octubre de 2026, `notas-propuestas-lote-5.xlsx`):
+   **29 listas**, aprobadas igual (Voltaren ampolla, Zentel, Abrilar,
+   Neurobion 25.000, Leche de Magnesia Phillips, Insulex N, albendazol,
+   betametasona, ketoconazol, agua oxigenada, Calcitab, complejo B, los
+   condones Vive Amor y Fresa y el material e higiene); **2 dudosas**
+   (Pressar D, Vive Retardante) y **19 sin datos** (Andicox-2, Andiprazol,
+   Blancoderma, Sarpiol, Viscof D, Alicol D…). Las Pringles y los M&M
+   quedaron sin nota a propósito: no son productos de salud.
    El orden por ventas sale de la copia del catálogo del 29 de septiembre;
-   el siguiente lote empieza en el puesto 401.
+   el siguiente lote empieza en el puesto 451.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el

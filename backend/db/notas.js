@@ -13,9 +13,9 @@
  * Pasan por las mismas reglas que el panel (src/notas.js): 500 caracteres
  * como máximo y ningún precio. Cada renglón es un párrafo en la página.
  *
- * Las de abajo son las "Lista para revisar" de los lotes 1 a 4 (puestos 201
- * a 400 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
- * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -4). El
+ * Las de abajo son las "Lista para revisar" de los lotes 1 a 5 (puestos 201
+ * a 450 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
+ * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -5). El
  * usuario aprobó subirlas el 14 de octubre sin esperar la lectura del dueño:
  * está en el pendiente 6 de CLAUDE.md. Las dudosas no están acá.
  *
@@ -217,4 +217,64 @@ export const NOTAS = [
   { nombre: "Metformina Denk 500mg x 30 Tab.", nota: "Metformina 500 mg, caja de 30 tabletas, de laboratorios Denk.\nControla el azúcar en la sangre en la diabetes tipo 2.\nSe toma con las comidas. Evitá tomar mucho alcohol, y avisá que la tomás antes de un estudio con contraste." },
   // 400
   { nombre: "Nestogeno 1 900 G.", nota: "Nestógeno 1, fórmula infantil en polvo de Nestlé, lata de 900 g.\nPara bebés de 0 a 6 meses, cuando no pueden tomar solo leche materna.\nLa leche materna es lo mejor para el bebé: usala solo si te la indicó el pediatra." },
+  // 401
+  { nombre: "Neurobion 25,000 x 1 Amp.", nota: "Neurobion 25.000 inyectable: vitaminas B1, B6 y B12 (la B12 en dosis alta, 25.000 mcg), de Merck.\nPara la falta de vitaminas del complejo B y para el dolor de los nervios (neuritis y neuralgias).\nLo aplica un profesional de la salud." },
+  // 402
+  { nombre: "Pedialyte Cereza 500ml", nota: "Pedialyte sabor cereza, suero oral listo para tomar, botella de 500 ml, de Abbott.\nRepone el agua y las sales (electrolitos) que se pierden con la diarrea y los vómitos.\nSi la diarrea no mejora o hay señales de deshidratación (orina escasa, mucha sed, mareos), consultá al médico." },
+  // 403
+  { nombre: "Piedra de Alumbre Sol x 4 sobres", nota: "Piedra de alumbre (alumbre de potasio), 4 sobres.\nSe usa como desodorante natural y, por su efecto astringente, después de afeitarse para calmar la piel y cortar sangrados chiquitos.\nNo se pone en heridas profundas ni en la piel muy irritada. En polvo, evitá respirarlo y que llegue a los ojos." },
+  // 407
+  { nombre: "Vaselina Simple Harb. 2 Oz \"P\"", nota: "Vaselina simple, frasco de 2 onzas.\nProtege y suaviza la piel seca, los labios partidos y la piel del bebé con pañalitis.\nRinde más si la ponés con la piel todavía húmeda. Si tenés acné, no la uses en la cara." },
+  // 408
+  { nombre: "Venda Elast. 3 x 5", nota: "Venda elástica de 3 pulgadas de ancho por 5 yardas de largo.\nPara sujetar y dar soporte a una torcedura o un golpe, o para sostener un apósito.\nNo la apretés de más: si los dedos se ponen fríos, morados o dormidos, aflojala." },
+  // 410
+  { nombre: "Vive Amor x 1 Cart.", nota: "Condones Vive, línea Amor, de látex.\nBien usados de principio a fin, ayudan a prevenir el embarazo y las infecciones de transmisión sexual, incluido el VIH.\nUsá uno nuevo cada vez y no lo combines con lubricantes de aceite, que debilitan el látex." },
+  // 411
+  { nombre: "Vive Fresa x 1Cart.", nota: "Condones Vive sabor fresa, de látex.\nBien usados de principio a fin, ayudan a prevenir el embarazo y las infecciones de transmisión sexual, incluido el VIH.\nUsá uno nuevo cada vez y no lo combines con lubricantes de aceite, que debilitan el látex." },
+  // 413
+  { nombre: "Voltaren x 1 Amp. Uni.", nota: "Voltaren inyectable: ampolla de diclofenaco sódico 75 mg en 3 ml, de Novartis.\nPara dolores fuertes con inflamación: cólico de riñón o de vesícula, crisis de gota, golpes y después de cirugías.\nSe aplica profundo en el glúteo y la pone un profesional de la salud. Se vende por ampolla." },
+  // 414
+  { nombre: "Zentel x 1 Tab.", nota: "Zentel, tableta de albendazol, de GSK.\nAntiparasitario para las lombrices intestinales, como las uncinarias y los tricocéfalos.\nSe vende por tableta. No se usa en el embarazo. Consultá la dosis según la edad y el parásito." },
+  // 415
+  { nombre: "Abrilar Jbe 100ml", nota: "Abrilar, jarabe de extracto de hoja de hiedra (Hedera helix), frasco de 100 ml.\nExpectorante: ayuda a sacar la flema en la tos con flema.\nNo se da a menores de 2 años. Si la tos no mejora en una semana, consultá al médico." },
+  // 417
+  { nombre: "Agua Florida 59ml \"P\"", nota: "Agua Florida, agua de colonia de 59 ml.\nSe usa como colonia, para refrescarse después del baño o para perfumar la casa.\nLleva mucho alcohol: es inflamable y no se toma." },
+  // 418
+  { nombre: "Agua Oxigenada 240ml", nota: "Agua oxigenada (peróxido de hidrógeno), frasco de 240 ml.\nAntiséptico de primeros auxilios para limpiar cortaduras, raspones y quemaduras chiquitas.\nEs de uso externo: no se toma ni se usa en heridas profundas. Si cae en los ojos, lavalos con agua por 15 minutos." },
+  // 419
+  { nombre: "Albendazol MK Susp. 10ml", nota: "Albendazol en suspensión, frasco de 10 ml, de laboratorios MK.\nAntiparasitario para lombrices intestinales, como las uncinarias y los estrongiloides.\nAgitalo antes de usar. Consultá la dosis según la edad y el parásito." },
+  // 420
+  { nombre: "Alcohol Clinico Solf 240ml", nota: "Alcohol clínico, frasco de 240 ml.\nPara desinfectar la piel y el material de curación.\nEs de uso externo e inflamable." },
+  // 421
+  { nombre: "Alcohol Spray 120ml", nota: "Alcohol en spray, frasco de 120 ml.\nPara desinfectar las manos, la piel y superficies chicas.\nEs inflamable: no lo uses cerca del fuego. No se toma." },
+  // 422
+  { nombre: "Algodon Bolsa 50 G. (36.00)", nota: "Algodón en bolsa de 50 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 422, el mismo sin el precio viejo
+  { nombre: "Algodon Bolsa 50 G.", nota: "Algodón en bolsa de 50 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 427
+  { nombre: "Betametasona MK Crema 25G.", nota: "Betametasona en crema, tubo de 25 g, de laboratorios MK.\nCorticoide para la inflamación y la picazón de la piel, como en el eccema o la psoriasis.\nAplicala en capa fina y no tapes la zona con vendas, salvo que el médico lo indique. Es de uso externo." },
+  // 429
+  { nombre: "Calcitab \"D\" x 60 Cap.", nota: "Calcitab D, calcio con vitamina D, frasco de 60 cápsulas.\nPara reforzar los huesos cuando falta calcio o vitamina D, como en la osteoporosis.\nSi tenés cálculos en los riñones o el calcio alto, consultá antes a tu médico." },
+  // 430
+  { nombre: "Calcitab x 1 Blister 10 Uni.", nota: "Calcitab, tabletas de calcio, blíster de 10.\nSuplemento de calcio para los huesos, cuando la alimentación no alcanza.\nSi tenés cálculos en los riñones o el calcio alto, consultá antes a tu médico." },
+  // 433
+  { nombre: "Colgate Pasta Orig. 22ml \"P\"", nota: "Pasta dental Colgate, presentación chica de 22 ml.\nPara el cepillado diario de los dientes.\nEs tamaño de viaje: cabe en la cartera o en la mochila." },
+  // 434
+  { nombre: "Complejo \"B\" Finlay x 1 Vial", nota: "Complejo B inyectable (vitaminas del grupo B), vial, de laboratorios Finlay.\nSe usa cuando faltan vitaminas del complejo B, que el cuerpo necesita para los nervios y la sangre.\nLo aplica un profesional de la salud y solo con indicación médica." },
+  // 436
+  { nombre: "Dermacare Jabon Miel 100G.", nota: "Jabón de miel de 100 g, de Dermacare, una marca hondureña de cuidado de la piel hecha a mano.\nPara el aseo diario de la cara y el cuerpo.\nSe vende por unidad." },
+  // 441
+  { nombre: "Guante Esteril # 7.00", nota: "Guante quirúrgico estéril, talla 7.\nPara curaciones y procedimientos que necesitan material estéril.\nSe vende por par." },
+  // 444
+  { nombre: "Insulex N x 1 Frasco", nota: "Insulex N, insulina humana NPH (de acción intermedia), frasco.\nPara controlar el azúcar en la sangre en la diabetes que necesita insulina.\nSe inyecta bajo la piel, en la dosis que indique el médico. Guardala en la refrigeradora, sin congelar." },
+  // 445
+  { nombre: "Ketoconazol ASOL Crema 30G.", nota: "Ketoconazol en crema, tubo de 30 g, genérico de ASOL.\nAntimicótico para los hongos de la piel, como la tiña, el pie de atleta y la pitiriasis versicolor.\nEs de uso externo: no se pone en los ojos ni se traga." },
+  // 446
+  { nombre: "Kotex Nocturna Con Alas x 8", nota: "Toallas sanitarias Kotex nocturnas con alas, paquete de 8.\nMás largas, para la noche o los días de flujo abundante.\nSe vende por paquete." },
+  // 447
+  { nombre: "Kotex Rosa S/ Alas SOLx 10", nota: "Toallas sanitarias Kotex sin alas, paquete de 10.\nPara la menstruación.\nSe vende por paquete." },
+  // 448
+  { nombre: "Leche Phillips 60ml \"P\"", nota: "Leche de Magnesia Phillips (hidróxido de magnesio), frasco de 60 ml.\nLaxante para el estreñimiento de vez en cuando, y antiácido para la acidez.\nSi la necesitás por más de una semana, o tenés enfermedad de los riñones, consultá al médico." },
+  // 449
+  { nombre: "Leche Philllips 120ml \"M\"", nota: "Leche de Magnesia Phillips (hidróxido de magnesio), frasco de 120 ml.\nLaxante para el estreñimiento de vez en cuando, y antiácido para la acidez.\nSi la necesitás por más de una semana, o tenés enfermedad de los riñones, consultá al médico." },
 ];
