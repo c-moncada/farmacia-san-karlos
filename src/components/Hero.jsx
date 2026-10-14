@@ -1,10 +1,10 @@
-import { FOTOS } from '../data/fotos.js';
-import { enlaceWhatsApp, mensajeGeneral, NEGOCIO } from '../data/negocio.js';
-import { Boton } from './Boton.jsx';
-import { Estado } from './Estado.jsx';
-import { Foto } from './Foto.jsx';
-import { Icono } from './Iconos.jsx';
-import { Piso } from './Piso.jsx';
+import { FOTOS } from "../data/fotos.js";
+import { enlaceWhatsApp, mensajeGeneral, NEGOCIO } from "../data/negocio.js";
+import { Boton } from "./Boton.jsx";
+import { Estado } from "./Estado.jsx";
+import { Foto } from "./Foto.jsx";
+import { Icono } from "./Iconos.jsx";
+import { Piso } from "./Piso.jsx";
 
 export function Hero() {
   const { direccion, horario } = NEGOCIO;
@@ -18,12 +18,14 @@ export function Hero() {
               pantalla es el piso de abajo y el trazo amarillo de "de verdad".
               Esta columna termina antes del zócalo: sobre el piso no se lee. */}
           <h1>
-            Tu farmacia de barrio, con atención <span className="destaca">de verdad</span>.
+            Tu bienestar y la de tu economía, a la vuelta de la esquina en el{" "}
+            <span className="destaca">Barrio Guanacaste</span>.
           </h1>
 
           <p className="lead">
-            Medicamentos de marca y genéricos, cosméticos y vitaminas en {direccion.barrio}. Acá no
-            sos un número de fila: te escuchamos y te explicamos.
+            Medicamentos de marca y genéricos, cosméticos y vitaminas en{" "}
+            {direccion.barrio}. Acá no sos un número de fila: te escuchamos y te
+            explicamos.
           </p>
 
           {/* WhatsApp es lo que resuelve algo sin salir de casa (precio,
@@ -51,7 +53,12 @@ export function Hero() {
           {/* Los dos datos que la gente vino a buscar, arriba del pliegue y
               sin scroll, apoyados sobre el piso. La placa entera es el enlace
               a Maps. */}
-          <a className="hero-datos" href={NEGOCIO.mapaBusqueda} target="_blank" rel="noopener">
+          <a
+            className="hero-datos"
+            href={NEGOCIO.mapaBusqueda}
+            target="_blank"
+            rel="noopener"
+          >
             <span className="hero-dato">
               <Icono nombre="pin" />
               <span>{`${direccion.calle}, ${direccion.referencia}, ${direccion.barrio}.`}</span>
