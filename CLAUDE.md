@@ -501,8 +501,21 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    se aprendió: las marcas centroamericanas casi nunca tienen la fórmula
    publicada, y la fuente segura es la caja; "Insomnium" es zopiclona en
    Argentina y otro producto en Honduras. Las 47 también las tiene que leer
-   el dueño en el panel. El orden por ventas sale de la copia del catálogo
-   del 29 de septiembre; el siguiente lote empieza en el puesto 301.
+   el dueño en el panel.
+   **Puestos 301 a 350** (14 de octubre de 2026, `notas-propuestas-lote-3.xlsx`):
+   **25 listas**, aprobadas igual que las 47 (genéricos con MedlinePlus,
+   Pedialyte, Vick, calamina, loción escabicida y el material: jeringa,
+   venoclisis, bisturí, guantes, alcohol, algodón); **9 dudosas** (Dorixina
+   Relax, Nodik, Multiflora Advance, Urogesic 3D, Vital Fuerte, Oralectril
+   Diabetic, Rábano Yodado, Matricaria, Dermacare Azufre) y **16 sin datos**
+   (Andicort, Andivagil "C", el antiespasmódico de Corinfar, Novular, Kfenac,
+   Panadol Noche en sobre…). Los "Algodon Bolsa" van en `notas.js` con y
+   sin el precio viejo del nombre: la copia del catálogo lo traía y en la
+   base se sacó el 13 de octubre, así que la nota del de 20 g, subida el 14
+   con el nombre viejo, pudo no haber entrado. Entra el que coincida con la
+   clave de hoy; el otro se avisa en el registro de Render.
+   El orden por ventas sale de la copia del catálogo del 29 de septiembre;
+   el siguiente lote empieza en el puesto 351.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el

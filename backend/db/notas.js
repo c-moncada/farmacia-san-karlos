@@ -13,11 +13,16 @@
  * Pasan por las mismas reglas que el panel (src/notas.js): 500 caracteres
  * como máximo y ningún precio. Cada renglón es un párrafo en la página.
  *
- * Las de abajo son las "Lista para revisar" de los lotes 1 y 2 (puestos 201
- * a 300 en ventas), buscadas el 13 de octubre de 2026, cada una con su
- * fuente en la planilla (notas-propuestas-lote-1.xlsx y -2.xlsx). El usuario
- * aprobó subirlas el 14 de octubre sin esperar la lectura del dueño: está en
- * el pendiente 6 de CLAUDE.md. Las dudosas no están acá.
+ * Las de abajo son las "Lista para revisar" de los lotes 1 a 3 (puestos 201
+ * a 350 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
+ * su fuente en la planilla (notas-propuestas-lote-1.xlsx, -2 y -3). El
+ * usuario aprobó subirlas el 14 de octubre sin esperar la lectura del dueño:
+ * está en el pendiente 6 de CLAUDE.md. Las dudosas no están acá.
+ *
+ * Los nombres salen de la copia del catálogo del 29 de septiembre. Los
+ * "Algodon Bolsa" traían ahí un precio viejo pegado, "(22.00)", que se les
+ * sacó en la base el 13 de octubre: van dos veces, con y sin él. Entra el que
+ * coincida con la clave de hoy; el otro se avisa en el registro y se saltea.
  */
 export const NOTAS = [
   // 201
@@ -78,6 +83,8 @@ export const NOTAS = [
   { nombre: "Aleve x 1 Tab. Uni.", nota: "Aleve, tableta de naproxeno sódico 220 mg.\nPara dolores de cabeza, de muelas, musculares, de espalda y menstruales, y para la fiebre del resfriado.\nSe vende por tableta. No lo uses si tenés úlcera o sos alérgico a la aspirina u otros antiinflamatorios." },
   // 260
   { nombre: "Algodon Bolsa 20 G. Solf (22.00)", nota: "Algodón en bolsa de 20 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 260, el mismo sin el precio viejo
+  { nombre: "Algodon Bolsa 20 G. Solf", nota: "Algodón en bolsa de 20 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
   // 261
   { nombre: "Aspirina 500mg x 1 Tab. Uni.", nota: "Aspirina, tableta de ácido acetilsalicílico 500 mg.\nPara el dolor, la fiebre y la inflamación.\nNo se les da a menores de 18 años: puede causar el síndrome de Reye. Se vende por tableta." },
   // 264
@@ -114,4 +121,58 @@ export const NOTAS = [
   { nombre: "Lacteol Fort x 1 Sobre Uni.", nota: "Lacteol Fort, sobre de Lactobacillus LB inactivados por calor, con su medio de cultivo.\nComplemento de la hidratación en el tratamiento de la diarrea.\nSe vende por sobre." },
   // 297
   { nombre: "Lactulax x 1 Sobre Uni.", nota: "Lactulax, sobre de lactulosa 10 g (15 ml).\nLaxante suave que ablanda las heces: para el estreñimiento.\nTomá bastante agua. Si lo necesitás por más de una semana, consultá a tu médico." },
+  // 301
+  { nombre: "Tiamina Finlay x 1 Vial", nota: "Tiamina (vitamina B1) inyectable, vial, de laboratorios Finlay.\nSe usa cuando falta vitamina B1, por ejemplo en el beriberi o en personas que toman mucho alcohol.\nLa aplica un profesional de la salud y solo con indicación médica." },
+  // 303
+  { nombre: "Algodon Bolsa 5.0 G. (10.00)", nota: "Algodón en bolsa de 5 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 303, el mismo sin el precio viejo
+  { nombre: "Algodon Bolsa 5.0 G.", nota: "Algodón en bolsa de 5 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 305
+  { nombre: "Cefadroxilo Calox 500mg x 1 Cap.", nota: "Cefadroxilo 500 mg en cápsula, de laboratorios Calox.\nAntibiótico (cefalosporina) para infecciones causadas por bacterias, como las de la piel, la garganta o las vías urinarias.\nSe vende por cápsula. Usalo solo si te lo indicó tu médico y terminá el tratamiento." },
+  // 306
+  { nombre: "Cefalexina Alfa 500mg x 1 Cap. Uni.", nota: "Cefalexina 500 mg en cápsula, marca Alfa.\nAntibiótico (cefalosporina) para infecciones causadas por bacterias, como la neumonía y las de los oídos, la piel o las vías urinarias.\nSe vende por cápsula. Usala solo si te la indicó tu médico y terminá el tratamiento." },
+  // 313
+  { nombre: "Jeringa 3/21 x 1", nota: "Jeringa descartable de 3 ml con aguja calibre 21, por unidad.\nPara aplicar inyecciones o medir medicamentos.\nEs de un solo uso." },
+  // 317
+  { nombre: "Pedialyte Coco 500ml", nota: "Pedialyte sabor coco, suero oral listo para tomar, botella de 500 ml, de Abbott.\nRepone el agua y las sales (electrolitos) que se pierden con la diarrea y los vómitos.\nSi la diarrea no mejora o hay señales de deshidratación (orina escasa, mucha sed, mareos), consultá al médico." },
+  // 318
+  { nombre: "Pedialyte Fresa 500ml", nota: "Pedialyte sabor fresa, suero oral listo para tomar, botella de 500 ml, de Abbott.\nRepone el agua y las sales (electrolitos) que se pierden con la diarrea y los vómitos.\nSi la diarrea no mejora o hay señales de deshidratación (orina escasa, mucha sed, mareos), consultá al médico." },
+  // 319
+  { nombre: "Prueba Embarazo Acierto", nota: "Prueba de embarazo en orina, marca Acierto.\nDetecta la hormona del embarazo (hCG) en la orina en pocos minutos.\nConviene hacerla después del atraso, con la primera orina de la mañana. Si da negativo y seguís con dudas, repetila en una semana." },
+  // 321
+  { nombre: "Sildenafil Calox 50mg x 8 Tab.", nota: "Sildenafil 50 mg, caja de 8 tabletas, de laboratorios Calox.\nSe usa para la disfunción eréctil.\nNo se debe tomar junto con nitratos o nitroglicerina para el corazón. Consultá a tu médico antes de usarlo." },
+  // 323
+  { nombre: "Venoclises x 1", nota: "Equipo de venoclisis, por unidad: la manguera con gotero para pasar suero a la vena.\nLo coloca un profesional de la salud.\nEs estéril y de un solo uso." },
+  // 324
+  { nombre: "Vick Tarrito 50G.", nota: "Vick VapoRub en tarrito de 50 g: ungüento de mentol, alcanfor y aceite de eucalipto.\nSe frota en el pecho y la garganta para aliviar la tos y la congestión del resfriado.\nEs de uso externo: el alcanfor es tóxico si se traga. Guardalo lejos de los niños." },
+  // 327
+  { nombre: "Benzoato de Sodio x 1 Libra", nota: "Benzoato de sodio, una libra.\nEs un conservante: se usa en muy poca cantidad (hasta 0,1 %) para que alimentos y bebidas duren más sin hongos ni bacterias.\nNo es un medicamento. Guardalo cerrado y lejos de los niños." },
+  // 328
+  { nombre: "Calamina Lancasco 75ml", nota: "Loción de calamina, frasco de 75 ml, de laboratorios Lancasco.\nAlivia la picazón de la piel.\nEs de uso externo. Agitá el frasco antes de usarla y aplicala en capa fina, 3 o 4 veces al día." },
+  // 329
+  { nombre: "Clotrimazol ASOL Crema 20G.", nota: "Clotrimazol en crema, tubo de 20 g, genérico de ASOL.\nAntimicótico para los hongos de la piel: el pie de atleta, la tiña y la tiña de la ingle.\nLavá y secá bien la zona antes de aplicarla. No sirve para los hongos de las uñas ni del cuero cabelludo." },
+  // 330
+  { nombre: "Colgate Cepillo Premier Clean Econo. x 1", nota: "Cepillo de dientes Colgate Premier Clean, por unidad.\nTiene limpiador de lengua atrás y las cerdas de la punta más altas, para llegar a las muelas del fondo.\nCambialo cada 3 meses o después de estar enfermo." },
+  // 332
+  { nombre: "Guantes \"M\" x 50 Pares", nota: "Caja de 50 pares de guantes de examen, talla M (mediana).\nPara hacer curaciones, limpiar o atender a alguien sin tocar directo la piel o los fluidos.\nSi tenés alergia al látex, preguntá de qué material son." },
+  // 333
+  { nombre: "Jabon Neutro Andifar x 1", nota: "Jabón neutro de laboratorios Andifar, de Honduras.\nPara el aseo diario de la piel, también la delicada.\nSe vende por unidad." },
+  // 334
+  { nombre: "Levofloxacina ASOL 500mg x 1 Tab. Uni", nota: "Levofloxacina 500 mg en tableta, genérico de ASOL.\nAntibiótico (quinolona) para infecciones como la neumonía, la sinusitis y las de la piel o las vías urinarias.\nSe vende por tableta. Puede dañar los tendones: si te duele un tendón, dejala y llamá a tu médico." },
+  // 335
+  { nombre: "Locion Escabicida 120ml", nota: "Loción escabicida, frasco de 120 ml: es para la sarna (escabiosis).\nSe aplica en todo el cuerpo, del cuello para abajo, y se deja actuar el tiempo que diga la etiqueta.\nHay que tratar al mismo tiempo a todos los de la casa y lavar la ropa y las sábanas con agua caliente." },
+  // 342
+  { nombre: "Pedialyte Manzana 500ml", nota: "Pedialyte sabor manzana, suero oral listo para tomar, botella de 500 ml, de Abbott.\nRepone el agua y las sales (electrolitos) que se pierden con la diarrea y los vómitos.\nSi la diarrea no mejora o hay señales de deshidratación (orina escasa, mucha sed, mareos), consultá al médico." },
+  // 343
+  { nombre: "Alcohol Clinico 1 Litro", nota: "Alcohol clínico, frasco de 1 litro.\nPara desinfectar la piel y el material de curación.\nEs de uso externo e inflamable." },
+  // 344
+  { nombre: "Alcohol Clinico 60 ml", nota: "Alcohol clínico, frasco de 60 ml.\nPara desinfectar la piel y el material de curación.\nEs de uso externo e inflamable." },
+  // 345
+  { nombre: "Algodon Bolsa 2.50 G. Solf (5.00)", nota: "Algodón en bolsa de 2,5 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 345, el mismo sin el precio viejo
+  { nombre: "Algodon Bolsa 2.50 G. Solf", nota: "Algodón en bolsa de 2,5 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 346
+  { nombre: "Amoxicilina ASOL Susp. 100ml", nota: "Amoxicilina en suspensión para tomar, frasco de 100 ml, genérico de ASOL.\nAntibiótico para infecciones causadas por bacterias, como las de los oídos, la garganta, los pulmones, la piel o las vías urinarias.\nAgitala antes de cada toma. Usala solo si te la indicó tu médico y terminá el tratamiento." },
+  // 349
+  { nombre: "Bisturi # 22", nota: "Hoja de bisturí número 22, por unidad.\nPara cortes en curaciones y procedimientos; la usa un profesional de la salud.\nEs estéril y de un solo uso." },
 ];
