@@ -71,7 +71,9 @@
   --radio-ctl:8px;
   /* Una sola sombra, teñida del verde de la casa: para lo que está apoyado
      encima de algo (las fotos, las placas, la barra de la lista). */
-  --sombra:0 1px 2px rgba(19,54,41,.07),0 18px 38px -18px rgba(19,54,41,.34);
+  /* El anillo de 1px es el borde de las placas: sobre el suelo blanco puro, la
+     placa (#FEFEFC) ya no se distingue por el tono y sin él se perdía su forma. */
+  --sombra:0 0 0 1px rgba(19,54,41,.08),0 1px 2px rgba(19,54,41,.07),0 18px 38px -18px rgba(19,54,41,.34);
   /* Ritmo vertical. Todo el aire de la página sale de estas dos medidas, que
      escalan solas con el ancho. El piso del clamp es el de un teléfono: más
      alto dejaba 100px de blanco seguidos entre sección y sección. */
