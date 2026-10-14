@@ -13,9 +13,9 @@
  * Pasan por las mismas reglas que el panel (src/notas.js): 500 caracteres
  * como máximo y ningún precio. Cada renglón es un párrafo en la página.
  *
- * Las de abajo son las "Lista para revisar" de los lotes 1 a 3 (puestos 201
- * a 350 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
- * su fuente en la planilla (notas-propuestas-lote-1.xlsx, -2 y -3). El
+ * Las de abajo son las "Lista para revisar" de los lotes 1 a 4 (puestos 201
+ * a 400 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
+ * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -4). El
  * usuario aprobó subirlas el 14 de octubre sin esperar la lectura del dueño:
  * está en el pendiente 6 de CLAUDE.md. Las dudosas no están acá.
  *
@@ -175,4 +175,46 @@ export const NOTAS = [
   { nombre: "Amoxicilina ASOL Susp. 100ml", nota: "Amoxicilina en suspensión para tomar, frasco de 100 ml, genérico de ASOL.\nAntibiótico para infecciones causadas por bacterias, como las de los oídos, la garganta, los pulmones, la piel o las vías urinarias.\nAgitala antes de cada toma. Usala solo si te la indicó tu médico y terminá el tratamiento." },
   // 349
   { nombre: "Bisturi # 22", nota: "Hoja de bisturí número 22, por unidad.\nPara cortes en curaciones y procedimientos; la usa un profesional de la salud.\nEs estéril y de un solo uso." },
+  // 351
+  { nombre: "Cetirizina Calox 10mg x 30 Tab.", nota: "Cetirizina 10 mg, caja de 30 tabletas, de laboratorios Calox.\nAntihistamínico para la alergia: estornudos, moqueo, picazón de ojos y nariz, y ronchas.\nPuede dar algo de sueño: no manejes hasta saber cómo te afecta. Evitá el alcohol mientras la tomás." },
+  // 353
+  { nombre: "Cloruro de Magnesio 450ml.", nota: "Cloruro de magnesio en solución para tomar, frasco de 450 ml.\nEs un suplemento de magnesio, un mineral que el cuerpo necesita para los músculos, los nervios y los huesos.\nEn dosis altas puede dar diarrea y cólicos. Si tenés enfermedad de los riñones o tomás otros medicamentos, consultá antes a tu médico." },
+  // 358
+  { nombre: "Doloneurobion x 1 Amp.", nota: "Dolo-Neurobion inyectable: diclofenaco con vitaminas B1, B6 y B12.\nCombina un antiinflamatorio con vitaminas del complejo B, para el dolor con inflamación, como el de espalda o el de los nervios.\nLo aplica un profesional de la salud. Si tenés úlcera, problemas de los riñones o estás embarazada, avisale antes." },
+  // 365
+  { nombre: "Mariposa # 22 Negro", nota: "Mariposa (aguja con aletas y manguerita) calibre 22, por unidad.\nPara canalizar una vena chica, aplicar inyecciones o tomar muestras; la coloca un profesional de la salud.\nEs estéril y de un solo uso." },
+  // 367
+  { nombre: "Nafazolina Andi. Colirio", nota: "Nafazolina en colirio, de laboratorios Andifar.\nDescongestiona el ojo: alivia el enrojecimiento por irritaciones leves (polvo, viento, humo, piscina).\nNo lo uses más de 3 días seguidos: el enrojecimiento puede empeorar. Si te duele el ojo o ves distinto, dejalo y consultá." },
+  // 372
+  { nombre: "Solucion Salina Bolsa 1000 ml", nota: "Solución salina (suero fisiológico), bolsa de 1000 ml.\nSe usa en la vena para hidratar o para diluir medicamentos, y también para lavar heridas.\nSi es para la vena, la coloca un profesional de la salud con un equipo de venoclisis." },
+  // 373
+  { nombre: "Sulfato Ferroso Hemofer x 10 Tab.", nota: "Sulfato ferroso (hierro), marca Hemofer, 10 tabletas.\nPara prevenir y tratar la anemia por falta de hierro.\nEs normal que las heces se pongan negras. Guardalo lejos de los niños: el hierro de más es peligroso para ellos." },
+  // 374
+  { nombre: "Tinidazol ASOL 500mg x 1 Tab. Uni.", nota: "Tinidazol 500 mg en tableta, genérico de ASOL.\nAntimicrobiano para la tricomoniasis, la vaginosis bacteriana, la giardiasis y la amebiasis.\nNo tomes alcohol mientras lo tomás ni hasta 3 días después. Se vende por tableta." },
+  // 376
+  { nombre: "Voltaren SR 75 x 1Tab. Uni.", nota: "Voltaren SR, tableta de liberación prolongada de diclofenaco sódico 75 mg, de Novartis.\nAntiinflamatorio para la artritis, la artrosis y el dolor después de golpes o cirugías.\nSe vende por tableta. Se traga entera, sin partirla ni masticarla. No se usa en los últimos meses del embarazo." },
+  // 377
+  { nombre: "Acetaminofen ASOL. Jbe 120ml", nota: "Acetaminofén (paracetamol) en jarabe, frasco de 120 ml, genérico de ASOL.\nPara la fiebre y el dolor, también en niños.\nMedí la dosis con el vasito o la jeringa del frasco. No lo juntes con otros productos que lleven acetaminofén: de más daña el hígado." },
+  // 378
+  { nombre: "Ambroxol Calox Jbe 120ml", nota: "Ambroxol en jarabe, frasco de 120 ml, de laboratorios Calox.\nMucolítico: afloja la flema para que salga más fácil cuando hay tos con flema.\nNo se da a menores de 2 años. Si te sale una erupción en la piel, dejalo y consultá." },
+  // 380
+  { nombre: "CardioAspirina Caja x 30 Tab.", nota: "CardioAspirina, ácido acetilsalicílico 100 mg con cubierta entérica, de Bayer, caja de 30 tabletas.\nEn dosis baja, una vez al día, ayuda a prevenir infartos y trombosis en quien tiene riesgo.\nTomala solo si te la indicó tu médico. Si tenés úlcera, sangrados o sos alérgico a la aspirina, avisale." },
+  // 382
+  { nombre: "Colchimedio x 1Tab. Uni.", nota: "Colchimedio, tableta de colchicina.\nSe usa para prevenir y calmar los ataques de gota.\nSe vende por tableta y solo con indicación médica: no sirve para otros dolores. Si te da diarrea fuerte o debilidad en los músculos, avisale a tu médico." },
+  // 383
+  { nombre: "Dermacare Jabon Hipo Alergenico 100G.", nota: "Jabón hipoalergénico de 100 g, de Dermacare, una marca hondureña de cuidado de la piel hecha a mano.\nPara pieles sensibles que se irritan con los jabones comunes.\nSe vende por unidad." },
+  // 388
+  { nombre: "Glicerina x 1 Bote", nota: "Glicerina, bote.\nEs un humectante: ayuda a hidratar la piel seca, áspera o agrietada.\nSe vende por bote." },
+  // 389
+  { nombre: "Gotero x 1", nota: "Gotero, por unidad.\nPara medir y dar medicamentos en gotas, por ejemplo a los bebés.\nLavalo bien después de cada uso." },
+  // 390
+  { nombre: "Guantes \"L\" x 50 Pares", nota: "Caja de 50 pares de guantes de examen, talla L (grande).\nPara hacer curaciones, limpiar o atender a alguien sin tocar directo la piel o los fluidos.\nSi tenés alergia al látex, preguntá de qué material son." },
+  // 391
+  { nombre: "Koleston Solf # 20 Negro", nota: "Tinte para el cabello Koleston, de Wella, tono 20 (negro).\nEs un tinte permanente: cubre las canas.\nHacé la prueba de alergia en la piel 48 horas antes de usarlo, como indica la caja." },
+  // 392
+  { nombre: "Kotex Rosa C/ Alas x 10", nota: "Toallas sanitarias Kotex con alas, paquete de 10.\nPara la menstruación: las alas las sujetan a la ropa interior.\nSe vende por paquete." },
+  // 397
+  { nombre: "Metformina Denk 500mg x 30 Tab.", nota: "Metformina 500 mg, caja de 30 tabletas, de laboratorios Denk.\nControla el azúcar en la sangre en la diabetes tipo 2.\nSe toma con las comidas. Evitá tomar mucho alcohol, y avisá que la tomás antes de un estudio con contraste." },
+  // 400
+  { nombre: "Nestogeno 1 900 G.", nota: "Nestógeno 1, fórmula infantil en polvo de Nestlé, lata de 900 g.\nPara bebés de 0 a 6 meses, cuando no pueden tomar solo leche materna.\nLa leche materna es lo mejor para el bebé: usala solo si te la indicó el pediatra." },
 ];

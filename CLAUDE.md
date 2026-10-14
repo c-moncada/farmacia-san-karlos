@@ -514,8 +514,17 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    base se sacó el 13 de octubre, así que la nota del de 20 g, subida el 14
    con el nombre viejo, pudo no haber entrado. Entra el que coincida con la
    clave de hoy; el otro se avisa en el registro de Render.
+   **Puestos 351 a 400** (14 de octubre de 2026, `notas-propuestas-lote-4.xlsx`):
+   **21 listas**, aprobadas igual (cetirizina, tinidazol, metformina,
+   colchicina, sulfato ferroso, Voltaren SR, CardioAspirina, Dolo-Neurobion,
+   ambroxol, nafazolina, Nestógeno 1, Koleston, Kotex y el material:
+   mariposa, gotero, guantes, solución salina); **5 dudosas** (Gencloben,
+   Neobol spray, Vick 44, Cofal Fuerte, Oralectril Uva) y **23 sin datos**
+   (Citrolax, Complevit, KoldGrip, Litodex, Muksolve DX, Pressar,
+   Mesygest…). "Enantyum C" quedó aparte: Enantyum es de los 10 de Search
+   Console y no se sabe si esa nota es de esta presentación.
    El orden por ventas sale de la copia del catálogo del 29 de septiembre;
-   el siguiente lote empieza en el puesto 351.
+   el siguiente lote empieza en el puesto 401.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
