@@ -86,3 +86,12 @@ create table if not exists altas (
   nombre   text primary key,
   aplicada timestamptz not null default now()
 );
+
+-- Las notas que se cargaron desde el repositorio (db/notas.js), por la clave
+-- del producto. `npm run migrar` aplica cada una una sola vez y solo si el
+-- producto no tenía nota: si después se edita o se borra en el panel, el
+-- próximo arranque no la vuelve a poner.
+create table if not exists notas_cargadas (
+  clave   text primary key,
+  cargada timestamptz not null default now()
+);

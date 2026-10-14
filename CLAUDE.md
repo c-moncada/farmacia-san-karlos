@@ -93,6 +93,16 @@ pero no en el sitio: el sitio es estático.
   se caería cada compilación del sitio. Después de entrar, el producto se
   edita en el panel como cualquier otro; esa lista no sirve para corregir
   nombres.
+- **Notas desde el repositorio** (14 de octubre de 2026): lo mismo para las
+  notas, en `backend/db/notas.js` (nombre exacto y nota). `migrar` busca el
+  producto por su clave y escribe la nota **solo si no tiene una**: nunca
+  pisa la que escribió la farmacia. Cada una se intenta **una sola vez**
+  (tabla `notas_cargadas`): si después se edita o se borra en el panel, no
+  vuelve. La marca y la nota van en una sola sentencia. Una nota cuyo
+  producto ya no existe con ese nombre se avisa en el registro de Render.
+  Las reglas (500 caracteres, sin precios) están en `backend/src/notas.js`
+  y las usan el panel y `migrar` por igual. Si entró una nota o una alta,
+  `migrar` llama una vez al deploy hook.
 - **La nota** ("Agregar nota", debajo del nombre) son dos o tres renglones
   que la farmacia escribe sobre el producto: qué es, la presentación, si pide
   receta. Sale en la página del producto, debajo del titular, un párrafo por
@@ -100,8 +110,11 @@ pero no en el sitio: el sitio es estático.
   precio** (`L. 150`, `Lps`, `lempiras`, `$`): la nota es texto libre y es por
   donde un precio se publicaría sin querer. **No se escriben con una búsqueda
   automática ni con IA**: es información de salud, y para Google una página de
-  medicamentos con datos inventados es peor que una sin nota. La descripción
-  del resultado de Google no la usa (ver `FICHAS.descripcionProducto`).
+  medicamentos con datos inventados es peor que una sin nota. La excepción
+  son las que buscó Claude con fuente y el usuario aprobó (pendiente 6): la
+  regla de no inventar sigue, y la que no tiene fuente firme no se publica.
+  La descripción del resultado de Google no la usa (ver
+  `FICHAS.descripcionProducto`).
 - 10 claves erradas desde una IP la dejan afuera 15 minutos.
 - Todo lo que viene de la base o de las fuentes de fotos se escribe con
   `textContent`, nunca `innerHTML`: los títulos de Open Food Facts los carga
@@ -246,8 +259,10 @@ PRODUCT.md                    la verdad del producto, resumida para trabajo de d
 backend/src/servidor.js       la API y las rutas del panel (node:http, sin framework)
 backend/src/admin.html        el panel, HTML y JS sin dependencias
 backend/src/categorias.js     normalizar() y las reglas de categoría
-backend/db/esquema.sql        productos, candidatos (fotos), publicaciones
+backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, altas, notas_cargadas
 backend/db/altas.js           productos dados de alta desde el repositorio (los inserta migrar, una vez)
+backend/db/notas.js           notas cargadas desde el repositorio (migrar las escribe una vez, si no hay otra)
+backend/src/notas.js          las reglas de la nota (500 caracteres, sin precios), para el panel y migrar
 backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes
 render.yaml                   el Blueprint de Render
 ```
@@ -473,6 +488,21 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    con la caja. **Falta que el dueño las lea en el panel** y confirme cada
    principio activo y cada advertencia: es lo que la farmacia dice de un
    medicamento con su nombre.
+   **Puestos 201 a 300** (13 y 14 de octubre de 2026): Claude buscó una nota
+   de 3 renglones para cada uno, con su fuente (MedlinePlus, Vademécum,
+   fichas de fabricantes y reguladores), en dos planillas
+   (`notas-propuestas-lote-1.xlsx` y `-2.xlsx`). De 98: **47 "Lista para
+   revisar"**, que el usuario aprobó subir sin esperar al dueño y que entran
+   desde `backend/db/notas.js`; **17 dudosas** (fórmula de otro país o
+   deducida del nombre: Ibuwin, Metoclon, Ciruelax, Cataflan, Betaderm GC,
+   Butam, Rocefort, Cobalin, Lagrimax, Oralectril…), que no se publican hasta
+   confirmarlas con la caja, y **33 sin datos públicos** (Ilomida, Phenetabs,
+   Insomnium, Tag Balsámico, Decalan, Dmujer…), que quedaron sin nota. Lo que
+   se aprendió: las marcas centroamericanas casi nunca tienen la fórmula
+   publicada, y la fuente segura es la caja; "Insomnium" es zopiclona en
+   Argentina y otro producto en Honduras. Las 47 también las tiene que leer
+   el dueño en el panel. El orden por ventas sale de la copia del catálogo
+   del 29 de septiembre; el siguiente lote empieza en el puesto 301.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el

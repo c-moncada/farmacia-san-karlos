@@ -20,6 +20,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { CATEGORIAS, SIN_CATEGORIA, categorizar, normalizar } from './categorias.js';
 import { consulta, pool } from './db.js';
+import { limpiarNota } from './notas.js';
 
 const PUERTO = Number(process.env.PORT) || 3000;
 const CLAVE = process.env.ADMIN_CLAVE ?? '';
@@ -218,21 +219,15 @@ function validarCategoria(categoria) {
   return categoria;
 }
 
-/* Vacía queda en null: el producto vuelve a no tener nota. Los saltos de
-   línea se guardan (cada uno es un párrafo en la página), y un precio no
-   entra: la regla del dueño es no publicarlos, y una nota es texto libre
-   donde uno se puede escapar sin querer. */
-const PRECIO = /\b(?:L|Lps?)\.?\s?\d|lempira|\$\s?\d/i;
-
+/* Vacía queda en null: el producto vuelve a no tener nota. Las reglas (500
+   caracteres, sin precios) están en notas.js, porque la carga desde el
+   repositorio (scripts/migrar.js) tiene que cumplir las mismas. */
 function validarNota(nota) {
-  const limpia = String(nota ?? '')
-    .split('\n')
-    .map((linea) => linea.trim().replace(/\s+/g, ' '))
-    .filter(Boolean)
-    .join('\n');
-  if (limpia.length > 500) throw new Fallo(400, 'La nota es demasiado larga: 500 caracteres como máximo.');
-  if (PRECIO.test(limpia)) throw new Fallo(400, 'La nota no puede llevar precios: el precio se da por WhatsApp.');
-  return limpia || null;
+  try {
+    return limpiarNota(nota);
+  } catch (error) {
+    throw new Fallo(400, error.message);
+  }
 }
 
 /* Postgres avisa con el código 23505 cuando la clave ya existe. */
