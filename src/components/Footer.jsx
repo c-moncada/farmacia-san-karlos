@@ -8,7 +8,7 @@ import { conMayuscula, enlaceWhatsApp, mensajeGeneral, NEGOCIO } from '../data/n
    portada viene justo después del piso de "Visitanos", y una hilera de piezas
    chicas pegada a un piso de piezas grandes se leía como dos pisos distintos. */
 export function Footer({ cenefa = true }) {
-  const { direccion, horario, instagram, telefono } = NEGOCIO;
+  const { direccion, horario, instagram, facebook, telefono } = NEGOCIO;
   const anio = __ANIO__; // lo inyecta vite.config.js al compilar
 
   return (
@@ -55,6 +55,9 @@ export function Footer({ cenefa = true }) {
             </a>
             <a href={instagram.url} target="_blank" rel="noopener">
               Instagram
+            </a>
+            <a href={facebook.url} target="_blank" rel="noopener">
+              Facebook
             </a>
           </div>
         </div>

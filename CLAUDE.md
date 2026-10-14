@@ -11,6 +11,7 @@ React + Vite, con **pre-renderizado a HTML estático** en el paso de compilació
 - **Rubro:** medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal, primeros auxilios
 - **Servicio a domicilio:** sí
 - **Instagram:** @farmaciasankarlos
+- **Facebook:** facebook.com/farmaciasankarlos, página de negocio creada el 14 de octubre de 2026 (categorías Farmacia, Tienda de cosméticos y Salud/belleza; dirección, horario y área de servicio cargados). Vive en `NEGOCIO.facebook`, sale en el footer, en "Visitanos" y en el `sameAs` del JSON-LD. La administra un perfil personal: conviene sumar a otra persona como administradora. Faltan el botón y la conexión de WhatsApp, que piden un código que llega al 3282-8249.
 - **Teléfono:** 3282-8249 (+504), desde el 29 de septiembre de 2026; antes era 9978-3019. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:`, en el JSON-LD (`telephone`), en el aviso sin JavaScript del catálogo y es **también el número de WhatsApp** de todos los botones de consulta. Hay que actualizarlo también en el Perfil de Empresa de Google: si el sitio y el perfil dicen números distintos, Google desconfía de los dos.
 - **Propietario:** el papá de Carlos. Farmacia atendida por su dueño.
 

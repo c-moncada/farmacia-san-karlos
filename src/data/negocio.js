@@ -21,6 +21,11 @@ export const NEGOCIO = {
     usuario: '@farmaciasankarlos',
     url: 'https://www.instagram.com/farmaciasankarlos/',
   },
+  /* La página de negocio (creada el 14 de octubre de 2026), no un perfil
+     personal. Mismo usuario que Instagram. */
+  facebook: {
+    url: 'https://www.facebook.com/farmaciasankarlos',
+  },
   direccion: {
     calle: 'Avenida Gutemberg, calle principal',
     /* En minúscula porque casi siempre va en medio de la dirección

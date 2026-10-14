@@ -11,7 +11,7 @@ import { Icono } from './Iconos.jsx';
    lugar, y el piso aparece justamente donde se habla del lugar. El
    encabezado queda afuera, sobre cemento, porque sobre el piso no se lee. */
 export function Visitanos() {
-  const { direccion, horario, instagram, telefono } = NEGOCIO;
+  const { direccion, horario, instagram, facebook, telefono } = NEGOCIO;
 
   return (
     <section id="visitanos">
@@ -90,6 +90,11 @@ export function Visitanos() {
                   <p>
                     <a className="ig" href={instagram.url} target="_blank" rel="noopener">
                       {instagram.usuario}
+                    </a>
+                  </p>
+                  <p>
+                    <a className="ig" href={facebook.url} target="_blank" rel="noopener">
+                      Facebook
                     </a>
                   </p>
                 </div>
