@@ -531,8 +531,18 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    (Pressar D, Vive Retardante) y **19 sin datos** (Andicox-2, Andiprazol,
    Blancoderma, Sarpiol, Viscof D, Alicol D…). Las Pringles y los M&M
    quedaron sin nota a propósito: no son productos de salud.
+   **Puestos 451 a 500** (14 de octubre de 2026, `notas-propuestas-lote-6.xlsx`):
+   **22 listas**, aprobadas igual (Buscapina, Canesten óvulo, Tums,
+   Núcleo CMP Forte, quetiapina, atorvastatina, tadalafilo, sulfadiazina de
+   plata, vitamina K, Mertiolate, Durex Extra Seguro y el material); **9
+   dudosas** (Cyclofen y Daniele, anticonceptivos con la fórmula de otro
+   país; Pressar D 300/25, Dermizol crema y champú, Beclogen Trio, Aeroom,
+   Nostrila, Oralectril Piña) y **19 sin datos** (Andilisyn, Ara C D,
+   Rebasin, Sukrol, Trimetose, Fastlax…). La sulfadiazina de plata va
+   aunque "Sulfadiazina" sea de los 10 de Search Console: si ese producto ya
+   tiene nota, `migrar` no la pisa.
    El orden por ventas sale de la copia del catálogo del 29 de septiembre;
-   el siguiente lote empieza en el puesto 451.
+   el siguiente lote empieza en el puesto 501.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el

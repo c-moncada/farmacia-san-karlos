@@ -13,9 +13,9 @@
  * Pasan por las mismas reglas que el panel (src/notas.js): 500 caracteres
  * como máximo y ningún precio. Cada renglón es un párrafo en la página.
  *
- * Las de abajo son las "Lista para revisar" de los lotes 1 a 5 (puestos 201
- * a 450 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
- * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -5). El
+ * Las de abajo son las "Lista para revisar" de los lotes 1 a 6 (puestos 201
+ * a 500 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
+ * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -6). El
  * usuario aprobó subirlas el 14 de octubre sin esperar la lectura del dueño:
  * está en el pendiente 6 de CLAUDE.md. Las dudosas no están acá.
  *
@@ -277,4 +277,48 @@ export const NOTAS = [
   { nombre: "Leche Phillips 60ml \"P\"", nota: "Leche de Magnesia Phillips (hidróxido de magnesio), frasco de 60 ml.\nLaxante para el estreñimiento de vez en cuando, y antiácido para la acidez.\nSi la necesitás por más de una semana, o tenés enfermedad de los riñones, consultá al médico." },
   // 449
   { nombre: "Leche Philllips 120ml \"M\"", nota: "Leche de Magnesia Phillips (hidróxido de magnesio), frasco de 120 ml.\nLaxante para el estreñimiento de vez en cuando, y antiácido para la acidez.\nSi la necesitás por más de una semana, o tenés enfermedad de los riñones, consultá al médico." },
+  // 451
+  { nombre: "Mertiolate Fco 1 Onz.", nota: "Mertiolate, antiséptico en frasco de 1 onza.\nPara desinfectar cortaduras y raspones chiquitos.\nEs de uso externo: no se toma ni se pone en los ojos." },
+  // 455
+  { nombre: "Nucleo CMP Forte x 30 Cap.", nota: "Núcleo CMP Forte, cápsulas de citidina (CMP) y uridina (UTP), de Ferrer, caja de 30.\nSe usa en el dolor y las molestias de los nervios periféricos (neuropatías y neuralgias).\nUsalo según te indique tu médico." },
+  // 457
+  { nombre: "Pedialyte Uva 500 ml", nota: "Pedialyte sabor uva, suero oral listo para tomar, botella de 500 ml, de Abbott.\nRepone el agua y las sales (electrolitos) que se pierden con la diarrea y los vómitos.\nSi la diarrea no mejora o hay señales de deshidratación (orina escasa, mucha sed, mareos), consultá al médico." },
+  // 460
+  { nombre: "Quetiapina MK 25mg x 30 Tab", nota: "Quetiapina 25 mg, caja de 30 tabletas, de laboratorios MK.\nAntipsicótico: se usa en la esquizofrenia, el trastorno bipolar y, junto con otros medicamentos, en la depresión.\nSolo con receta y control médico. Puede dar sueño y mareo; no la dejes sin hablar antes con tu médico." },
+  // 462
+  { nombre: "Silden MC 100mg x 2 Tab.", nota: "Silden, sildenafil 100 mg, caja de 2 tabletas.\nSe usa para la disfunción eréctil.\nNo se debe tomar junto con nitratos o nitroglicerina para el corazón. Consultá a tu médico antes de usarlo." },
+  // 464
+  { nombre: "Solucion Salina Bolsa 500ml", nota: "Solución salina (suero fisiológico), bolsa de 500 ml.\nSe usa en la vena para hidratar o para diluir medicamentos, y también para lavar heridas.\nSi es para la vena, la coloca un profesional de la salud con un equipo de venoclisis." },
+  // 467
+  { nombre: "Sulfadiazina de Plata Crema Cori 40G.", nota: "Sulfadiazina de plata en crema, tubo de 40 g.\nAntibacteriano para quemaduras: evita que se infecten.\nNo se usa en bebés de menos de 2 meses ni si sos alérgico a las sulfas." },
+  // 468
+  { nombre: "Sulfato Ferroso Hemofer x 100 Tab.", nota: "Sulfato ferroso (hierro), marca Hemofer, 100 tabletas.\nPara prevenir y tratar la anemia por falta de hierro.\nEs normal que las heces se pongan negras. Guardalo lejos de los niños: el hierro de más es peligroso para ellos." },
+  // 469
+  { nombre: "Tadalafilo Calox 5mg x 1 Tab Uni.", nota: "Tadalafilo 5 mg en tableta, de laboratorios Calox.\nSe usa para la disfunción eréctil y para los síntomas de la próstata agrandada.\nNo se toma junto con nitratos o nitroglicerina. Se vende por tableta." },
+  // 470
+  { nombre: "Termometro Cinta Meditemp x 1", nota: "Termómetro de cinta para la frente, Meditemp.\nSe apoya en la frente y los números que cambian de color dan una idea de la temperatura.\nEs aproximado: si marca fiebre o hay duda, confirmalo con un termómetro digital." },
+  // 473
+  { nombre: "Tums Ex Bote x 48 Tab.", nota: "Tums Extra Strength, tabletas masticables de carbonato de calcio 750 mg, frasco de 48.\nAntiácido para la acidez, la agrura y la indigestión.\nNo pases de 10 tabletas al día ni las tomes por más de 2 semanas sin consultar al médico." },
+  // 474
+  { nombre: "Vaselina Simple Harb. 4 Oz. \"G\"", nota: "Vaselina simple, frasco de 4 onzas.\nProtege y suaviza la piel seca, los labios partidos y la piel del bebé con pañalitis.\nRinde más si la ponés con la piel todavía húmeda. Si tenés acné, no la uses en la cara." },
+  // 475
+  { nombre: "Venda Elast. 4 x 5", nota: "Venda elástica de 4 pulgadas de ancho por 5 yardas de largo.\nPara sujetar y dar soporte a una torcedura o un golpe, o para sostener un apósito.\nNo la apretés de más: si los dedos se ponen fríos, morados o dormidos, aflojala." },
+  // 476
+  { nombre: "Vitamina \"K\" x 1 Amp.", nota: "Vitamina K (fitomenadiona) inyectable, ampolla.\nSe usa para prevenir y tratar sangrados por falta de vitamina K, como en los recién nacidos.\nLa aplica un profesional de la salud. Si tomás warfarina, avisale al médico." },
+  // 477
+  { nombre: "Vive Menta x 1 Cart.", nota: "Condones Vive sabor menta, de látex.\nBien usados de principio a fin, ayudan a prevenir el embarazo y las infecciones de transmisión sexual, incluido el VIH.\nUsá uno nuevo cada vez y no lo combines con lubricantes de aceite, que debilitan el látex." },
+  // 484
+  { nombre: "Atorvastatina ASOL 40mg x 30 Tab.", nota: "Atorvastatina 40 mg, caja de 30 tabletas, genérico de ASOL.\nBaja el colesterol y ayuda a prevenir infartos y derrames.\nSi te dan dolores o debilidad en los músculos sin razón, avisale a tu médico. No se usa en el embarazo." },
+  // 486
+  { nombre: "Bolsa Orina Ped. Solf 100ml", nota: "Bolsa recolectora de orina pediátrica, de 100 ml.\nSe pega sobre los genitales del bebé o del niño chico para juntar orina para un examen.\nLavá y secá bien la zona antes de pegarla. Es de un solo uso." },
+  // 487
+  { nombre: "Buscapina x 1 Tab Uni", nota: "Buscapina, comprimido de butilescopolamina 10 mg.\nCalma los cólicos y espasmos del estómago, el intestino, la vesícula y las vías urinarias.\nSe vende por comprimido. No es para menores de 6 años. Si tenés glaucoma o problemas de próstata, consultá antes." },
+  // 488
+  { nombre: "Calamina Locion Andifar 120 ml", nota: "Loción de calamina, frasco de 120 ml, de laboratorios Andifar.\nAlivia la picazón de la piel.\nEs de uso externo. Agitá el frasco antes de usarla y aplicala en capa fina, 3 o 4 veces al día." },
+  // 489
+  { nombre: "Canesten x 1 Ovul. Uni.", nota: "Canesten, óvulo vaginal de clotrimazol, de Bayer.\nAntimicótico para la candidiasis vaginal (infección por hongos).\nSe pone de noche, bien adentro de la vagina. Si es la primera vez que tenés estos síntomas o vuelven seguido, consultá al médico." },
+  // 490
+  { nombre: "Cateter # 24 Amarillo", nota: "Catéter intravenoso (cánula) calibre 24, color amarillo, por unidad.\nEs el más fino: se usa para canalizar venas chicas, como las de bebés y niños.\nLo coloca un profesional de la salud. Es estéril y de un solo uso." },
+  // 497
+  { nombre: "Durex Extraseguro x 1Cart.", nota: "Condones Durex Extra Seguro, de látex, un poco más gruesos y con más lubricante.\nBien usados de principio a fin, ayudan a prevenir el embarazo y las infecciones de transmisión sexual, incluido el VIH.\nUsá uno nuevo cada vez y no lo combines con lubricantes de aceite, que debilitan el látex." },
 ];
