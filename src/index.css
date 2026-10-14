@@ -33,7 +33,7 @@
   /* El suelo de la página es blanco de cal, apenas verdoso como las cintas
      del piso. Ni gris cemento (la primera versión, que se veía apagada y
      vacía) ni crema. */
-  --suelo:#F6F7F2;
+  --suelo:#FFFFFF;
   --placa:#FEFEFC;          /* las placas y tarjetas que se apoyan encima */
   --linea:#DADFD6;
   --linea-fuerte:#B2BBB2;
@@ -240,7 +240,12 @@ header.pegado .nav{height:62px}
 .lead-lista li{position:relative;padding-left:22px}
 .lead-lista li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;background:var(--verde);border-radius:1px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.hero-media{display:grid;gap:12px}
+.hero-media{display:grid;gap:12px;align-self:start}
+/* El titular y el lead del hero son más largos que los de las otras páginas:
+   un poco más chicos acá para que el bloque entre en una pantalla baja. */
+.hero h1{font-size:clamp(2.3rem,3.7vw,3.15rem)}
+.hero .lead{font-size:clamp(1rem,1.15vw,1.1rem);max-width:58ch;margin-bottom:22px}
+.hero .lead-lista{margin:10px 0;gap:4px}
 .foto-hero{box-shadow:0 2px 4px rgba(19,54,41,.08),0 30px 50px -30px rgba(19,54,41,.5)}
 
 /* La placa con dirección y horario, bajo la foto y apoyada en el piso: los
@@ -278,7 +283,7 @@ header.pegado .nav{height:62px}
    suelo de la página en vez de cortarse en seco. */
 .piso::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
   background:linear-gradient(to bottom,rgba(28,29,26,.16),rgba(28,29,26,0) 34%),
-    linear-gradient(to top,var(--suelo) 0%,rgba(246,247,242,.55) 26%,rgba(246,247,242,0) 58%)}
+    linear-gradient(to top,var(--suelo) 0%,rgba(255,255,255,.55) 26%,rgba(255,255,255,0) 58%)}
 .piso-plano{position:absolute;top:5px;left:50%;width:calc(var(--p) * 40);margin-left:calc(var(--p) * -20);
   display:grid;grid-template-columns:repeat(40,var(--p));grid-auto-rows:var(--p);
   transform-origin:50% 0;transform:rotateX(63deg);transform-style:preserve-3d}
@@ -312,7 +317,12 @@ header.pegado .nav{height:62px}
   background:linear-gradient(to top,rgba(19,54,41,.34),transparent 42%);opacity:0;transition:opacity .3s ease}
 .foto.con-foto:hover::after{opacity:1}
 /* El interior tiene el piso verde abajo a la derecha: el recorte lo guarda. */
-.foto-hero{aspect-ratio:4/3}
+/* En escritorio la foto arranca a la altura del titular y la placa va justo
+   debajo (.hero-media, align-self:start). Pegada abajo, con el titular y el
+   lead largos, quedaba hundida y dejaba un hueco vacío al lado del titular;
+   estirada, era un retrato que se salía de la pantalla. En una columna vuelve
+   al 4/3 (ver 980px). */
+.foto-hero{aspect-ratio:5/4}
 .foto-hero img{object-position:62% 60%}
 .foto-alta{aspect-ratio:4/5}
 
@@ -528,6 +538,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   .hero{--piso-alto:170px;--solape:56px}
   .hero-grid{grid-template-columns:1fr;gap:28px}
   .hero-texto{padding-bottom:0}
+  .foto-hero{aspect-ratio:4/3}
   .razones{grid-template-columns:1fr}
   .visita{grid-template-columns:1fr}
   .foto-alta{aspect-ratio:16/10}

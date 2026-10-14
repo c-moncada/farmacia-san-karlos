@@ -2,7 +2,7 @@
 name: Farmacia San Karlos
 description: El sitio armado con el interior del local, el piso de ladrillo hidráulico verde, la pared mostaza, la madera de los estantes y las cartulinas.
 colors:
-  suelo: "#F6F7F2"
+  suelo: "#FFFFFF"
   placa: "#FEFEFC"
   linea: "#DADFD6"
   linea-fuerte: "#B2BBB2"
@@ -150,7 +150,7 @@ La paleta es la del local.
 Cuatro tonos claros de la paleta del local, cada uno con su icono en el mismo tono oscuro, para las miniaturas sin foto y el título de cada categoría: verde (#E1EEE6 / #2F6B53), mostaza (#F5EBC8 / #7F620F), madera (#F4E1D6 / #9A3E22) y agua (#DAECEC / #23656A). Lo que no tiene tipo va en gris verdoso (#E8ECE6 / #56635C).
 
 ### Neutral
-- **Suelo** (#F6F7F2): blanco de cal, apenas verdoso como las cintas del piso. Ni gris cemento ni crema.
+- **Suelo** (#FFFFFF): blanco puro. Ni blanco hueso, ni gris cemento, ni crema.
 - **Placa** (#FEFEFC): lo que se apoya encima (tarjetas, la placa del hero, el panel de Visitanos, las preguntas).
 - **Tinta** (#16201B) para leer y **tinta secundaria** (#4A5851, 6,9:1 sobre el suelo).
 - **Líneas** (#DADFD6, y #B2BBB2 para bordes de controles).
@@ -242,7 +242,7 @@ va sin caja. El punto de "Abierto ahora" es un taco: cuadrado.
 - **Do** usar solo fotos reales del local. **Don't** dibujar huecos de fotos que faltan: las que no existen no se muestran.
 - **Do** respetar la leyenda (piso, pared, madera, cenefa). **Don't** usar el piso o la pared de fondo de adorno.
 - **Do** dibujar el piso en tonos suaves y el taco en verde oscuro. **Don't** volver al negro y blanco puros ni al verde saturado a todo contraste.
-- **Do** mantener el suelo claro (#F6F7F2). **Don't** volver al gris cemento ni pasar a crema.
+- **Do** mantener el suelo claro (#FFFFFF). **Don't** volver al gris cemento, al blanco hueso ni pasar a crema.
 - **Do** usar Archivo en 800 para títulos y 400 para leer. **Don't** traer una segunda familia ni volver a Google Fonts.
 - **Do** dejar el titular del hero en tres renglones en escritorio. **Don't** subir el tope de 3.65rem.
 - **Do** dibujar iconos nuevos en `Iconos.jsx` (rejilla 24, trazo 1.75). **Don't** usar emoji ni caracteres como ✕ o →.

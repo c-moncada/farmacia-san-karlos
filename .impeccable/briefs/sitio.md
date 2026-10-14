@@ -25,7 +25,7 @@ zócalo, la madera rojiza de los estantes y las fotos de verdad. Rechaza la
 farmacia de catálogo en serie (blanco clínico, cruz verde, tarjetas de
 servicios con icono) y también el vacío de un sitio que solo muestra un patrón.
 
-**OWN-WORLD.** Suelo blanco de cal (#F6F7F2), nunca gris ni crema. Verde
+**OWN-WORLD.** Suelo blanco puro (#FFFFFF), nunca blanco hueso, gris ni crema. Verde
 ladrillo jade que ocupa regiones enteras; pared mostaza (#E6CD6C) para la
 sección de la gente; madera (#9A3E22) como zócalo y canto de estante; tinta
 verde-negra; el negro de los tacos como puntuación; amarillo de cartulina solo
