@@ -235,6 +235,10 @@ header.pegado .nav{height:62px}
   gap:clamp(32px,4.6vw,64px);align-items:end}
 .hero-texto{padding-bottom:calc(var(--solape) + clamp(24px,3vw,44px))}
 .lead{font-size:clamp(1.06rem,1.35vw,1.2rem);color:var(--tinta-2);margin:0 0 28px;max-width:44ch;line-height:1.55}
+.lead p{margin:0}
+.lead-lista{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.lead-lista li{position:relative;padding-left:22px}
+.lead-lista li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;background:var(--verde);border-radius:1px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .hero-media{display:grid;gap:12px}
 .foto-hero{box-shadow:0 2px 4px rgba(19,54,41,.08),0 30px 50px -30px rgba(19,54,41,.5)}

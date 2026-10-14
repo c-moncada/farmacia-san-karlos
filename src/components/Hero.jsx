@@ -22,11 +22,27 @@ export function Hero() {
             <span className="destaca">Barrio Guanacaste</span>.
           </h1>
 
-          <p className="lead">
-            Medicamentos de marca y genéricos, cosméticos y vitaminas en{" "}
-            {direccion.barrio}. Acá no sos un número de fila: te escuchamos y te
-            explicamos.
-          </p>
+          {/* Una lista de verdad dentro de un div: un <li> suelto dentro de
+              un <p> hace que el navegador cierre el párrafo. */}
+          <div className="lead">
+            <p>
+              <strong>Todo lo que necesitás, sin dar tantas vueltas.</strong> Te
+              hacemos la vida más fácil integrando salud, belleza y servicios en
+              un solo punto:
+            </p>
+            <ul className="lead-lista">
+              <li>
+                Ofrecemos una<strong> amplia variedad de medicamentos</strong>{" "}
+                para el tratamiento y manejo de diversas condiciones de salud.
+              </li>
+              <li>Cosméticos y productos de cuidado personal.</li>
+              <li>
+                Tus trámites al instante: Servicio de Rapibac, corresponsal de
+                Banco de Occidente, y recargas TIGO y Claro.
+              </li>
+            </ul>
+            <p>Sus compras y gestiones en un mismo punto.</p>
+          </div>
 
           {/* WhatsApp es lo que resuelve algo sin salir de casa (precio,
               disponibilidad, domicilio). Cómo llegar ya está en la placa de la
