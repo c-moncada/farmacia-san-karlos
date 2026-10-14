@@ -40,6 +40,10 @@ export function Hero() {
                 Tus trámites al instante: Servicio de Rapibac, corresponsal de
                 Banco de Occidente, y recargas TIGO y Claro.
               </li>
+              <li>
+                <strong>Servicio a domicilio:</strong> te llevamos el pedido
+                hasta la puerta.
+              </li>
             </ul>
             <p>Tus compras y gestiones en un mismo punto.</p>
           </div>

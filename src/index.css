@@ -230,7 +230,7 @@ header.pegado .nav{height:62px}
    --solape píxeles adentro de él. El texto de la izquierda termina antes del
    zócalo; sobre el piso no se lee nada. */
 .hero{--piso-alto:clamp(170px,19vw,250px);--solape:72px;position:relative;overflow:hidden;
-  padding:clamp(28px,3.6vw,48px) 0 calc(var(--piso-alto) - var(--solape))}
+  padding:clamp(28px,2.4vw,36px) 0 calc(var(--piso-alto) - var(--solape))}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   gap:clamp(32px,4.6vw,64px);align-items:end}
 .hero-texto{padding-bottom:calc(var(--solape) + clamp(24px,3vw,44px))}
@@ -243,7 +243,7 @@ header.pegado .nav{height:62px}
 .hero-media{display:grid;gap:12px;align-self:start}
 /* El titular y el lead del hero son más largos que los de las otras páginas:
    un poco más chicos acá para que el bloque entre en una pantalla baja. */
-.hero h1{font-size:clamp(2.3rem,3.7vw,3.15rem)}
+.hero h1{font-size:clamp(2.3rem,3.7vw,3.15rem);margin-bottom:16px}
 .hero .lead{font-size:clamp(1rem,1.15vw,1.1rem);max-width:58ch;margin-bottom:22px}
 .hero .lead-lista{margin:10px 0;gap:4px}
 .foto-hero{box-shadow:0 2px 4px rgba(19,54,41,.08),0 30px 50px -30px rgba(19,54,41,.5)}
