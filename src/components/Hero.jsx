@@ -41,7 +41,7 @@ export function Hero() {
                 Banco de Occidente, y recargas TIGO y Claro.
               </li>
             </ul>
-            <p>Sus compras y gestiones en un mismo punto.</p>
+            <p>Tus compras y gestiones en un mismo punto.</p>
           </div>
 
           {/* WhatsApp es lo que resuelve algo sin salir de casa (precio,
