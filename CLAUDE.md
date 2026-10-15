@@ -907,15 +907,26 @@ Ya aplicado al perfil:
 - Categorías: Farmacia (principal) + Tienda de cosméticos + Tienda de salud y belleza.
 - Opciones de servicio: entrega a domicilio, compras en la tienda.
 
-Visto desde afuera el 15 de octubre de 2026 (Maps sin sesión, que muestra una vista limitada):
-5,0 con 20 reseñas, 9 fotos, sitio, 3282-8249, WhatsApp, Facebook e Instagram.
-Ninguna de las reseñas visibles tiene respuesta del dueño, y varias son de
-cuentas con una sola reseña y del apellido de la familia. La foto que Google
-pone primero es la fachada con las motos, sin el rótulo. La dirección no dice
-"Barrio Guanacaste" (cambiar la dirección de un perfil verificado puede pedir
-verificarlo otra vez). **La visión general de IA de Google decía "domingo 8:00
-a 14:00" y un segundo teléfono, 9464-6077**: ninguno de los dos está en el sitio
-ni en la bio de Instagram, y puede ser una mezcla con otra "San Carlos".
+Revisado desde el panel del dueño el 15 de octubre de 2026 (solo mirando):
+5,0 con 20 opiniones y **ninguna respondida**; 644 vistas del perfil el mes
+anterior y 106 interacciones. Varias opiniones son de cuentas con una sola
+reseña y del apellido de la familia. Bien cargados: nombre, las tres
+categorías, la descripción, el 3282-8249, WhatsApp, el sitio, Facebook,
+Instagram, la entrega a domicilio y las compras en la tienda.
+
+- **El perfil dice domingo de 8:00 a.m. a 2:00 p.m. y el sitio dice domingo
+  cerrado.** De ahí lo sacaba la visión general de IA de Google. Alguno de
+  los dos está mal.
+- Vacíos: servicios (ni uno), publicaciones (ni una), logotipo, horario
+  especial (Google pide el del 21 de octubre, Día de las Fuerzas Armadas),
+  áreas de servicio, pagos, fecha de apertura y el resto de los atributos.
+- Las 9 fotos son casi todas la misma toma de los estantes repetida, más la
+  fachada original con las motos, que es la portada. Faltan el interior
+  retocado, el rótulo y el mostrador.
+- La dirección no dice "Barrio Guanacaste" (cambiar la dirección de un perfil
+  verificado puede pedir verificarlo otra vez).
+- La visión general de IA también daba un segundo teléfono, 9464-6077, que no
+  está en el perfil ni en el sitio.
 
 ## Search Console
 
