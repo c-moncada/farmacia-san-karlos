@@ -363,4 +363,6 @@ export const NOTAS = [
   { nombre: "Algodon Bolsa 100 G. (60.00)", nota: "Algodón en bolsa de 100 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
   // 549, el mismo sin el precio viejo
   { nombre: "Algodon Bolsa 100 G.", nota: "Algodón en bolsa de 100 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // Texto del usuario, 15 de octubre de 2026 (no es de los lotes)
+  { nombre: "Gabex Plus x 30 Tab", nota: "El Gabex Plus, 30 tabletas es un medicamento indicado para tratar el dolor crónico de origen neuropático (daño en los nervios), como el que se presenta en la neuropatía diabética o la neuralgia postherpética." },
 ];
