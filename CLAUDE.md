@@ -918,12 +918,22 @@ Instagram, la entrega a domicilio y las compras en la tienda.
   cerrado. El usuario confirmó que el domingo abren de 8 a 2 y se corrigió
   el sitio el mismo día. La página de Facebook se armó con "domingo cerrado"
   (`redes/facebook/LEEME.md`): hay que corregirla también.
-- Vacíos: servicios (ni uno), publicaciones (ni una), logotipo, horario
-  especial (Google pide el del 21 de octubre, Día de las Fuerzas Armadas),
-  áreas de servicio, pagos, fecha de apertura y el resto de los atributos.
-- Las 9 fotos son casi todas la misma toma de los estantes repetida, más la
-  fachada original con las motos, que es la portada. Faltan el interior
-  retocado, el rótulo y el mostrador.
+- Cargado el mismo 15 de octubre desde el panel, con el permiso del usuario
+  (todo queda "pendiente" hasta que Google lo revisa, de minutos a un día):
+  servicios (Entrega, Rapibac, Corresponsal de Banco de Occidente, Recargas
+  Tigo y Claro), área de servicio Tegucigalpa, horario especial del 21 de
+  octubre de 8:00 a.m. a 7:00 p.m. (abren normal), pagos (débito, crédito,
+  "no solo efectivo"), el logotipo (la copa a 720×720,
+  `redes/google/logo-720.png`), el interior, los estantes y la fachada
+  retocados de `public/img/`, el interior como portada y la primera
+  publicación ("Los domingos abrimos", con la tarjeta 03 y el botón "Llamar
+  ahora"). Las publicaciones no llevan el teléfono en el texto: Google suele
+  rechazarlas; el botón lo pone.
+- Quedó sin cargar: la fecha de apertura (el usuario dijo "desde el 2000" y
+  Google exige también el mes), las marcas de tarjeta, el pago móvil NFC
+  (Tigo Money no es NFC) y los horarios de diciembre (24, 25 y 31) y del 1
+  de enero. Las fotos repetidas de los estantes y la fachada con las motos
+  siguen ahí: borrarlas lo decide y lo hace el usuario.
 - La dirección no dice "Barrio Guanacaste" (cambiar la dirección de un perfil
   verificado puede pedir verificarlo otra vez).
 - La visión general de IA también daba un segundo teléfono, 9464-6077, que no
