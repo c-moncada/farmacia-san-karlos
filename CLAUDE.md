@@ -554,8 +554,24 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    y **21 sin datos** (Hidroxyl-Q, Hilip, Mycozol NF, Neocortand, Relaflex en
    ampolla, Tusilexil, Uromicina Plus, los lubricantes Vive…). Con el de 100 g
    ya tienen nota los cinco "Algodon Bolsa" que traían el precio pegado.
+   **Puestos 551 a 600** (15 de octubre de 2026, `notas-propuestas-lote-8.xlsx`):
+   **33 listas**, aprobadas igual (Alopur, Andifenicol, Andi-Vagil C 100,
+   Ara-C D 40/12,5, Azil, Beta 2 Pan, Candesar, Cetrix, Clavulin 12 h,
+   Clopafar, Clovagil, Cofal Fuerte 120 g, los dos Coldex, Colipax, Dolgenal,
+   Dolo-Medox, Flamydol, Eutirox 25, Fleet, Gabrosidina, Andigent A-160 y el
+   material e higiene); **8 dudosas** (Andicort 500, AndiGen, Bactifin Plus
+   400, Bisopress, Borbalan, Clobegen MK, Fadroxil, Gamabenceno) y **9 sin
+   datos** (Antialcohólicas, Aseptosan, Broncopulmin D, Callomap, Clindaris,
+   Etifenac, Frotal, Gammamineral, Gelosan). La fuente nueva de este lote es
+   Farmacias Punto Farma (puntofarma.hn), una cadena hondureña que publica la
+   composición de las marcas centroamericanas (Andifar, Pharmaetica, Benessi,
+   Henie); a veces la ficha trae texto copiado de otro producto, así que de
+   ahí sale la composición y el resto se contrasta con MedlinePlus. Con ella
+   se podrían revisar el Andivagil "C" 500 mg x 2 (lote 3), el Ara C D
+   20/12.50 (lote 6) y el Cofal Fuerte de 60 g (lote 4). Colipax lleva una
+   benzodiacepina: es de los controlados del pendiente 4.
    El orden por ventas sale de la copia del catálogo del 29 de septiembre;
-   el siguiente lote empieza en el puesto 551.
+   el siguiente lote empieza en el puesto 601.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
@@ -929,8 +945,9 @@ Instagram, la entrega a domicilio y las compras en la tienda.
   publicación ("Los domingos abrimos", con la tarjeta 03 y el botón "Llamar
   ahora"). Las publicaciones no llevan el teléfono en el texto: Google suele
   rechazarlas; el botón lo pone.
-- Quedó sin cargar: la fecha de apertura (el usuario dijo "desde el 2000" y
-  Google exige también el mes), las marcas de tarjeta, el pago móvil NFC
+- La fecha de apertura, enero de 2000, se cargó después, cuando el usuario
+  dio el mes (Google exige año y mes).
+- Quedó sin cargar: las marcas de tarjeta, el pago móvil NFC
   (Tigo Money no es NFC) y los horarios de diciembre (24, 25 y 31) y del 1
   de enero. Las fotos repetidas de los estantes y la fachada con las motos
   siguen ahí: borrarlas lo decide y lo hace el usuario.
