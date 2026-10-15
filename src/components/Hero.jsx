@@ -18,7 +18,7 @@ export function Hero() {
               pantalla es el piso de abajo y el trazo amarillo de "de verdad".
               Esta columna termina antes del zócalo: sobre el piso no se lee. */}
           <h1>
-            Tu bienestar y la de tu economía, a la vuelta de la esquina en el{" "}
+            Tu bienestar y el de tu economía, en tu farmacia del{" "}
             <span className="destaca">Barrio Guanacaste</span>.
           </h1>
 
