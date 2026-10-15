@@ -13,11 +13,12 @@
  * Pasan por las mismas reglas que el panel (src/notas.js): 500 caracteres
  * como máximo y ningún precio. Cada renglón es un párrafo en la página.
  *
- * Las de abajo son las "Lista para revisar" de los lotes 1 a 7 (puestos 201
- * a 550 en ventas), buscadas el 13 y el 14 de octubre de 2026, cada una con
- * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -7). El
- * usuario aprobó subirlas el 14 de octubre sin esperar la lectura del dueño:
- * está en el pendiente 6 de CLAUDE.md. Las dudosas no están acá.
+ * Las de abajo son las "Lista para revisar" de los lotes 1 a 8 (puestos 201
+ * a 600 en ventas), buscadas del 13 al 15 de octubre de 2026, cada una con
+ * su fuente en la planilla (notas-propuestas-lote-1.xlsx a -8). El
+ * usuario aprobó subirlas sin esperar la lectura del dueño (las de los
+ * lotes 1 a 7 el 14 de octubre, las del 8 el 15): está en el pendiente 6 de
+ * CLAUDE.md. Las dudosas no están acá.
  *
  * Los nombres salen de la copia del catálogo del 29 de septiembre. Los
  * "Algodon Bolsa" traían ahí un precio viejo pegado, "(22.00)", que se les
@@ -363,6 +364,72 @@ export const NOTAS = [
   { nombre: "Algodon Bolsa 100 G. (60.00)", nota: "Algodón en bolsa de 100 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
   // 549, el mismo sin el precio viejo
   { nombre: "Algodon Bolsa 100 G.", nota: "Algodón en bolsa de 100 g.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 551
+  { nombre: "Alopur 300mg x 30 Tab.", nota: "Alopur 300 mg, tabletas de alopurinol, de Pharmaetica. Caja de 30.\nBaja el ácido úrico: se usa para prevenir los ataques de gota y algunos cálculos (piedras) en los riñones. No sirve para calmar un ataque que ya empezó.\nPuede dar sueño: no manejes hasta saber cómo te afecta. Tomalo después de comer y solo con indicación médica." },
+  // 553
+  { nombre: "Andifenicol Colirio 5ml", nota: "Andifenicol, colirio de cloranfenicol, frasco de 5 ml, de Andifar.\nAntibiótico para infecciones del ojo causadas por bacterias, en la conjuntiva o la córnea.\nUsalo solo si te lo indicó tu médico y por el tiempo que te diga. No sirve para las infecciones por virus." },
+  // 555
+  { nombre: "Andivagil \"C\" 100mg x 6 Ovul.", nota: "Andi-Vagil C, óvulos vaginales de clotrimazol 100 mg, de Andifar. Caja de 6.\nAntimicótico para la infección vaginal por hongos (candidiasis): un óvulo por noche, al acostarte, 6 días seguidos.\nSi es la primera vez que tenés estos síntomas, consultá a tu médico antes. Mientras dure el tratamiento, no uses tampones ni duchas vaginales." },
+  // 557
+  { nombre: "Aplicador Algodon x 100 Unid.", nota: "Aplicadores de algodón (hisopos), paquete de 100.\nPara aplicar cremas, antisépticos o medicamentos en la piel y limpiar zonas pequeñas.\nSe vende por paquete." },
+  // 558
+  { nombre: "Ara C D 40/12.50 x 30 Comp.", nota: "Ara-C D 40/12,5, comprimidos de olmesartán 40 mg con hidroclorotiazida 12,5 mg, de Rooster. Caja de 30.\nPara la presión alta: une un antihipertensivo con un diurético. Controla la presión, no la cura.\nNo se toma en el embarazo ni en la lactancia. Solo con indicación médica." },
+  // 560
+  { nombre: "Azil x 30 Tab.", nota: "Azil, tabletas de terbinafina 250 mg, de Andifar. Caja de 30.\nAntimicótico para los hongos de las uñas de los pies y de las manos; también se usa para la tiña. El tratamiento dura semanas y la uña tarda meses en verse sana.\nNo se usa si tenés una enfermedad del hígado ni con los riñones muy enfermos. Solo con indicación médica." },
+  // 562
+  { nombre: "Beta2pan x 1 Amp.", nota: "Beta 2 Pan, ampolla inyectable de betametasona (dipropionato 10 mg y fosfato 4 mg), de Piersan.\nCorticoide para la inflamación: artritis, artrosis y otras enfermedades reumáticas.\nSe aplica en el músculo, la aplica un profesional y solo con indicación médica. No se usa en el embarazo ni en la lactancia." },
+  // 563
+  { nombre: "Bicarbonato x 1 Libra", nota: "Bicarbonato de sodio en polvo, presentación de una libra.\nComo antiácido alivia la acidez y la indigestión: se disuelve en medio vaso de agua y se toma 1 a 2 horas después de comer. No se usa más de 2 semanas seguidas sin consultar.\nNo se da a menores de 12 años sin indicación médica. Lleva mucho sodio: si tenés presión alta o problemas del corazón o los riñones, consultá antes." },
+  // 564
+  { nombre: "Bigen Negro Oriental # 59", nota: "Bigen, tinte permanente para el cabello en polvo, tono negro oriental (59), sobre de 6 g.\nSe mezcla con agua y no lleva amoníaco.\nHacé la prueba de alergia en el pliegue del codo 48 horas antes, cada vez que lo uses. Nunca lo uses en cejas ni pestañas." },
+  // 569
+  { nombre: "Candesar 32mg x 30 Tab.", nota: "Candesar 32 mg, tabletas de candesartán cilexetilo, de Pharmaetica. Caja de 30.\nPara la presión alta; también se usa en la insuficiencia cardíaca. Controla la presión, no la cura: se toma todos los días.\nNo se toma en el embarazo. Solo con indicación médica." },
+  // 570
+  { nombre: "Caolin Pectina Susp. 120 ml", nota: "Caolín con pectina en suspensión, frasco de 120 ml.\nAntidiarreico: ayuda a que las heces salgan más firmes.\nNo se da a menores de 6 años ni se usa más de 5 días. Si hay fiebre alta, sangre en las heces o dolor fuerte de barriga, consultá al médico. Puede oscurecer las heces." },
+  // 571
+  { nombre: "Cetrix Jbe 120ml", nota: "Cetrix, jarabe de cetirizina, de Pharmaetica.\nAntialérgico (antihistamínico) para la rinitis alérgica (estornudos, moqueo, picazón de nariz y ojos) y la urticaria.\nPuede dar algo de sueño. En niños la dosis va según la edad: dalo solo con indicación médica." },
+  // 572
+  { nombre: "Chapstick Varios x 1", nota: "Bálsamo labial ChapStick en barra, de varios sabores.\nProtege los labios del frío y del viento, y ayuda a curar y prevenir los labios secos o partidos.\nAl pedirlo, preguntá qué sabores hay." },
+  // 573
+  { nombre: "Clavulin \"C12\" x 1 Tab. Uni.", nota: "Clavulin 12 horas, tableta de amoxicilina 875 mg con ácido clavulánico 125 mg.\nAntibiótico para infecciones por bacterias de las vías respiratorias, el oído, los senos nasales, las vías urinarias y la piel. Se toma cada 12 horas, con comida.\nSe vende por tableta. Solo con receta: terminá el tratamiento aunque ya estés mejor. No lo uses si sos alérgico a la penicilina." },
+  // 576
+  { nombre: "Clobetasol MK Crema 25G.", nota: "Clobetasol en crema, tubo de 25 g, de MK.\nCorticoide muy potente para la picazón, el enrojecimiento, la descamación y la inflamación de la piel, como en la psoriasis y el eccema.\nEs de uso externo y solo en la zona que te indicó el médico. Si en 2 semanas no mejora, consultá." },
+  // 577
+  { nombre: "Clopafar Jbe. 120 ml", nota: "Clopafar, jarabe de metoclopramida 5 mg por 5 ml, de Andifar, frasco de 120 ml.\nPara las náuseas, los vómitos y algunos problemas de digestión lenta.\nNo se usa en epilepsia. Puede causar movimientos involuntarios, sobre todo en la cara, que a veces no se quitan: no lo uses más de 12 semanas y solo con indicación médica." },
+  // 578
+  { nombre: "Clovagil x 1 Ovulo", nota: "Clovagil, óvulo vaginal de clotrimazol 500 mg, de Acromax.\nAntimicótico para la infección vaginal por hongos (candidiasis): es de dosis única, un óvulo por la noche al acostarte.\nSi es la primera vez que tenés estos síntomas, consultá a tu médico antes. Si en 3 días no mejora, consultá." },
+  // 579
+  { nombre: "Cofal Fuerte Tarro 120G.", nota: "Cofal Fuerte, crema de salicilato de metilo, alcanfor, mentol, gomenol y eucalipto, de Aspen, tarro de 120 g.\nAlivia por un rato el dolor de músculos y articulaciones: espalda, artritis, golpes, torceduras y estiramientos. Se frota hasta 3 o 4 veces al día.\nEs de uso externo: no se pone en heridas ni en piel irritada, ni en menores de 2 años. Si sos alérgico a la aspirina o tenés asma, consultá antes." },
+  // 580
+  { nombre: "Coldex AD Jbe 120 ml", nota: "Coldex AD, jarabe de bromfeniramina 4 mg y fenilefrina 5 mg por 5 ml, de Pharmaetica, frasco de 120 ml.\nAntihistamínico con descongestionante: alivia el moqueo, los estornudos y la nariz tapada del resfriado y la alergia.\nPuede dar sueño. No se usa con glaucoma, úlcera del estómago ni problemas para orinar. En niños, solo con indicación médica." },
+  // 581
+  { nombre: "Coldex AG x 1 Blister x 4 Cap.", nota: "Coldex AG, antigripal de Pharmaetica: acetaminofén 300 mg, fenilefrina 10 mg y tripolidina 1,25 mg. Blíster de 4.\nAlivia la fiebre, el dolor y la nariz tapada de la gripe.\nPuede dar sueño. No lo tomes con otros productos que lleven acetaminofén, con alcohol ni si tenés enfermedad del hígado." },
+  // 582
+  { nombre: "Colipax x 30 Tab.", nota: "Colipax, tabletas de clidinio 2,5 mg y clordiazepóxido 5 mg, de Henie. Caja de 30.\nUne un antiespasmódico con un calmante: para el colon irritable y otros problemas del estómago y el intestino.\nEs un medicamento controlado: se entrega con receta original. Da sueño y puede crear dependencia: no lo tomes con alcohol ni lo dejes de golpe." },
+  // 583
+  { nombre: "Depilex Avena 100G.", nota: "Depilex, crema depilatoria corporal para piel sensible, con extracto de avena, tubo de 100 g, de Bivien.\nQuita el vello del cuerpo; trae una espátula.\nEs de uso externo. Probala antes en una zona chica de la piel, para ver si te irrita." },
+  // 584
+  { nombre: "Dermacover Baby Crema 60G.", nota: "Dermacover Baby, crema de óxido de zinc con vitaminas A y D, de Henie, tubo de 60 g.\nProtege y alivia la piel irritada del bebé, como la rozadura del pañal: forma una capa que aleja la humedad.\nSe pone una capa fina sobre la piel limpia y seca, 2 o 3 veces al día. No se usa cerca de los ojos." },
+  // 585
+  { nombre: "Diclofenaco ASOLF Gel 30G.x 2 Tubos", nota: "Diclofenaco en gel, genérico de ASOLF, caja de 2 tubos de 30 g.\nAntiinflamatorio de uso externo para el dolor de las articulaciones (rodillas, tobillos, pies, codos, muñecas y manos).\nNo se pone en heridas ni en piel irritada, ni se tapa con vendas o calor. Si en 7 días no mejora, consultá." },
+  // 586
+  { nombre: "Dolgenal 60mg x 1 Amp.", nota: "Dolgenal 60 mg, ampolla de 2 ml de ketorolaco, de Asofarma.\nAnalgésico antiinflamatorio para el dolor moderado a fuerte de poca duración, como después de una operación. No es para dolores leves ni crónicos.\nSe aplica en el músculo y solo con indicación médica; el tratamiento no pasa de 5 días. No se usa con úlcera ni sangrado del estómago." },
+  // 587
+  { nombre: "Dolomedox x 1 Tab. Uni", nota: "Dolo-Medox, tableta de diclofenaco sódico 50 mg con vitaminas B1, B6 y B12, de Unipharm.\nAntiinflamatorio con vitaminas del complejo B, para el dolor con inflamación: lumbago, ciática, neuralgias, artritis y torceduras.\nSe vende por tableta. No se usa con úlcera del estómago ni gastritis." },
+  // 588
+  { nombre: "Dr. Fresh Kool Floss x 60 Unid.", nota: "Palillos con hilo dental encerado sabor menta, Dr. Fresh Kool Floss, bolsa de 60.\nEl hilo limpia entre los dientes y la punta del palillo saca los restos de comida; la forma curva llega a las muelas.\nLa bolsa se vuelve a cerrar." },
+  // 589
+  { nombre: "Enema Fleet Adulto", nota: "Fleet Enema para adultos, solución de fosfato de sodio, frasco de 133 ml (da una dosis de 118 ml) con aplicador.\nPara el estreñimiento ocasional y para limpiar el final del intestino antes de un estudio o una operación. Es para mayores de 12 años.\nUn solo frasco por día. No lo uses con náuseas, vómitos o dolor de barriga. Con problemas de los riñones o del corazón, consultá antes." },
+  // 591
+  { nombre: "Eutirox 25mg x 50 Tab", nota: "Eutirox 25, tabletas de levotiroxina sódica 25 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 593
+  { nombre: "Flamydol 75mg x 1 Amp.", nota: "Flamydol inyectable, ampolla de 2 ml de diclofenaco potásico 75 mg, de Unipharm.\nAntiinflamatorio y analgésico para el dolor y la inflamación en su fase aguda: golpes, crisis reumáticas, infecciones de garganta u oído, cólicos menstruales, después de sacar una muela.\nSe aplica en el músculo y solo con indicación médica. No se usa con úlcera del estómago, en el embarazo ni si la aspirina te da asma o ronchas." },
+  // 595
+  { nombre: "Gabrosidina Susp. 60ml", nota: "Gabrosidina, aminosidina (paromomicina) 125 mg por 5 ml, de Laboratorios Paill, frasco de 60 ml.\nAntibiótico y antiparasitario que actúa solo dentro del intestino: para diarreas por bacterias, amebas, giardias y tenias.\nNo sirve para las amebas fuera del intestino (como en el hígado). Solo con indicación médica." },
+  // 599
+  { nombre: "Gentamicina A-160 x 3 Viales", nota: "Andigent A-160, gentamicina inyectable de 80 mg por ml, de Andifar. Caja de 3.\nAntibiótico para infecciones graves por bacterias. Se aplica en el músculo, la aplica un profesional y solo con indicación médica.\nPuede dañar los riñones y el oído: avisá si tenés mareos, zumbidos o pérdida de audición. En el embarazo puede dañar al bebé." },
+  // 600
+  { nombre: "Gerber Paso 2 Manzana", nota: "Papilla Gerber de manzana, etapa 2, frasco.\nPara bebés desde los 6 meses: es un poco más espesa que la etapa 1, para ir pasando a la comida sólida.\nHecha de fruta, sin azúcar agregada ni conservantes. Ya abierto, se guarda en la refrigeradora y se termina en 24 horas." },
   // Texto del usuario, 15 de octubre de 2026 (no es de los lotes)
   { nombre: "Gabex Plus x 30 Tab", nota: "El Gabex Plus, 30 tabletas es un medicamento indicado para tratar el dolor crónico de origen neuropático (daño en los nervios), como el que se presenta en la neuropatía diabética o la neuralgia postherpética." },
 ];
