@@ -79,17 +79,19 @@ export const NEGOCIO = {
   /* Coordenadas reales, tomadas del código de inserción de Google (no
      inventadas). Van al JSON-LD como `geo`. */
   geo: { lat: 14.1061231, lng: -87.1993166 },
-  /* Lun-sáb 8:00-19:00, domingo cerrado. En minutos desde medianoche,
-     porque así lo compara el reloj de useEstadoTienda. */
+  /* Lun-sáb 8:00-19:00, domingo 8:00-14:00 (el domingo abre a la misma
+     hora y cierra antes). En minutos desde medianoche, porque así lo
+     compara el reloj de useEstadoTienda. */
   horario: {
     abreMin: 8 * 60,
     cierraMin: 19 * 60,
     abreTexto: '8:00 a.m.',
     cierraTexto: '7:00 p.m.',
+    domingo: { cierraMin: 14 * 60, cierraTexto: '2:00 p.m.' },
     zona: 'America/Tegucigalpa',
     filas: [
       ['Lunes a sábado', '8:00 a.m. a 7:00 p.m.'],
-      ['Domingo', 'Cerrado'],
+      ['Domingo', '8:00 a.m. a 2:00 p.m.'],
     ],
   },
   descripcionCorta:
@@ -211,7 +213,7 @@ export const PREGUNTAS = [
   },
   {
     q: '¿A qué hora abren? ¿Abren los domingos?',
-    r: 'Abrimos de lunes a sábado, de 8:00 a.m. a 7:00 p.m. Los domingos permanecemos cerrados.',
+    r: 'Sí. De lunes a sábado abrimos de 8:00 a.m. a 7:00 p.m., y los domingos de 8:00 a.m. a 2:00 p.m.',
   },
   {
     q: '¿Hacen entregas a domicilio?',
@@ -332,7 +334,7 @@ export const FICHAS = {
      la farmacia y no dice si hoy queda en el estante. Eso lo contesta la
      farmacia, igual que el precio. */
   productoLead: `Está en el catálogo de ${NEGOCIO.nombre}, sobre la ${NEGOCIO.direccion.calle.split(',')[0]}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Escribinos y te decimos al momento si lo tenemos y cuánto cuesta: el precio no lo publicamos porque cambia seguido.`,
-  productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y llevamos pedidos a domicilio.`,
+  productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto}. Llevamos pedidos a domicilio.`,
   productoPreguntar: 'Preguntar por WhatsApp',
   /* Los vecinos en la lista de su categoría: otras presentaciones del mismo
      producto casi siempre, porque la lista va en orden alfabético. */

@@ -7,7 +7,7 @@ React + Vite, con **pre-renderizado a HTML estático** en el paso de compilació
 
 - **Nombre exacto:** Farmacia San Karlos (con K — no corregir a "Carlos")
 - **Dirección:** Avenida Gutemberg, calle principal, frente a banco de Occidente, Barrio Guanacaste, Tegucigalpa, Honduras
-- **Horario:** Lunes a sábado 8:00 a.m. – 7:00 p.m. Domingo cerrado
+- **Horario:** Lunes a sábado 8:00 a.m. – 7:00 p.m. Domingo 8:00 a.m. – 2:00 p.m. (confirmado por el usuario el 15 de octubre de 2026; hasta entonces el sitio decía "domingo cerrado" y el Perfil de Empresa, el horario de domingo)
 - **Rubro:** medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal, primeros auxilios
 - **Servicio a domicilio:** sí
 - **Instagram:** @farmaciasankarlos
@@ -288,7 +288,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - Secciones de la portada: hero, "Qué encontrás" (mosaico de 6 rubros), "Por qué la gente vuelve", galería mosaico, "Preguntas" (6 preguntas frecuentes), "Visitanos" con horario y mapa, footer.
 - **Segunda página `/catalogo`** con los 2.860 productos reales y consulta por WhatsApp. Tiene su propia sección más abajo.
 - `Header.jsx` recibe `nav`, `inicio` y `cta`, porque el header se usa en las dos páginas y no dicen lo mismo: en la portada el logo lleva al tope y el botón es "Cómo llegar"; en el catálogo el logo vuelve a la portada y el botón es WhatsApp.
-- JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
+- JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00 y Su 08:00-14:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
 - **El logo es el de la farmacia** (3 de octubre de 2026), en lugar del cuadrito verde con una copa redibujada y el nombre en Archivo, que el usuario llamó "logo genérico". La única versión que había era la foto de perfil (una captura de 1054×918 donde el logo mide 588×155 px), así que se vectorizó con potrace (ampliada 8 veces, suavizada y con umbral en 130, que es donde la tinta del trazo iguala la del original) y se corrigió una sola cosa: "an Karlos" estaba 2,5 px más arriba que "Farmacia" y ahora comparten la línea base. **No se compuso con una fuente**: se probaron unas 40 serifas de Google Fonts y las más parecidas (Andada Pro, PT Serif) fallan en alguna letra. Son cuatro archivos en `public/`: `logo.svg` (tinta, el header, 48 px de alto y 182 de ancho, lo mismo que la marca de antes, así que la cuenta del corte de la hamburguesa no cambia), `logo-claro.svg` (el footer, hasta 640 px de ancho, en lugar del nombre grande), `favicon.svg` (la copa sola sobre un círculo blanco, como la foto de perfil) y `apple-touch-icon.png` (180 px, para el iPhone). **Van como `<img>`, no escritos en el HTML**: son 13 KB de trazos y, repetidos en casi tres mil páginas, pesarían tanto como cada página. El `alt` es el nombre del negocio, que queda como texto del enlace. Si algún día aparece el archivo original del logo, se reemplazan esos cuatro archivos y nada más cambia.
 - `favicon.svg` y `robots.txt` en `public/`. **El sitemap lo escribe entero el build** (`scripts/prerender.js`), con las 2.877 direcciones. El `<lastmod>` va solo en la portada y en `/catalogo`, con la fecha del build, como el año del footer: escrita a mano se quedaba vieja sola (decía 2026-08-29 después de varios despliegues). En las páginas generadas no va: la base no dice cuándo cambió cada producto, y estampar la fecha del build en casi tres mil direcciones en cada publicación es lo que hace que Google deje de creerle a la fecha del sitemap entero.
 - Menú hamburguesa en móvil (≤760px): `aria-expanded`, cierra con Escape devolviendo el foco, cierra al tocar un enlace, y con el panel cerrado va en `visibility:hidden` para que los enlaces no queden tabulables.
@@ -914,9 +914,10 @@ reseña y del apellido de la familia. Bien cargados: nombre, las tres
 categorías, la descripción, el 3282-8249, WhatsApp, el sitio, Facebook,
 Instagram, la entrega a domicilio y las compras en la tienda.
 
-- **El perfil dice domingo de 8:00 a.m. a 2:00 p.m. y el sitio dice domingo
-  cerrado.** De ahí lo sacaba la visión general de IA de Google. Alguno de
-  los dos está mal.
+- El perfil decía domingo de 8:00 a.m. a 2:00 p.m. y el sitio, domingo
+  cerrado. El usuario confirmó que el domingo abren de 8 a 2 y se corrigió
+  el sitio el mismo día. La página de Facebook se armó con "domingo cerrado"
+  (`redes/facebook/LEEME.md`): hay que corregirla también.
 - Vacíos: servicios (ni uno), publicaciones (ni una), logotipo, horario
   especial (Google pide el del 21 de octubre, Día de las Fuerzas Armadas),
   áreas de servicio, pagos, fecha de apertura y el resto de los atributos.

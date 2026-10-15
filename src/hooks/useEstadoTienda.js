@@ -3,7 +3,8 @@ import { NEGOCIO } from '../data/negocio.js';
 
 /* Abierto / cerrado ahora mismo, en hora de Tegucigalpa y NO en la del
    visitante: si alguien abre la página desde Madrid tiene que ver el horario
-   real de la farmacia. Lun a sáb 8:00-19:00, domingo cerrado. */
+   real de la farmacia. Abre todos los días a las 8:00; cierra a las 19:00 de
+   lunes a sábado y a las 14:00 el domingo. */
 function calcular() {
   const { horario } = NEGOCIO;
   let formato;
@@ -27,20 +28,14 @@ function calcular() {
   if (Number.isNaN(hora) || Number.isNaN(minuto)) return null;
 
   const min = hora * 60 + minuto;
-  const domingo = partes.weekday === 'Sun';
-  const sabado = partes.weekday === 'Sat';
+  const { cierraMin, cierraTexto } = partes.weekday === 'Sun' ? horario.domingo : horario;
 
-  if (!domingo && min >= horario.abreMin && min < horario.cierraMin) {
-    return { abierta: true, texto: `Abierto ahora · cierra a las ${horario.cierraTexto}` };
+  if (min >= horario.abreMin && min < cierraMin) {
+    return { abierta: true, texto: `Abierto ahora · cierra a las ${cierraTexto}` };
   }
 
-  let cuando;
-  if (domingo) cuando = `abre mañana a las ${horario.abreTexto}`;
-  else if (min < horario.abreMin) cuando = `abre hoy a las ${horario.abreTexto}`;
-  else if (sabado) cuando = `abre el lunes a las ${horario.abreTexto}`;
-  else cuando = `abre mañana a las ${horario.abreTexto}`;
-
-  return { abierta: false, texto: `Cerrado · ${cuando}` };
+  const cuando = min < horario.abreMin ? 'hoy' : 'mañana';
+  return { abierta: false, texto: `Cerrado · abre ${cuando} a las ${horario.abreTexto}` };
 }
 
 /* null hasta que corre en el navegador. El componente Estado no dibuja nada

@@ -44,7 +44,8 @@ export function Footer({ cenefa = true }) {
             <h4>Horario</h4>
             <p>{horario.filas[0][0]}</p>
             <p>{horario.filas[0][1]}</p>
-            <p>Domingo cerrado</p>
+            <p>{horario.filas[1][0]}</p>
+            <p>{horario.filas[1][1]}</p>
           </div>
 
           <div>

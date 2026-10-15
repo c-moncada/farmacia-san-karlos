@@ -41,6 +41,12 @@ export function SchemaOrg() {
         opens: reloj(horario.abreMin),
         closes: reloj(horario.cierraMin),
       },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: 'Sunday',
+        opens: reloj(horario.abreMin),
+        closes: reloj(horario.domingo.cierraMin),
+      },
     ],
     /* La ficha del Perfil de Empresa por Place ID, el mismo enlace de
        "Cómo llegar": ata esta página a esa ficha y no a la "San Carlos". */

@@ -86,7 +86,7 @@ export function Hero() {
             <span className="hero-dato">
               <Icono nombre="reloj" />
               <span>
-                {`${horario.filas[0][0]} de ${horario.abreTexto} a ${horario.cierraTexto} Domingo cerrado.`}
+                {`${horario.filas[0][0]} de ${horario.abreTexto} a ${horario.cierraTexto} Domingo de ${horario.abreTexto} a ${horario.domingo.cierraTexto}`}
               </span>
             </span>
             <span className="hero-datos-pie">
