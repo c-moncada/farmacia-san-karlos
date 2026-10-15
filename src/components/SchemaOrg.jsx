@@ -1,4 +1,5 @@
 import { rutaCategoria } from '../catalogo/rutas.js';
+import { existe, FOTOS } from '../data/fotos.js';
 import { NEGOCIO, PREGUNTAS, RUBROS } from '../data/negocio.js';
 
 /* JSON-LD schema.org/Pharmacy. Es lo que lee Google para entender qué es
@@ -44,6 +45,10 @@ export function SchemaOrg() {
     /* La ficha del Perfil de Empresa por Place ID, el mismo enlace de
        "Cómo llegar": ata esta página a esa ficha y no a la "San Carlos". */
     hasMap: NEGOCIO.mapaBusqueda,
+    /* Las fotos del local (solo las que existen, como en la página) y el
+       logo: la copa cuadrada de 180 px, porque Google pide al menos 112×112. */
+    image: Object.values(FOTOS).filter(existe).map((foto) => new URL(foto.src, NEGOCIO.url).href),
+    logo: new URL('/apple-touch-icon.png', NEGOCIO.url).href,
     sameAs: [NEGOCIO.instagram.url, NEGOCIO.facebook.url],
     /* Hasta dónde llegamos y en qué idioma atendemos: son los datos con los
        que Google decide si mostrarnos ante un "farmacia cerca de mí" hecho
