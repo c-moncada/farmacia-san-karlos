@@ -20,7 +20,13 @@
  * lotes 1 a 7 el 14 de octubre, las del 8 el 15): está en el pendiente 6 de
  * CLAUDE.md. Las dudosas no están acá.
  *
- * Los nombres salen de la copia del catálogo del 29 de septiembre. Los
+ * El lote 9 (al final) no va por ventas sino por impresiones en Search
+ * Console: los productos sin nota que Google más mostraba hasta el 14 de
+ * octubre. Sus nombres son los del sitio en vivo del 16 de octubre, el día
+ * en que el usuario aprobó el lote (notas-propuestas-lote-9.xlsx).
+ *
+ * Los nombres de los lotes 1 a 8 salen de la copia del catálogo del 29 de
+ * septiembre. Los
  * "Algodon Bolsa" traían ahí un precio viejo pegado, "(22.00)", que se les
  * sacó en la base el 13 de octubre: van dos veces, con y sin él. Entra el que
  * coincida con la clave de hoy; el otro se avisa en el registro y se saltea.
@@ -432,4 +438,108 @@ export const NOTAS = [
   { nombre: "Gerber Paso 2 Manzana", nota: "Papilla Gerber de manzana, etapa 2, frasco.\nPara bebés desde los 6 meses: es un poco más espesa que la etapa 1, para ir pasando a la comida sólida.\nHecha de fruta, sin azúcar agregada ni conservantes. Ya abierto, se guarda en la refrigeradora y se termina en 24 horas." },
   // Texto del usuario, 15 de octubre de 2026 (no es de los lotes)
   { nombre: "Gabex Plus x 30 Tab", nota: "El Gabex Plus, 30 tabletas es un medicamento indicado para tratar el dolor crónico de origen neuropático (daño en los nervios), como el que se presenta en la neuropatía diabética o la neuralgia postherpética." },
+  // Lote 9 (16 de octubre de 2026): por impresiones en Search Console, no por ventas.
+  // El número es el puesto en impresiones; la fuente de cada una, en notas-propuestas-lote-9.xlsx.
+  // 1
+  { nombre: "Ulticlox 250 mg Susp.", nota: "Ulticlox suspensión, dicloxacilina de 250 mg, de Ultimate de Honduras.\nAntibiótico de la familia de la penicilina, para infecciones causadas por bacterias.\nSe toma con el estómago vacío, 1 hora antes o 2 horas después de comer. No lo uses si sos alérgico a la penicilina. Solo con receta." },
+  // 3
+  { nombre: "Torvafar FB 10/160 x 30 Tab", nota: "Torvafar FB, tabletas de atorvastatina 10 mg y fenofibrato 160 mg, de Benessi. Caja de 30.\nBaja el colesterol y los triglicéridos altos, junto con la dieta y el ejercicio.\nNo se usa en el embarazo ni en la lactancia. Avisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 4
+  { nombre: "Megliben 1000/4 x 30 Comp.", nota: "Megliben 1000/4, comprimidos de metformina 1000 mg y glimepirida 4 mg, de Rooster. Caja de 30.\nPara controlar el azúcar en la diabetes tipo 2, junto con la dieta y el ejercicio.\nPuede bajar demasiado el azúcar: no te saltes comidas y tené a mano algo dulce. Se toma con la comida y solo con receta." },
+  // 5
+  { nombre: "Liposan 40mg x 30 Comp.", nota: "Liposan 40 mg, comprimidos de atorvastatina, de Rooster. Caja de 30.\nBaja el colesterol malo (LDL) y los triglicéridos, junto con la dieta y el ejercicio, y ayuda a prevenir infartos y derrames.\nSe toma una vez al día, a cualquier hora. No se usa en el embarazo. Avisá a tu médico si tenés dolor o debilidad en los músculos." },
+  // 7
+  { nombre: "Daflon 1000 x 30 Sobres", nota: "Daflon 1000, sobres de suspensión oral con diosmina 900 mg y otros flavonoides 100 mg, de Servier. Caja de 30.\nPara la insuficiencia venosa (piernas pesadas, dolor, várices) y las crisis de hemorroides.\nSe toma con las comidas. Si las hemorroides no mejoran en pocos días, consultá a tu médico." },
+  // 9
+  { nombre: "Ongus Pomada 20G.", nota: "Ongus pomada, tubo de 20 g, de Droguería Nacional: resorcinol, ácido salicílico, ácido benzoico, azufre, alcanfor, fenol, mentol y benzocaína.\nPara los hongos de la piel y de los pies, y la picazón que dan. Se pone dos veces al día.\nEs de uso externo: no se pone en heridas abiertas, en los ojos ni en la boca. Guardala lejos de los niños: el alcanfor es tóxico si se traga." },
+  // 10
+  { nombre: "Tramadol 50mg x 1 Tab. Uni.", nota: "Tramadol 50 mg, se vende por tableta. Es un analgésico opioide.\nPara el dolor moderado a fuerte.\nEs un medicamento controlado: se entrega con receta original. Da sueño y mareo, puede crear dependencia y no se mezcla con alcohol ni con calmantes. No se da a menores de 12 años." },
+  // 11
+  { nombre: "Pasinerva Natural x 30 Cap.", nota: "Pasinerva, cápsulas de 500 mg con valeriana y pasiflora. Caja de 30.\nCalmante de origen natural para los nervios, la ansiedad leve y para ayudar a dormir.\nDa sueño: no manejes ni lo tomes con alcohol, antidepresivos, anticonvulsivos o pastillas para dormir. No se recomienda en el embarazo ni en la lactancia." },
+  // 12
+  { nombre: "Sinufar \"D\" Cap. Uni.", nota: "Sinufar D, cápsula de loratadina 5 mg y fenilefrina 10 mg, de Induprofarma.\nAlivia la alergia con nariz tapada: estornudos, moquera y picazón de nariz y ojos.\nSe vende por cápsula. No lo tomes con glaucoma ni si tomás antidepresivos IMAO. Con presión alta o problemas de próstata, consultá antes." },
+  // 13
+  { nombre: "Microdacyn Spray 120ml", nota: "Microdacyn, solución superoxidada de pH neutro en spray de 120 ml, de Sanfer.\nLimpia heridas, raspones, cortadas, quemaduras y úlceras (como las del pie diabético) y ayuda a prevenir que se infecten.\nSe aplica sin diluir y se deja actuar un minuto. Es de uso externo: no se toma. En algunas personas arde un poco los primeros días." },
+  // 14
+  { nombre: "Azil Crema 20G.", nota: "Azil crema, terbinafina al 1 %, tubo de 20 g, de Andifar.\nAntimicótico para los hongos de la piel, como el pie de atleta y la tiña.\nEs de uso externo. Se pone sobre la piel limpia y seca, y se sigue usando el tiempo indicado aunque ya no pique." },
+  // 15
+  { nombre: "Zitromicin 1200mg Susp.", nota: "Zitromicin, azitromicina en polvo para suspensión, frasco de 1200 mg, de PMB Pharma.\nAntibiótico para infecciones por bacterias de las vías respiratorias, el oído, la garganta y la piel.\nSe toma una vez al día, por pocos días: terminá el tratamiento aunque te sientas mejor. Solo con receta." },
+  // 17
+  { nombre: "Metformina MK 850mg x 30 Tab.", nota: "Metformina 850 mg, tabletas de laboratorios MK. Caja de 30.\nPara controlar el azúcar en la diabetes tipo 2, junto con la dieta y el ejercicio.\nSe toma con las comidas; al principio puede dar molestias de estómago. Avisá a tu médico si tenés problemas de riñón y antes de un estudio con contraste. Solo con receta." },
+  // 18
+  { nombre: "Rebasin 2mg x 30 Tab.", nota: "Rebasin 2 mg, tabletas de clonazepam, de Karnel. Caja de 30.\nPara las convulsiones (epilepsia) y los ataques de pánico.\nEs un medicamento controlado: se entrega con receta original. Da sueño y puede crear dependencia: no lo tomes con alcohol ni lo dejes de golpe." },
+  // 24
+  { nombre: "Alcohol Isopropilico 480ml", nota: "Alcohol isopropílico, frasco de 480 ml.\nSe usa para limpiar la piel antes de una inyección, para desinfectar objetos y superficies, y para fricciones.\nEs de uso externo: tomarlo es muy peligroso, aunque sea poco. Es inflamable: guardalo lejos del fuego y de los niños." },
+  // 26
+  { nombre: "Sal Inglesa x 1 Sobre", nota: "Sal inglesa (sal de Epsom), sulfato de magnesio, en sobre.\nSe usa como laxante para el estreñimiento de vez en cuando y, disuelta en agua tibia, para remojar golpes y torceduras.\nComo laxante no se da a menores de 6 años ni se usa más de una semana. Con enfermedad de los riñones, preguntá antes." },
+  // 28
+  { nombre: "Nistatina Unguento 15G.", nota: "Nistatina en ungüento, tubo de 15 g.\nAntimicótico para las infecciones de la piel por hongos (cándida).\nEs de uso externo y no se pone en los ojos. Usalo por el tiempo indicado aunque mejore antes." },
+  // 31
+  { nombre: "Nucleo CMP Forte x 3 Amp. IM", nota: "Núcleo CMP Forte inyectable, de Ferrer: uridina monofosfato y citidina monofosfato. Caja de 3 ampollas.\nPara las neuropatías (dolor y hormigueo por daño de los nervios), como la de la diabetes o la del alcohol, y la parálisis facial.\nSe aplica en el músculo y solo con indicación médica; después se suele seguir con las cápsulas." },
+  // 32
+  { nombre: "Dermicosis G.C. Crema 25G.", nota: "Dermicosis G.C., crema para infecciones de la piel causadas por hongos.\nAyuda a aliviar la picazón, el enrojecimiento y la irritación en casos como el pie de atleta o la tiña.\nTubo de 25 g. Se aplica en la zona afectada según indicación médica." },
+  // 33
+  { nombre: "Pressar Plus 300/5 x 30 Tab.", nota: "Pressar Plus 300/5, tabletas de irbesartán 300 mg y amlodipino 5 mg, de Pharmaetica. Caja de 30.\nPara la presión alta, cuando hace falta más de un medicamento para controlarla.\nNo se usa en el embarazo: puede dañar al bebé. Puede hinchar los tobillos o marear al levantarse. Solo con receta." },
+  // 34
+  { nombre: "Gamalate B6 x 20 Tab.", nota: "Gamalate B6, grageas de Ferrer: glutamato de magnesio, GABA, GABOB y vitamina B6. Caja de 20.\nSe usa como complemento en los problemas leves a moderados de memoria y concentración.\nNo se da a menores de 6 años ni a quien toma levodopa para el Parkinson. Puede dar sueño: cuidado al manejar." },
+  // 40
+  { nombre: "Cremoquinona 4% Crema 30G.", nota: "Cremoquinona 4 %, crema de hidroquinona, tubo de 30 g.\nAclara las manchas oscuras de la piel: el paño (melasma), las del sol y las de la edad.\nMientras la usás, evitá el sol y usá protector solar todos los días. No se usa en el embarazo ni en la lactancia. Si irrita, dejala y consultá." },
+  // 41
+  { nombre: "Diane 35 x 21 Grag.", nota: "Diane 35, grageas de acetato de ciproterona 2 mg y etinilestradiol 0,035 mg, de Bayer. Caja de 21.\nPara el acné moderado a fuerte, la piel grasa y el exceso de vello en la mujer, cuando otros tratamientos no funcionaron. También evita el embarazo.\nNo se toma junto con otro anticonceptivo. Aumenta el riesgo de coágulos, más si fumás. Solo con receta." },
+  // 42
+  { nombre: "Mencetamol 500mg x 1 Bebible", nota: "Mencetamol 500 mg, solución oral de paracetamol (acetaminofén), 500 mg en 10 ml, de Menarini. Se vende por unidad.\nPara el dolor leve o moderado (de cabeza, de muelas, muscular, de espalda) y la fiebre, en adultos y niños de más de 33 kg (unos 10 a 12 años).\nNo lo tomes con otros productos que lleven acetaminofén. Si tomás alcohol seguido, no pasés de 2 g al día." },
+  // 43
+  { nombre: "Conflexil Plus x 1 Sobre", nota: "Conflexil Plus Shot, sobre bebible de tiocolchicósido 4 mg y diclofenaco potásico 50 mg, de Gutis.\nRelajante muscular con antiinflamatorio, para los dolores musculares con contractura e inflamación.\nSe vende por sobre. No se usa en el embarazo ni en la lactancia, ni con úlcera del estómago. Solo con indicación médica." },
+  // 44
+  { nombre: "Fosfocil 500mg x 12 Cap.", nota: "Fosfocil 500 mg, cápsulas de fosfomicina, de Senosiain. Caja de 12.\nAntibiótico para infecciones de las vías urinarias causadas por bacterias.\nTomalo por el tiempo que te indique tu médico, aunque te sientas mejor. Solo con receta." },
+  // 45
+  { nombre: "Cyclo 3 Forte x 30 Cap.", nota: "Cyclo 3 Fort, cápsulas de extracto de rusco 150 mg, hesperidina metil chalcona 150 mg y vitamina C 100 mg, de Pierre Fabre. Frasco de 30.\nPara la mala circulación de las venas (piernas pesadas, dolor) y las crisis de hemorroides.\nSi las hemorroides no mejoran en pocos días, consultá a tu médico. No se recomienda en el embarazo ni en la lactancia." },
+  // 49
+  { nombre: "Glicemet 5/1000 x 30 Tab.", nota: "Glicemet 5/1000, tabletas de glibenclamida 5 mg y metformina 1000 mg, de Pharmaetica. Caja de 30.\nPara controlar el azúcar en la diabetes tipo 2, junto con la dieta y el ejercicio.\nPuede bajar demasiado el azúcar: no te saltes comidas y tené a mano algo dulce. Se toma con la comida y solo con receta." },
+  // 50
+  { nombre: "Nomagest x 1 Amp.", nota: "Nomagest, ampolla de dihidroxiprogesterona (algestona) 150 mg y enantato de estradiol 10 mg, de Vijosa.\nAnticonceptivo inyectable: una ampolla al mes, en el músculo.\nNo se usa en el embarazo, con antecedentes de coágulos o de cáncer de mama, ni con presión alta sin control. Solo con indicación médica." },
+  // 51
+  { nombre: "Buscapina x 1 Amp.", nota: "Buscapina inyectable, ampolla de butilescopolamina 20 mg, de Boehringer Ingelheim.\nCalma los cólicos y espasmos del estómago, el intestino, la vesícula y las vías urinarias, como el cólico de la vesícula o del riñón.\nLa aplica un profesional y solo con indicación médica. Si tenés glaucoma o problemas de próstata, avisá antes." },
+  // 53
+  { nombre: "UltraDoceplex Bebible x 1 Sobre Uni.", nota: "Ultra Doceplex Liq-Pack, sobre bebible de Vijosa con vitaminas B1, B2, B6, B12 y B15.\nSuplemento para el cansancio y el agotamiento, y como apoyo de la concentración.\nSe vende por sobre; la caja trae 12." },
+  // 54
+  { nombre: "Sucrassyl x 30 Sobres", nota: "Sucrassyl, sucralfato 1 g en granulado, de Paill. Caja de 30 sobres.\nForma una capa que protege el estómago: para la gastritis, las úlceras y el reflujo.\nSe toma con el estómago vacío. Puede estreñir. Dejá 2 horas entre este y otros medicamentos, porque les quita efecto." },
+  // 55
+  { nombre: "Astymin-3 200ml Inyectable", nota: "Astymin-3, solución de aminoácidos para infusión en la vena, frasco de 200 ml, de Tablets India.\nPara la nutrición de quien no puede comer bien o tiene falta de proteínas.\nSe aplica en la vena, en goteo, la pone un profesional y solo con indicación médica." },
+  // 56
+  { nombre: "Amoxicilina MK 250mg Susp. 60 ml", nota: "Amoxicilina MK 250 mg por 5 ml, suspensión, frasco de 60 ml.\nAntibiótico de la familia de la penicilina para infecciones por bacterias: oído, garganta, vías respiratorias, vías urinarias y piel.\nNo la uses si sos alérgico a la penicilina. Ya preparada se guarda en la refrigeradora y se bota a los 14 días. Solo con receta." },
+  // 57
+  { nombre: "Clonadex Colirio 10ml", nota: "Clonadex colirio, de Andifar, frasco de 10 ml: cloranfenicol (antibiótico), dexametasona (corticoide) y nafazolina (descongestionante).\nPara la conjuntivitis por bacterias con inflamación o alergia.\nSolo con indicación médica y por pocos días: el corticoide usado de más puede dañar el ojo. No sirve para infecciones por virus ni por hongos." },
+  // 58
+  { nombre: "Eticlin x 1 Cap. Uni.", nota: "Eticlin, cápsula de doxiciclina 100 mg, de Pharmaetica. Se vende por cápsula.\nAntibiótico para infecciones por bacterias: respiratorias, urinarias, de transmisión sexual y el acné.\nTomala con un vaso lleno de agua y no te acostés enseguida. Protegete del sol. No se da a menores de 8 años ni en el embarazo." },
+  // 60
+  { nombre: "Dermacover \"N\" Crema 20G.", nota: "Dermacover N, crema de Henie, tubo de 20 g: óxido de zinc, neomicina (antibiótico), ácido bórico y cloruro de benzalconio.\nProtege la piel y ayuda a prevenir infecciones en cortadas, raspones y quemaduras pequeñas.\nEs de uso externo. No se usa en heridas grandes o profundas ni por más de una semana sin indicación médica." },
+  // 62
+  { nombre: "FerFoli x 60 Tab.", nota: "FerFoli, comprimidos de sulfato ferroso 90 mg y ácido fólico 1 mg, de Bial. Caja de 60.\nPara la anemia por falta de hierro y de ácido fólico.\nPuede oscurecer las heces y estreñir. No lo tomes con leche, té o antiácidos. Guardalo lejos de los niños: el hierro de más es peligroso para ellos." },
+  // 64
+  { nombre: "Bellaface 20 x 28 tab.", nota: "Bellaface 20, anticonceptivo oral de Abbott con dienogest 2 mg y etinilestradiol. Caja de 28 tabletas.\nEvita el embarazo y, por el dienogest, también ayuda con el acné y la piel grasa.\nSe toma todos los días a la misma hora. Aumenta el riesgo de coágulos, más si fumás. Solo con receta." },
+  // 65
+  { nombre: "Triclor Plus Crema 20G.", nota: "Tri-Clor Plus, crema de betametasona, clotrimazol y gentamicina, de Andifar, tubo de 20 g.\nUne un corticoide, un antimicótico y un antibiótico: para inflamaciones de la piel con infección por hongos o bacterias.\nEs de uso externo. Usala solo por el tiempo que te indique tu médico: el corticoide usado de más adelgaza la piel." },
+  // 66
+  { nombre: "Bencobal x 30 Cap", nota: "Bencobal, cápsulas de Ultimate de Honduras: metilcobalamina (B12) 1500 mcg, benfotiamina (B1) 150 mg, piridoxina (B6), ácido fólico, inositol y cromo. Caja de 30.\nComplemento de vitaminas del complejo B para el sistema nervioso." },
+  // 67
+  { nombre: "Metotrexato x 1 Tab. Uni.", nota: "Metotrexato en tableta, se vende por unidad.\nSe usa para la artritis reumatoide, la psoriasis fuerte y algunos tipos de cáncer.\nPara la artritis y la psoriasis se toma una vez por semana, no todos los días: tomarlo a diario por error es peligroso. No se usa en el embarazo. Solo con receta y control médico." },
+  // 68
+  { nombre: "Cpred Susp. 60 ml", nota: "C-Pred jarabe, prednisolona 15 mg por 5 ml, de Corinfar, frasco de 60 ml.\nCorticoide para inflamaciones y alergias fuertes, crisis de asma y otras enfermedades en las que hay que bajar la inflamación.\nSe toma con comida. Si lo tomaste varios días, no lo dejes de golpe: la dosis se baja de a poco, como diga tu médico. Solo con receta." },
+  // 70
+  { nombre: "Mupiral Crema 15G.", nota: "Mupiral, mupirocina al 2 %, tubo de 15 g, de Gutis.\nAntibiótico para la piel, para el impétigo y otras infecciones de la piel por bacterias.\nSe pone 3 veces al día sobre la zona limpia. Si en 3 a 5 días no mejora, consultá. No se pone en los ojos." },
+  // 72
+  { nombre: "Escitalopram Calox 10mg x 28 Tab", nota: "Escitalopram 10 mg, tabletas de laboratorios Calox. Caja de 28.\nAntidepresivo para la depresión y la ansiedad generalizada.\nTarda unas semanas en hacer efecto. No lo dejes de golpe sin hablar con tu médico. En jóvenes, avisá enseguida si aparecen pensamientos de hacerse daño. Solo con receta." },
+  // 73
+  { nombre: "Viusid x 21 Sobres", nota: "Viusid, polvo en sobres de 4 g, de Catalysis (España). Caja de 21.\nComplemento nutricional con glucosamina, ácido glicirrícico (del regaliz), aminoácidos, vitaminas y zinc; la marca lo presenta como apoyo de las defensas." },
+  // 74
+  { nombre: "Flacyrs x 30 Tab.", nota: "Flacyris 500 mg, tabletas de diosmina 450 mg y hesperidina 50 mg, de Pharmaetica. Caja de 30.\nPara la mala circulación de las venas (piernas pesadas, dolor, várices) y las hemorroides.\nSi las hemorroides no mejoran en pocos días, consultá a tu médico." },
+  // 75
+  { nombre: "Novavit Forte x 2 Amp.", nota: "Novavit Forte, ampollas bebibles de Unipharm con vitamina A 75.000 UI, vitamina D3 6.000 UI, vitamina C y vitamina E. Caja de 2.\nRefuerzo de vitaminas para la falta de vitaminas y las defensas bajas.\nSon dosis altas: no lo repitas sin indicación médica. En el embarazo no se toma: la vitamina A de más puede dañar al bebé." },
+  // 76
+  { nombre: "Medox ABC Jbe 240ml", nota: "Medox ABC jarabe, de Unipharm, frasco de 240 ml: vitaminas A, B1, B2, B6, B12 y D3, calcio, hierro y lisina.\nSuplemento de vitaminas y minerales que ayuda a abrir el apetito." },
+  // 77
+  { nombre: "Aminopar x 30 Tab.", nota: "Aminopar, tabletas de Ultimate de Honduras con metadoxina, silimarina, ácido ursodesoxicólico, ornitina, taurina, colina, metionina, inositol y metilfolato. Caja de 30.\nSuplemento para el hígado graso y el hígado inflamado.\nNo reemplaza el tratamiento ni la dieta que indique tu médico." },
+  // 80
+  { nombre: "Neobol Spray 30ml", nota: "Neobol spray, de Unipharm, frasco de 30 g: clostebol (cicatrizante) y neomicina (antibiótico).\nAyuda a cicatrizar y a prevenir la infección en quemaduras, raspones, heridas y úlceras de la piel.\nEs de uso externo. Si irrita o salen ronchas, dejalo y consultá." },
 ];

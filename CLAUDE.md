@@ -572,6 +572,35 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    benzodiacepina: es de los controlados del pendiente 4.
    El orden por ventas sale de la copia del catálogo del 29 de septiembre;
    el siguiente lote empieza en el puesto 601.
+   **Lote 9, por impresiones** (16 de octubre de 2026,
+   `notas-propuestas-lote-9.xlsx`): en vez de seguir por ventas, los 81
+   productos sin nota con más impresiones en Search Console (la tercera
+   lectura, hasta el 14 de octubre), porque es la lista que Google ya
+   muestra. **51 listas**, aprobadas por el usuario el mismo día (Ulticlox,
+   Torvafar FB, Megliben 1000/4, Liposan 40, Daflon 1000, Ongus, Tramadol,
+   Pasinerva, Sinufar D, Microdacyn, Azil crema, Zitromicin 1200, Rebasin,
+   Pressar Plus 300/5, Glicemet, Nomagest, Diane 35, Cyclo 3 Fort, Clonadex,
+   Eticlin, Tri-Clor Plus, Neobol spray, Escitalopram Calox, Metotrexato…);
+   **12 dudosas** (Dovec "H" crema, Tusifar, Gencloben, Adolex jarabe,
+   Nostrila gotas, Traxil 0.5, Matricaria, Aseptosan, Borbalan D, Megliben
+   1000/2, UltraDoceplex x 12 ampollas bebibles, Calcigenol Doble) y **18 sin
+   datos** (Depurol, Tartarosal, Durofil, Vitamicin, Sulfobon, Andovical
+   ungüento, Sal Hepática, Sulfabismuto, Gamesan, Intrafer TF 500, Rasquisan,
+   Exgas Forte, Fenoket "M", Griplus, Menopause Care, Btan, Derminova,
+   Roxidine). Con Punto Farma salieron varias que en otros lotes quedaron sin
+   datos o dudosas: Ongus y Tri-Clor Plus (lote 2), Rebasin (lote 6), Neobol
+   spray (lote 4) y Eticlin. Aseptosan sí tiene ficha (clorhexidina), pero el
+   nombre dice 20 %, que es la de un concentrado: falta la caja. La
+   Dermicosis G.C. de 25 g lleva la nota de la de 15 g (la del usuario) con
+   el tamaño cambiado. Rebasin, Tramadol, Traxil, Metotrexato y Escitalopram
+   son del pendiente 4. **La Matricaria x 1 Caja tiene aprobada en el panel
+   la foto de un té de manzanilla de Polonia** (Loyd), y Punto Farma vende
+   con ese nombre un polvo para las encías del bebé: hay que ver cuál es la
+   del estante y, si es el polvo, quitar la foto. La búsqueda de Punto Farma
+   se lee sin navegador: `puntofarma.hn/salud-y-medicamentos?s=<término>`
+   trae los resultados en el JSON-LD (`ItemList`). Si se repite por
+   impresiones, se saca de nuevo la lista de Search Console: la de este lote
+   es la de los 28 días hasta el 14 de octubre.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
