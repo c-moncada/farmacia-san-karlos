@@ -25,7 +25,8 @@
  * octubre. Sus nombres son los del sitio en vivo del 16 de octubre, el día
  * en que el usuario aprobó el lote (notas-propuestas-lote-9.xlsx). El lote
  * 10 vuelve a ir por ventas, desde el puesto 601, y entró el mismo día a
- * pedido del usuario (notas-propuestas-lote-10.xlsx).
+ * pedido del usuario (notas-propuestas-lote-10.xlsx). Los lotes 11 y 12
+ * siguen por ventas desde el puesto 838 (notas-propuestas-lote-11.xlsx y -12).
  *
  * Los nombres de los lotes 1 a 8 salen de la copia del catálogo del 29 de
  * septiembre. Los
@@ -760,4 +761,410 @@ export const NOTAS = [
   { nombre: "Dipronova 2ml x 1 Amp.", nota: "Dipronova, inyección de betametasona (fosfato 2 mg y dipropionato 5 mg por ml), de Unipharm. Ampolla de 2 ml.\nCorticoide inyectable para inflamaciones y alergias que responden a los corticoides.\nSe aplica en el músculo, la aplica un profesional y solo con indicación médica. Con diabetes, puede subir el azúcar." },
   // 837
   { nombre: "Doloneuraxin x 1 Amp.", nota: "Dolo-Neuraxin inyectable, de Paill: metamizol (dipirona) con vitaminas B1, B6 y B12. Ampolla con jeringa.\nPara el dolor fuerte con inflamación de los nervios, como el lumbago o la ciática.\nSe aplica en el músculo, la aplica un profesional y solo con indicación médica. No se usa en el embarazo." },
+  // Lote 11 (16 de octubre de 2026): por ventas, puestos 838 a 1029 de
+  // productos-farmacia-san-karlos.xlsx, pedido del usuario ("Sube 200 descripciones de
+  // productos"). La fuente de cada una, en notas-propuestas-lote-11.xlsx.
+  // 838
+  { nombre: "Dramanyl x 1 Amp.", nota: "Dramanyl, ampolla de dimenhidrinato 50 mg con jeringa, de Paill.\nPara las náuseas, los vómitos y el mareo.\nDa sueño. Se aplica en el músculo, la aplica un profesional y solo con indicación médica." },
+  // 839
+  { nombre: "Enterogermina Plus x 5 Ampollas", nota: "Enterogermina Plus, ampollas bebibles de esporas de Bacillus clausii (4.000 millones por ampolla), de Sanofi. Caja de 5.\nProbiótico para la diarrea, también la que dan los antibióticos; ayuda a reponer la flora del intestino.\nSe toma directo o mezclado con agua, leche o jugo." },
+  // 840
+  { nombre: "Gentamicina 160mg x 1 Vial Uni.", nota: "Gentamicina 160 mg inyectable, por vial.\nAntibiótico para infecciones graves por bacterias. Se aplica en el músculo o en la vena, la aplica un profesional y solo con indicación médica.\nPuede dañar los riñones y el oído: avisá si tenés mareos, zumbidos o pérdida de audición. En el embarazo puede dañar al bebé." },
+  // 842
+  { nombre: "Inflacor 4mg x 1 Amp.", nota: "Inflacor, ampolla de betametasona 4 mg por ml, de Chalver.\nCorticoide inyectable para inflamaciones, alergias fuertes y problemas de la piel como la dermatitis.\nSe aplica en el músculo o en la vena, la aplica un profesional y solo con indicación médica. Con diabetes, puede subir el azúcar." },
+  // 843
+  { nombre: "Mesi 3 x 1 Ampolla", nota: "Mesi 3, inyección de medroxiprogesterona 150 mg, de Piersan.\nAnticonceptivo inyectable: una inyección cada 3 meses, en el músculo.\nUsada por mucho tiempo puede bajar el calcio de los huesos. No protege de las infecciones de transmisión sexual. Solo con indicación médica." },
+  // 847
+  { nombre: "Rocefor 1G. I.V. x 1 Vial", nota: "Rocefort 1 g, vial de ceftriaxona para inyección en la vena o el músculo, de Vijosa.\nAntibiótico para infecciones fuertes por bacterias.\nLa aplica un profesional y solo con indicación médica. Avisá si sos alérgico a la penicilina o a otros antibióticos." },
+  // 848
+  { nombre: "Somazina 500mg x 5 Amp.", nota: "Somazina 500 mg, ampollas de citicolina, de Ferrer. Caja de 5.\nSe usa en problemas del cerebro y la memoria, como después de un derrame o de un golpe en la cabeza.\nSe aplica en el músculo o en la vena, la aplica un profesional y solo con indicación médica." },
+  // 849
+  { nombre: "UltraDoceplex x 1 Amp.", nota: "Ultra Doceplex B15, ampolla inyectable de Vijosa con vitaminas B1, B6, B12 (10.000 mcg) y B15.\nRefuerzo de vitaminas del complejo B para el cansancio, el agotamiento y la falta de vitaminas.\nSe aplica en el músculo, la aplica un profesional y solo con indicación médica." },
+  // 851
+  { nombre: "Acetan Gotas 20ml.", nota: "Acetan gotas sabor fresa, acetaminofén 100 mg por ml, de MC, frasco de 20 ml.\nPara la fiebre y el dolor en bebés y niños.\nLa dosis va según el peso del niño: preguntá antes. No lo des con otros productos que lleven acetaminofén." },
+  // 852
+  { nombre: "Cebion Gotas 30ml", nota: "Cebion gotas sabor fresa, vitamina C 100 mg por ml, de Merck, frasco de 30 ml.\nSuplemento de vitamina C para los niños: ayuda a las defensas.\nSe da con un poco de agua o jugo." },
+  // 853
+  { nombre: "Ciriax Gotas 5ml", nota: "Ciriax, gotas para el oído de Megalabs, frasco de 5 ml: ciprofloxacina (antibiótico) e hidrocortisona (corticoide).\nPara la infección del oído externo con dolor e inflamación.\nSolo con indicación médica. Antes de ponerlas, calentá el frasco en la mano para que no maree." },
+  // 855
+  { nombre: "Diglet Gotas 15ml", nota: "Diglet gotas pediátricas, vitamina D3 200 UI, de Mefasa, frasco de 15 ml.\nSuplemento de vitamina D para bebés y niños: ayuda a los huesos.\nNo des más de lo indicado." },
+  // 856
+  { nombre: "Ferkel TF Gotas 30ml", nota: "Ferkel TF, gotas de hierro para bebés y niños, de Infasa, frasco de 30 ml.\nPara prevenir y tratar la anemia por falta de hierro.\nPuede oscurecer las heces y estreñir. No lo tomes con leche, té o antiácidos. Guardalo lejos de los niños: el hierro de más es peligroso para ellos." },
+  // 857
+  { nombre: "Hicet Gotas 10ml", nota: "Hicet gotas, cetirizina, de Med Pharma, frasco de 10 ml.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas en niños.\nLa dosis va según la edad: preguntá antes. Puede dar un poco de sueño." },
+  // 858
+  { nombre: "Meticel Gotas 10ml", nota: "Meticel oftálmico, gotas de hipromelosa al 0,5 %, de Sophia, frasco de 10 ml.\nLágrimas artificiales para el ojo seco, cansado o irritado.\nSe pone 1 o 2 gotas cuando haga falta." },
+  // 864
+  { nombre: "Algodon Bolita Bolsa x 100", nota: "Bolitas de algodón, bolsa de 100.\nPara curaciones, limpiar la piel y aplicar antisépticos.\nSe vende por bolsa." },
+  // 865
+  { nombre: "Cateter # 16 Gris", nota: "Catéter intravenoso calibre 16, color gris, por unidad.\nPara canalizar una vena y poner sueros o medicamentos; lo coloca un profesional de la salud.\nEs estéril y de un solo uso." },
+  // 866
+  { nombre: "Cateter # 18 Verde", nota: "Catéter intravenoso calibre 18, color verde, por unidad.\nPara canalizar una vena y poner sueros o medicamentos; lo coloca un profesional de la salud.\nEs estéril y de un solo uso." },
+  // 867
+  { nombre: "Cateter # 22 Celeste", nota: "Catéter intravenoso calibre 22, color celeste, por unidad.\nPara canalizar una vena y poner sueros o medicamentos; lo coloca un profesional de la salud.\nEs estéril y de un solo uso." },
+  // 868
+  { nombre: "Guante Esteril # 7.50", nota: "Guante quirúrgico estéril, talla 7½.\nPara curaciones y procedimientos que necesitan material estéril.\nSe vende por par." },
+  // 869
+  { nombre: "Guantes \"S\" x 50 Pares", nota: "Caja de 50 pares de guantes de examen, talla S (pequeña).\nPara hacer curaciones, limpiar o atender a alguien sin tocar directo la piel o los fluidos.\nSi tenés alergia al látex, preguntá de qué material son." },
+  // 872
+  { nombre: "Sonda Foley Solf # 22", nota: "Sonda Foley de 2 vías, calibre 22 French, por unidad.\nPara sacar la orina de la vejiga; la coloca un profesional de la salud.\nEs estéril y de un solo uso." },
+  // 873
+  { nombre: "Termometro Digital x 1", nota: "Termómetro digital, por unidad.\nMide la temperatura en la boca, debajo del brazo o en el recto, y avisa con un pitido cuando termina.\nLimpialo con alcohol antes y después de usarlo." },
+  // 882
+  { nombre: "Senosian Bebe Caja x 10", nota: "Supositorios de glicerina para bebé, de Senosiain. Caja de 10.\nPara el estreñimiento de vez en cuando en bebés y niños chicos.\nSi el estreñimiento sigue, consultá al pediatra." },
+  // 883
+  { nombre: "Tosan Infantil Jbe 120ml", nota: "Tosan Infantil jarabe, de Infarma, frasco de 120 ml: dextrometorfano, guaifenesina y clorfeniramina.\nPara la tos de los niños, con o sin flema, en el resfriado.\nDa sueño. La dosis va según la edad: en menores de 6 años, solo con indicación médica." },
+  // 884
+  { nombre: "Contumax x 15 Sobres", nota: "Contumax, polvo para solución oral de polietilenglicol 17 g, de Asofarma. Caja de 15 sobres.\nLaxante para el estreñimiento: ablanda las heces.\nSe disuelve en un vaso de agua o jugo. Puede tardar de 1 a 3 días en hacer efecto." },
+  // 886
+  { nombre: "Fosfocil GU 3G x 1 Sobre", nota: "Fosfocil G.U. 3 g, sobre de fosfomicina en granulado, de Senosiain.\nAntibiótico para la infección de orina (cistitis): con un solo sobre suele alcanzar.\nSe disuelve en agua y se toma con el estómago vacío, mejor de noche. Solo con receta." },
+  // 887
+  { nombre: "Mebendamin x 1 Sobre", nota: "Mebendamin, sobre de mebendazol 100 mg, de Unipharm.\nAntiparasitario para las lombrices y otros parásitos intestinales.\nLa dosis la indica el médico. No se usa en el embarazo." },
+  // 888
+  { nombre: "Menaxol 200 x 10 Sobres", nota: "Menaxol 200, sobres de acetilcisteína 200 mg en granulado, de Menarini. Caja de 10.\nAfloja la flema y ayuda a sacarla: para la bronquitis y otros problemas de los bronquios con flema.\nSe disuelve en agua. No se da a menores de 2 años." },
+  // 889
+  { nombre: "Multiflora 1G x 14 Sobres", nota: "Multiflora, sobres de probióticos (Lactobacillus rhamnosus y otros), de Roemmers. Caja de 14.\nPara la diarrea y para reponer la flora del intestino, por ejemplo durante un tratamiento con antibióticos.\nSe mezcla con agua o comida fría, nunca caliente." },
+  // 890
+  { nombre: "Sucramal x 30 Sobres", nota: "Sucramal, sucralfato 1 g en granulado, de Menarini. Caja de 30 sobres.\nForma una capa que protege el estómago: para la gastritis y las úlceras.\nSe toma con el estómago vacío. Puede estreñir. Dejá 2 horas entre este y otros medicamentos." },
+  // 892
+  { nombre: "Anginovag Spray 10ml", nota: "Anginovag, spray para la garganta de Ferrer, frasco de 10 ml: enoxolona, decualinio, tirotricina, hidrocortisona y lidocaína.\nPara el dolor y la inflamación de la garganta y la boca: faringitis, amigdalitis, aftas.\nSe rocía en la garganta varias veces al día. Si en unos días no mejora o hay fiebre alta, consultá." },
+  // 893
+  { nombre: "Mometasona AQ Spray 10G. Niño", nota: "Mometasona AQ infantil, spray nasal de mometasona para niños, frasco de 10 g, de MC.\nCorticoide para la rinitis alérgica: nariz tapada, estornudos y moquera.\nUsalo todos los días como te indiquen: el efecto completo llega en unos días." },
+  // 909
+  { nombre: "Omega 3 Bote x 100 Cap", nota: "Omega 3, cápsulas de aceite de pescado, de Vesa, bote de 100.\nSuplemento de ácidos grasos omega 3 (EPA y DHA), que ayudan al corazón y a bajar los triglicéridos.\nSi tomás anticoagulantes, consultá antes." },
+  // 910
+  { nombre: "Vitamina \"E\" Bote x 50 Cap", nota: "Vitamina E 400 UI, cápsulas de Procaps, frasco de 50.\nSuplemento de vitamina E, un antioxidante.\nSi tomás anticoagulantes, consultá antes: la vitamina E en dosis altas puede aumentar el sangrado." },
+  // 913
+  { nombre: "Andivagil Duo x 7 Ovulos", nota: "Andi-Vagil Duo, óvulos de miconazol 200 mg y metronidazol 750 mg, de Andifar. Caja de 7.\nPara las infecciones vaginales por hongos y por bacterias o tricomonas.\nSe pone de noche, en lo profundo de la vagina. No tomes alcohol durante el tratamiento ni unos días después (por el metronidazol). Solo con indicación médica." },
+  // 914
+  { nombre: "ILana x 1 Ovulo", nota: "Ilana 600 mg, óvulo de isoconazol, de Procaps.\nAntimicótico para la infección vaginal por hongos (candidiasis), con un solo óvulo.\nSe pone de noche, en lo profundo de la vagina. Si no mejora o vuelve seguido, consultá." },
+  // 923
+  { nombre: "Andicaina H15 x 12 Sup.", nota: "Andicaína H-15, supositorios de hidrocortisona 1 % y benzocaína 5 %, de Andifar. Caja de 12.\nPara las hemorroides: baja la inflamación, el dolor y la picazón.\nUsalos por pocos días, como te indique tu médico. Si hay sangrado, consultá." },
+  // 925
+  { nombre: "Azumil Menta 180ml", nota: "Azumil menta, suspensión antiácida de hidróxido de aluminio con simeticona, de Finlay, frasco de 180 ml.\nPara la acidez, el ardor de estómago y los gases.\nDejá 2 horas entre este y otros medicamentos, porque les quita efecto. Con enfermedad de los riñones, consultá antes." },
+  // 927
+  { nombre: "Bacadol Fco 250ml", nota: "Bacadol, jarabe de vitaminas A, C y D, de Infarma, frasco de 250 ml.\nSuplemento de vitaminas para las defensas, en los resfriados y la gripe." },
+  // 930
+  { nombre: "Butam IP 20ml", nota: "Butam IP, solución para nebulizar de salbutamol y bromuro de ipratropio, de MC, frasco de 20 ml.\nAbre los bronquios: para la falta de aire y el pecho apretado del asma y la bronquitis.\nSe usa con nebulizador, en la dosis que indique el médico. Puede dar temblor o palpitaciones." },
+  // 931
+  { nombre: "Cabestrillo x 1", nota: "Cabestrillo para el brazo, por unidad.\nSostiene el brazo y el hombro después de un golpe, una torcedura, una fractura o una operación.\nAjustalo para que el codo quede doblado en ángulo recto, sin apretar." },
+  // 933
+  { nombre: "Condilom 10ml", nota: "Condilom, solución de podofilina para la piel, de Bussie.\nPara las verrugas genitales (condilomas).\nLa aplica el médico solo sobre la verruga: quema la piel sana. No se usa en el embarazo." },
+  // 939
+  { nombre: "Extracto de Malta 250ml", nota: "Extracto de Malta, de Andifar, frasco de 250 ml: extracto de malta, glucosa, sulfato ferroso y hemoglobina.\nTónico para abrir el apetito y reponer fuerzas.\nLleva hierro: guardalo lejos de los niños." },
+  // 940
+  { nombre: "Fibra Andifar 192 g.", nota: "Fibra Novalife, de Andifar, bote de 192 g: fibra de metilcelulosa.\nPara el estreñimiento: aumenta el volumen de las heces y ayuda a ir al baño.\nSe toma con un vaso lleno de agua y hay que tomar bastante líquido en el día." },
+  // 950
+  { nombre: "Leche Phillips 360ml \"G\"", nota: "Leche de Magnesia Phillips, hidróxido de magnesio, frasco de 360 ml.\nLaxante para el estreñimiento de vez en cuando; en dosis chica, antiácido.\nAgitala antes de usar. No la uses más de una semana sin indicación médica. Con enfermedad de los riñones, consultá antes." },
+  // 953
+  { nombre: "Ongus Liquido x 1 OZ.", nota: "Ongus líquido, clotrimazol al 1 %, de Droguería Nacional, frasco de 1 oz.\nAntimicótico para los hongos de la piel y de las uñas.\nEs de uso externo. Usalo el tiempo indicado aunque mejore antes; en las uñas el tratamiento es largo." },
+  // 954
+  { nombre: "Peptobismol Orig 473 ML", nota: "Pepto-Bismol original, subsalicilato de bismuto, frasco de 473 ml.\nPara la diarrea, la acidez, la indigestión, las náuseas y el malestar de estómago.\nPuede poner negras la lengua y las heces, y es normal. No se da a niños ni adolescentes con fiebre o virus, ni a quien es alérgico a la aspirina." },
+  // 955
+  { nombre: "Peptobismol Orig. \"M\" 236ml", nota: "Pepto-Bismol original, subsalicilato de bismuto, frasco de 236 ml.\nPara la diarrea, la acidez, la indigestión, las náuseas y el malestar de estómago.\nPuede poner negras la lengua y las heces, y es normal. No se da a niños ni adolescentes con fiebre o virus, ni a quien es alérgico a la aspirina." },
+  // 956
+  { nombre: "Pulmicor x 1 Uni.", nota: "Pulmicort, budesonida 0,5 mg para nebulizar, de AstraZeneca. Se vende por ampolla.\nCorticoide inhalado para prevenir las crisis de asma y bajar la inflamación de los bronquios.\nSe usa con nebulizador; después enjuagate la boca. No sirve para cortar una crisis." },
+  // 959
+  { nombre: "Solucion Hartman 1000ml", nota: "Solución Hartmann (lactato de Ringer), bolsa de 1000 ml, de Finlay: agua con sodio, potasio y lactato.\nSuero para reponer líquidos y sales por la vena, como en la deshidratación.\nLo pone un profesional, en goteo y solo con indicación médica." },
+  // 962
+  { nombre: "Acfol Pren. x 30 Tab.", nota: "Acfol Prenatal, capletas de vitaminas para el embarazo, de Benessi: ácido fólico, vitaminas A, D3, B1 y B12, calcio y magnesio. Caja de 30.\nSuplemento para antes y durante el embarazo y la lactancia.\nSe toma una al día, o como indique el médico." },
+  // 963
+  { nombre: "Aeroom Forte x 20 Comp.", nota: "Aero-OM Forte 125 mg, comprimidos de simeticona, de OM. Caja de 20.\nPara los gases, los cólicos y la sensación de estómago inflado.\nSe toma después de las comidas y al acostarse." },
+  // 964
+  { nombre: "Afumix x 4 Tab.", nota: "Afumix Duo Pack, de Senosiain, caja de 4 tabletas: tinidazol (antiparasitario) y fluconazol (antimicótico).\nPara las infecciones vaginales mixtas, por hongos y por parásitos o bacterias.\nNo tomes alcohol durante el tratamiento ni unos días después. No se usa en el embarazo. Solo con receta." },
+  // 965
+  { nombre: "Aiviol Forte x 1 Tab Uni.", nota: "Aliviol Forte, tableta de naproxeno 550 mg, de Infarma. Se vende por tableta.\nAntiinflamatorio para el dolor y la inflamación: de cabeza, muscular, menstrual o de articulaciones.\nSe toma con comida. No se usa con úlcera del estómago, en el embarazo ni si la aspirina te da asma o ronchas. Solo con indicación médica." },
+  // 966
+  { nombre: "Albendazol MK x 2 Tab", nota: "Albendazol en tabletas, de laboratorios MK. Caja de 2.\nAntiparasitario para las lombrices y otros parásitos intestinales.\nConsultá a tu médico la dosis y la duración del tratamiento. No se usa en el embarazo." },
+  // 967
+  { nombre: "Albisec One x 6 Tab", nota: "Albisec One, de Procaps, caja de 6 tabletas: secnidazol (antiparasitario) e itraconazol (antimicótico).\nPara las infecciones vaginales mixtas, por hongos y por parásitos o bacterias.\nNo tomes alcohol durante el tratamiento ni unos días después. No se usa en el embarazo. Solo con receta." },
+  // 968
+  { nombre: "Aldactone 100mg x 30 Tab", nota: "Aldactone 100 mg, tabletas de espironolactona, de Pfizer. Caja de 30.\nDiurético que no hace perder potasio: para la insuficiencia del corazón, la presión alta y la retención de líquidos.\nPuede subir el potasio: no tomes suplementos de potasio ni sal light sin preguntar. Solo con receta." },
+  // 969
+  { nombre: "Alendronato Calox 70mg x 4 Tab.", nota: "Alendronato 70 mg, tabletas de laboratorios Calox. Caja de 4: una por semana.\nPara la osteoporosis: fortalece los huesos y baja el riesgo de fracturas.\nSe toma en ayunas, con un vaso lleno de agua, y no hay que acostarse ni comer en los 30 minutos siguientes. Solo con receta." },
+  // 970
+  { nombre: "Alercet D x 10 Cap", nota: "Alercet D, cápsulas de cetirizina 5 mg y fenilefrina 15 mg, de Procaps. Caja de 10.\nAlivia la alergia con nariz tapada: estornudos, moquera y picazón de nariz y ojos.\nNo lo tomes con glaucoma ni si tomás antidepresivos IMAO. Con presión alta o problemas de próstata, consultá antes." },
+  // 971
+  { nombre: "Alerno 20mg x 10 Tab.", nota: "Alerno 20 mg, comprimidos bucodispersables de ebastina, de Mefasa. Caja de 10.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nSe deshace en la boca, sin agua. Casi no da sueño." },
+  // 972
+  { nombre: "AlfaMetilDopa 500mg x 1 Tab.", nota: "Metildopa 500 mg, se vende por tableta.\nPara la presión alta; es de las que se usan en el embarazo.\nPuede dar sueño y mareo al principio. Solo con receta." },
+  // 975
+  { nombre: "Allegra 120mg x 10 Tab.", nota: "Allegra 120 mg, tabletas de fexofenadina, de Sanofi. Caja de 10.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nCasi no da sueño. No lo tomes con jugos de fruta ni con antiácidos cerca de la toma." },
+  // 976
+  { nombre: "Allegra 180mg x 10 Tab.", nota: "Allegra 180 mg, tabletas de fexofenadina, de Sanofi. Caja de 10.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nCasi no da sueño. No lo tomes con jugos de fruta ni con antiácidos cerca de la toma." },
+  // 977
+  { nombre: "Allegra F x 10 Tab", nota: "Allegra F, tabletas de fexofenadina con fenilefrina, de Sanofi. Caja de 10.\nAlivia la alergia con nariz tapada: estornudos, moquera y picazón de nariz y ojos.\nNo lo tomes con glaucoma ni si tomás antidepresivos IMAO. Con presión alta o problemas de próstata, consultá antes." },
+  // 978
+  { nombre: "Ametizol Forte x 1 Tab. Uni.", nota: "Ametizol Forte, tableta de tinidazol 1 g, de Karnel. Se vende por tableta.\nAntiparasitario y antibiótico para la amebiasis, la giardia, la tricomoniasis y otras infecciones.\nNo tomes alcohol durante el tratamiento ni 3 días después. Solo con receta." },
+  // 980
+  { nombre: "Amoebris x 2 Tab.", nota: "Amoebriz, de Janssen, caja de 2 tabletas: mebendazol 300 mg y quinfamida 150 mg.\nAntiparasitario para las amebas y las lombrices intestinales.\nLa dosis la indica el médico. No se usa en el embarazo." },
+  // 981
+  { nombre: "Amoxicilina + Clav. Calox x 1 Tab. Uni", nota: "Amoxicilina con ácido clavulánico, tableta de laboratorios Calox. Se vende por tableta.\nAntibiótico para infecciones por bacterias del oído, la garganta, los senos nasales, los pulmones, la orina y la piel.\nSe toma al comenzar a comer. No la uses si sos alérgico a la penicilina. Terminá el tratamiento aunque te sientas mejor. Solo con receta." },
+  // 982
+  { nombre: "Ampicillina MK 500mg x 1 Cap. Uni.", nota: "Ampicilina 500 mg, cápsula de laboratorios MK. Se vende por cápsula.\nAntibiótico de la familia de la penicilina para infecciones por bacterias.\nSe toma con el estómago vacío. No la uses si sos alérgico a la penicilina. Terminá el tratamiento aunque te sientas mejor. Solo con receta." },
+  // 983
+  { nombre: "Anaflat Comp. x 20 Tab.", nota: "Anaflat Compuesto, tabletas de Paill: simeticona, metoclopramida 5 mg y pancreatina. Caja de 20.\nPara la digestión pesada, los gases, la llenura y las náuseas.\nSe toma con las comidas. Solo con indicación médica." },
+  // 984
+  { nombre: "Andilipen 100mg x 30 Tab.", nota: "Andi-Lipen, tabletas de ciprofibrato 100 mg, de Andifar. Caja de 30.\nBaja los triglicéridos y el colesterol, junto con la dieta y el ejercicio.\nAvisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 985
+  { nombre: "Andilisyn x 1 Tab", nota: "Andilisyn, tableta de butilhioscina (butilescopolamina) 10 mg, de Andifar. Se vende por tableta.\nCalma los cólicos y espasmos del estómago, el intestino, la vesícula y las vías urinarias.\nCon glaucoma o problemas de próstata, consultá antes." },
+  // 988
+  { nombre: "Antal 100mg x 30 Tab", nota: "Antal 100 mg, tabletas de espironolactona, de Henie. Caja de 30.\nDiurético que no hace perder potasio: para la insuficiencia del corazón, la presión alta y la retención de líquidos.\nPuede subir el potasio: no tomes suplementos de potasio ni sal light sin preguntar. Solo con receta." },
+  // 990
+  { nombre: "Anuar \"T\" x 3 Tab.", nota: "Anuar-T, de Panalab, caja de 3 tabletas: tinidazol 1 g y fluconazol 150 mg.\nPara las infecciones vaginales mixtas, por hongos y por parásitos o bacterias.\nNo tomes alcohol durante el tratamiento ni unos días después. No se usa en el embarazo. Solo con receta." },
+  // 991
+  { nombre: "Aquavit E x 30 Cap.", nota: "Aquavit-E 400, cápsulas de vitamina E 400 UI, de Procaps. Caja de 30.\nSuplemento de vitamina E, un antioxidante.\nSi tomás anticoagulantes, consultá antes: la vitamina E en dosis altas puede aumentar el sangrado." },
+  // 992
+  { nombre: "Ara C Plus 20/5 x 30 Comp.", nota: "Ara-C Plus 20/5, comprimidos de olmesartán 20 mg y amlodipino 5 mg, de Rooster. Caja de 30.\nPara la presión alta, cuando hace falta más de un medicamento para controlarla.\nNo se usa en el embarazo: puede dañar al bebé. Puede hinchar los tobillos o marear al levantarse. Solo con receta." },
+  // 993
+  { nombre: "Ara C Plus 40/5 x 30 Tab. VP", nota: "Ara-C Plus 40/5, comprimidos de olmesartán 40 mg y amlodipino 5 mg, de Rooster. Caja de 30.\nPara la presión alta, cuando hace falta más de un medicamento para controlarla.\nNo se usa en el embarazo: puede dañar al bebé. Puede hinchar los tobillos o marear al levantarse. Solo con receta." },
+  // 996
+  { nombre: "Atenolol Calox 100mg x 30 Tab.", nota: "Atenolol 100 mg, tabletas de laboratorios Calox. Caja de 30.\nPara la presión alta y el dolor de pecho (angina); protege el corazón después de un infarto.\nNo lo dejes de golpe: puede subir la presión o dar dolor de pecho. Puede marear o cansar al principio. Solo con receta." },
+  // 997
+  { nombre: "Atorvastatina Calox 20mg x 30 Tab //", nota: "Atorvastatina 20 mg, tabletas de laboratorios Calox. Caja de 30.\nBaja el colesterol malo (LDL) y los triglicéridos, junto con la dieta y el ejercicio.\nNo se usa en el embarazo. Avisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 998
+  { nombre: "Augmentin Bid 1G. x 14 Tab.", nota: "Augmentin BID 1 g, tabletas de amoxicilina 875 mg y ácido clavulánico 125 mg, de GSK. Caja de 14.\nAntibiótico para infecciones por bacterias del oído, la garganta, los senos nasales, los pulmones, la orina y la piel.\nSe toma cada 12 horas, al comenzar a comer. No la uses si sos alérgico a la penicilina. Terminá el tratamiento aunque te sientas mejor. Solo con receta." },
+  // 999
+  { nombre: "Avamigran x 1 Comp. Uni.", nota: "Avamigran, comprimido de ergotamina 1 mg, cafeína y paracetamol, de Altian Pharma. Se vende por comprimido.\nPara cortar una crisis de migraña al empezar.\nEs un medicamento controlado: se entrega con receta. No se usa en el embarazo ni con presión alta o problemas del corazón, y no se pasa de la dosis indicada." },
+  // 1000
+  { nombre: "Azitromicina ASOL x 1Tab. Uni", nota: "Azitromicina en tableta, genérico de ASOL. Se vende por tableta.\nAntibiótico para infecciones por bacterias de las vías respiratorias, el oído, la garganta y la piel.\nSe toma una vez al día, por pocos días. Terminá el tratamiento aunque te sientas mejor. Solo con receta." },
+  // 1001
+  { nombre: "Baten 150 mg x 1 Cap.", nota: "Baten 150 mg, cápsula de fluconazol, de Bussie.\nAntimicótico para la infección vaginal por hongos (candidiasis): con una sola cápsula suele alcanzar.\nSi no mejora en unos días o vuelve seguido, consultá. Solo con indicación médica." },
+  // 1005
+  { nombre: "Bellaface x 21 Tab", nota: "Bellaface, anticonceptivo oral de Abbott con dienogest 2 mg y etinilestradiol 0,03 mg. Caja de 21.\nEvita el embarazo y, por el dienogest, también ayuda con el acné y la piel grasa.\nSe toma todos los días a la misma hora. Aumenta el riesgo de coágulos, más si fumás. Solo con receta." },
+  // 1009
+  { nombre: "Betahistina MK 16mg x 20 Tab", nota: "Betahistina 16 mg, tabletas de laboratorios MK. Caja de 20.\nPara el mareo (vértigo), los zumbidos y la pérdida de equilibrio, como en la enfermedad de Ménière.\nSe toma con comida. Con úlcera del estómago o asma, consultá antes. Solo con receta." },
+  // 1010
+  { nombre: "Betam x 10 Tab", nota: "Betam, tabletas de loratadina y betametasona, de Pharmedic. Caja de 10.\nAntialérgico con corticoide para la rinitis alérgica fuerte, las ronchas y la dermatitis.\nSe usa por pocos días, como indique el médico: el corticoide no es para tomar seguido." },
+  // 1011
+  { nombre: "Betaserc 16mg x 20 tab.", nota: "Betaserc 16 mg, comprimidos de betahistina, de Abbott. Caja de 20.\nPara el mareo (vértigo), los zumbidos y la pérdida de equilibrio, como en la enfermedad de Ménière.\nSe toma con comida. Con úlcera del estómago o asma, consultá antes. Solo con receta." },
+  // 1013
+  { nombre: "Biprofenid 150mg x 10 Comp.", nota: "Biprofenid 150 mg, comprimidos de ketoprofeno de liberación prolongada, de Sanofi. Caja de 10.\nAntiinflamatorio para la artritis y el dolor con inflamación de las articulaciones.\nSe toma con comida. No se usa con úlcera del estómago, en el embarazo ni si la aspirina te da asma o ronchas. Solo con indicación médica." },
+  // 1014
+  { nombre: "Bisoprolol MK 5mg x 30 Tab.", nota: "Bisoprolol 5 mg, tabletas de laboratorios MK. Caja de 30.\nPara la presión alta y la insuficiencia del corazón.\nNo lo dejes de golpe: puede subir la presión o dar dolor de pecho. Puede marear o cansar al principio. Solo con receta." },
+  // 1015
+  { nombre: "Bladuril 200mg x 20 Comp.", nota: "Bladuril 200 mg, comprimidos de flavoxato, de Asofarma. Caja de 20.\nCalma los espasmos de la vejiga: ardor, ganas urgentes y orinar seguido, como en la cistitis.\nPuede dar sueño y visión borrosa. Con glaucoma, consultá antes." },
+  // 1017
+  { nombre: "Bolaria 16mg x 20 Comp.", nota: "Bolaria 16 mg, comprimidos de betahistina, de Roemmers. Caja de 20.\nPara el mareo (vértigo), los zumbidos y la pérdida de equilibrio, como en la enfermedad de Ménière.\nSe toma con comida. Con úlcera del estómago o asma, consultá antes. Solo con receta." },
+  // 1018
+  { nombre: "Bolaria 24 x 20 Tab.", nota: "Bolaria 24 mg, comprimidos de betahistina, de Roemmers. Caja de 20.\nPara el mareo (vértigo), los zumbidos y la pérdida de equilibrio, como en la enfermedad de Ménière.\nSe toma con comida. Con úlcera del estómago o asma, consultá antes. Solo con receta." },
+  // 1019
+  { nombre: "Bromuro Otilonio Calox x 1 Tab. Uni.", nota: "Bromuro de otilonio, tableta de laboratorios Calox. Se vende por tableta.\nCalma los cólicos y espasmos del intestino, como en el colon irritable.\nSolo con indicación médica. Con glaucoma o problemas de próstata, consultá antes." },
+  // 1020
+  { nombre: "Bromuro Otilonio Calox x 30 Tab.", nota: "Bromuro de otilonio, tabletas de laboratorios Calox. Caja de 30.\nCalma los cólicos y espasmos del intestino, como en el colon irritable.\nSolo con indicación médica. Con glaucoma o problemas de próstata, consultá antes." },
+  // 1021
+  { nombre: "Bronchovaxom Niño x 30 Cap.", nota: "Broncho-Vaxom niños, cápsulas de lisado bacteriano 3,5 mg, de OM. Caja de 30.\nRefuerza las defensas para prevenir las infecciones respiratorias que se repiten, como bronquitis o amigdalitis.\nSe toma una al día en ayunas, por el tiempo que indique el médico. La cápsula se puede abrir y mezclar con agua o leche." },
+  // 1022
+  { nombre: "Bronchovaxon Adulto x 30 Cap.", nota: "Broncho-Vaxom adulto, cápsulas de lisado bacteriano 7 mg, de OM. Caja de 30.\nRefuerza las defensas para prevenir las infecciones respiratorias que se repiten, como bronquitis o sinusitis.\nSe toma una al día en ayunas, por el tiempo que indique el médico." },
+  // 1026
+  { nombre: "Caltrate \"D\" x 60 Tab.", nota: "Caltrate 600+D, tabletas de calcio 600 mg con vitamina D 400 UI, magnesio y zinc, de GSK. Frasco de 60.\nSuplemento de calcio para los huesos, como en la osteoporosis.\nSe toma con comida. Si tomás otros medicamentos, preguntá: el calcio les quita absorción a algunos." },
+  // 1027
+  { nombre: "Candesar 16mg x 30 Tab.", nota: "Candesar 16 mg, tabletas de candesartán. Caja de 30.\nPara la presión alta y la insuficiencia del corazón.\nNo se usa en el embarazo: puede dañar al bebé. Puede marear al levantarse. Solo con receta." },
+  // 1028
+  { nombre: "CanesOral x 1 Cap.", nota: "CanesOral 150 mg, cápsula de fluconazol, de Bayer.\nAntimicótico para la infección vaginal por hongos (candidiasis): con una sola cápsula suele alcanzar.\nSi no mejora en unos días o vuelve seguido, consultá. Solo con indicación médica." },
+  // 1029
+  { nombre: "Cardioaspirina x 1 Tab. Uni.", nota: "CardioAspirina, tableta de ácido acetilsalicílico 100 mg, de Bayer. Se vende por tableta.\nAspirina en dosis baja para prevenir infartos y derrames cerebrales, con indicación médica.\nPuede hacer sangrar el estómago: avisá si tenés úlcera o tomás anticoagulantes. No se da a niños ni adolescentes con fiebre o virus." },
+  // Lote 12 (16 de octubre de 2026): por ventas, puestos 1030 a 1207 de
+  // productos-farmacia-san-karlos.xlsx, pedido del usuario ("Sube 200 descripciones de
+  // productos"). La fuente de cada una, en notas-propuestas-lote-12.xlsx.
+  // 1030
+  { nombre: "Cardiobloc 10mg x 30 Tab", nota: "Cardiobloc 10 mg, tabletas de amlodipino, de Pharmedic. Caja de 30.\nPara la presión alta y el dolor de pecho (angina).\nPuede hinchar los tobillos o dar dolor de cabeza al principio. Solo con receta." },
+  // 1031
+  { nombre: "Cardiobloc 5mg x 30 Tab.", nota: "Cardiobloc 5 mg, tabletas de amlodipino, de Pharmedic. Caja de 30.\nPara la presión alta y el dolor de pecho (angina).\nPuede hinchar los tobillos o dar dolor de cabeza al principio. Solo con receta." },
+  // 1032
+  { nombre: "Cardiodelor x 1Tab. Uni.", nota: "Cardio Delor, tableta de ácido acetilsalicílico (aspirina) 81 mg, de Karnel. Se vende por tableta.\nAspirina en dosis baja para prevenir infartos y derrames cerebrales, con indicación médica.\nPuede hacer sangrar el estómago: avisá si tenés úlcera o tomás anticoagulantes. No se da a niños ni adolescentes con fiebre o virus." },
+  // 1033
+  { nombre: "Cardiodelor x 30 Tab. //", nota: "Cardio Delor, tabletas de ácido acetilsalicílico (aspirina) 81 mg, de Karnel. Caja de 30.\nAspirina en dosis baja para prevenir infartos y derrames cerebrales, con indicación médica.\nPuede hacer sangrar el estómago: avisá si tenés úlcera o tomás anticoagulantes. No se da a niños ni adolescentes con fiebre o virus." },
+  // 1035
+  { nombre: "Cardiosorbide M 20 x 30 Tab.", nota: "Cardiosorbide-M 20 mg, tabletas de mononitrato de isosorbida, de Pharmedic. Caja de 30.\nPara prevenir el dolor de pecho (angina); no sirve para cortar un ataque.\nNo lo tomes con sildenafil ni tadalafil: la presión puede bajar de forma peligrosa. Puede dar dolor de cabeza. Solo con receta." },
+  // 1036
+  { nombre: "Cardiovital x 30 Cap.", nota: "Cardio Vital, cápsulas de ajo y vitamina E, de Farmamédica. Caja de 30.\nSuplemento natural para la circulación y el corazón.\nSi tomás anticoagulantes, consultá antes." },
+  // 1037
+  { nombre: "Carvedi Denk 25mg x 30 Tab", nota: "Carvedilol 25 mg, tabletas de Denk. Caja de 30.\nPara la presión alta y la insuficiencia del corazón.\nSe toma con comida. No lo dejes de golpe: puede subir la presión o dar dolor de pecho. Puede marear o cansar al principio. Solo con receta." },
+  // 1038
+  { nombre: "CarvediDenk 6.25mg x 30 Tab.", nota: "Carvedilol 6,25 mg, tabletas de Denk. Caja de 30.\nPara la presión alta y la insuficiencia del corazón.\nSe toma con comida. No lo dejes de golpe: puede subir la presión o dar dolor de pecho. Puede marear o cansar al principio. Solo con receta." },
+  // 1039
+  { nombre: "Cebion Minis x 45 Tab //", nota: "Cebion Minis, tabletas masticables de vitamina C 100 mg, de Merck. Bolsa de 45.\nSuplemento de vitamina C para los niños: ayuda a las defensas." },
+  // 1040
+  { nombre: "Cerebrofos x 1 Cap Uni.", nota: "Cerebrofos, cápsula blanda de López con vitaminas B1, B6 y B12, nicotinamida, magnesio, zinc y cafeína. Se vende por cápsula.\nSuplemento para el cansancio mental, la memoria y la concentración.\nLleva cafeína: mejor no tomarla de noche." },
+  // 1041
+  { nombre: "Cerebrofos x 30 Cap.", nota: "Cerebrofos, cápsulas blandas de López con vitaminas B1, B6 y B12, nicotinamida, magnesio, zinc y cafeína. Caja de 30.\nSuplemento para el cansancio mental, la memoria y la concentración.\nLleva cafeína: mejor no tomarla de noche." },
+  // 1042
+  { nombre: "Cetrine 10mg x 10 Cap.", nota: "Cetrine 10 mg, cápsulas blandas de cetirizina, de Chalver. Caja de 10.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nPuede dar un poco de sueño." },
+  // 1043
+  { nombre: "Cetrine x 1 Cap Uni.", nota: "Cetrine 10 mg, cápsula blanda de cetirizina, de Chalver. Se vende por cápsula.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nPuede dar un poco de sueño." },
+  // 1045
+  { nombre: "Cilostal 50mg x 30 Comp.", nota: "Cilostal 50 mg, comprimidos de cilostazol, de Merck. Caja de 30.\nMejora la circulación en las piernas: para el dolor al caminar por mala circulación.\nSe toma 30 minutos antes o 2 horas después de comer. No se usa con insuficiencia del corazón. Solo con receta." },
+  // 1047
+  { nombre: "Ciproxina 500mg x 1 Tab. Uni.", nota: "Ciproxina 500 mg, tableta de ciprofloxacino, de Bayer. Se vende por tableta.\nAntibiótico para infecciones por bacterias de la orina, los pulmones, la piel y el intestino.\nNo lo tomes con leche, antiácidos ni hierro cerca de la toma. Puede dañar los tendones: si duele un talón o una pierna, avisá. Terminá el tratamiento aunque te sientas mejor. Solo con receta." },
+  // 1049
+  { nombre: "Ciruelax Forte x 24 Tab.", nota: "Ciruelax Forte, comprimidos de sen (Cassia angustifolia) 125 mg, de Garden House. Caja de 24.\nLaxante de origen natural para el estreñimiento de vez en cuando.\nNo se usa más de una semana sin indicación médica ni en el embarazo." },
+  // 1051
+  { nombre: "Clarityne Cort x 10 Comp.", nota: "Clarityne Cort, comprimidos de loratadina 5 mg y betametasona 0,25 mg, de Bayer. Caja de 10.\nAntialérgico con corticoide para la rinitis alérgica fuerte y las ronchas.\nSe usa por pocos días, como indique el médico: el corticoide no es para tomar seguido." },
+  // 1053
+  { nombre: "Clopidrogel ASOL x 1 Tab. Uni.", nota: "Clopidogrel en tableta, genérico de ASOL. Se vende por tableta.\nEvita que se formen coágulos: para prevenir infartos y derrames, sobre todo después de uno o de un stent.\nNo lo dejes sin hablar con tu médico. Aumenta el riesgo de sangrado: avisá antes de una operación o de sacarte una muela. Solo con receta." },
+  // 1055
+  { nombre: "Colchimedio x 40 Tab.", nota: "Colchimedio 0,5 mg, tabletas de colchicina, de Bussie. Caja de 40.\nPara el ataque de gota y para prevenir que vuelva.\nSi da diarrea fuerte, náuseas o vómitos, dejala y consultá. No pases de la dosis indicada. Solo con receta." },
+  // 1057
+  { nombre: "Conflexil Plus x 10 Tab.", nota: "Conflexil Plus, tabletas de tiocolchicósido 4 mg y diclofenaco potásico 50 mg, de Gutis. Caja de 10.\nRelajante muscular con antiinflamatorio, para los dolores musculares con contractura e inflamación.\nNo se usa en el embarazo ni en la lactancia, ni con úlcera del estómago. Solo con indicación médica." },
+  // 1058
+  { nombre: "Controlip x 15 Cap.", nota: "Controlip 160 mg, cápsulas de fenofibrato, de Abbott. Caja de 15.\nBaja los triglicéridos y el colesterol, junto con la dieta y el ejercicio.\nSe toma con comida. Avisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 1064
+  { nombre: "Daflon 1000 x 30 Tab.", nota: "Daflon 1000, comprimidos de fracción flavonoica (diosmina y hesperidina) 1000 mg, de Servier. Caja de 30.\nPara la mala circulación de las venas (piernas pesadas, dolor, várices) y las crisis de hemorroides.\nSi las hemorroides no mejoran en pocos días, consultá a tu médico." },
+  // 1065
+  { nombre: "Daflon 500mg x 30 Comp.", nota: "Daflon 500, comprimidos de diosmina 450 mg y hesperidina 50 mg, de Servier. Caja de 30.\nPara la mala circulación de las venas (piernas pesadas, dolor, várices) y las crisis de hemorroides.\nSi las hemorroides no mejoran en pocos días, consultá a tu médico." },
+  // 1068
+  { nombre: "Dearexin x 8 Cap.", nota: "Dearexin 400 mg, cápsulas de nifuroxazida, de Mediproducts. Caja de 8.\nAntiséptico intestinal para la diarrea aguda por bacterias.\nTomá bastante líquido o suero oral. Si hay sangre en las heces o fiebre alta, consultá." },
+  // 1069
+  { nombre: "Decatileno x 1 Tab. Uni.", nota: "Decatileno, tableta para chupar de decualinio (antiséptico) y dibucaína (anestésico), de Acino. Se vende por tableta.\nPara el dolor y la irritación de la garganta y la boca.\nSe deja deshacer en la boca, sin masticar. Si en unos días no mejora o hay fiebre, consultá." },
+  // 1071
+  { nombre: "Desloran x 10 Tab.", nota: "Desloran 5 mg, tabletas de desloratadina, de Chalver. Caja de 10.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nCasi no da sueño." },
+  // 1072
+  { nombre: "Desloratadina Calox x 1 Tab. Uni.", nota: "Desloratadina en tableta, de laboratorios Calox. Se vende por tableta.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nCasi no da sueño." },
+  // 1073
+  { nombre: "Devincal x 30 Cap.", nota: "Devincal, cápsulas de piracetam 400 mg y vincamina 20 mg, de Altian Pharma. Caja de 30.\nSe usa como apoyo de la memoria y la circulación del cerebro.\nSolo con indicación médica." },
+  // 1074
+  { nombre: "Dextrom 75mg x 30 Tab", nota: "Dextrom 75 mg, tabletas de clopidogrel, de PMB Pharma. Caja de 30.\nEvita que se formen coágulos: para prevenir infartos y derrames, sobre todo después de uno o de un stent.\nNo lo dejes sin hablar con tu médico. Aumenta el riesgo de sangrado: avisá antes de una operación o de sacarte una muela. Solo con receta." },
+  // 1076
+  { nombre: "Diamicron 60mg x 60 Comp.", nota: "Diamicron MR 60 mg, comprimidos de gliclazida de liberación modificada, de Servier. Caja de 60.\nPara controlar el azúcar en la diabetes tipo 2, junto con la dieta y el ejercicio.\nPuede bajar demasiado el azúcar: no te saltes comidas y tené a mano algo dulce. Se toma con la comida y solo con receta." },
+  // 1077
+  { nombre: "Diclofenac MK 50mg x 1 Tab. Uni.", nota: "Diclofenaco 50 mg, tableta de laboratorios MK. Se vende por tableta.\nAntiinflamatorio para el dolor con inflamación: golpes, artritis, dolor de espalda y cólicos menstruales.\nSe toma con comida. No se usa con úlcera del estómago, en el embarazo ni si la aspirina te da asma o ronchas. Solo con indicación médica." },
+  // 1078
+  { nombre: "Dicynone x 1 Cap. Uni.", nota: "Dicynone 500 mg, etamsilato, de OM. Se vende por unidad.\nAyuda a frenar sangrados pequeños, como la regla muy abundante o el sangrado después de una operación.\nSolo con indicación médica." },
+  // 1079
+  { nombre: "Diflucan 150mg x 1 Cap.", nota: "Diflucan 150 mg, cápsula de fluconazol, de Pfizer. Una cápsula.\nAntimicótico para la infección vaginal por hongos (candidiasis): con una sola cápsula suele alcanzar.\nSi no mejora en unos días o vuelve seguido, consultá. Solo con indicación médica." },
+  // 1081
+  { nombre: "Diglet 1000 UI x 30 Tab", nota: "Diglet 1000 UI, comprimidos bucodispersables de vitamina D3, de Mefasa. Caja de 30.\nSuplemento de vitamina D para los huesos y las defensas.\nSe deshacen en la boca. No tomes más de lo indicado." },
+  // 1083
+  { nombre: "Dilantin x 1 Cap. Uni.", nota: "Dilantin, cápsula de fenitoína 100 mg, de Pfizer. Se vende por cápsula.\nPara prevenir las convulsiones (epilepsia).\nNo lo dejes de golpe: pueden volver las convulsiones. Cuidá los dientes y las encías. Solo con receta y control médico." },
+  // 1084
+  { nombre: "Dilantin x 100 Cap.", nota: "Dilantin, cápsulas de fenitoína 100 mg, de Pfizer. Frasco de 100.\nPara prevenir las convulsiones (epilepsia).\nNo lo dejes de golpe: pueden volver las convulsiones. Cuidá los dientes y las encías. Solo con receta y control médico." },
+  // 1085
+  { nombre: "Dimegan D x 10 Cap.", nota: "Dimegan-D, cápsulas de loratadina 5 mg y fenilefrina 20 mg, de Senosiain. Caja de 10.\nAlivia la alergia con nariz tapada: estornudos, moquera y picazón de nariz y ojos.\nNo lo tomes con glaucoma ni si tomás antidepresivos IMAO. Con presión alta o problemas de próstata, consultá antes." },
+  // 1086
+  { nombre: "Diosmil 1000 x 30 Tab.", nota: "Diosmil 1000, tabletas de diosmina 1000 mg, de Global Farma. Caja de 30.\nPara la mala circulación de las venas (piernas pesadas, dolor, várices) y las crisis de hemorroides.\nSi las hemorroides no mejoran en pocos días, consultá a tu médico." },
+  // 1087
+  { nombre: "Diovan 320mg x 14 Comp.", nota: "Diovan 320 mg, comprimidos de valsartán, de Novartis. Caja de 14.\nPara la presión alta y la insuficiencia del corazón.\nNo se usa en el embarazo: puede dañar al bebé. Puede marear al levantarse. Solo con receta." },
+  // 1091
+  { nombre: "Dixi 20 x 28 Tab", nota: "Dixi 20, tabletas de ciproterona 2 mg y etinilestradiol 0,02 mg, de Abbott. Caja de 28.\nPara el acné, la piel grasa y el exceso de vello en la mujer; también evita el embarazo.\nNo se toma junto con otro anticonceptivo. Aumenta el riesgo de coágulos, más si fumás. Solo con receta." },
+  // 1092
+  { nombre: "Dolgenal 10mg x 10 Comp.", nota: "Dolgenal 10 mg, comprimidos de ketorolaco, de Asofarma. Caja de 10.\nAnalgésico antiinflamatorio para el dolor moderado a fuerte de pocos días, como después de una operación o de sacar una muela.\nNo se usa más de 5 días ni con úlcera, sangrado del estómago o problemas de riñón. Solo con indicación médica." },
+  // 1093
+  { nombre: "Dolgenal 20mg x 10 Comp.", nota: "Dolgenal 20 mg, tabletas de ketorolaco, de Asofarma. Caja de 10.\nAnalgésico antiinflamatorio para el dolor moderado a fuerte de pocos días, como después de una operación o de sacar una muela.\nNo se usa más de 5 días ni con úlcera, sangrado del estómago o problemas de riñón. Solo con indicación médica." },
+  // 1094
+  { nombre: "Dolgenal 20mg x 1Tab. Uni.", nota: "Dolgenal 20 mg, tableta de ketorolaco, de Asofarma. Se vende por tableta.\nAnalgésico antiinflamatorio para el dolor moderado a fuerte de pocos días, como después de una operación o de sacar una muela.\nNo se usa más de 5 días ni con úlcera, sangrado del estómago o problemas de riñón. Solo con indicación médica." },
+  // 1095
+  { nombre: "Dolgenal Rapid. x 10 Comp.", nota: "Dolgenal Rapid, comprimidos de ketorolaco 10 mg, de Asofarma. Caja de 10.\nAnalgésico antiinflamatorio para el dolor moderado a fuerte de pocos días, como después de una operación o de sacar una muela.\nNo se usa más de 5 días ni con úlcera, sangrado del estómago o problemas de riñón. Solo con indicación médica." },
+  // 1096
+  { nombre: "Dolgenal SL x 8 Tab Sub.", nota: "Dolgenal SL, comprimidos sublinguales de ketorolaco 30 mg, de Asofarma. Caja de 8: se deshacen debajo de la lengua.\nAnalgésico antiinflamatorio para el dolor moderado a fuerte de pocos días, como después de una operación o de sacar una muela.\nNo se usa más de 5 días ni con úlcera, sangrado del estómago o problemas de riñón. Solo con indicación médica." },
+  // 1101
+  { nombre: "Dostinex 0.5mg x 8 Comp.", nota: "Dostinex 0,5 mg, comprimidos de cabergolina, de Pfizer. Caja de 8.\nBaja la prolactina alta y se usa para cortar la leche materna.\nPuede dar mareo, náuseas y bajar la presión. Solo con receta." },
+  // 1104
+  { nombre: "Emma x 28 Tabletas", nota: "Emma, anticonceptivo oral de Gutis con drospirenona 3 mg y etinilestradiol 0,02 mg. Caja de 28.\nEvita el embarazo.\nSe toma todos los días a la misma hora. Aumenta el riesgo de coágulos, más si fumás. Solo con receta." },
+  // 1110
+  { nombre: "Esomeprazol Calox 40mg x 28 Tab", nota: "Esomeprazol 40 mg, tabletas de laboratorios Calox. Caja de 28.\nBaja el ácido del estómago: para la gastritis, el reflujo, la acidez y las úlceras.\nSe toma antes del desayuno. Si lo usás por mucho tiempo, que lo controle el médico." },
+  // 1111
+  { nombre: "Esonex 20mg x 20 Tab", nota: "Esonex 20 mg, tabletas de esomeprazol, de Benessi. Caja de 20.\nBaja el ácido del estómago: para la gastritis, el reflujo, la acidez y las úlceras.\nSe toma antes del desayuno. Si lo usás por mucho tiempo, que lo controle el médico." },
+  // 1112
+  { nombre: "Espadol x 20 Tab", nota: "Espadol, comprimidos de Luveck: diclofenaco 50 mg, pridinol 4 mg (relajante muscular), dexametasona 1 mg y vitamina B12. Caja de 20.\nPara el dolor fuerte con contractura e inflamación, como el lumbago o la tortícolis.\nSe usa por pocos días y con comida. No se usa con úlcera del estómago ni en el embarazo. Solo con indicación médica." },
+  // 1113
+  { nombre: "Espontal x 30 Tab.", nota: "Espontal 0,4 mg, cápsulas de tamsulosina, de Panalab. Caja de 30.\nPara las molestias de la próstata agrandada: orinar seguido, de noche o con chorro débil.\nPuede marear al levantarse, sobre todo al principio. Antes de una operación de cataratas, avisá que lo tomás. Solo con receta." },
+  // 1116
+  { nombre: "Eutirox 100mg x 50 Tab.", nota: "Eutirox 100, tabletas de levotiroxina sódica 100 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 1117
+  { nombre: "Eutirox 125mg x 50 Tab", nota: "Eutirox 125, tabletas de levotiroxina sódica 125 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 1118
+  { nombre: "Eutirox 150mg x 50 Tab", nota: "Eutirox 150, tabletas de levotiroxina sódica 150 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 1119
+  { nombre: "Eutirox 200mg x 50 Tab", nota: "Eutirox 200, tabletas de levotiroxina sódica 200 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 1120
+  { nombre: "Eutirox 50mg x 50 Tab.", nota: "Eutirox 50, tabletas de levotiroxina sódica 50 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 1121
+  { nombre: "Eutirox 75mg x 50 Tab.", nota: "Eutirox 75, tabletas de levotiroxina sódica 75 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 1122
+  { nombre: "Eutirox 88mg x 50 Tab", nota: "Eutirox 88, tabletas de levotiroxina sódica 88 microgramos, de Merck. Caja de 50.\nHormona tiroidea para el hipotiroidismo (cuando la tiroides produce poca hormona).\nSe toma una vez al día en ayunas, de 30 minutos a 1 hora antes del desayuno, con agua. Solo con receta y control médico." },
+  // 1126
+  { nombre: "Femivital Advanced x 30 Cap.", nota: "Femivital Advanced, cápsulas de vitaminas para el embarazo con DHA, de Altian Pharma. Caja de 30.\nSuplemento para antes y durante el embarazo y la lactancia: vitaminas, minerales y omega 3.\nSe toma una al día, o como indique el médico." },
+  // 1127
+  { nombre: "Fenaxx XR x 1 Cap Uni.", nota: "Fenaxx XR, cápsula de diclofenaco potásico 150 mg de liberación prolongada, de Andifar. Se vende por cápsula.\nAntiinflamatorio para el dolor con inflamación de las articulaciones, la espalda y los músculos.\nSe toma con comida. No se usa con úlcera del estómago, en el embarazo ni si la aspirina te da asma o ronchas. Solo con indicación médica." },
+  // 1132
+  { nombre: "Ferrolent Folic x 30 Cap.", nota: "Ferrolent Fólico, cápsulas de fumarato ferroso 330 mg y ácido fólico 1000 mcg, de Newport. Caja de 30.\nPara prevenir y tratar la anemia por falta de hierro.\nPuede oscurecer las heces y estreñir. No lo tomes con leche, té o antiácidos. Guardalo lejos de los niños: el hierro de más es peligroso para ellos." },
+  // 1135
+  { nombre: "Ferrum Hausmann Mast x 30 Tab.", nota: "Ferrum Hausmann, tabletas masticables de hierro polimaltosado, de Vifor. Caja de 30.\nPara prevenir y tratar la anemia por falta de hierro.\nSe mastican durante o después de las comidas. Puede oscurecer las heces. Guardalo lejos de los niños." },
+  // 1138
+  { nombre: "Fixim 400mg x 1Tab. Uni.", nota: "Fixim 400 mg, tableta de cefixima, de Unipharm. Se vende por tableta.\nAntibiótico para infecciones por bacterias de la garganta, las amígdalas, el oído y la orina.\nAvisá si sos alérgico a la penicilina. Terminá el tratamiento aunque te sientas mejor. Solo con receta." },
+  // 1139
+  { nombre: "Flucand-T x 3 Cap.", nota: "Flucand-T, de PMB Pharma, caja de 3 tabletas: tinidazol 1 g y fluconazol 150 mg.\nPara las infecciones vaginales mixtas, por hongos y por parásitos o bacterias.\nNo tomes alcohol durante el tratamiento ni unos días después. No se usa en el embarazo. Solo con receta." },
+  // 1140
+  { nombre: "Fluconazol Calox 150mg x 1 Cap", nota: "Fluconazol 150 mg, cápsula de laboratorios Calox. Una cápsula.\nAntimicótico para la infección vaginal por hongos (candidiasis): con una sola cápsula suele alcanzar.\nSi no mejora en unos días o vuelve seguido, consultá. Solo con indicación médica." },
+  // 1141
+  { nombre: "Fluoxetina ASOL OXACT x 10 Cap.", nota: "Fluoxetina en cápsulas, genérico de ASOL. Caja de 10.\nAntidepresivo para la depresión, el trastorno obsesivo compulsivo, la bulimia y los ataques de pánico.\nTarda unas semanas en hacer efecto. No lo dejes de golpe sin hablar con tu médico. En jóvenes, avisá enseguida si aparecen pensamientos de hacerse daño. Solo con receta." },
+  // 1142
+  { nombre: "Fluzina 10mg x 30 Tab.", nota: "Fluzina 10 mg, tabletas de flunarizina, de Bussie. Caja de 30.\nPara prevenir la migraña y para el mareo (vértigo).\nDa sueño y puede abrir el apetito. Con depresión o Parkinson, consultá antes. Solo con receta." },
+  // 1146
+  { nombre: "Forziga 10mg x 30 Tab", nota: "Forxiga 10 mg, dapagliflozina, de AstraZeneca. Caja de 30.\nPara la diabetes tipo 2; también se usa en la insuficiencia del corazón y en la enfermedad de los riñones.\nTomá bastante agua. Puede dar infecciones de orina y hongos en los genitales. Solo con receta." },
+  // 1148
+  { nombre: "Fosfocil x 6 Cap", nota: "Fosfocil 500 mg, cápsulas de fosfomicina, de Senosiain. Caja de 6.\nAntibiótico para infecciones de las vías urinarias causadas por bacterias.\nTomalo por el tiempo que te indique tu médico, aunque te sientas mejor. Solo con receta." },
+  // 1151
+  { nombre: "Frenaler Forte x 16 Comp", nota: "Frenaler Forte, comprimidos de loratadina 10 mg y dexametasona 2 mg, de Roemmers. Caja de 16.\nAntialérgico con corticoide para las alergias fuertes: rinitis, ronchas y picazón.\nSe usa por pocos días, como indique el médico: el corticoide no es para tomar seguido. Con diabetes, puede subir el azúcar." },
+  // 1155
+  { nombre: "Gamalate B6 x 60 Tab.", nota: "Gamalate B6, grageas de Ferrer: glutamato de magnesio, GABA, GABOB y vitamina B6. Caja de 60.\nSe usa como complemento en los problemas leves a moderados de memoria y concentración.\nNo se da a menores de 6 años ni a quien toma levodopa para el Parkinson. Puede dar sueño: cuidado al manejar." },
+  // 1156
+  { nombre: "Gamalate x 1 Tab Uni.", nota: "Gamalate B6, gragea de Ferrer: glutamato de magnesio, GABA, GABOB y vitamina B6. Se vende por gragea.\nSe usa como complemento en los problemas leves a moderados de memoria y concentración.\nNo se da a menores de 6 años ni a quien toma levodopa para el Parkinson. Puede dar sueño: cuidado al manejar." },
+  // 1157
+  { nombre: "Gasveck x 1 Cap Uni.", nota: "Gasveck, cápsula de simeticona, de Luveck. Se vende por cápsula.\nPara los gases, los cólicos y la sensación de estómago inflado.\nSe toma después de las comidas y al acostarse." },
+  // 1158
+  { nombre: "Gemfibrozilo 600mg Lasante x 40 Tab.", nota: "Gemfibrozilo 600 mg, tabletas de laboratorios Lasante. Caja de 40.\nBaja los triglicéridos y sube el colesterol bueno, junto con la dieta y el ejercicio.\nSe toma 30 minutos antes del desayuno y de la cena. Avisá si tenés dolor muscular. Solo con receta." },
+  // 1159
+  { nombre: "Gesemet x 20 Tab.", nota: "Gesemet, comprimidos de doxilamina 10 mg y piridoxina (vitamina B6) 10 mg, de Mefasa. Caja de 20.\nPara las náuseas y los vómitos del embarazo.\nDa sueño: no manejes. Solo con indicación médica." },
+  // 1160
+  { nombre: "Geslutin 200mg x 1 Cap.", nota: "Geslutin-PNM 200 mg, cápsula blanda de progesterona, de Asofarma.\nHormona para apoyar el embarazo en sus primeras semanas, regular la regla y en la menopausia, con indicación médica.\nPuede dar sueño y mareo: mejor de noche. Solo con receta." },
+  // 1163
+  { nombre: "Glimepirida Calox 4mg x 30 Tab", nota: "Glimepirida 4 mg, tabletas de laboratorios Calox. Caja de 30.\nPara controlar el azúcar en la diabetes tipo 2, junto con la dieta y el ejercicio.\nPuede bajar demasiado el azúcar: no te saltes comidas y tené a mano algo dulce. Se toma con la comida y solo con receta." },
+  // 1164
+  { nombre: "Glisulin 850mg x 30 Tab.", nota: "Glisulin 850 mg, tabletas de metformina, de Merck. Caja de 30.\nPara controlar el azúcar en la diabetes tipo 2, junto con la dieta y el ejercicio.\nSe toma con las comidas; al principio puede dar molestias de estómago. Avisá a tu médico si tenés problemas de riñón y antes de un estudio con contraste. Solo con receta." },
+  // 1165
+  { nombre: "Glisulin XR 750mg x 30 Tab.", nota: "Glisulin XR 750 mg, tabletas de metformina de liberación prolongada, de Merck. Caja de 30.\nPara controlar el azúcar en la diabetes tipo 2, junto con la dieta y el ejercicio.\nSe toma una vez al día con la cena, sin partir ni masticar. Avisá a tu médico si tenés problemas de riñón. Solo con receta." },
+  // 1166
+  { nombre: "Grifoparkin x 30 Comp.", nota: "Grifoparkin, comprimidos de levodopa 250 mg y carbidopa 25 mg, de Luveck. Caja de 30.\nPara el Parkinson: mejora la rigidez, la lentitud y el temblor.\nNo lo dejes de golpe. Puede marear al levantarse. Las comidas con mucha proteína le quitan efecto. Solo con receta." },
+  // 1170
+  { nombre: "Heli 6 x 6 Tab.", nota: "Heli-6, tabletas de mebendazol 100 mg, de Karnel. Caja de 6.\nAntiparasitario para las lombrices y otros parásitos intestinales: una tableta 2 veces al día por 3 días.\nLo mejor es tratar a toda la familia a la vez. No se usa en el embarazo." },
+  // 1174
+  { nombre: "Hiperlipen x 10 Tab. Uni.", nota: "Hiperlipen 100 mg, tabletas de ciprofibrato, de Sanofi. Se vende por tableta.\nBaja los triglicéridos y el colesterol, junto con la dieta y el ejercicio.\nAvisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 1175
+  { nombre: "Hiperlipen x 30 Tab.", nota: "Hiperlipen 100 mg, tabletas de ciprofibrato, de Sanofi. Caja de 30.\nBaja los triglicéridos y el colesterol, junto con la dieta y el ejercicio.\nAvisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 1177
+  { nombre: "Ibandronato Calox 150mg x 1 Tab.", nota: "Ibandronato 150 mg, tableta de laboratorios Calox: una al mes.\nPara la osteoporosis después de la menopausia: fortalece los huesos.\nSe toma en ayunas, con un vaso lleno de agua, y no hay que acostarse ni comer en la hora siguiente. Solo con receta." },
+  // 1180
+  { nombre: "Indulan x 10 Tab", nota: "Indulan 25 mg, tabletas de dexketoprofeno, de Lancasco. Caja de 10.\nAnalgésico antiinflamatorio para el dolor de leve a moderado: muscular, de muelas, menstrual o de golpes.\nSe toma con comida. No se usa con úlcera del estómago, en el embarazo ni si la aspirina te da asma o ronchas. Solo con indicación médica." },
+  // 1181
+  { nombre: "Intrafer x 30 Tab.", nota: "Intrafer, tabletas de hierro 30 mg y ácido fólico 250 mcg, de Unipharm. Caja de 30.\nPara prevenir y tratar la anemia por falta de hierro.\nPuede oscurecer las heces y estreñir. No lo tomes con leche, té o antiácidos. Guardalo lejos de los niños: el hierro de más es peligroso para ellos." },
+  // 1182
+  { nombre: "Isoprinosine 500mg Tab. Uni.", nota: "Isoprinosine 500 mg, tableta de inosina pranobex (metisoprinol), de Newport. Se vende por tableta.\nAntiviral que refuerza las defensas, para el herpes y otras infecciones por virus.\nPuede subir el ácido úrico: con gota, consultá antes. Solo con indicación médica." },
+  // 1183
+  { nombre: "Isox \"15D\" x 15 Cap.", nota: "Isox 15D, cápsulas de itraconazol 100 mg, de Senosiain. Caja de 15.\nAntimicótico para las infecciones por hongos de la piel, las uñas y la vagina.\nSe toma con comida. No se usa en el embarazo ni con insuficiencia del corazón. Solo con receta." },
+  // 1184
+  { nombre: "Isox \"3D\" x 6 Cap.", nota: "Isox 3D, cápsulas de itraconazol 100 mg, de Senosiain. Caja de 6.\nAntimicótico para la infección vaginal por hongos y otras de la piel: es un tratamiento de 3 días.\nSe toma con comida. No se usa en el embarazo ni con insuficiencia del corazón. Solo con receta." },
+  // 1185
+  { nombre: "Ivexterm x 2 Tab", nota: "Ivexterm 6 mg, tabletas de ivermectina, de Grossman. Caja de 2.\nAntiparasitario para lombrices intestinales, la sarna y los piojos.\nSe toma con el estómago vacío, en la dosis que indique el médico según el peso. No se usa en el embarazo ni en niños de menos de 15 kg." },
+  // 1186
+  { nombre: "Kafam 40mg x 10 Tab.", nota: "Kafam 40 mg, tabletas de famotidina, de Karnel. Caja de 10.\nBaja el ácido del estómago: para la acidez, la gastritis y las úlceras.\nSe toma de noche o como indique el médico." },
+  // 1187
+  { nombre: "Kaler x 30 Tab", nota: "Kaler 1 mg, comprimidos de ketotifeno, de Karnel. Caja de 30.\nAntialérgico para prevenir el asma alérgico, la rinitis y las alergias de la piel; no sirve para una crisis de asma.\nDa sueño, sobre todo al principio: no manejes." },
+  // 1188
+  { nombre: "Kalman \"D\" x 30 Cap.", nota: "Kalman-D 600 mg, cápsulas de carbonato de calcio 600 mg con vitamina D3 200 UI, de Arsal. Caja de 30.\nSuplemento de calcio para los huesos, como en la osteoporosis.\nSe toma con comida. Si tomás otros medicamentos, preguntá: el calcio les quita absorción a algunos." },
+  // 1189
+  { nombre: "Kalman \"D\" x 60 Cap.", nota: "Kalman-D 600 mg, cápsulas de calcio 600 mg con vitamina D3 200 UI, de Arsal. Caja de 60.\nSuplemento de calcio para los huesos, como en la osteoporosis.\nSe toma con comida. Si tomás otros medicamentos, preguntá: el calcio les quita absorción a algunos." },
+  // 1192
+  { nombre: "Klaromin x 30 Tab", nota: "Klaromin 5 mg, tabletas de desloratadina, de Karnel. Caja de 30.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nCasi no da sueño." },
+  // 1195
+  { nombre: "Lasix 40mgx 20 Tab", nota: "Lasix 40 mg, tabletas de furosemida, de Sanofi. Caja de 20.\nDiurético para la hinchazón por retención de líquidos y la presión alta.\nHace orinar mucho: tomalo temprano. Puede bajar el potasio. Solo con receta y control médico." },
+  // 1203
+  { nombre: "Liposan 20mg x 30 Tab.", nota: "Liposan 20 mg, comprimidos de atorvastatina, de Rooster. Caja de 30.\nBaja el colesterol malo (LDL) y los triglicéridos, junto con la dieta y el ejercicio.\nNo se usa en el embarazo. Avisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 1205
+  { nombre: "Liposan 80mg x 30 Tab.", nota: "Liposan 80 mg, comprimidos de atorvastatina, de Rooster. Caja de 30.\nBaja el colesterol malo (LDL) y los triglicéridos, junto con la dieta y el ejercicio.\nNo se usa en el embarazo. Avisá a tu médico si tenés dolor o debilidad en los músculos. Solo con receta." },
+  // 1206
+  { nombre: "Litiocar x 30 Tab.", nota: "Litiocar 300 mg, comprimidos de carbonato de litio, de Quimifar. Caja de 30.\nPara el trastorno bipolar: previene las crisis de manía y de depresión.\nHay que hacerse exámenes de sangre seguidos para medir el litio. Tomá bastante agua y no cambies de golpe la sal en la comida. Solo con receta y control médico." },
+  // 1207
+  { nombre: "Loratadina MK x 1 Tab. Uni.", nota: "Loratadina en tableta, de laboratorios MK. Se vende por tableta.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nCasi no da sueño." },
 ];

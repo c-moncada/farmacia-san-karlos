@@ -625,6 +625,29 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    datos**: casi todas no están en Punto Farma y no se buscaron en otro lado,
    así que pueden volver a un lote. El siguiente por ventas empieza en el
    puesto 838.
+   **Lotes 11 y 12, por ventas desde el puesto 838** (16 de octubre de 2026,
+   `notas-propuestas-lote-11.xlsx` y `-12.xlsx`): el usuario pidió "Sube 200
+   descripciones de productos" y entraron **200 listas** el mismo día, 100
+   por planilla (puestos 838 a 1029 y 1030 a 1207). Además de Punto Farma, los
+   genéricos con el principio activo en el nombre (Denk, Calox, MK, ASOL) y
+   las marcas conocidas (Eutirox de 50 a 200, Allegra, Augmentin, Diovan,
+   Dilantin, Diflucan, Lasix, Ciproxina) se respaldaron con MedlinePlus.
+   Controlados o sensibles que entraron: Avamigran (ergotamina, controlado
+   en Punto Farma), Litiocar, los anticonceptivos (Emma, Dixi 20, Bellaface,
+   Mesi 3) y los inyectables.
+   **48 dudosas**, con lo que hay que confirmar en la columna G (14 en el 11 y
+   34 en el 12): las que Punto Farma tiene en otra forma o dosis (Antal 25,
+   Cardiosorbide M 10, Diglet 400, Efinex 2 y 4, Clopafar en tableta, Dislep
+   en comprimido…), las de ficha contradictoria (Azumil 360, Lacteol, Ferrum
+   16) y dos que no se escribieron a propósito: **Cytotec** (misoprostol, que
+   en Honduras es delicado: lo decide el dueño, pendiente 4) y el
+   cloranfenicol en cápsulas. **104 sin datos**, casi todas porque no están en
+   Punto Farma y no se buscaron en otro lado. Quedaron escritas y sin
+   publicar 18 listas más, de los puestos 1209 a 1274 (Lyrica, Medrol,
+   Metformina Denk, Nexium, Norvasc, Nifedipina Denk, Clozapina,
+   Risperidona…), en la hoja "Siguientes, sin publicar" de
+   `notas-propuestas-lote-12.xlsx`: el siguiente lote por ventas empieza en
+   el puesto 1208 y puede arrancar por esas.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
