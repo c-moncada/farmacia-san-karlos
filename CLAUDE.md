@@ -601,6 +601,12 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    trae los resultados en el JSON-LD (`ItemList`). Si se repite por
    impresiones, se saca de nuevo la lista de Search Console: la de este lote
    es la de los 28 días hasta el 14 de octubre.
+   **Fuera de los lotes** (16 de octubre de 2026, a pedido del usuario): los
+   Viagra 100 y 50 y cinco sildenafil (Calox 100 x 8, Finlay 100 y 50 por
+   unidad, MK 100 y 50 x 2), que con 0 ventas nunca entraron en un lote, y el
+   Vantal Spray 30ml (bencidamina). Los productos con 0 ventas que Google no
+   muestra mucho no los va a alcanzar ningún lote: conviene mirar de a
+   familias, como esta, cuando aparezca uno.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
