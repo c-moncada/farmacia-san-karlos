@@ -607,6 +607,24 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    Vantal Spray 30ml (bencidamina). Los productos con 0 ventas que Google no
    muestra mucho no los va a alcanzar ningún lote: conviene mirar de a
    familias, como esta, cuando aparezca uno.
+   **Lote 10, por ventas desde el puesto 601** (16 de octubre de 2026,
+   `notas-propuestas-lote-10.xlsx`): el usuario pidió "ponerle nota a 100
+   productos ahorita" y Search Console no estaba abierto en el navegador del
+   panel, así que se siguió por ventas. De los primeros 200 de salud sin nota
+   (puestos 601 a 837 de `productos-farmacia-san-karlos.xlsx`; ahí los
+   empates pueden ir en otro orden que en los lotes 1 a 8) se buscaron todos
+   en Punto Farma con un script y se escribieron a mano **100 listas**, que
+   entraron el mismo día por el pedido del usuario. Hay anticonceptivos (Mia
+   20, Brunelle, Dixi 35, Mesigyna, Depo-Provera), antibióticos, jarabes para
+   la tos y antiácidos, y dos controlados del pendiente 4 (Rivotril 2 mg,
+   Terfamex 30 mg). **20 dudosas** (Andicort 500, Vital Fuerte ampollas,
+   AndiGen, Gamabenceno sobre y champú, Aceite Carminativo Rollon, Zepol
+   Resfríos, Acfol Complete, Colpoben CB, los dos Perivasc, Sukrol Vigor
+   Azul, Vasobral Forte, Vildamex, Klaromin jarabe, Andicaína H15 crema,
+   Etimycin B, Fenaxx 40 g, Recto Menaderm, Unesia ungüento) y **80 sin
+   datos**: casi todas no están en Punto Farma y no se buscaron en otro lado,
+   así que pueden volver a un lote. El siguiente por ventas empieza en el
+   puesto 838.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
    octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
