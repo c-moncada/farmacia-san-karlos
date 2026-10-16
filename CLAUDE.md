@@ -1018,6 +1018,40 @@ producto.
   metotrexato, antibióticos como dicloxacilina y ampicilina). El pendiente 4
   dejó de ser hipotético.
 
+**Tercera lectura** (leída el 16 de octubre de 2026 en la consola, 28 días con
+datos hasta el 14): 4.640 impresiones, 46 clics, CTR 1%, posición 8,4. Casi
+todo es de la última semana: del 8 al 14 de octubre, 4.437 impresiones y 41
+clics. Los clics pasaron de 0-2 por día a 10-12 entre el 12 y el 14 (CTR de
+0,2% a 1,4%), los mismos días en que salieron "el precio primero" (12) y las
+primeras notas (13). Con tres días no se puede saber cuál de las dos lo movió.
+
+- **Indexación: 2.090 páginas indexadas** (el 12 de octubre el contador decía
+  3). Sin indexar, 778 "Descubierta: actualmente sin indexar" (Google las
+  conoce pero no las rastreó todavía) y 13 "Rastreada: actualmente sin
+  indexar". El sitemap se leyó bien el 10 de octubre con sus 2.877
+  direcciones. En Sitemaps hay dos entradas basura enviadas el 2 de octubre:
+  `/catalogo/cuidado-del-bebe` (con error, no es un sitemap) y `/sirena.xml`
+  (no existe). No estorban, pero se pueden quitar.
+- Los productos son el 93% de las impresiones (4.307 en 992 páginas, 38
+  clics). **3.600 de esas impresiones están entre la posición 5 y la 11**: el
+  fondo de la primera página, donde casi no se hace clic.
+- **De los 100 productos con más impresiones, solo 17 tienen nota.** Las notas
+  se fueron escribiendo por orden de ventas, y lo que Google muestra es otra
+  lista: Ultimox Plus (las dos, 174), Ulticlox susp, Rubadol Forte, Dovec H,
+  Dermicosis, Enantyum, Torvafar FB, Kemicol, Megliben 1000/4, Liposan 40,
+  Depurol, Daflon 1000… Sin nota de esos: Ulticlox, Dovec H, Torvafar FB,
+  Megliben, Liposan, Depurol, Daflon, Tusifar, Ongus, Tramadol, Pasinerva,
+  Sinufar D, Microdacyn, Azil, Zitromicin.
+- La portada: 312 impresiones, 8 clics, posición 4,5. Las genéricas mejoraron
+  un poco: "farmacias en tegucigalpa" de 12 a 9,8, "farmacias tegucigalpa" de
+  17,7 a 14,7, "farmacia tegucigalpa" en 4 y "farmacia en tegucigalpa" en 7,4.
+  "farmacia san carlos" sigue en 1.
+- Unas 80 de las 329 consultas visibles piden el precio. Las categorías casi
+  no aparecen (32 impresiones entre seis) y `/catalogo` tuvo 47.
+- El 88% fue en el teléfono (4.088, posición 7,6); en computadora, 533 en la
+  posición 14,4. Honduras puso 3.914; Estados Unidos 300, España 147 y El
+  Salvador 64, que no son clientes.
+
 ## Reglas que NO se pueden romper
 
 - **El HTML tiene que salir pre-renderizado.** Si el build deja de escribir las páginas dentro de sus contenedores, el sitio pierde su razón de existir.
