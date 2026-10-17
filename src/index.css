@@ -796,12 +796,24 @@ footer a:hover{color:#fff;text-decoration:underline}
 /* Posiblemente agotado (data-agotado, de src/data/agotados.txt): la etiqueta
    va debajo del nombre y la pone el CSS, así el textContent del enlace sigue
    siendo el nombre solo. En grilla, el texto suelto cae en la primera fila y
-   el ::after en la segunda, al lado de la foto. Sin "/ """: el lector de
-   pantalla sí la lee. El botón de la lista no cambia: que pregunten igual. */
-.cat-item>a[data-agotado]{display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:2px;align-content:center}
+   la etiqueta en la segunda, al lado de la foto. La segunda fila tiene alto
+   fijo porque la etiqueta va en position:absolute: fuera del flujo, el
+   subrayado del enlace al pasar el mouse no la cruza. Sin "/ """: el lector
+   de pantalla sí la lee. El botón de la lista no cambia: que pregunten. */
+.cat-item>a[data-agotado]{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:auto 19px;row-gap:3px;align-content:center}
 .cat-item>a[data-agotado]>img,.cat-item>a[data-agotado]::before{grid-row:span 2}
-.cat-item>a[data-agotado]::after{content:"Posiblemente agotado";font-size:.8rem;font-weight:600;
-  line-height:1.2;color:var(--madera)}
+.cat-item>a[data-agotado]::after{content:"Posiblemente agotado";position:absolute;grid-area:2/2;
+  justify-self:start;align-self:center}
+/* La etiqueta, igual en la lista y en la página del producto: madera clara
+   (el tono de la paleta de tipos) con el taco cuadrado del estado "Cerrado"
+   adelante, en lugar de texto suelto en color. Radio de control, no
+   píldora. */
+.cat-item>a[data-agotado]::after,.etiqueta-agotado{box-sizing:border-box;display:inline-block;
+  padding:3px 8px 3px 20px;border-radius:6px;font-size:.74rem;font-weight:650;line-height:1.1;
+  letter-spacing:.01em;white-space:nowrap;color:var(--madera);
+  background:linear-gradient(var(--cerrado),var(--cerrado)) 8px 50%/6px 6px no-repeat,#F4E1D6;
+  box-shadow:inset 0 0 0 1px #EBCDBC}
 
 /* El color y el icono de cada tipo de producto, en las miniaturas sin foto y
    en el título. lista-html.js escribe data-tipo en cada <section> deduciéndolo
@@ -971,7 +983,10 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-texto h1{font-size:clamp(1.9rem,3.6vw,2.85rem);max-width:24ch;margin-bottom:14px;overflow-wrap:anywhere}
 .ficha-texto .lead{max-width:60ch;margin:0}
 .ficha-nota{max-width:60ch;margin:0 0 12px;font-size:1.06rem;line-height:1.55;color:var(--tinta)}
-.ficha-agotado{max-width:60ch;margin:0 0 12px;font-weight:600;color:var(--madera)}
+/* Etiqueta y frase al lado; si no entran en un renglón, la frase baja entera
+   debajo de la etiqueta en vez de partirse a su lado. */
+.ficha-agotado{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:60ch;
+  margin:0 0 14px;color:var(--tinta-2);font-size:.95rem}
 .ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 /* El botón que lo suma a la lista, al lado de WhatsApp. Como el "Agregar" de
    cada renglón, lo que se ve lo pone el CSS según aria-pressed; el nombre

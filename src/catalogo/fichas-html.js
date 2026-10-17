@@ -311,9 +311,13 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
      es lo único de la página que no se repite en las otras 2.859. Cada
      renglón de la nota es un párrafo. */
   if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
-  /* El inventario lo daba en 0. Va escrito, y los botones de abajo no
-     cambian: puede que ya haya llegado, y si no, la farmacia lo consigue. */
-  if (agotado) html += `<p class="ficha-agotado">${escapar(FICHAS.productoAgotado)}</p>`;
+  /* El inventario lo daba en 0. Va escrito, la misma etiqueta que en las
+     listas, y los botones de abajo no cambian: puede que ya haya llegado. */
+  if (agotado) {
+    html +=
+      `<p class="ficha-agotado"><span class="etiqueta-agotado">${escapar(FICHAS.productoAgotado)}</span>` +
+      ` ${escapar(FICHAS.productoAgotadoTexto)}</p>`;
+  }
   html += `<p class="lead">${escapar(FICHAS.productoLead)}</p>`;
   html += '<div class="ficha-acciones">';
   /* Un enlace de verdad a WhatsApp, con el producto ya escrito: funciona sin

@@ -339,9 +339,11 @@ export const FICHAS = {
   productoPreguntar: 'Preguntar por WhatsApp',
   /* Los que el último inventario daba en 0 (src/data/agotados.txt). Ese
      corte es de un mes puntual, así que "posiblemente", y la invitación a
-     preguntar igual: la segunda mitad es la promesa de la descripción del
-     Perfil de Empresa. */
-  productoAgotado: 'Posiblemente agotado. Preguntanos igual: puede que ya haya llegado y, si no lo tenemos, lo conseguimos.',
+     preguntar igual. Sin "si no lo tenemos, lo conseguimos": el usuario
+     aclaró que no siempre es así. La etiqueta de las listas dice lo mismo
+     que `productoAgotado`, escrita en el CSS. */
+  productoAgotado: 'Posiblemente agotado',
+  productoAgotadoTexto: 'Puede que ya haya llegado: preguntanos igual.',
   /* Los vecinos en la lista de su categoría: otras presentaciones del mismo
      producto casi siempre, porque la lista va en orden alfabético. */
   masEn: (categoria) => `Más en ${categoria}`,

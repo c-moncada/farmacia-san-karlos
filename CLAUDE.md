@@ -801,9 +801,18 @@ los 2.871, 2.855 estaban en ese inventario; los 16 que no son las altas del
   escribe el CSS (`::after`, en grilla debajo del nombre): el `textContent`
   sigue siendo el nombre solo, que es lo que indexa el buscador y lo que va a
   WhatsApp. El renglón no crece en el teléfono. En la página del producto va
-  escrita (`.ficha-agotado`, `FICHAS.productoAgotado`) entre el titular y el
+  escrita (`.etiqueta-agotado` dentro de `.ficha-agotado`, con
+  `FICHAS.productoAgotado` y `productoAgotadoTexto`) entre el titular y el
   texto de siempre. **Los botones no cambian**: WhatsApp y "Agregar" siguen
   igual, que es el "que siempre pregunten".
+- La etiqueta es la misma en las dos (pedido del usuario, "que se vea más
+  profesional"): fondo madera claro (#F4E1D6, el de la paleta de tipos),
+  texto madera y el taco cuadrado del estado "Cerrado" adelante, radio de
+  6px como las pastillitas de las cuentas. En la lista va en
+  `position:absolute` dentro de su fila de la grilla, que tiene alto fijo:
+  fuera del flujo, el subrayado del enlace al pasar el mouse no la cruza.
+- **No dice "si no lo tenemos, lo conseguimos"**: el usuario aclaró que no
+  es así. Dice "Puede que ya haya llegado: preguntanos igual."
 - No toca el título, la descripción (ver el pendiente 6) ni el JSON-LD.
 - **El corte es de agosto**: lo que llegó después sigue marcado. Con un
   inventario nuevo se rearma la lista entera: el .xls se lee con Python y
