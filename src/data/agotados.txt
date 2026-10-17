@@ -1,0 +1,424 @@
+# Los productos que el inventario de la farmacia daba con existencia 0.
+#
+# Salen de "Inventario san Karlos Agosto.xls" (el corte de agosto de 2026,
+# exportado de a2), cruzado con el catálogo del 17 de octubre de 2026 por la
+# clave del nombre. scripts/traer-catalogo.js los marca al compilar y el sitio
+# les pone "Posiblemente agotado", sin sacarles el botón de WhatsApp ni el de
+# la lista: que pregunten igual.
+#
+# Un nombre por renglón, como está en el catálogo. Uno que ya no coincide con
+# ningún producto visible (se renombró o se ocultó) no tumba la compilación:
+# el registro del build lo avisa y se ignora. Con un inventario nuevo, esta
+# lista se vuelve a armar entera; no se le suman ni se le sacan renglones a
+# mano salvo que la farmacia diga que llegó o que se acabó uno.
+Aiviol Forte x 1 Tab Uni.
+Alcohol Clinico Solf 240ml
+Aldara x 3 Sobres
+Aldorinosan Spray 22G.
+Alendronato Calox 70mg x 4 Tab.
+AlfaMetilDopa 500mg x 1 Tab.
+Amoniaco Medio Litro 480ml
+Andicaina H15 Crema 20G.
+AndiFusin Crema 20 G
+Antal 100mg x 30 Tab
+Arginina Pediatrica x 10 Amp Bebli
+Asepxia Jabon Carbon 100G.
+Asepxia Jabon Exfoliante100G.
+Asepxia Jabon Forte 100G.
+ASTELYT x 10 AMP
+Astymin Jbe 110ml
+Augmentin Bid 1G. x 14 Tab.
+Augmentin Bid 600 Susp.
+Avitil Gel 50G.
+AZ Colirio
+Bacimix Colirio 5ml
+Baten 150 mg x 1 Cap.
+Baykid x 12 Tab.
+Becloasma 200mcg Spray 10ml
+Berifen Retard 100mg x 1 Cap. Uni.
+Betagen Crema 20G.
+Biore Bandas de Limpieza Profunda Unid.
+Biovagin Crema Ped. 20 G.
+Biovagin x 6 Ovul.
+Biprofenid 150mg x 10 Comp.
+Bisolvon Adulto 120ml
+BlueCap Shampoo 100 ml.
+BlueCap Shampoo 75 ml
+BlueCap Spray 50ml.
+Bolsa Agua Caliente x 1
+Boratin Talco 500G.
+Boratin Talco 50G.
+Brimopress Colirio 6ml
+Bromium Susp. 100ml.
+Buscapina x 1 Amp.
+Butam Comp. Jbe 120ml
+Calcigenol Doble Susp.
+Calmol 500mg x 12 Tab
+Caltrate "D" x 60 Tab.
+Cardiosorbide M 10 x 30 Tab.
+Cariax Gingival Colutorio 250 ml
+Carmicide Gotas 15ml
+Cataflam Susp. 120ml
+Cefadroxilo ASOL 250mg Susp.
+Centrum x 30 Tab.
+Cetaler Jarabe 60ml
+Ciclotab 20 x 21 Tab.
+Cilostal 50mg x 30 Comp.
+Ciproxina 500mg x 1 Tab. Uni.
+Clinfol x 3 Ovulos
+Clodex Colirio 7.5ml
+Clodex Ung. 5G.
+Clorin Crema 15G.
+Cofal Reg. 120G.
+Complejo "B" Forte Paill 10ml
+Corizinc x 30 Tab.
+Corizink Jbe 120ml
+Cotonetes Hisopos Caja x 75
+Cross P.V.P Susp. 60ml
+Cumlaude Gel 200ml
+Cytotec 200mg x 28 Tab.
+Dazel 40mg x 20 Tab.
+Decatileno x 1 Tab. Uni.
+Desenex Polvo 90G.
+Desloran x 10 Tab.
+Dexagil x 1 Amp.
+Diabion Crema 200ml
+Diabion x 30 Cap.
+Dicatan Jarabe 120ml
+Diflucan 150mg x 1 Cap.
+Diglet 1000 UI x 30 Tab
+Diluflem Jbe 60ml
+Dimegan D Jbe 60 ml
+Dimegan D x 10 Cap.
+Diovan 320mg x 14 Comp.
+Dioxaflex 75mg x 30 Comp.
+Dioxaflex 75mg x 5 Amp.
+Dixalin x 16 Cap.
+Dolgenal 10mg x 10 Comp.
+Dolobedoyecta x 1 Amp.
+Dolobeneural x 1 Amp
+Dolofenil x 1 Cap. Uni
+Dolofor x 2 Amp.
+Dolomenalgil x 1 Amp.
+Dolovartalon x 15 Sobres.
+Dorixina x 1 Tab. Uni.
+Dynamogen x 20 Amp.
+Efinex 2mg x 30 Tab.
+Efinex 4mg x 30 Tab.
+Ego Shampoo 90ml "P"
+Eldoquin 4% Crema 30G.
+Elocom Crema 15G.
+Enfagrow "3" 400G.
+Enurex Gotas 15ml
+Enzypride x 1Tab. Uni.
+Eritromicina MK 250/5ml Susp. 60ml
+Esparadrapo Tela 1/2
+Espasmodolofor x 1 Amp.
+Estermax x 28 Tableta
+Euroclin 600mg x 2 Ampollas
+Euromed Rodillera "L"
+Euromed Rodillera Elástica. " S"
+Euromed Tobillera "M"
+Eutirox 25mg x 50 Tab
+Fadroxil 250 Susp.
+Femegyn Gel 200ml
+Fenaxx XR x 1 Cap Uni.
+Fenisul Colirio
+Fenoket Neo Crema 20G.
+FeQ x 30 Tab.
+Filovex 200mg x 1 Tab. Uni.
+Filovex Crema 10G.
+Fineuron 25,000 x 1 Amp
+Fisiogel Crema 240ml
+Fitoestimulina Crema Vag. 30G.
+Fitoestimulina x 6 Ovul.
+Flixonase Spray Nasal
+Floxapack ES x 10 Dias
+Fosfocil 0.5. x 1 Vial I.M.
+Foskrol H10 x 30 Cap.
+Friflu x 1 Amp
+Fucidin Unguento 15G.
+Fucifarm "H"Crema 15G.
+Fucifarm 2% Crema 15g
+Fucifarm Cort Crema 15G.
+Fucithalmic Gel 5G.
+Fumicol x 1 Cap.
+Fungiplus Spray
+Gaap Colirio 3ml
+Gallo Gris x 1
+Gamabenceno x 1 Sobre
+Gelatina Moco Gorila 200g
+Gelicart x 30 Sobres
+Gemfibrozilo 600mg Lasante x 40 Tab.
+Gillette Desod. Spray Hombre 150ml.
+Ginedazol x 10 Ovul.
+Glisulin 850mg x 30 Tab.
+Goicoechea Diabetex 400 ml
+Gotabiotic Comp. Colirio
+GUM Cepillo Ortodontico
+Gum Cera Ortodontica x 1
+Harbatemp Jbe 60ml
+Helicostat x 40 Cap.
+Heliocare Gel 360 SPF 50
+Heparina x 1 Vial
+Herex 100mg x 2 Tab.
+Heros Sabor Color x 1 Cart.
+Hilo Matrix 30 M
+Hirudid Pomada 40G.
+Hirudoid Forte Gel 40 G.
+Hombre Locion 120ml.
+Hygienex Shampoo x 1 Sobre
+Ibandronato Calox 150mg x 1 Tab.
+Ibupron Crema 30G.
+Ibupron Jbe 60ml
+Iliadin Gotas Adulto 20ml
+Iliadin Infantil 20ml
+Iltux HCT 40/12.50 x 30 Tab
+Imot Ofteno 15ml
+Indom x 1 Cap. Uni.
+Indulan x 10 Tab
+Infaderm Crema 60G.
+Inflacor Crema 20G.
+Intrafer Susp. 150ml
+Intrafer TF 500 Susp. 150ml
+Intrafer x 15 Frascos Beb.
+Isoptin SR 240mg
+Isox "15D" x 15 Cap.
+Johnsons Colonia 200ml
+Johnsons Shampoo 100ml
+Johnsons Shampoo 50ml
+Johnsons Shampoo Morado. 300ml
+Johsons Crema para Peinar 200ml
+Johsons Jabon "Blanco" 75G.
+Johsons Shampoo Manzanilla 400ml
+Kallokil x 1 Bote
+Kalman "D" x 60 Cap.
+Kamillosan Crema 20G.
+Kamillosan Liquido 30ml
+Keppra Jbe 300ml
+Ketoconazol ASOL Crema 30G.
+Kiddi Jbe 100ml
+Koleston # 28 Negro Azulado
+Krytantek Ofteno 5ml
+Lactibon Locion 120ml
+Lagrimas Naturales Lafar 15ml
+Lamisil Crema 15G.
+Lamisil Spray 30ml
+Lassar Crema 120G.
+Levitra 10mg x 1 Tab.
+Levosulpiride Calox Tab
+Lexotan 3mg x 30 Tab.
+Lexotan 6mg x 30 Tab.
+Lotriderm Crema 15G.
+Lyrica 75mg x 28 Tab.
+Maalox Menta Susp. 360ml
+Maalox Plus 180ml
+Maalox Reflux Susp. 180ml
+Maalox Susp. 180ml
+Magnerid Bote 500ml
+Martesia 75mg x 30 Tab.
+Mascarilla P/Nebulizar Ped.
+Materlan x 30 Tab
+Maximum D3 x 1 Cap.
+MC Cort AQ Spray
+Medox Pren. x 1 Tab. Uni
+Medrol 16mg x 14 Tab.
+Mellikar x 40 Tab.
+Mennen Aceite 100ml
+Mennen Colonia 100ml
+Mennen Colonia 200ml.
+Mennen Shampoo 700ml
+Menticol Spray 260ml
+Mentis x 24 Cap.
+Mestrolar x 1 Amp.
+Micardis Plus x 14 Tab.
+Micobid Plus Crema Vag. 45G.
+Micobid x 5 Ovul.
+Microdyn 15ml
+Microtab 28 x 28 Tab.
+Migrain x 40 Cap.
+MInart 8mg x 14 Tab
+Moistol Crema Humectante 200g.
+Momet Crema 15G.
+Mometasyn Pediatrico Spray 10G.
+Mommex Spray x 1
+Morelin x 30 Tab.
+Moxar 5mg x 30 Tab.
+Moxar Gotas 30ml
+Murocel Gotas 15ml
+Murocel Plus 15ml
+N Clozapina 100mg x 30 tabletas
+Nafazol "A" Colirio 10ml
+Nan Comfort 400G.
+Nan Soya 400 G.
+Nasacort AQ 55mcg Spray
+NDepress x 1Tab Uni.
+Nebilet x 28 Tab.
+Nervilan 25,000 x 1 Amp.
+Neuraxin 25,000 MY x 1 Amp.
+Neurontin 300mg x 30 Tab.
+Neurovit Memory x 30 Cap
+Nevanac Colirio 5ml
+Nexium 40mg x 14 Tab.
+Nido 3+ 1600G.
+Nifedipina Denk 10mg x 1 Tab Uni.
+Nifedipina Denk 10mg x 30 Comp.
+Nitasox Susp. 30ml
+Nitasox Susp. 60ml
+Nizoral Shampoo 100ml
+Nodor Ice Extrafuerte x 1 Tarro
+Nodor Talco 60G.
+Norcolic x 20 Tab.
+Norcrezinc x 50 Tab
+Norkedy Jbe 120ml
+Norvasc 5mg x 14 Tab.
+Novalife Kidz Vainilla Lata 450G.
+Novavit Infantil x 2 Amp.
+Nutramigen 1 357G.
+NutriGel x 30 Sobres
+Nutrilon Premium 1 400g
+Nutrilon Pro Expert. Omneo 400G
+Nutrison H3 x 30 Cap.
+Oddent Fluor Infantil Gel 50ml
+Oddent Gel Gingival Junior 15ml
+Olexa 10mg x 28 Tab.
+Onsetron Denk 8 mg x 6 Comp.
+Oprasyn 20mg x 15 Cap.
+OptiFree Sol. 300ml
+OtoEni Gotas 10ml
+Oxy 5 x 1 Bote
+Pantogar x 90 Cap.
+Parche Para Ojos x 1
+Pediarol x 1 Sobre Uni.
+Pendiben 2,400,000 x 1 Vial
+Permixon 160mg x 30 Cap.
+Phenetaps DM Jbe 120ml
+Piroxican ASOL x 1 Cap
+Polper "E" x 30 Cap.
+Predsol Forte Colirio 5ml
+Prelone 20mg x 10 Tab.
+Pretifen Jbe 100ml
+Primor x 20 Tab.
+Progestin Depot 250 x 1 Amp.
+Progyluton x 21 Tab.
+Promil Gold "2" 400 G.
+Prostamol x 30 Cap
+Protector Lact.Johnsons x 12
+Protector Lact.Jonsons x 24
+PsicoSoma Sol. 90ml
+QG5 x 30 Tab.
+Quadriderm Crema 15G.
+Revive x 60 Comp.
+Rhinocort Aqua 64 Adulto x 1
+Rilaten x 6 Amp.
+Rinalin Colirio 6ml
+Roatan Tropic Kids 50 SPF
+Robisterol x 60 Cap.
+Rodin x 40 x Cap.
+Rosulip 10mg x 30 Tab.
+Rowachol x 1 Cap. Uni
+Ruparius x 1 Tab Uni.
+Rupax Jarabe 120 ml
+Rupax x 10 Tab.
+Saca Leche Chino x 1
+Salsa Perrins Peq.
+Seretide 25/125 Spray
+Seroquel 25mg x 30 Comp.
+Sertal Comp. Forte x 3 Amp.
+SilkaMedik Gel 15G.
+Similac 1 400G.
+Simpertem "D" 50/12.5 x 30 Comp.
+Sinufar "D" Cap. Uni.
+Sinufar Jbe 120ml
+Sinufar x 1 Cap. Uni.
+Solex Colirio 15ml
+Solex D Colirio 15ml
+Solucion Hartman 1000ml
+Solucortef 100mg x 1 Vial
+Solucortef 500mg x 1 Vial
+Somazina Gotas 30ml
+Somazina x 6 Sobres
+Sonda Foley # 20
+Sophivir Ungena 7G.
+Spectraban Crema FSP 60 120ml
+Spectraban Fluida FPS60 120ml
+Sporanox "3D" x 6 Tab.
+Sudagrip Alergias x 10 Tab.
+Sudagrip Dia y Noche x 1 Sobre
+Sufrexal x 10 Ovul.
+Sulfabronquiol Jbe 120 ml
+Sulfaplata Tarro 30G.
+Sulfobon Jabon 90G.
+Sulmeprim Susp. 120ml
+Sustagen Chocolate 400G.
+Systane 15ml
+Systane Ultra 10ml
+Systral Crema 20G.
+Talco Mexana 320 G.
+Tantum Verde 120ml
+Taural x 6 Amp.
+Tazarol Rapid x 10 Cap
+Tears II Colirio
+Tebokan E x 20 Comp.
+Tegretol 200mg x 20 Tab.
+Tenoretic 50mg x 14 Tab.
+Tenormin 50mg x 14 Tab.
+Terazosina 2mg x 30 Comp.
+Terazosina 5mg x 1 Tab. Uni.
+Terbix Crema 20G.
+Thrombocid Pomada 30G.
+Tiras Reactivas Optium x 50 Uni.
+Tiras True Test x 50
+Tobradex Ung. 3.5G.
+Tobrex Colirio 5ml
+Topimax Crema 10 G.
+Torniquete Azul x 1
+Tramacet x 1 Tab. Uni.
+Traumagel Gel 60G.
+Trayenta 5mg x 30 Tab.
+Trazidex Unguento
+Treclair Crema Triple 15G
+Tresemme Acondi. "Blanco" 400 ml.
+Tresemme Shampoo "Negro" 750 ml
+Triderm Crema 15G.
+Trifamox IBL Duo 60ml
+Tylenol x 20 Tab
+Tylex x 1 Tab. Uni.
+Tylex x 20 Tab.
+Ulticlox 250 mg Susp.
+UltraBengue Tubo 35G.
+Ultracina Colirio 5ml
+Umbrella Kid Emulsion
+Umbrella Plus Spray 120G.
+Umquan Gotas 20 ml
+Unasyn 375mg x 20 Tab.
+Uniderm Crema 20G.
+Uniferfol x 30 Cap.
+Unilam "H" 100/25 x 14 Tab.
+Unilam "H" 50/12.5 x 14 Tab.
+Unilam 100mg x 14 Tab.
+Unilam 50mg x 14 Tab.
+Uren x 1 Tab. Uni.
+Uren x 24 Comp.
+Urginal UD 10mg x 10 Tab.
+Vaginsol Crema Vag.
+Valcatil Plus x 15 Sobres
+Valdyne x 1 Cap. Uni.
+Venofer x 5 Ampollas
+Viagra 100mg x 1 Tab.
+Viagra 50mg x 1 Tab.
+Vicasol Gotas 30ml.
+Vildamex 50/1000 x 30 Tab.
+Viropulmin Adulto Cajita x 2 Amp.
+Vitanervo 25,000 x 1 Amp.
+Vitapyrena x 1 Sobre
+Vitasym Jarabe 240ml
+Viusid x 9 Sobres
+Voltaren Retard 100mg x 1 Tab. Uni.
+Yaz x 28 Tab.
+Zaarbartan 300mg x 30 Cap.
+Zamen 30mg x 10 Tab.
+Zofenil 30mg x 28 Tab.
+Zovirax Crema 2G.
+Zoxanid Susp. 30ml
+Zudenina PB Gel 30G

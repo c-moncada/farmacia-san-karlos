@@ -334,8 +334,14 @@ export const FICHAS = {
      la farmacia y no dice si hoy queda en el estante. Eso lo contesta la
      farmacia, igual que el precio. */
   productoLead: `Está en el catálogo de ${NEGOCIO.nombre}, sobre la ${NEGOCIO.direccion.calle.split(',')[0]}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Escribinos y te decimos al momento si lo tenemos y cuánto cuesta: el precio no lo publicamos porque cambia seguido.`,
-  productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto}. Llevamos pedidos a domicilio.`,
+  /* Sin punto después del domingo: el de "p.m." ya cierra la oración. */
+  productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto} Llevamos pedidos a domicilio.`,
   productoPreguntar: 'Preguntar por WhatsApp',
+  /* Los que el último inventario daba en 0 (src/data/agotados.txt). Ese
+     corte es de un mes puntual, así que "posiblemente", y la invitación a
+     preguntar igual: la segunda mitad es la promesa de la descripción del
+     Perfil de Empresa. */
+  productoAgotado: 'Posiblemente agotado. Preguntanos igual: puede que ya haya llegado y, si no lo tenemos, lo conseguimos.',
   /* Los vecinos en la lista de su categoría: otras presentaciones del mismo
      producto casi siempre, porque la lista va en orden alfabético. */
   masEn: (categoria) => `Más en ${categoria}`,

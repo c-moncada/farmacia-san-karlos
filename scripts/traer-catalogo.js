@@ -21,14 +21,16 @@
  *
  * La URL sale de CATALOGO_API; sin eso, la del servicio en Render.
  */
-import { existsSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { normalizar } from '../src/catalogo/normalizar.js';
 import { slug } from '../src/catalogo/rutas.js';
 
 const API = (process.env.CATALOGO_API ?? 'https://farmacia-san-karlos-api.onrender.com').replace(/\/$/, '');
 const SALIDA_CATEGORIAS = path.resolve(process.cwd(), 'src/data/catalogo-categorias.js');
 const SALIDA_PRODUCTOS = path.resolve(process.cwd(), 'src/data/catalogo-productos.js');
 const FOTOS_PROPIAS = path.resolve(process.cwd(), 'public/img/productos');
+const AGOTADOS = path.resolve(process.cwd(), 'src/data/agotados.txt');
 
 function morir(mensaje) {
   console.error(`\n  traer-catalogo: ${mensaje}\n`);
@@ -101,6 +103,30 @@ for (const producto of productos) {
 for (const direccion of propias.keys()) sinUsar.push(`${direccion}.200.jpg (ningún producto visible tiene esa dirección)`);
 for (const archivo of sinUsar) console.warn(`  traer-catalogo: AVISO, foto propia sin usar: public/img/productos/${archivo}`);
 
+/* Los posiblemente agotados: los que el último inventario de la farmacia daba
+   con existencia 0 (src/data/agotados.txt, un nombre por renglón). Van como
+   quinto elemento, `true`, y el sitio les pone la etiqueta sin sacarles el
+   WhatsApp ni la lista. Igual que las fotos propias, uno que ya no coincide
+   con ningún producto visible se avisa y no tumba la compilación. */
+const agotados = new Set(
+  existsSync(AGOTADOS)
+    ? readFileSync(AGOTADOS, 'utf8')
+        .split('\n')
+        .map((renglon) => renglon.trim())
+        .filter((renglon) => renglon && !renglon.startsWith('#'))
+        .map(normalizar)
+    : [],
+);
+let conAgotado = 0;
+for (const producto of productos) {
+  if (!agotados.delete(normalizar(producto[0]))) continue;
+  producto[4] = true;
+  conAgotado++;
+}
+if (agotados.size) {
+  console.warn(`  traer-catalogo: AVISO, ${agotados.size} de src/data/agotados.txt no coinciden con ningún producto visible`);
+}
+
 const AVISO = `/* GENERADO POR scripts/traer-catalogo.js AL COMPILAR — NO EDITAR A MANO.
  *
  * Sale de la API del backend (${API}/api/catalogo), que lo lee de la base.
@@ -108,7 +134,9 @@ const AVISO = `/* GENERADO POR scripts/traer-catalogo.js AL COMPILAR — NO EDIT
  * versiona y se vuelve a escribir en cada compilación.
  *
  * Acá no hay precios, existencias ni costos, y no es un olvido: los da la
- * farmacia por WhatsApp. La base ni siquiera los guarda.
+ * farmacia por WhatsApp. La base ni siquiera los guarda. Lo único del
+ * inventario es la marca de "posiblemente agotado" (src/data/agotados.txt),
+ * sin cantidades.
  */`;
 
 /* Dos archivos, y la división importa: catalogo-categorias.js (los chips, ~2
@@ -136,10 +164,11 @@ export const CREDITOS_FOTOS = ${JSON.stringify(creditos, null, 2)};
 
 const archivoProductos = `${AVISO}
 
-/* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null, nota o null].
-   Ordenados alfabéticamente. La miniatura solo existe si alguien la aprobó en
-   el panel o si es una foto propia de public/img/productos/; la nota, si
-   alguien la escribió en el panel. */
+/* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null, nota o null,
+   true si está en src/data/agotados.txt]. Ordenados alfabéticamente. La
+   miniatura solo existe si alguien la aprobó en el panel o si es una foto
+   propia de public/img/productos/; la nota, si alguien la escribió en el
+   panel. */
 export const PRODUCTOS = [
 ${productos.map((p) => JSON.stringify(p)).join(',\n')},
 ];
@@ -151,5 +180,5 @@ writeFileSync(SALIDA_PRODUCTOS, archivoProductos);
 const conFoto = productos.filter((p) => p[2]).length;
 console.log(
   `  traer-catalogo: ${total} productos en ${categorias.length} categorías, ${conFoto} con foto` +
-    ` (${conFotoPropia} propias) (de ${API})`,
+    ` (${conFotoPropia} propias), ${conAgotado} posiblemente agotados (de ${API})`,
 );

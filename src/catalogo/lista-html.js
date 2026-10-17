@@ -138,9 +138,14 @@ export function htmlDeMiniatura(foto) {
    2.860 páginas desde la página más fuerte del sitio. Lo que sigue sin ir es
    el enlace de WhatsApp de cada producto: con el mensaje entero codificado,
    el HTML pasaba de 178 KB a 674 KB. Se arma recién al enviar la lista. */
-export function htmlDeProducto(nombre, foto, textos) {
+/* `agotado`: el inventario lo daba en 0 (src/data/agotados.txt). La etiqueta
+   "Posiblemente agotado" la pone el CSS ([data-agotado]), como el "Agregar":
+   así el textContent sigue siendo solo el nombre, que es lo que indexa el
+   buscador y lo que va a WhatsApp. El botón queda igual: que pregunten. */
+export function htmlDeProducto(nombre, foto, textos, agotado) {
   return (
-    `<li class="cat-item"><a href="${rutaProducto(nombre)}">${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
+    `<li class="cat-item"><a href="${rutaProducto(nombre)}"${agotado ? ' data-agotado' : ''}>` +
+    `${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
     `<button type="button" class="cat-agregar" aria-label="${escapar(textos.listaAgregar)}"></button></li>`
   );
 }
@@ -256,7 +261,7 @@ export function htmlDeAvisos(textos, creditos) {
  */
 export function htmlDeLista(categorias, productos, textos, creditos = []) {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria, foto] of productos) porCategoria[categoria]?.push([nombre, foto]);
+  for (const [nombre, categoria, foto, , agotado] of productos) porCategoria[categoria]?.push([nombre, foto, agotado]);
 
   /* El titular tampoco pasa por React. Es texto fijo —no tiene un solo estado
      ni escuchador— y sacándolo del árbol de React, el contenedor #root queda
@@ -311,7 +316,7 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
       titulo: escapar(nombre),
       enlace: rutaCategoria(nombre),
       cuantos: grupo.length,
-      items: grupo.map(([producto, foto]) => htmlDeProducto(producto, foto, textos)).join(''),
+      items: grupo.map(([producto, foto, agotado]) => htmlDeProducto(producto, foto, textos, agotado)).join(''),
     });
   }
 

@@ -241,6 +241,7 @@ src/AppCatalogo.jsx           el header del catálogo, el de las fichas y por qu
 src/data/negocio.js           textos y datos del negocio, los menús, WhatsApp, FICHAS, INTRO_CATEGORIAS
 src/data/fotos.js             las 6 fotos
 src/data/catalogo-*.js        GENERADOS al compilar desde la API, no versionados
+src/data/agotados.txt         los que el inventario daba en 0: "Posiblemente agotado"
 src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React (y sus piezas)
 src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
@@ -782,6 +783,34 @@ medía 385px dentro de una lista de 335px, y como el `body` tiene
 de la derecha cortada en los 2.860. Con eso y `overflow-wrap:anywhere` en el
 botón no se sale ninguno.
 
+### Posiblemente agotado (17 de octubre de 2026)
+
+Pedido del usuario: "a los productos que tengo y tienen cantidad 0, ponles
+una etiqueta de 'posiblemente agotado' pero que siempre pregunten". Salen de
+`Inventario san Karlos Agosto.xls` (el corte de agosto de 2026 exportado de
+a2), cruzado con el catálogo por la clave del nombre: **411 de 2.871**. De
+los 2.871, 2.855 estaban en ese inventario; los 16 que no son las altas del
+13 de octubre y los cinco "Algodon Bolsa" renombrados, todos con existencia.
+
+- La lista vive en `src/data/agotados.txt`, un nombre por renglón, **no en
+  la base**: la base sigue sin guardar existencias, y el panel no la ve.
+  `traer-catalogo.js` la cruza al compilar y le pone `true` como quinto
+  elemento al producto. Un nombre que ya no coincide (renombrado u oculto) se
+  avisa en el registro del build y no lo tumba, como las fotos propias.
+- En las listas, el `<a>` del renglón lleva `data-agotado` y la etiqueta la
+  escribe el CSS (`::after`, en grilla debajo del nombre): el `textContent`
+  sigue siendo el nombre solo, que es lo que indexa el buscador y lo que va a
+  WhatsApp. El renglón no crece en el teléfono. En la página del producto va
+  escrita (`.ficha-agotado`, `FICHAS.productoAgotado`) entre el titular y el
+  texto de siempre. **Los botones no cambian**: WhatsApp y "Agregar" siguen
+  igual, que es el "que siempre pregunten".
+- No toca el título, la descripción (ver el pendiente 6) ni el JSON-LD.
+- **El corte es de agosto**: lo que llegó después sigue marcado. Con un
+  inventario nuevo se rearma la lista entera: el .xls se lee con Python y
+  `xlrd`, columna "Existencia", sumando los renglones que dan la misma clave
+  (había 9). Si la farmacia avisa que llegó uno, se borra su renglón y se
+  publica.
+
 ### La lista de consulta
 
 `src/catalogo/lista-consulta.js`. Antes, tocar un producto abría WhatsApp con
@@ -1137,7 +1166,7 @@ primeras notas (13). Con tres días no se puede saber cuál de las dos lo movió
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
 - **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
 - **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE` y `VERCEL_DEPLOY_HOOK` viven en Render (y en `backend/.env` en local, que git ignora).
-- **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido.
+- **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido. La única excepción es la etiqueta "Posiblemente agotado" (ver su sección), pedida por el usuario el 17 de octubre de 2026: sin cantidades y sin sacar el WhatsApp.
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
 - **No cambiar el nombre del negocio** ni agregarle palabras clave ("Farmacia San Karlos - los mejores precios..."). Causa suspensión directa.
 - **Google prohíbe en la descripción:** comparaciones con la competencia ("mejores precios que las cadenas"), contenido promocional, precios, ofertas, descuentos y enlaces. Por eso el mensaje de "más barato que las cadenas" se expresa de forma descriptiva: "acá no sos un número de fila", "si volvés, te reconocemos".

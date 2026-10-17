@@ -20,7 +20,9 @@
  * main-ficha.jsx, con ?c=… o ?p=… en la dirección).
  *
  * LO QUE NO TIENEN, A PROPÓSITO
- * - Precio ni existencia: no están en la base y los da la farmacia.
+ * - Precio ni existencia: no están en la base y los da la farmacia. Lo único
+ *   del inventario es "Posiblemente agotado" en los que estaban en 0
+ *   (src/data/agotados.txt), sin cantidades y sin sacar el WhatsApp.
  * - Marcado `Product`: Google lo exige con `offers` (precio) o reseñas, y uno
  *   sin eso es un error en Search Console por cada una de las 2.860 páginas.
  *   Llevan las migas (`BreadcrumbList`), que sí aparecen en el resultado.
@@ -184,7 +186,9 @@ function htmlDeFotoGrande(nombre, foto, tipo) {
  */
 export function paginasDeFichas(categorias, productos, creditos = []) {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria, foto, nota] of productos) porCategoria[categoria]?.push([nombre, foto, nota]);
+  for (const [nombre, categoria, foto, nota, agotado] of productos) {
+    porCategoria[categoria]?.push([nombre, foto, nota, agotado]);
+  }
 
   const paginas = [];
   categorias.forEach((categoria, i) => {
@@ -237,7 +241,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
     nombre,
     titulo: escapar(nombre),
     cuantos: grupo.length,
-    items: grupo.map(([producto, foto]) => htmlDeProducto(producto, foto, CATALOGO)).join(''),
+    items: grupo.map(([producto, foto, , agotado]) => htmlDeProducto(producto, foto, CATALOGO, agotado)).join(''),
   });
 
   /* Si no está acá, puede estar en otra categoría: el buscador escribe la
@@ -291,7 +295,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
 }
 
 function paginaDeProducto(categoria, grupo, indice, creditos) {
-  const [nombre, foto, nota] = grupo[indice];
+  const [nombre, foto, nota, agotado] = grupo[indice];
   const ruta = rutaProducto(nombre);
   const rutaCat = rutaCategoria(categoria.nombre);
   const tipo = tipoDeCategoria(categoria.nombre);
@@ -307,6 +311,9 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
      es lo único de la página que no se repite en las otras 2.859. Cada
      renglón de la nota es un párrafo. */
   if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
+  /* El inventario lo daba en 0. Va escrito, y los botones de abajo no
+     cambian: puede que ya haya llegado, y si no, la farmacia lo consigue. */
+  if (agotado) html += `<p class="ficha-agotado">${escapar(FICHAS.productoAgotado)}</p>`;
   html += `<p class="lead">${escapar(FICHAS.productoLead)}</p>`;
   html += '<div class="ficha-acciones">';
   /* Un enlace de verdad a WhatsApp, con el producto ya escrito: funciona sin
@@ -333,7 +340,9 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       nombre: categoria.nombre,
       titulo: escapar(FICHAS.masEn(categoria.nombre)),
       cuantos: cerca.length,
-      items: cerca.map(([otro, fotoOtro]) => htmlDeProducto(otro, fotoOtro, CATALOGO)).join(''),
+      items: cerca
+        .map(([otro, fotoOtro, , agotadoOtro]) => htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro))
+        .join(''),
       clase: 'ficha-vecinos',
       contar: false,
       pie:

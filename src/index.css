@@ -793,6 +793,15 @@ footer a:hover{color:#fff;text-decoration:underline}
 .cat-item>a:not(:has(> img))::before{
   content:"";flex:none;width:48px;height:48px;border-radius:var(--radio-ctl);
   background:var(--tono) var(--ico) center/24px no-repeat}
+/* Posiblemente agotado (data-agotado, de src/data/agotados.txt): la etiqueta
+   va debajo del nombre y la pone el CSS, así el textContent del enlace sigue
+   siendo el nombre solo. En grilla, el texto suelto cae en la primera fila y
+   el ::after en la segunda, al lado de la foto. Sin "/ """: el lector de
+   pantalla sí la lee. El botón de la lista no cambia: que pregunten igual. */
+.cat-item>a[data-agotado]{display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:2px;align-content:center}
+.cat-item>a[data-agotado]>img,.cat-item>a[data-agotado]::before{grid-row:span 2}
+.cat-item>a[data-agotado]::after{content:"Posiblemente agotado";font-size:.8rem;font-weight:600;
+  line-height:1.2;color:var(--madera)}
 
 /* El color y el icono de cada tipo de producto, en las miniaturas sin foto y
    en el título. lista-html.js escribe data-tipo en cada <section> deduciéndolo
@@ -962,6 +971,7 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-texto h1{font-size:clamp(1.9rem,3.6vw,2.85rem);max-width:24ch;margin-bottom:14px;overflow-wrap:anywhere}
 .ficha-texto .lead{max-width:60ch;margin:0}
 .ficha-nota{max-width:60ch;margin:0 0 12px;font-size:1.06rem;line-height:1.55;color:var(--tinta)}
+.ficha-agotado{max-width:60ch;margin:0 0 12px;font-weight:600;color:var(--madera)}
 .ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 /* El botón que lo suma a la lista, al lado de WhatsApp. Como el "Agregar" de
    cada renglón, lo que se ve lo pone el CSS según aria-pressed; el nombre
