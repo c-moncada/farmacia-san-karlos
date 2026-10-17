@@ -221,7 +221,7 @@ export const PREGUNTAS = [
   },
   {
     q: '¿Tienen medicamentos genéricos?',
-    r: 'Sí. Siempre te mostramos la opción genérica equivalente al lado de la de marca para que decidás vos. Y si no lo tenemos, lo conseguimos y te avisamos apenas llegue.',
+    r: 'Sí. Siempre te mostramos la opción genérica equivalente al lado de la de marca para que decidás vos.',
   },
   {
     q: '¿Qué más puedo encontrar aparte de medicinas?',
@@ -290,11 +290,12 @@ export const CATALOGO = {
   listaVaciar: 'Vaciar la lista',
   listaEnviar: 'Enviar por WhatsApp',
   /* Lo que se ve cuando la búsqueda no encuentra nada. No es un callejón sin
-     salida: la farmacia consigue lo que no tiene, y eso es justamente lo que
-     dice la descripción publicada en Google. */
+     salida: puede estar con otro nombre, y la farmacia contesta por WhatsApp.
+     Sin "si no lo tenemos, lo conseguimos": el usuario aclaró que no es así
+     (17 de octubre de 2026). */
   vacioTitulo: 'No encontramos nada con eso',
   vacioTexto:
-    'Puede que lo tengamos con otro nombre, o que no esté en la lista todavía. Escribinos igual: si no lo tenemos, lo conseguimos.',
+    'Puede que lo tengamos con otro nombre, o que no esté en la lista todavía. Escribinos igual y te decimos al momento si lo tenemos.',
   vacioBoton: 'Preguntar por WhatsApp',
   aviso:
     'Esta lista sale del inventario de la farmacia y es solo informativa: no es una venta en línea ni reemplaza la indicación de tu médico. Para los medicamentos que la requieren, traé tu receta.',
@@ -361,7 +362,7 @@ export const FICHAS = {
   noEncontradaH1: 'No encontramos',
   noEncontradaDestacado: 'esta página',
   noEncontradaTexto:
-    'Puede que el producto haya cambiado de nombre o que ya no esté en el catálogo. Buscalo por su nombre: y si no lo tenemos, lo conseguimos.',
+    'Puede que el producto haya cambiado de nombre o que ya no esté en el catálogo. Buscalo por su nombre o preguntanos por WhatsApp.',
   noEncontradaBoton: 'Buscar',
 };
 

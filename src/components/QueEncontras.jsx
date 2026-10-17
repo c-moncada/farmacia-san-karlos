@@ -36,8 +36,8 @@ export function QueEncontras() {
         <div className="sec-head">
           <h2>Todo lo que buscás, en un solo lugar</h2>
           <p>
-            Desde la receta del médico hasta la crema que te faltaba. Si no lo tenemos, lo
-            conseguimos y te avisamos apenas llegue.
+            Desde la receta del médico hasta la crema que te faltaba. Escribinos por WhatsApp
+            y te decimos al momento si lo tenemos.
           </p>
         </div>
 

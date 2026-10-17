@@ -812,7 +812,11 @@ los 2.871, 2.855 estaban en ese inventario; los 16 que no son las altas del
   `position:absolute` dentro de su fila de la grilla, que tiene alto fijo:
   fuera del flujo, el subrayado del enlace al pasar el mouse no la cruza.
 - **No dice "si no lo tenemos, lo conseguimos"**: el usuario aclaró que no
-  es así. Dice "Puede que ya haya llegado: preguntanos igual."
+  es así. Dice "Puede que ya haya llegado: preguntanos igual." El mismo día
+  se sacó de todo el sitio (la respuesta de genéricos en Preguntas y su
+  `FAQPage`, el texto de "Qué encontrás", el vacío del buscador y la 404),
+  cambiado por "te decimos al momento si lo tenemos". **No volver a
+  prometerlo** en ningún texto nuevo.
 - No toca el título, la descripción (ver el pendiente 6) ni el JSON-LD.
 - **El corte es de agosto**: lo que llegó después sigue marcado. Con un
   inventario nuevo se rearma la lista entera: el .xls se lee con Python y
@@ -1183,6 +1187,11 @@ primeras notas (13). Con tres días no se puede saber cuál de las dos lo movió
 - El límite de la descripción de Google son 750 caracteres, y solo se ven los primeros ~250.
 
 ## Descripción publicada en Google (682 caracteres)
+
+**Ojo**: la frase "Si no lo tenemos, lo conseguimos" ya no vale (el usuario
+aclaró el 17 de octubre de 2026 que no es así) y se sacó del sitio, pero
+sigue en esta descripción del Perfil de Empresa y en la de Facebook
+(`redes/facebook/`). Cambiarla ahí la hace el usuario desde cada panel.
 
 > En Farmacia San Karlos vas a encontrar lo que necesitás y, sobre todo, a alguien que de verdad te escuche. Medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal y primeros auxilios: todo en un solo lugar.
 >
