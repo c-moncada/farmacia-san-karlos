@@ -106,7 +106,7 @@ pero no en el sitio: el sitio es estático.
   `migrar` llama una vez al deploy hook.
 - **La nota** ("Agregar nota", debajo del nombre) son dos o tres renglones
   que la farmacia escribe sobre el producto: qué es, la presentación, si pide
-  receta. Sale en la página del producto, debajo del titular, un párrafo por
+  receta. Sale en la página del producto, bajo los botones, un párrafo por
   renglón. 500 caracteres como máximo, y el servidor **rechaza la que trae un
   precio** (`L. 150`, `Lps`, `lempiras`, `$`): la nota es texto libre y es por
   donde un precio se publicaría sin querer. **No se escriben con una búsqueda
@@ -802,9 +802,9 @@ los 2.871, 2.855 estaban en ese inventario; los 16 que no son las altas del
   sigue siendo el nombre solo, que es lo que indexa el buscador y lo que va a
   WhatsApp. El renglón no crece en el teléfono. En la página del producto va
   escrita (`.etiqueta-agotado` dentro de `.ficha-agotado`, con
-  `FICHAS.productoAgotado` y `productoAgotadoTexto`) entre el titular y el
-  texto de siempre. **Los botones no cambian**: WhatsApp y "Agregar" siguen
-  igual, que es el "que siempre pregunten".
+  `FICHAS.productoAgotado` y `productoAgotadoTexto`) entre el titular y los
+  botones. **Los botones no cambian**: WhatsApp y "Agregar" siguen igual,
+  que es el "que siempre pregunten".
 - La etiqueta es la misma en las dos (pedido del usuario, "que se vea más
   profesional"): fondo madera claro (#F4E1D6, el de la paleta de tipos),
   texto madera y el taco cuadrado del estado "Cerrado" adelante, radio de
@@ -962,7 +962,7 @@ se hidrate sin saber en qué página está.
 - Las migas visibles (Inicio › Catálogo › Cuidado del bebé) y en `BreadcrumbList`.
 - El nombre exacto como titular. **No se "limpia"** ("x 1 Tab. Uni." queda):
   es lo que la farmacia reconoce cuando le llega por WhatsApp.
-- La nota de la farmacia, si la escribió en el panel, debajo del titular
+- La nota de la farmacia, si la escribió en el panel, debajo de los botones
   (`.ficha-nota`). Es lo único de la página que no se repite en las otras
   2.859: sin ella, para Google todas dicen lo mismo salvo el nombre, y la
   segunda lectura de Search Console las dejó en la posición 9.
@@ -971,6 +971,17 @@ se hidrate sin saber en qué página está.
 - **"Preguntar por WhatsApp" es un enlace de verdad**, con el producto ya
   escrito, que funciona sin JavaScript. En `/catalogo` no se hace porque eran
   2.860 enlaces largos; acá es uno.
+  **Va pegado al nombre** (27 de octubre de 2026), con "Agregar a tu lista"
+  al lado y la nota y el texto de siempre debajo. Con la nota arriba, en el
+  teléfono quedaba fuera de la primera pantalla. Medido en un build local
+  (la copia del catálogo del 29 de septiembre y las notas de
+  `backend/db/notas.js`): en 360×660 no se veía en 487 de las 518 páginas
+  con nota y sin foto, en 390×664 en 464, y con foto y nota (Omega 3,
+  Vitamina E, Depilex) en ninguno de los tres tamaños, 412×780 incluido.
+  Ahora termina en 382 px en 360×660 (mediana) y en 563 en el peor caso, con
+  foto, nota y etiqueta. El 87% de las impresiones de Search Console es en
+  el teléfono: si algo se agrega entre el nombre y los botones, hay que
+  volver a medir.
 - "Agregar a tu lista", la misma lista de `/catalogo`.
 - La foto si alguien la aprobó: siempre la de 400 (es la misma dirección
   con `.400.` en vez de `.200.`; Open Food Facts genera siempre los dos
@@ -978,8 +989,8 @@ se hidrate sin saber en qué página está.
   240 a 360px en la computadora y todo el ancho en el teléfono, con la altura
   topada en `clamp(220px,36vh,300px)`. Antes era de 150-220px y de 88 en el
   teléfono, y con el margen un frasco alto quedaba de 25px de ancho: el
-  usuario las vio "muy chiquitas". Medido en un teléfono de 393×760, el
-  botón de WhatsApp sigue entrando en la primera pantalla (termina en 739).
+  usuario las vio "muy chiquitas". Con los botones pegados al nombre (ver
+  arriba), el de WhatsApp entra en la primera pantalla también con foto.
   Sin foto, el recuadro del tipo de producto sigue chico (`:empty`): un icono
   no dice nada que el nombre no diga.
 - Sus doce vecinos en la lista de la categoría ("Más en Cuidado del bebé").

@@ -307,10 +307,6 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   html += htmlDeFotoGrande(nombre, foto, tipo);
   html += '<div class="ficha-texto">';
   html += `<h1>${escapar(nombre)}</h1>`;
-  /* Lo que la farmacia escribió sobre este producto en el panel, si lo hizo:
-     es lo único de la página que no se repite en las otras 2.859. Cada
-     renglón de la nota es un párrafo. */
-  if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
   /* El inventario lo daba en 0. Va escrito, la misma etiqueta que en las
      listas, y los botones de abajo no cambian: puede que ya haya llegado. */
   if (agotado) {
@@ -318,7 +314,12 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       `<p class="ficha-agotado"><span class="etiqueta-agotado">${escapar(FICHAS.productoAgotado)}</span>` +
       ` ${escapar(FICHAS.productoAgotadoTexto)}</p>`;
   }
-  html += `<p class="lead">${escapar(FICHAS.productoLead)}</p>`;
+  /* Los botones van pegados al nombre, antes de la nota y del texto de
+     siempre. Con la nota arriba, en el teléfono el de WhatsApp quedaba fuera
+     de la primera pantalla en 9 de cada 10 páginas con nota (medido el 27 de
+     octubre de 2026 en 360×660 y 390×664), y casi todos llegan desde Google
+     en el teléfono. Si algo se agrega entre el nombre y los botones, hay que
+     volver a medir. */
   html += '<div class="ficha-acciones">';
   /* Un enlace de verdad a WhatsApp, con el producto ya escrito: funciona sin
      JavaScript. Acá sí cabe, porque es uno solo y no 2.860. */
@@ -331,6 +332,11 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
     `<button type="button" class="btn btn-s ficha-agregar" data-nombre="${escapar(nombre)}"` +
     ` aria-label="${escapar(CATALOGO.listaAgregar)}"></button>`;
   html += '</div>';
+  /* Lo que la farmacia escribió sobre este producto en el panel, si lo hizo:
+     es lo único de la página que no se repite en las otras 2.859. Cada
+     renglón de la nota es un párrafo. */
+  if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
+  html += `<p class="lead">${escapar(FICHAS.productoLead)}</p>`;
   html +=
     `<p class="ficha-horario">${escapar(FICHAS.productoHorario)}` +
     ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a></p>`;

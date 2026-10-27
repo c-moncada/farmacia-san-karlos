@@ -965,8 +965,8 @@ html.con-lista #pie footer{padding-bottom:88px}
 /* ---- la cabecera de un producto ----
    A la izquierda la foto (si alguien la aprobó en el panel) o, sin foto, el
    recuadro con el icono del tipo de producto en su color, el mismo de las
-   miniaturas de la lista en grande. A la derecha el nombre, qué hacer y los
-   dos botones. */
+   miniaturas de la lista en grande. A la derecha el nombre, los dos botones
+   y, debajo, la nota de la farmacia y el texto de siempre. */
 .ficha-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
 .ficha-foto{width:clamp(150px,17vw,220px);aspect-ratio:1;border-radius:var(--radio);background:#fff;
   box-shadow:var(--sombra);overflow:hidden}
@@ -987,7 +987,7 @@ html.con-lista #pie footer{padding-bottom:88px}
    debajo de la etiqueta en vez de partirse a su lado. */
 .ficha-agotado{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:60ch;
   margin:0 0 14px;color:var(--tinta-2);font-size:.95rem}
-.ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 /* El botón que lo suma a la lista, al lado de WhatsApp. Como el "Agregar" de
    cada renglón, lo que se ve lo pone el CSS según aria-pressed; el nombre
    para el lector de pantalla es su aria-label. */
@@ -1020,8 +1020,8 @@ html.con-lista #pie footer{padding-bottom:88px}
 @media(max-width:640px){
   /* En el teléfono, el recuadro sin foto va arriba y chico, como el icono de
      una aplicación. La foto va a todo el ancho, como en cualquier tienda,
-     pero con la altura topada: el nombre tiene que seguir entrando en la
-     primera pantalla. */
+     pero con la altura topada: el nombre y el botón de WhatsApp tienen que
+     seguir entrando en la primera pantalla. */
   .ficha-grid{grid-template-columns:1fr;gap:18px}
   .ficha-foto{width:88px}
   .ficha-foto:not(:empty){width:100%;aspect-ratio:auto;height:clamp(220px,36vh,300px)}
