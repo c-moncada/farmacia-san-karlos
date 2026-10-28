@@ -32,4 +32,17 @@ export const ALTAS = [
   { nombre: 'Myo D-Chiro Inositol Fitamin x 120 Cap', categoria: 'Vitaminas y suplementos' },
   { nombre: 'Colageno C/Acido Hialuronico Pharmatek x 100 Cap', categoria: 'Vitaminas y suplementos' },
   { nombre: 'Omega 3-6-9 Vesa x 100 Cap', categoria: 'Vitaminas y suplementos' },
+
+  /* De las fotos de producto que mandó la farmacia el 28 de octubre de 2026,
+     las que no estaban en el catálogo. Los nombres siguen a los de al lado
+     ("Metamucil Blanco 504G.", "FibraFlat 400G. Natural"). */
+  // El de adulto está en "Otros productos"; este va con los otros rocíos nasales.
+  { nombre: 'Brisa Marina Manzanilla 20ml', categoria: 'Sprays e inhaladores' },
+  // El "Sabor Natural" de 210 g; el sistema llama "Blanco" al de 504.
+  { nombre: 'Metamucil Blanco 210G.', categoria: 'Otros productos' },
+  // En la foto no se lee el peso: el frasco es del tamaño del Natural de 400 g.
+  { nombre: 'FibraFlat 400G. Manzana', categoria: 'Otros productos' },
+  { nombre: 'Psyllium Natural 200G.', categoria: 'Otros productos' },
+  // Gentamicina, betametasona, tolnaftato y clioquinol: otra fórmula que la de 30 g.
+  { nombre: 'Gencloben Forte Crema 20G.', categoria: 'Cremas, ungüentos y geles' },
 ];

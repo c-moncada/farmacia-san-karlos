@@ -179,7 +179,17 @@ la foto de la base**: son el producto que está en el estante, no uno parecido.
   esa, se dio de alta la de 20 como producto aparte.
 - Para tapar una etiqueta sin dejar un manchón se usó *inpainting* (OpenCV,
   `cv2.inpaint` con Telea) sobre la forma de la etiqueta, en un entorno de
-  Python aparte: no es dependencia del proyecto.
+  Python aparte: no es dependencia del proyecto. Sirve en fondos lisos (el
+  frasco blanco, la tapa de una caja). Sobre una etiqueta grande encima de
+  letras arrastra el blanco de las letras vecinas y deja un manchón: ahí (28
+  de octubre de 2026) cada fila del hueco se rellenó con el color de fondo de
+  los dos costados, sin contar letras blancas ni bordes negros, y se suavizó.
+  Antes de borrar conviene dibujar la máscara sobre la foto ampliada: un borde
+  de etiqueta que queda medio milímetro afuera se ve como una rayita blanca.
+  Lo que la etiqueta tapaba no se inventa: queda el fondo liso. Las dos
+  excepciones son de forma, no de texto: la raya blanca de Minot se completó
+  copiando el tramo que quedó a la vista, y la "U" de Umbrella Gel se
+  redibujó como la de Umbrella Crema (es el mismo logo).
 
 Las primeras 18 salieron de los estados del 13 de octubre de 2026. Siete
 eran de productos que ya estaban: Griin Skin, Depilex Avena, Nivea Sun 50+,
@@ -189,6 +199,27 @@ se dieron de alta ese día desde `backend/db/altas.js` (ver "El panel").
 Se cruzaron con la copia del catálogo del 29 de septiembre (la red de la
 sesión de Claude no llegaba a la API): si alguno se renombró desde entonces,
 el aviso aparece en el build de Vercel. Ver el pendiente 7.
+
+**El segundo lote** (28 de octubre de 2026): 51 fotos que la farmacia sacó
+en el mostrador, cada caja parada contra la laptop (la carpeta `img nuevas`,
+que no se versiona). Dieron 57 productos: 52 que ya estaban y 5 que se
+dieron de alta (ver el pendiente 7). Lo que se decidió con el usuario:
+
+- **"ASOL" es, en el sistema de la farmacia, la línea de genéricos
+  SolFarma** (cajas SolFarma y Caplin Point). Por eso Amoxicilina + Clav.,
+  Amoxicilina en suspensión, Trimetroprin jarabe, Loratadina, Beclometasona
+  nasal y Glibenclamida "ASOL" llevan la foto de esas cajas.
+- Lo que se vende suelto ("x 1 Tab. Uni.", la jeringa de insulina Nipro, las
+  "Curitas Larga x 1 Uni.") lleva la foto de la caja de donde sale. Las
+  curitas largas son las CureBand Venditas Standard.
+- Quedó afuera la caja de jeringas de insulina Hospro: el catálogo solo tiene
+  la Nipro.
+- Se borraron las etiquetas de Minot, Daflon 1000, las dos Umbrella,
+  Sarpiol, Calamina Lancasco, Fixodent, Lactibón Fem, Gencloben Forte y las
+  de la tapa de las cajitas de Brisa Marina y Decalan spray.
+- En la pared, detrás del mostrador, hay papelitos con anotaciones de la
+  familia: los recortes de Fleet, Decalan tabletas y Alka-Seltzer se cortaron
+  justo debajo. Mirar eso en cada foto nueva antes de recortar.
 
 ## La regla que sostiene todo: el HTML sale escrito
 
@@ -668,6 +699,13 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    60 Tab", que ya estaba y no dice la marca, es la misma Fitamin en gomitas
    (si lo es, ocultar uno de los dos), y confirmar que "Nivea Crema Bote 400
    ml" es la Regeneración Intensiva de la foto.
+   **Del 28 de octubre de 2026** (el segundo lote de fotos): Brisa Marina
+   Manzanilla 20ml, Metamucil Blanco 210G. (el "Sabor Natural": el sistema
+   llama "Blanco" al de 504), FibraFlat 400G. Manzana (el peso no se lee en la
+   foto: el frasco es del tamaño del Natural de 400 g), Psyllium Natural 200G.
+   y Gencloben Forte Crema 20G. (gentamicina, betametasona, tolnaftato y
+   clioquinol, otra fórmula que la de 30 g). Falta lo mismo: que el dueño los
+   deje con el nombre de su sistema.
 
 ## El catálogo (`/catalogo`)
 
