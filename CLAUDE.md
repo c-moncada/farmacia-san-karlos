@@ -202,13 +202,14 @@ el aviso aparece en el build de Vercel. Ver el pendiente 7.
 
 **El segundo lote** (28 de octubre de 2026): 51 fotos que la farmacia sacó
 en el mostrador, cada caja parada contra la laptop (la carpeta `img nuevas`,
-que no se versiona). Dieron 57 productos: 52 que ya estaban y 5 que se
+que no se versiona), y una más que el usuario mandó después por el chat
+(Irbesartan 300 mg). Dieron 58 productos: 53 que ya estaban y 5 que se
 dieron de alta (ver el pendiente 7). Lo que se decidió con el usuario:
 
 - **"ASOL" es, en el sistema de la farmacia, la línea de genéricos
   SolFarma** (cajas SolFarma y Caplin Point). Por eso Amoxicilina + Clav.,
-  Amoxicilina en suspensión, Trimetroprin jarabe, Loratadina, Beclometasona
-  nasal y Glibenclamida "ASOL" llevan la foto de esas cajas.
+  Amoxicilina en suspensión, Trimetroprin jarabe, Loratadina, Irbesartan,
+  Beclometasona nasal y Glibenclamida "ASOL" llevan la foto de esas cajas.
 - Lo que se vende suelto ("x 1 Tab. Uni.", la jeringa de insulina Nipro, las
   "Curitas Larga x 1 Uni.") lleva la foto de la caja de donde sale. Las
   curitas largas son las CureBand Venditas Standard.
