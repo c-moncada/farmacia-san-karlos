@@ -18,7 +18,8 @@ create table if not exists productos (
   categoria   text not null,
   -- Unidades vendidas en el período del inventario del que salió la carga
   -- inicial. No se muestra: ordena la cola de revisión de fotos, para que lo
-  -- que más se vende tenga foto primero.
+  -- que más se vende tenga foto primero, y las listas del sitio (la API
+  -- manda el orden, nunca la cantidad).
   vendidas    integer not null default 0,
   -- Ocultar en vez de borrar: un producto que se deja de traer puede volver.
   visible     boolean not null default true,

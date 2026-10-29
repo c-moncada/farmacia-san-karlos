@@ -125,10 +125,13 @@ function exigirClave(req) {
 --------------------------------------------------------------------------- */
 async function catalogo() {
   const { rows } = await consulta(
-    `select nombre, categoria, imagen_miniatura, imagen_fuente, nota
+    `select nombre, categoria, vendidas, imagen_miniatura, imagen_fuente, nota
        from productos where visible`,
   );
-  rows.sort((a, b) => orden.compare(a.nombre, b.nombre));
+  /* Lo que más se vende, primero; los empates (casi dos tercios no tienen
+     ventas), en orden alfabético. Se manda el orden y no las ventas: este
+     pedido es público y las cantidades no se publican. */
+  rows.sort((a, b) => b.vendidas - a.vendidas || orden.compare(a.nombre, b.nombre));
 
   /* Categorías por cantidad de productos, "Otros productos" siempre al final:
      un chip de 11 productos arriba de uno de 807 solo alarga el camino. */
@@ -155,8 +158,9 @@ async function catalogo() {
          sea un enlace que se puede compartir. */
       ancla: `c${i}-${normalizar(nombre).toLowerCase().replace(/ /g, '-')}`,
     })),
-    /* [nombre, índice de categoría, miniatura o null, nota o null]. Arreglos y
-       no objetos: repetir las claves 2.860 veces no dice nada nuevo. */
+    /* [nombre, índice de categoría, miniatura o null, nota o null], en orden
+       de ventas. Arreglos y no objetos: repetir las claves 2.860 veces no
+       dice nada nuevo. */
     productos: rows.map((r) => [r.nombre, indice.get(r.categoria), r.imagen_miniatura ?? null, r.nota ?? null]),
     creditos: [...creditos].map(([fuente, n]) => ({ fuente, cuenta: n, ...FUENTES[fuente] })),
   };
