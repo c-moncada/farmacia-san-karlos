@@ -11,7 +11,7 @@ React + Vite, con **pre-renderizado a HTML estático** en el paso de compilació
 - **Rubro:** medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal, primeros auxilios
 - **Servicio a domicilio:** sí
 - **Instagram:** @farmaciasankarlos
-- **Facebook:** facebook.com/farmaciasankarlos, página de negocio creada el 14 de octubre de 2026 (categorías Farmacia, Tienda de cosméticos y Salud/belleza; dirección, horario y área de servicio cargados). Vive en `NEGOCIO.facebook`, sale en el footer, en "Visitanos" y en el `sameAs` del JSON-LD. La administra un perfil personal: conviene sumar a otra persona como administradora. Faltan el botón y la conexión de WhatsApp, que piden un código que llega al 3282-8249. Hasta el 28 de octubre de 2026 tenía 9 publicaciones, todas del 14 (la presentación fijada, domicilio, piel, vitaminas, catálogo, cómo llegar, Keri y "Si volvés"); de la segunda tanda de `redes/facebook/publicaciones/` quedan 10 sin publicar.
+- **Facebook:** facebook.com/farmaciasankarlos, página de negocio creada el 14 de octubre de 2026 (categorías Farmacia, Tienda de cosméticos y Salud/belleza; dirección, horario y área de servicio cargados). Vive en `NEGOCIO.facebook`, sale en el footer, en "Visitanos" y en el `sameAs` del JSON-LD. La administra un perfil personal: conviene sumar a otra persona como administradora. Faltan el botón y la conexión de WhatsApp, que piden un código que llega al 3282-8249. Hasta el 28 de octubre de 2026 tenía 9 publicaciones, todas del 14 (la presentación fijada, domicilio, piel, vitaminas, catálogo, cómo llegar, Keri y "Si volvés"); las 10 que faltaban de la segunda tanda (`redes/facebook/publicaciones/`) se programaron el 28 de octubre en el Planificador, una por día del 29 de octubre al 7 de noviembre, a las 12:00 (ver `TEXTOS.md`). Si una lleva horarios en el texto, Facebook pregunta "¿Organizas un evento?": se elige "Realizar publicación original", o no queda programada.
 - **Teléfono:** 3282-8249 (+504), desde el 29 de septiembre de 2026; antes era 9978-3019. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:`, en el JSON-LD (`telephone`), en el aviso sin JavaScript del catálogo y es **también el número de WhatsApp** de todos los botones de consulta. El Perfil de Empresa de Google ya lo tiene, con WhatsApp como chat (confirmado el 15 de octubre de 2026): si un día cambia, se cambia en los dos, porque si el sitio y el perfil dicen números distintos Google desconfía de los dos.
 - **Propietario:** el papá de Carlos. Farmacia atendida por su dueño.
 
@@ -1242,9 +1242,9 @@ primeras notas (13). Con tres días no se puede saber cuál de las dos lo movió
 **Ojo**: la frase "Si no lo tenemos, lo conseguimos" ya no vale (el usuario
 aclaró el 17 de octubre de 2026 que no es así) y se sacó del sitio y, el 28
 de octubre, de la publicación fijada de Facebook. Sigue en esta descripción
-del Perfil de Empresa (cambiarla la hace el usuario desde el panel) y en los
-textos de `redes/facebook/` que no se publicaron (la publicación 05 y las
-respuestas de Messenger del LEEME): sacarla antes de usarlos.
+del Perfil de Empresa (cambiarla la hace el usuario desde el panel) y en las
+respuestas de Messenger de `redes/facebook/LEEME.md`: sacarla antes de
+usarlas. La publicación 05 de Facebook ya se programó sin ella.
 
 > En Farmacia San Karlos vas a encontrar lo que necesitás y, sobre todo, a alguien que de verdad te escuche. Medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal y primeros auxilios: todo en un solo lugar.
 >
