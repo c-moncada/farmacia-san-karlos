@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-29T18:45:18.620Z",
+  "title": "Design System: Farmacia San Karlos",
+  "extensions": {
+    "colorMeta": {
+      "suelo": {
+        "role": "neutral",
+        "displayName": "Suelo de cal",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "placa": {
+        "role": "neutral",
+        "displayName": "Placa",
+        "canonical": "#FEFEFC",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262625",
+          "#454544",
+          "#666664",
+          "#898988",
+          "#AEAEAC",
+          "#D1D1D0",
+          "#EEEEED"
+        ]
+      },
+      "placa-hover": {
+        "role": "neutral",
+        "displayName": "Placa al pasar el mouse",
+        "canonical": "#F1F6F2",
+        "tonalRamp": [
+          "#0A0C0A",
+          "#252725",
+          "#434643",
+          "#636764",
+          "#868A87",
+          "#ABAFAC",
+          "#CFD2CF",
+          "#EDEFED"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#DADFD6",
+        "tonalRamp": [
+          "#0A0C09",
+          "#252723",
+          "#434640",
+          "#646860",
+          "#878B83",
+          "#ACAFA9",
+          "#CFD2CC",
+          "#EDEFEB"
+        ]
+      },
+      "linea-fuerte": {
+        "role": "neutral",
+        "displayName": "Línea de control",
+        "canonical": "#B2BBB2",
+        "tonalRamp": [
+          "#090C09",
+          "#232823",
+          "#414741",
+          "#616961",
+          "#848C84",
+          "#A9B0A9",
+          "#CDD3CD",
+          "#EBF0EB"
+        ]
+      },
+      "ladrillo": {
+        "role": "primary",
+        "displayName": "Ladrillo hondo",
+        "canonical": "#2F6B53",
+        "tonalRamp": [
+          "#001007",
+          "#082E20",
+          "#214F3D",
+          "#3B735C",
+          "#61967F",
+          "#8DBAA5",
+          "#B6DBC9",
+          "#D8F7E8"
+        ]
+      },
+      "ladrillo-piso": {
+        "role": "primary",
+        "displayName": "Ladrillo del piso",
+        "canonical": "#84B89D",
+        "tonalRamp": [
+          "#001007",
+          "#0F2D1F",
+          "#284E3C",
+          "#42725A",
+          "#68957E",
+          "#92B9A4",
+          "#BADAC8",
+          "#DBF6E7"
+        ]
+      },
+      "ladrillo-claro": {
+        "role": "primary",
+        "displayName": "Ladrillo claro",
+        "canonical": "#D6E7DD",
+        "tonalRamp": [
+          "#070D09",
+          "#202924",
+          "#3D4842",
+          "#5C6A62",
+          "#7F8D85",
+          "#A5B1AA",
+          "#C9D4CE",
+          "#E8F1EC"
+        ]
+      },
+      "verde": {
+        "role": "primary",
+        "displayName": "Verde acción",
+        "canonical": "#22604A",
+        "tonalRamp": [
+          "#001008",
+          "#082E21",
+          "#214F3E",
+          "#3A735D",
+          "#619680",
+          "#8CBAA6",
+          "#B5DBCA",
+          "#D7F7E9"
+        ]
+      },
+      "verde-hover": {
+        "role": "primary",
+        "displayName": "Verde acción, hover",
+        "canonical": "#194B39",
+        "tonalRamp": [
+          "#000F08",
+          "#0F2D22",
+          "#284E3F",
+          "#43715E",
+          "#689481",
+          "#92B8A7",
+          "#BADACB",
+          "#DBF6EA"
+        ]
+      },
+      "verde-noche": {
+        "role": "neutral",
+        "displayName": "Verde noche",
+        "canonical": "#133629",
+        "tonalRamp": [
+          "#020E09",
+          "#172B23",
+          "#314C40",
+          "#4D6F60",
+          "#719283",
+          "#99B6A9",
+          "#C0D8CD",
+          "#E0F4EB"
+        ]
+      },
+      "verde-tenue": {
+        "role": "primary",
+        "displayName": "Verde tenue",
+        "canonical": "#DDEAE2",
+        "tonalRamp": [
+          "#080C0A",
+          "#222824",
+          "#3F4742",
+          "#5E6963",
+          "#818C86",
+          "#A7B1AB",
+          "#CBD3CE",
+          "#EAF0EC"
+        ]
+      },
+      "verde-tenue-hover": {
+        "role": "primary",
+        "displayName": "Verde tenue, hover",
+        "canonical": "#CFE3D7",
+        "tonalRamp": [
+          "#060D09",
+          "#1F2923",
+          "#3B4941",
+          "#5A6B61",
+          "#7D8E84",
+          "#A4B2A9",
+          "#C8D5CD",
+          "#E7F1EB"
+        ]
+      },
+      "taco": {
+        "role": "tertiary",
+        "displayName": "Taco",
+        "canonical": "#1C1D1A",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262725",
+          "#444543",
+          "#656763",
+          "#888A86",
+          "#ADAEAB",
+          "#D0D1CF",
+          "#EEEFEC"
+        ]
+      },
+      "taco-suave": {
+        "role": "tertiary",
+        "displayName": "Taco verde",
+        "canonical": "#1F3E31",
+        "tonalRamp": [
+          "#030E09",
+          "#182B23",
+          "#334B40",
+          "#4F6E60",
+          "#739183",
+          "#9BB5A9",
+          "#C1D7CC",
+          "#E1F4EB"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#16201B",
+        "tonalRamp": [
+          "#080C0A",
+          "#222825",
+          "#3F4743",
+          "#5E6963",
+          "#818C86",
+          "#A7B1AB",
+          "#CBD3CF",
+          "#E9F0ED"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta secundaria",
+        "canonical": "#4A5851",
+        "tonalRamp": [
+          "#070D0A",
+          "#202925",
+          "#3D4843",
+          "#5C6A63",
+          "#7F8D86",
+          "#A5B1AB",
+          "#CAD4CF",
+          "#E8F1EC"
+        ]
+      },
+      "pared": {
+        "role": "secondary",
+        "displayName": "Pared mostaza",
+        "canonical": "#EAD37C",
+        "tonalRamp": [
+          "#130A00",
+          "#322500",
+          "#544400",
+          "#796500",
+          "#9C883B",
+          "#BEAE6F",
+          "#DFD19D",
+          "#FAEFC4"
+        ]
+      },
+      "pared-2": {
+        "role": "secondary",
+        "displayName": "Sombra de la pared",
+        "canonical": "#4A4322",
+        "tonalRamp": [
+          "#0E0B01",
+          "#2B2713",
+          "#4B452B",
+          "#6D6746",
+          "#908A6A",
+          "#B4AF93",
+          "#D6D2BA",
+          "#F3EFDB"
+        ]
+      },
+      "madera": {
+        "role": "secondary",
+        "displayName": "Madera",
+        "canonical": "#9A3E22",
+        "tonalRamp": [
+          "#200000",
+          "#471102",
+          "#722C16",
+          "#A0482E",
+          "#C56E54",
+          "#E59881",
+          "#FFBFAB",
+          "#FFE0CF"
+        ]
+      },
+      "madera-luz": {
+        "role": "secondary",
+        "displayName": "Luz de la madera",
+        "canonical": "#B4583A",
+        "tonalRamp": [
+          "#200000",
+          "#471201",
+          "#712D16",
+          "#9F492D",
+          "#C46F53",
+          "#E39980",
+          "#FFC0AB",
+          "#FFE0CE"
+        ]
+      },
+      "cartulina": {
+        "role": "tertiary",
+        "displayName": "Cartulina",
+        "canonical": "#F5D13D",
+        "tonalRamp": [
+          "#160700",
+          "#372300",
+          "#5B4100",
+          "#826200",
+          "#A58600",
+          "#C7AD49",
+          "#E6D182",
+          "#FFEFAE"
+        ]
+      },
+      "abierto": {
+        "role": "tertiary",
+        "displayName": "Abierto",
+        "canonical": "#1F8F5C",
+        "tonalRamp": [
+          "#001202",
+          "#003215",
+          "#00542F",
+          "#027A4B",
+          "#439E6E",
+          "#78C097",
+          "#A6E1BD",
+          "#CBFCDE"
+        ]
+      },
+      "cerrado": {
+        "role": "tertiary",
+        "displayName": "Cerrado",
+        "canonical": "#A8541E",
+        "tonalRamp": [
+          "#1F0100",
+          "#451500",
+          "#6F3001",
+          "#9C4D1A",
+          "#C17246",
+          "#E09C76",
+          "#FDC2A3",
+          "#FFE2C8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "El titular del hero y el del catálogo; tres renglones en escritorio."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Los títulos de sección de la portada."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Rubros, razones, preguntas, bloques y el título de cada repisa (800, clamp 1.18rem a 1.42rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Para leer, 44 a 62 caracteres. El nombre en la caja de producto va en 600, 0.95rem, interlineado 1.28."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botones, chips, navegación; números con tabular-nums."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra",
+        "value": "0 0 0 1px rgba(19,54,41,.08),0 1px 2px rgba(19,54,41,.07),0 18px 38px -18px rgba(19,54,41,.34)",
+        "purpose": "Lo que está apoyado encima: fotos, placas, mosaico, preguntas."
+      },
+      {
+        "name": "caja-parada",
+        "value": "0 0 0 1px rgba(19,54,41,.09),0 10px 20px -14px rgba(19,54,41,.42)",
+        "purpose": "La caja de producto parada sobre la repisa."
+      },
+      {
+        "name": "caja-elegida",
+        "value": "0 0 0 2px #22604A,0 10px 20px -14px rgba(19,54,41,.42)",
+        "purpose": "La caja cuyo producto está en la lista de consulta."
+      },
+      {
+        "name": "flecha-repisa",
+        "value": "0 0 0 1px rgba(19,54,41,.1),0 10px 24px -12px rgba(19,54,41,.5)",
+        "purpose": "Las flechas que flotan sobre la repisa, solo con mouse."
+      },
+      {
+        "name": "canto-encabezado",
+        "value": "0 8px 12px -8px rgba(80,32,14,.45)",
+        "purpose": "La sombra cálida del canto de madera al pie del encabezado del catálogo."
+      },
+      {
+        "name": "canto-repisa",
+        "value": "0 12px 14px -10px rgba(80,32,14,.45)",
+        "purpose": "La sombra cálida del canto de madera bajo cada repisa."
+      }
+    ],
+    "motion": [
+      {
+        "name": "curva",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "La curva de la casa: el piso que se coloca, el menú, la flecha que se corre, Agregar que se achica a .97."
+      },
+      {
+        "name": "colocar",
+        "value": ".7s cubic-bezier(.16,1,.3,1), retraso 120ms + 34ms por pieza",
+        "purpose": "El único momento animado: cada baldosa del hero baja a su lugar. Con prefers-reduced-motion ya están puestas."
+      },
+      {
+        "name": "repisa",
+        "value": "scrollBy 80% del ancho, smooth (auto con prefers-reduced-motion)",
+        "purpose": "Lo que corre una flecha de la repisa: una tanda menos una caja."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "telefono-chico",
+        "value": "420px"
+      },
+      {
+        "name": "telefono",
+        "value": "560px"
+      },
+      {
+        "name": "estante-3",
+        "value": "640px"
+      },
+      {
+        "name": "tableta",
+        "value": "760px"
+      },
+      {
+        "name": "estante-4",
+        "value": "900px"
+      },
+      {
+        "name": "una-columna",
+        "value": "980px"
+      },
+      {
+        "name": "hamburguesa",
+        "value": "1040px"
+      },
+      {
+        "name": "estante-5",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "WhatsApp, la acción principal: verde con sombra corta y pegada; al apretar baja 1px.",
+      "html": "<button class=\"ds-btn\">Escribinos por WhatsApp</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border:0;border-radius:8px;background:#22604A;color:#fff;font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-weight:650;font-size:.97rem;letter-spacing:-.01em;box-shadow:0 1px 2px rgba(19,54,41,.2),0 4px 10px -4px rgba(19,54,41,.35);cursor:pointer;transition:background-color .2s ease,transform .15s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#194B39}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #22604A;outline-offset:2px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Sobre placa, con borde que se oscurece al pasar el mouse.",
+      "html": "<button class=\"ds-btn2\">Ver el catálogo</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;height:50px;padding:0 24px;border:1px solid #B2BBB2;border-radius:8px;background:#FEFEFC;color:#16201B;font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-weight:650;font-size:.97rem;cursor:pointer;transition:border-color .2s ease,transform .15s cubic-bezier(.16,1,.3,1)}.ds-btn2:hover{border-color:#4A5851}.ds-btn2:active{transform:translateY(1px)}.ds-btn2:focus-visible{outline:3px solid #22604A;outline-offset:2px}"
+    },
+    {
+      "name": "Chip de categoría",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro del catálogo con la cuenta en una pastillita; el elegido, verde lleno.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">Vitaminas <span>214</span></button><button class=\"ds-chip\" aria-pressed=\"true\">Cuidado del bebé <span>96</span></button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 8px 0 12px;border:1px solid #DADFD6;border-radius:8px;background:#fff;font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-size:.88rem;font-weight:550;color:#16201B;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}.ds-chip span{padding:2px 6px;border-radius:6px;background:#DDEAE2;color:#22604A;font-size:.76rem;font-weight:650;font-variant-numeric:tabular-nums}.ds-chip:hover{border-color:#B2BBB2}.ds-chip[aria-pressed=true]{background:#22604A;border-color:#22604A;color:#fff}.ds-chip[aria-pressed=true] span{background:rgba(255,255,255,.18);color:#fff}.ds-chip:focus-visible{outline:3px solid #22604A;outline-offset:2px}"
+    },
+    {
+      "name": "Buscador del catálogo",
+      "kind": "input",
+      "refersTo": "placa",
+      "description": "La caja de búsqueda pegada bajo el header, con la lupa verde.",
+      "html": "<label class=\"ds-caja\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" fill=\"none\" stroke=\"#22604A\" stroke-width=\"1.75\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg><input type=\"search\" placeholder=\"Buscá: gasa, jarabe, pañales...\"></label>",
+      "css": ".ds-caja{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #B2BBB2;border-radius:12px;padding:0 8px 0 18px;box-shadow:0 1px 2px rgba(19,54,41,.06),0 10px 24px -16px rgba(19,54,41,.38);transition:border-color .2s ease,box-shadow .2s ease}.ds-caja:focus-within{border-color:#22604A;box-shadow:0 0 0 4px rgba(34,96,74,.14),0 10px 24px -16px rgba(19,54,41,.38)}.ds-caja input{flex:1;border:0;outline:0;background:none;font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-size:1.05rem;font-weight:500;color:#16201B;padding:16px 0}.ds-caja input::placeholder{color:#4A5851}"
+    },
+    {
+      "name": "La repisa con sus cajas",
+      "kind": "custom",
+      "refersTo": "caja-producto",
+      "description": "Firma del catálogo: el título de la repisa, las cajas paradas (frente con la marca en su tono, nombre entero, Agregar), la caja final y el canto de madera abajo; la flecha solo con mouse.",
+      "html": "<section class=\"ds-repisa\"><h2 class=\"ds-titulo\"><span class=\"ds-ico\"></span>Cuidado del bebé <span class=\"ds-cuenta\">96</span></h2><div class=\"ds-fila\"><ul class=\"ds-lista\"><li><a href=\"#\"><span class=\"ds-frente\">Pedialyte</span>Pedialyte Coco 500ml</a><button class=\"ds-agregar\" aria-pressed=\"false\">Agregar</button></li><li><a href=\"#\"><span class=\"ds-frente\">Gerber</span>Gerber Manzana 113g <span class=\"ds-agotado\">Posiblemente agotado</span></a><button class=\"ds-agregar\" aria-pressed=\"true\">Agregado</button></li><li class=\"ds-vermas\"><a href=\"#\"><span class=\"ds-cuadro\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span>Ver los 96 productos de Cuidado del bebé</a></li></ul><button class=\"ds-flecha\" aria-label=\"Siguientes\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9.5 5.5 6.5 6.5-6.5 6.5\"/></svg></button></div></section>",
+      "css": ".ds-repisa{font-family:Archivo,'Segoe UI',system-ui,sans-serif;color:#16201B;max-width:620px}.ds-titulo{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0 14px;font-size:1.3rem;font-weight:800;letter-spacing:-.022em}.ds-ico{width:36px;height:36px;border-radius:8px;background:#F5EBC8}.ds-cuenta{padding:3px 8px;border-radius:6px;background:#DDEAE2;color:#22604A;font-size:.8rem;font-weight:650;letter-spacing:0}.ds-fila{position:relative;padding-bottom:12px;background:linear-gradient(#B4583A,#B4583A) 0 calc(100% - 9px)/100% 3px no-repeat,linear-gradient(#9A3E22,#9A3E22) 0 100%/100% 9px no-repeat;box-shadow:0 12px 14px -10px rgba(80,32,14,.45)}.ds-lista{list-style:none;margin:0;padding:6px 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:172px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ds-lista>li{display:flex;flex-direction:column;scroll-snap-align:start;background:#FEFEFC;border-radius:10px 10px 4px 4px;box-shadow:0 0 0 1px rgba(19,54,41,.09),0 10px 20px -14px rgba(19,54,41,.42);transition:box-shadow .2s cubic-bezier(.16,1,.3,1)}.ds-lista>li:has(>[aria-pressed=true]){box-shadow:0 0 0 2px #22604A,0 10px 20px -14px rgba(19,54,41,.42)}.ds-lista>li>a{flex:1;display:flex;flex-direction:column;padding:0 12px;color:#16201B;text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.28;overflow-wrap:anywhere}.ds-lista>li>a:hover{text-decoration:underline;text-decoration-color:#B2BBB2}.ds-frente{display:flex;align-items:flex-end;height:112px;margin:0 -12px 10px;padding:12px 12px 10px;border-radius:10px 10px 0 0;background:#F5EBC8;color:#7F620F;font-size:1.4rem;font-weight:800;line-height:1.04;letter-spacing:-.02em}.ds-agotado{align-self:flex-start;margin-top:8px;padding:3px 8px 3px 20px;border-radius:6px;font-size:.74rem;font-weight:650;color:#9A3E22;background:linear-gradient(#A8541E,#A8541E) 8px 50%/6px 6px no-repeat,#F4E1D6;box-shadow:inset 0 0 0 1px #EBCDBC}.ds-agregar{min-height:42px;margin:12px;border:0;border-radius:8px;background:#DDEAE2;color:#22604A;font:inherit;font-size:.88rem;font-weight:650;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .16s cubic-bezier(.16,1,.3,1)}.ds-agregar:hover:not([aria-pressed=true]){background:#CFE3D7}.ds-agregar:active{transform:scale(.97)}.ds-agregar[aria-pressed=true]{background:#22604A;color:#fff}.ds-agregar:focus-visible{outline:3px solid #22604A;outline-offset:2px}.ds-lista>.ds-vermas{background:#DDEAE2;box-shadow:none}.ds-vermas>a{justify-content:center;align-items:center;gap:14px;padding:18px 16px;text-align:center;color:#22604A;font-weight:700}.ds-cuadro{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:#FEFEFC;box-shadow:0 1px 2px rgba(19,54,41,.12)}.ds-flecha{position:absolute;right:-22px;top:62px;translate:0 -50%;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:#FEFEFC;color:#22604A;cursor:pointer;box-shadow:0 0 0 1px rgba(19,54,41,.1),0 10px 24px -12px rgba(19,54,41,.5);transition:scale .16s cubic-bezier(.16,1,.3,1),background-color .15s ease}.ds-flecha:hover{background:#F1F6F2}.ds-flecha:active{scale:.97}.ds-flecha:focus-visible{outline:3px solid #22604A;outline-offset:2px}"
+    },
+    {
+      "name": "Placa",
+      "kind": "card",
+      "refersTo": "placa",
+      "description": "Superficie clara con la sombra de la casa: la dirección del hero, Visitanos, las preguntas.",
+      "html": "<div class=\"ds-placa\"><strong>Avenida Gutemberg, frente a Banco de Occidente</strong><p>Lunes a sábado, 8:00 a.m. a 7:00 p.m.</p></div>",
+      "css": ".ds-placa{background:#FEFEFC;border-radius:10px;padding:14px 20px;font-family:Archivo,'Segoe UI',system-ui,sans-serif;color:#16201B;box-shadow:0 0 0 1px rgba(19,54,41,.08),0 1px 2px rgba(19,54,41,.07),0 18px 38px -18px rgba(19,54,41,.34)}.ds-placa p{margin:4px 0 0;color:#4A5851}"
+    },
+    {
+      "name": "Barra de la lista",
+      "kind": "nav",
+      "refersTo": "button-claro",
+      "description": "Verde noche, el número en un cuadrito de cartulina y Enviar por WhatsApp en botón claro.",
+      "html": "<div class=\"ds-bandeja\"><span class=\"ds-num\">3</span><span>productos en tu lista</span><button class=\"ds-claro\">Enviar por WhatsApp</button></div>",
+      "css": ".ds-bandeja{display:flex;align-items:center;gap:12px;max-width:640px;padding:10px 10px 10px 14px;border-radius:10px;background:#133629;color:#fff;font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-weight:600}.ds-num{display:grid;place-items:center;min-width:28px;height:28px;border-radius:6px;background:#F5D13D;color:#133629;font-weight:800;font-variant-numeric:tabular-nums}.ds-claro{margin-left:auto;height:44px;padding:0 18px;border:0;border-radius:8px;background:#FEFEFC;color:#133629;font:inherit;font-weight:650;cursor:pointer}.ds-claro:hover{background:#DDEAE2}.ds-claro:focus-visible{outline:3px solid #FEFEFC;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El local por dentro.",
+    "overview": "**\"El local por dentro.\"** Todo el sitio sale del interior de la farmacia, que está en sus fotos: el piso de ladrillo hidráulico verde jade con cintas blancas y un taco negro en cada cruce, las paredes mostaza con su zócalo, la madera rojiza de los estantes y las cartulinas amarillas escritas a mano. Nadie más tiene ese local; es lo que separa este sitio de la farmacia de catálogo en serie (blanco clínico, cruz verde, tarjetas con icono).\n\nLa primera versión (30 de septiembre de 2026) tomó solo el piso y quedó gris, plana y vacía. La segunda tomó el local entero: piso, pared, madera y las fotos de verdad. La tercera lo hizo profesional: el mismo local dibujado con oficio, los pisos en tonos suaves verde sobre verde en vez de negro y blanco a todo contraste, las fotos a todo color, las razones en tarjetas con icono. La cuarta (29 de octubre de 2026) llevó el mismo mundo al catálogo: dejó de ser una tabla y pasó a ser los estantes del local.\n\nLa portada persuade: en una pantalla dice que es una farmacia de barrio real, con estantes llenos, y deja a mano WhatsApp y el catálogo. El catálogo opera: son los estantes del local, cada categoría una repisa con sus productos parados encima como cajas, y arriba de todo la repisa de lo más vendido. Lo único que importa ahí es encontrar un producto y mandarlo a la lista.",
+    "keyCharacteristics": [
+      "El hero es una escena: la pared arriba, el piso en perspectiva abajo, y la foto y su placa paradas encima.",
+      "El piso de ladrillo, la pared mostaza y la madera, cada uno con un significado fijo (ver la leyenda).",
+      "El catálogo es un estante: cajas paradas sobre el canto de madera, en repisas que se deslizan de costado.",
+      "Fotos reales en lugar de adornos; las que no existen no se dibujan.",
+      "Una sola familia tipográfica (Archivo), autoalojada, con saltos de peso claros.",
+      "Un único momento animado: las baldosas que bajan a su lugar al cargar."
+    ],
+    "rules": [
+      {
+        "name": "The Craft Rule",
+        "body": "El local se cita, no se calca: los materiales van bajados de",
+        "section": "overview"
+      },
+      {
+        "name": "The Legend Rule",
+        "body": "El piso va donde se habla del lugar (hero, \"Qué encontrás\", Visitanos); la pared, donde habla la gente del local (\"Por qué la gente vuelve\"); la madera, como zócalo y canto de estante (el pie del encabezado del catálogo y el canto bajo cada repisa del catálogo, donde se paran los productos); la cenefa, en el borde del footer del catálogo. Fuera de ahí no aparecen. La madera nunca es un adorno: siempre sostiene algo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cartulina Rule",
+        "body": "El amarillo nunca es un botón ni un fondo de sección. Si aparece en más de tres lugares por pantalla, dejó de marcar. Por eso el puesto de \"Lo más vendido\" va en blanco y no en cartulina.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Gray Rule",
+        "body": "El suelo no vuelve al gris cemento: esa fue la causa principal de que la primera versión se viera vacía.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Ningún rótulo chico en mayúsculas arriba de un título. El título habla solo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Name Rule",
+        "body": "El nombre de un producto va entero, nunca cortado con puntos suspensivos: \"x 1 Tab. Uni.\" es lo que la farmacia reconoce cuando le llega por WhatsApp.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "En una placa, el contorno es el anillo de la sombra, nunca un `border` más una sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar solo fotos reales del local.",
+      "**Do** respetar la leyenda (piso, pared, madera, cenefa).",
+      "**Do** poner el canto de madera bajo cada repisa del catálogo, donde se paran los productos.",
+      "**Do** dibujar el piso en tonos suaves y el taco en verde oscuro.",
+      "**Do** mantener el suelo claro (#FFFFFF).",
+      "**Do** usar Archivo en 800 para títulos y 400 para leer.",
+      "**Do** dejar el titular del hero en tres renglones en escritorio.",
+      "**Do** dibujar iconos nuevos en `Iconos.jsx` (rejilla 24, trazo 1.75).",
+      "**Do** mantener una sola animación de entrada (el piso).",
+      "**Do** mostrar cada producto como una caja parada con su frente (foto, o marca en su tono).",
+      "**Do** escribir el nombre del producto entero.",
+      "**Do** dejar las flechas de la repisa solo para el mouse."
+    ],
+    "donts": [
+      "**Don't** dibujar huecos de fotos que faltan: las que no existen no se muestran.",
+      "**Don't** usar el piso o la pared de fondo de adorno.",
+      "**Don't** usar la madera como franja decorativa donde no sostiene nada.",
+      "**Don't** volver al negro y blanco puros ni al verde saturado a todo contraste.",
+      "**Don't** volver al gris cemento, al blanco hueso ni pasar a crema.",
+      "**Don't** traer una segunda familia ni volver a Google Fonts.",
+      "**Don't** subir el tope de 3.65rem.",
+      "**Don't** usar emoji ni caracteres como ✕ o →.",
+      "**Don't** volver a revelar cada sección al hacer scroll.",
+      "**Don't** volver a los renglones de tabla con el mismo icono repetido, ni meter las categorías en placas.",
+      "**Don't** cortarlo con puntos suspensivos ni \"limpiarlo\".",
+      "**Don't** mostrar una barra de desplazamiento en la repisa.",
+      "**Don't** usar píldoras (radio completo), halos, texto en degradé ni bordes laterales gruesos."
+    ]
+  }
+}

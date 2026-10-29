@@ -284,6 +284,10 @@ export const CATALOGO = {
      para que nadie busque la "A" al principio: ya no es alfabético. Lo
      escriben igual el pre-renderizado y el buscador, o cambiaría al cargar. */
   conteo: (cuantos) => `${cuantos} productos, los más vendidos primero`,
+  /* La primera repisa de /catalogo: los más vendidos de todo el catálogo. La
+     salida, al final de la repisa, va a WhatsApp con el nombre de siempre. */
+  vitrina: 'Lo más vendido',
+  vitrinaSalida: '¿Buscás otro? Escribinos por WhatsApp',
   /* La lista de consulta: la barra que aparece abajo cuando se elige algo. */
   ayudaProducto: 'Suma o quita el producto de tu lista de consulta.',
   listaTitulo: 'Tu lista',

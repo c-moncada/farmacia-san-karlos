@@ -148,9 +148,11 @@ function revisar(html, controles, quien) {
    empieza con un <a href="/producto/…"> (htmlDeProducto, en
    src/catalogo/lista-html.js). Es el camino de Google hasta cada producto. Un
    renglón que llevara a su página con JavaScript seguiría siendo un .cat-item,
-   y la cuenta de productos no se enteraría. */
+   y la cuenta de productos no se enteraría. El <li> puede llevar atributos
+   (data-r, los que se ven en la repisa del resumen), pero el enlace tiene
+   que ser lo primero adentro. */
 const RENGLON = /class="cat-item"/g;
-const RENGLON_CON_ENLACE = /<li class="cat-item"><a\s(?:[^>]*\s)?href="\/producto\/[^"]+"/g;
+const RENGLON_CON_ENLACE = /<li class="cat-item"(?:\s[^>]*)?><a\s(?:[^>]*\s)?href="\/producto\/[^"]+"/g;
 function renglonesSinEnlace(html) {
   return (html.match(RENGLON) ?? []).length - (html.match(RENGLON_CON_ENLACE) ?? []).length;
 }

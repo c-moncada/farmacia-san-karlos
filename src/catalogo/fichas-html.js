@@ -38,6 +38,7 @@ import {
 } from '../data/negocio.js';
 import {
   escapar,
+  fotoGrande,
   htmlDeAvisos,
   htmlDeBandeja,
   htmlDeBuscador,
@@ -170,7 +171,7 @@ function vecinos(grupo, indice) {
    esa forma, va la que hay. */
 function htmlDeFotoGrande(nombre, foto, tipo) {
   if (!foto) return `<div class="ficha-foto" data-tipo="${tipo}"></div>`;
-  const grande = foto.replace(/\.200\.(jpe?g|png|webp)$/i, '.400.$1');
+  const grande = fotoGrande(foto);
   return (
     `<div class="ficha-foto" data-tipo="${tipo}"><img src="${escapar(grande)}"` +
     ` alt="${escapar(nombre)}" width="400" height="400" decoding="async"></div>`
@@ -224,7 +225,9 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
   /* El buscador de siempre, sobre esta categoría sola: "Tabletas y cápsulas"
      son 807 renglones. */
   html += htmlDeBuscador(FICHAS.placeholderCategoria, `Buscar en ${nombre}`);
-  html += '<div class="wrap">';
+  /* cat-con-marca: acá cada caja sin foto lleva su marca en el frente (en
+     /catalogo, solo las de las repisas: ver htmlDeLista). */
+  html += '<div class="wrap cat-con-marca">';
 
   /* Los chips, acá, son enlaces a las otras categorías y no filtros: cada
      una es su propia página. Sin JavaScript funcionan igual, así que no los
@@ -246,7 +249,9 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
     nombre,
     titulo: escapar(nombre),
     cuantos: grupo.length,
-    items: grupo.map(([producto, foto, , agotado]) => htmlDeProducto(producto, foto, CATALOGO, agotado)).join(''),
+    items: grupo
+      .map(([producto, foto, , agotado]) => htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true }))
+      .join(''),
   });
 
   /* Si no está acá, puede estar en otra categoría: el buscador escribe la
@@ -349,14 +354,17 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
 
   html += '<div class="wrap">';
   if (cerca.length) {
-    /* La placa de /catalogo, con el color y el icono de la categoría, pero
-       con el título quieto: acá no hay buscador debajo del cual pegarse. */
+    /* Una repisa como las de /catalogo, con el color y el icono de la
+       categoría: una fila que se desliza, con el título quieto (acá no hay
+       buscador debajo del cual pegarse). */
     html += htmlDeGrupo({
       nombre: categoria.nombre,
       titulo: escapar(FICHAS.masEn(categoria.nombre)),
       cuantos: cerca.length,
       items: cerca
-        .map(([otro, fotoOtro, , agotadoOtro]) => htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro))
+        .map(([otro, fotoOtro, , agotadoOtro]) =>
+          htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro, { conMarca: true }),
+        )
         .join(''),
       clase: 'ficha-vecinos',
       contar: false,

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ParteAltaFicha } from './AppCatalogo.jsx';
 import { iniciarBuscador } from './catalogo/buscar.js';
+import { iniciarEstantes } from './catalogo/estantes.js';
 import { iniciarListaConsulta } from './catalogo/lista-consulta.js';
 import { Footer } from './components/Footer.jsx';
 import './index.css';
@@ -61,6 +62,22 @@ function mostrarChipActual() {
   fila.scrollLeft = actual.offsetLeft - fila.offsetLeft - 16;
 }
 
+/* En la página de un producto, la repisa de vecinos va en orden alfabético y
+   arranca donde estaría este producto en el estante: el último de antes a la
+   vista y después sus otras presentaciones ("Pedialyte Cereza", "Pedialyte
+   Fresa"…). Empezando por la punta, en la de Pedialyte Coco se veían pañales.
+   Mismo orden que fichas-html.js; se corre la repisa, no la página. */
+function mostrarVecinosCercanos(contenedor) {
+  const lista = contenedor.querySelector('.ficha-vecinos .cat-lista');
+  const nombre = contenedor.querySelector('.ficha-texto h1')?.textContent.trim();
+  if (!lista || !nombre) return;
+  const orden = new Intl.Collator('es', { sensitivity: 'base' });
+  const siguiente = [...lista.children].find((li) => orden.compare(li.textContent.trim(), nombre) > 0);
+  const desde = siguiente?.previousElementSibling ?? (siguiente ? null : lista.lastElementChild);
+  if (!desde) return;
+  lista.scrollLeft = desde.offsetLeft - lista.firstElementChild.offsetLeft;
+}
+
 async function arrancar() {
   const contenedor = document.getElementById('catalogo');
 
@@ -77,12 +94,16 @@ async function arrancar() {
      lugar, pero sin descartar lo que no está en esta página. */
   const detenerBuscador = iniciarBuscador(contenedor);
   const detenerLista = iniciarListaConsulta(contenedor, { descartar: false });
+  /* Las flechas de la repisa de vecinos, en la página de un producto. */
+  const detenerEstantes = iniciarEstantes(contenedor);
   completarBusqueda404(contenedor);
   mostrarChipActual();
+  mostrarVecinosCercanos(contenedor);
 
   import.meta.hot?.dispose(() => {
     detenerBuscador();
     detenerLista();
+    detenerEstantes();
   });
 }
 

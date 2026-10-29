@@ -20,7 +20,7 @@
  */
 
 import { existe, FOTOS } from '../data/fotos.js';
-import { FICHAS } from '../data/negocio.js';
+import { enlaceWhatsApp, FICHAS, mensajeGeneral } from '../data/negocio.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
 
 /* El nombre de un producto sale de la base de datos de la farmacia y lleva
@@ -114,12 +114,24 @@ export function htmlDeBandeja(textos) {
 
    loading="lazy" no es opcional: son hasta 2.860 fotos y en pantalla entran
    diez. width/height reservan el lugar, así la lista no salta cuando llegan.
-   Sin foto aprobada no hay <img>: el CSS dibuja el recuadro vacío (ver
-   .cat-item>a::before). */
+   En la caja se ve de unos 150px de ancho: el srcset le da la de 400 a las
+   pantallas que la necesitan, y la de 200 se veía borrosa en un teléfono.
+   Sin foto aprobada no hay <img>: el CSS dibuja el recuadro del tipo (ver
+   .cat-lista>li>a::before). */
 export function htmlDeMiniatura(foto) {
-  return foto
-    ? `<img src="${escapar(foto)}" alt="" width="56" height="56" loading="lazy" decoding="async">`
-    : '';
+  if (!foto) return '';
+  const grande = fotoGrande(foto);
+  const srcset =
+    grande === foto ? '' : ` srcset="${escapar(foto)} 200w, ${escapar(grande)} 400w" sizes="(min-width:640px) 200px, 40vw"`;
+  return `<img src="${escapar(foto)}"${srcset} alt="" width="200" height="200" loading="lazy" decoding="async">`;
+}
+
+/* La foto de 400 de una miniatura de 200: la misma dirección con .400. en
+   vez de .200. (Open Food Facts genera siempre los dos tamaños, y las fotos
+   propias de public/img/productos/ van igual). Si no tiene esa forma, la
+   misma. */
+export function fotoGrande(foto) {
+  return foto.replace(/\.200\.(jpe?g|png|webp)$/i, '.400.$1');
 }
 
 /* Un producto en cualquier lista del sitio: /catalogo, la página de una
@@ -142,12 +154,61 @@ export function htmlDeMiniatura(foto) {
 /* `agotado`: el inventario lo daba en 0 (src/data/agotados.txt). La etiqueta
    "Posiblemente agotado" la pone el CSS ([data-agotado]), como el "Agregar":
    así el textContent sigue siendo solo el nombre, que es lo que indexa el
-   buscador y lo que va a WhatsApp. El botón queda igual: que pregunten. */
-export function htmlDeProducto(nombre, foto, textos, agotado) {
+   buscador y lo que va a WhatsApp. El botón queda igual: que pregunten.
+   `enRepisa` (data-r): está entre los que se ven en la repisa del resumen de
+   /catalogo; los demás los esconde el CSS hasta que se busca. `conMarca`: si
+   no tiene foto, el frente de la caja lleva su marca escrita (data-marca, ver
+   marcaDe). */
+export function htmlDeProducto(nombre, foto, textos, agotado, { enRepisa = false, conMarca = false } = {}) {
   return (
-    `<li class="cat-item"><a href="${rutaProducto(nombre)}"${agotado ? ' data-agotado' : ''}>` +
+    `<li class="cat-item"${enRepisa ? ' data-r' : ''}><a href="${rutaProducto(nombre)}"` +
+    `${agotado ? ' data-agotado' : ''}${conMarca && !foto ? ` data-marca="${escapar(marcaDe(nombre))}"` : ''}>` +
     `${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
     `<button type="button" class="cat-agregar" aria-label="${escapar(textos.listaAgregar)}"></button></li>`
+  );
+}
+
+/* Lo que va grande en el frente de una caja sin foto, como en la cara de la
+   caja: la primera palabra del nombre, y la segunda si la primera es corta
+   ("Gasa Esteril", "Prueba Embarazo", "Pañal Niño"). Sale del nombre y no se
+   inventa nada; lo pinta el CSS (content: attr(data-marca)), así el
+   textContent del enlace sigue siendo el nombre solo. Con el mismo icono en
+   todas las cajas de una repisa, el catálogo parecía vacío. */
+export function marcaDe(nombre) {
+  const [primera, segunda] = nombre.split(/\s+/).map((palabra) => palabra.replace(/[.,;:]+$/, ''));
+  return primera.length < 7 && /^\p{L}{3,}$/u.test(segunda ?? '') ? `${primera} ${segunda}` : primera;
+}
+
+/* Cuántos se ven en cada repisa del resumen, y en la de lo más vendido. */
+const POR_REPISA = 12;
+
+/* "Lo más vendido", la primera repisa de /catalogo: los más vendidos de todo
+   el catálogo (la API los manda primero), con su puesto. Son una copia: cada
+   uno sigue en su categoría como .cat-item, que es lo que cuenta prerender.js
+   y lo que recorre el buscador, así que acá van como .cat-destacado y el
+   nombre viaja en el botón (data-nombre) para la lista de consulta. Va fuera
+   de las .cat-grupo, que el buscador empareja una a una con los chips, y
+   solo se ve en el resumen. */
+function htmlDeVitrina(categorias, productos, textos) {
+  const items = productos.slice(0, POR_REPISA).map(
+    ([nombre, categoria, foto, , agotado], i) =>
+      `<li class="cat-destacado" data-tipo="${tipoDeCategoria(categorias[categoria].nombre)}" data-puesto="${i + 1}">` +
+      `<a href="${rutaProducto(nombre)}"${agotado ? ' data-agotado' : ''}` +
+      `${foto ? '' : ` data-marca="${escapar(marcaDe(nombre))}"`}>${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
+      `<button type="button" class="cat-agregar" data-nombre="${escapar(nombre)}"` +
+      ` aria-label="${escapar(textos.listaAgregar)}"></button></li>`,
+  );
+  /* La salida de la repisa, como la caja "Ver los N" de las demás: acá no hay
+     una categoría a la que ir, y lo que sigue es preguntar. Un enlace de
+     verdad, que funciona sin JavaScript. */
+  items.push(
+    `<li class="cat-ver-mas cat-ver-wa"><a href="${escapar(enlaceWhatsApp(mensajeGeneral()))}"` +
+      ` target="_blank" rel="noopener">${escapar(textos.vitrinaSalida)}</a></li>`,
+  );
+  return (
+    '<section class="cat-vitrina" data-tipo="destacado" aria-labelledby="cat-vitrina-titulo">' +
+    `<h2 class="cat-titulo" id="cat-vitrina-titulo">${escapar(textos.vitrina)}</h2>` +
+    `<div class="cat-fila"><ul class="cat-lista">${items.join('')}</ul></div></section>`
   );
 }
 
@@ -212,10 +273,13 @@ export function htmlDeGrupo({ ancla, nombre, titulo, enlace, cuantos, items, cla
   const clases = clase ? `cat-grupo ${clase}` : 'cat-grupo';
   const cuenta = contar ? ` <span class="cat-cuenta">${cuantos}</span>` : '';
   const cabeza = enlace ? `<a href="${enlace}">${titulo}${cuenta}</a>` : `${titulo}${cuenta}`;
+  /* .cat-fila es la repisa: lleva el canto de madera abajo y, en el resumen,
+     las flechas (catalogo/estantes.js). Va aparte de la lista porque la
+     lista se desliza y el canto no. */
   return (
     `<section class="${clases}"${id} data-tipo="${tipoDeCategoria(nombre)}" style="--items:${cuantos}">` +
     `<h2 class="cat-titulo">${cabeza}</h2>` +
-    `<ul class="cat-lista">${items}</ul>${pie}</section>`
+    `<div class="cat-fila"><ul class="cat-lista">${items}</ul></div>${pie}</section>`
   );
 }
 
@@ -287,13 +351,21 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
 
   html += htmlDeBuscador(textos.placeholder, textos.etiquetaBuscador);
 
-  /* .cat-resumen: sin búsqueda ni filtro, cada categoría muestra solo sus
-     más vendidos (seis, o nueve con tres columnas) y abajo "Ver los N
-     productos", en vez de 807 tabletas antes de llegar a la segunda
-     categoría. El HTML los lleva a todos igual (Google, el buscador): los
-     demás los esconde el CSS, y buscar.js saca la clase apenas se busca o
-     se elige una categoría. */
+  /* .cat-resumen: sin búsqueda ni filtro, /catalogo es el estante: arriba la
+     repisa de lo más vendido y después una por categoría, cada una con sus
+     más vendidos en una fila que se desliza de costado, en vez de 807
+     tabletas antes de llegar a la segunda categoría. El HTML los lleva a
+     todos igual (Google, el buscador): los demás los esconde el CSS, y
+     buscar.js saca la clase apenas se busca o se elige una categoría, y la
+     lista pasa a grilla. */
   html += '<div class="wrap cat-resumen">';
+
+  /* Lo más vendido va primero, pegado al buscador: es lo que tiene que verse
+     sin bajar. Los chips vienen después, como índice de las repisas de cada
+     categoría; al buscar, la vitrina se esconde y quedan otra vez abajo del
+     buscador. */
+  html += htmlDeVitrina(categorias, productos, textos);
+  const enVitrina = new Set(productos.slice(0, POR_REPISA).map(([nombre]) => nombre));
 
   /* Los chips arrancan con "Todo el catálogo" apretado; de ahí en adelante el
      estado lo lleva el buscador con aria-pressed. */
@@ -316,19 +388,31 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
     const { nombre, ancla } = categorias[i];
     const ruta = rutaCategoria(nombre);
 
+    /* En la repisa van los más vendidos de la categoría que no están ya en
+       "Lo más vendido": la de tabletas no repite las nueve de arriba. */
+    let enRepisa = 0;
+    const items = grupo.map(([producto, foto, agotado]) => {
+      const visible = enRepisa < POR_REPISA && !enVitrina.has(producto);
+      if (visible) enRepisa++;
+      /* La marca solo en los que se ven en la repisa: escrita en los 2.876 son
+         ~60 KB más en esta página, y al buscar las cajas van con el icono. */
+      return htmlDeProducto(producto, foto, textos, agotado, { enRepisa: visible, conMarca: visible });
+    });
+    /* Al final de la repisa, la caja que lleva a la categoría entera. Solo en
+       el resumen: al buscar, la lista ya muestra todo lo que coincide. */
+    items.push(
+      `<li class="cat-ver-mas"><a href="${ruta}">${escapar(FICHAS.verTodos(miles(grupo.length), nombre))}</a></li>`,
+    );
+
     /* El título lleva a la página de la categoría (/catalogo/…), con su
-       introducción y su propia dirección para Google. El "Ver los N
-       productos" de abajo, también: solo se ve en el resumen. */
+       introducción y su propia dirección para Google. */
     html += htmlDeGrupo({
       ancla,
       nombre,
       titulo: escapar(nombre),
       enlace: ruta,
       cuantos: grupo.length,
-      items: grupo.map(([producto, foto, agotado]) => htmlDeProducto(producto, foto, textos, agotado)).join(''),
-      pie:
-        `<p class="ficha-todos cat-ver-todos"><a href="${ruta}">` +
-        `${escapar(FICHAS.verTodos(miles(grupo.length), nombre))}</a></p>`,
+      items: items.join(''),
     });
   }
 

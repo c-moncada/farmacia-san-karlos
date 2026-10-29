@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ParteAlta } from './AppCatalogo.jsx';
 import { iniciarBuscador } from './catalogo/buscar.js';
+import { iniciarEstantes } from './catalogo/estantes.js';
 import { iniciarListaConsulta } from './catalogo/lista-consulta.js';
 import { Footer } from './components/Footer.jsx';
 import { CATALOGO } from './data/negocio.js';
@@ -55,6 +56,7 @@ async function arrancar() {
      efecto de un componente que no dibuja nada de eso. */
   const detenerBuscador = iniciarBuscador(contenedor);
   const detenerLista = iniciarListaConsulta(contenedor);
+  const detenerEstantes = iniciarEstantes(contenedor);
 
   /* Solo en desarrollo: sin esto, cada recarga en caliente de Vite deja los
      escuchadores de la versión anterior enganchados y un clic termina sumando
@@ -62,6 +64,7 @@ async function arrancar() {
   import.meta.hot?.dispose(() => {
     detenerBuscador();
     detenerLista();
+    detenerEstantes();
   });
 }
 

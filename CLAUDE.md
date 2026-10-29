@@ -278,6 +278,7 @@ src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin Reac
 src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM
+src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
 src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
@@ -756,14 +757,14 @@ que no sea fácil irse de la página.
   de `altas.js` también arrancan en 0. El número no se actualiza solo: ver
   "Para actualizar las ventas", al final de esta lista.
 - **`/catalogo` arranca en un resumen** (`.cat-resumen`, en el `.wrap` de la
-  lista): cada categoría muestra sus más vendidos, 6 (9 con tres columnas), y
-  abajo "Ver los N productos de …", que lleva a su página. Los demás siguen
-  en el HTML, escondidos por CSS: Google los lee, el buscador los encuentra y
-  la cuenta de `prerender.js` no cambió. `buscar.js` saca la clase apenas se
-  escribe algo o se elige una categoría, y la devuelve con "Todo el
-  catálogo". La página pasó de ~75.000 px de alto a ~7.200 en 1536 px, y de
-  ~215.000 a ~9.700 en el teléfono: antes había que pasar las 807 tabletas
-  para llegar a la segunda categoría.
+  lista), que desde la tarde del mismo día es el estante (ver "El estante",
+  abajo): la repisa de lo más vendido y una por categoría con sus más
+  vendidos. Los demás siguen en el HTML, escondidos por CSS: Google los lee,
+  el buscador los encuentra y la cuenta de `prerender.js` no cambió.
+  `buscar.js` saca la clase apenas se escribe algo o se elige una categoría,
+  y la devuelve con "Todo el catálogo". La página pasó de ~75.000 px de alto
+  a ~7.300 en 1440 px, y de ~215.000 a ~7.500 en el teléfono: antes había
+  que pasar las 807 tabletas para llegar a la segunda categoría.
 - Las páginas de categoría y los resultados del buscador van en el mismo
   orden (el buscador esconde nodos, no los reordena): buscar "acetaminofen"
   da primero el que más se vende.
@@ -773,8 +774,6 @@ que no sea fácil irse de la página.
 - El contador dice "2,876 productos, los más vendidos primero"
   (`CATALOGO.conteo`), para que nadie busque la "A" arriba. Lo escriben igual
   el pre-renderizado y el buscador.
-- Tres columnas recién desde 1200 px (antes 1000): con el `.wrap` de 1200,
-  a 1024 px el nombre tenía ~95 px y ocupaba cuatro renglones.
 - **Si un cambio toca a la vez la API y el sitio, primero el backend**: Vercel
   compila con la API que esté en línea, y Render tarda unos minutos más en
   desplegar. Con este cambio se subió primero el backend, se esperó a que
@@ -803,6 +802,87 @@ que no sea fácil irse de la página.
   Windows-1252, con coma o punto y coma, y suma un producto que venga dos
   veces. `npm test` en `backend/` prueba la lectura con un reporte inventado.
   Los `.csv` están en `.gitignore`: traen ventas y a veces costos.
+
+### El estante (29 de octubre de 2026)
+
+Al usuario no le gustó el resumen de renglones ("parece una tabla", "falta
+imagen", "cuesta encontrar") y pidió rediseñarlo con las skills Impeccable y
+Emil Kowalski. Con Impeccable se sortearon tres estructuras (pestañas,
+mostrador con la receta, estante) dentro del mismo mundo de la portada, que
+el usuario pidió mantener, y eligió **"Cada categoría es un estante"**. El
+contrato de la dirección está en `.impeccable/surfaces/catalogo-html.md`.
+
+- **La caja reemplaza al renglón**, en `/catalogo`, en cada categoría y entre
+  los vecinos de un producto: el frente (la foto, o el icono del tipo en su
+  tono) y el nombre entero son el enlace, y "Agregar" va abajo, a lo ancho.
+  Esquinas de 10px arriba y 4px abajo: está parada sobre la madera. El HTML
+  de cada producto es el de antes (`<li class="cat-item"><a>…</a><button>`):
+  la caja la arma el CSS, y el buscador, la lista de consulta y los controles
+  de `prerender.js` no se enteraron.
+- **La repisa** (`.cat-fila`, en `htmlDeGrupo`): las cajas en una fila que se
+  desliza de costado con scroll-snap y, abajo, el canto de madera (#9A3E22,
+  con su luz #B4583A arriba y su sombra). En el teléfono la fila llega de
+  borde a borde y la caja cortada en el borde dice que sigue; desde 1200 px
+  van seis justas. Con mouse, dos flechas (`catalogo/estantes.js`, solo con
+  `hover:hover` y `pointer:fine`) la corren de a una tanda y se apagan en la
+  punta.
+- **"Lo más vendido"** (`.cat-vitrina`) es la primera repisa, pegada al
+  buscador: los 12 más vendidos de todo el catálogo, con su puesto en un
+  cuadrito blanco. Son copias (`.cat-destacado`, con el nombre en el
+  `data-nombre` del botón): cada producto sigue en su categoría como
+  `.cat-item`, que es lo que cuenta `prerender.js` y recorre el buscador. Va
+  fuera de las `.cat-grupo` porque `buscar.js` empareja cada `.cat-grupo` con
+  su chip por posición, y solo se ve en el resumen.
+- **Cada repisa del resumen** muestra los 12 que marcó `lista-html.js` con
+  `data-r` (`POR_REPISA`): los más vendidos de la categoría que no están ya en
+  la vitrina (la de tabletas no repite las nueve de arriba). Al final, una
+  caja verde clara "Ver los N productos de …" lleva a la página de la
+  categoría. El `<li>` del producto puede llevar ese atributo: el control
+  `RENGLON_CON_ENLACE` de `prerender.js` lo admite y sigue exigiendo que el
+  enlace sea lo primero adentro.
+- **El frente de la caja sin foto lleva su marca escrita**, como la cara de
+  la caja: "Fenitoina", "Gasa Esteril", "Prueba Embarazo" (`marcaDe` en
+  `lista-html.js`: la primera palabra del nombre, y la segunda si la primera
+  tiene menos de 7 letras y la otra es una palabra). Va grande, abajo, en la
+  tinta de su tono, con el icono del tipo chico arriba a la derecha, y la
+  pinta el CSS (`data-marca` en el `<a>`, `content: attr(data-marca)`): el
+  `textContent` sigue siendo el nombre solo. Lo pidió la revisión final de
+  Impeccable: solo 16 de las 179 cajas del resumen tienen foto, y con el
+  mismo icono seis veces la repisa seguía diciendo "falta imagen". En
+  `/catalogo` va escrita solo en las de las repisas (171; en los 2.876 serían
+  ~60 KB más) y al buscar vuelven al icono; en las páginas de categoría y en
+  los vecinos, en todas (`.cat-con-marca`, `.ficha-vecinos`). Lo que de
+  verdad resuelve "falta imagen" son fotos propias de los más vendidos.
+- **"Lo más vendido" termina en WhatsApp**: la última caja es "¿Buscás otro?
+  Escribinos por WhatsApp" (`.cat-ver-wa`), un enlace de verdad. No hay una
+  categoría a la que llevarla.
+- **Dos flechas, dos cosas**: la del título (un cuadrito verde claro) es recta
+  y lleva a la categoría; la de la repisa es un chevron y la corre. Antes eran
+  el mismo signo.
+- **Los chips van después de la vitrina**, como índice de las repisas: con
+  los cuatro renglones de chips arriba, a 1536×730 la vitrina no entraba en
+  la primera pantalla. Al buscar, la vitrina se esconde y los chips quedan
+  otra vez abajo del buscador.
+- **Al buscar, al elegir una categoría y en la página de cada categoría**, las
+  mismas cajas van en grilla (2 columnas, 3 desde 640px, 4 desde 900 y 5
+  desde 1200), con el título pegado arriba y el canto al final.
+- **Los vecinos de un producto** son una repisa que arranca donde estaría ese
+  producto en el estante (`mostrarVecinosCercanos`, en `main-ficha.jsx`): en
+  la de Pedialyte Coco se ven primero Cereza, Fresa y Manzana, y no pañales.
+- **La foto** de la caja se ve de unos 150px: el `srcset` le da la de 400 a
+  las pantallas que la necesitan (`htmlDeMiniatura`; `fotoGrande` es la
+  cuenta de .200. a .400., la misma de la página del producto).
+- De Emil Kowalski: "Agregar" se achica a .97 al apretarlo, con la curva de
+  la casa (`--curva`); los cambios al pasar el mouse van solo con mouse, y la
+  caja elegida queda marcada entera en verde. Sin animaciones de entrada: la
+  del piso de la portada sigue siendo la única.
+- `content-visibility`: en grilla, `--fila` de 245px (232 desde 900px) y
+  `--resto` de 80; en el resumen, 330px por repisa (medido: título 62, caja
+  246, canto 12 y 6 de aire). Una captura de página entera no dibuja las
+  repisas fuera de pantalla: para capturar, `.cat-grupo{content-visibility:
+  visible!important}` desde la consola.
+- Peso: `/catalogo`, 584 KB (62 comprimidos; con los renglones eran 549 sin
+  comprimir); la página de Tabletas, 178 KB (21); la de un producto, 14 (4).
 
 ### Las categorías se deducen del nombre
 
@@ -855,7 +935,8 @@ Dos razones, las dos medidas:
    porque con el borde justo se asomaba una rayita de renglones.
 
 **Cada renglón es un enlace a la página del producto más un botón "Agregar"**
-(`htmlDeProducto`, `lista-html.js`), igual en `/catalogo`, en cada categoría y
+(desde el 29 de octubre de 2026 el CSS lo dibuja como una caja: ver "El
+estante") (`htmlDeProducto`, `lista-html.js`), igual en `/catalogo`, en cada categoría y
 entre los vecinos de cada producto. Hasta octubre de 2026 el renglón entero de
 `/catalogo` era un botón que sumaba a la lista y no había forma de llegar a la
 página de un producto desde ahí. El usuario lo pidió "como lo hacen las
@@ -904,9 +985,10 @@ los 2.871, 2.855 estaban en ese inventario; los 16 que no son las altas del
   elemento al producto. Un nombre que ya no coincide (renombrado u oculto) se
   avisa en el registro del build y no lo tumba, como las fotos propias.
 - En las listas, el `<a>` del renglón lleva `data-agotado` y la etiqueta la
-  escribe el CSS (`::after`, en grilla debajo del nombre): el `textContent`
+  escribe el CSS (`::after`, en la caja debajo del nombre): el `textContent`
   sigue siendo el nombre solo, que es lo que indexa el buscador y lo que va a
-  WhatsApp. El renglón no crece en el teléfono. En la página del producto va
+  WhatsApp. En las repisas del resumen casi no aparece (2 de 180): los más
+  vendidos casi nunca estaban en 0. En la página del producto va
   escrita (`.etiqueta-agotado` dentro de `.ficha-agotado`, con
   `FICHAS.productoAgotado` y `productoAgotadoTexto`) entre el titular y los
   botones. **Los botones no cambian**: WhatsApp y "Agregar" siguen igual,
@@ -953,8 +1035,7 @@ con un producto por renglón (`mensajeLista` en `negocio.js`).
   lo agregado en la otra página) y cuando cambia en otra pestaña (`storage`).
 - Con la barra a la vista, `html.con-lista` agranda el relleno del footer para
   que la barra no tape lo último de la página.
-- En el teléfono el "Agregar" queda como un cuadrito con el signo, y la foto
-  baja a 42px: cada píxel de ancho es nombre del producto.
+- En la caja, "Agregar" va a lo ancho, abajo, también en el teléfono.
 - Solo nombres. Ni precios ni existencias, igual que el resto del catálogo.
 
 ### El buscador
@@ -1028,16 +1109,15 @@ saltea. Con un valor fijo para las quince secciones la cuenta era un disparate
 declaraba de 18.000px y terminaba en 215.000, con la barra de desplazamiento
 cambiando de tamaño a cada scroll. Ahora cada `<section>` trae su cantidad de
 productos en `--items` y el CSS estima `--items / --columnas * --fila + --resto`,
-con `--fila` de 69px (63px en el teléfono), lo que mide un renglón, y `--resto`
-de 76px (71 en el teléfono), el título y el aire de la placa. Medido sobre el
-catálogo real, la estimación queda a menos del 1%.
+con `--fila`, lo que mide una fila de cajas, y `--resto`, el título y el
+canto (los valores, en "El estante"; con la lista de renglones eran 69px y
+76, y la estimación quedaba a menos del 1%).
 
 Por eso **las columnas de `.cat-lista` son un número fijo por corte y no
 `auto-fill`**: con auto-fill no hay forma de saber en el CSS cuántas van a ser y
 la estimación volvería a errar por un factor de cuatro. Si se tocan las columnas
 hay que tocar `--columnas` en el mismo `@media`. En el resumen de `/catalogo`
-la cuenta usa `min(--items, --mostrar)` y suma `--pie` (el "Ver los N
-productos"): medido, 335 px estimados contra 330-345 reales.
+cada categoría es una repisa de una sola fila y lleva un alto fijo.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
@@ -1126,8 +1206,8 @@ Así crece 0,3.
 misma lista y la misma barra, con una introducción escrita a mano
 (`INTRO_CATEGORIAS`, `negocio.js`: solo nombra lo que estaba en el inventario
 al escribirla; si un día se ocultan todos los de un tipo, hay que sacarlo de
-la frase). Los renglones son los mismos que en `/catalogo` (el nombre abre el
-producto, el "Agregar" lo suma). Una diferencia, a propósito:
+la frase). Las cajas son las mismas que en `/catalogo`, en grilla (el nombre
+abre el producto, el "Agregar" lo suma). Una diferencia, a propósito:
 
 - **Los chips son enlaces** a las otras categorías, no filtros. Si la búsqueda
   no encuentra nada en la categoría, el vacío ofrece "Buscar «…» en todo el

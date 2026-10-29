@@ -671,171 +671,238 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 .cat-conteo{margin:6px 0 18px;font-size:.92rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 
-/* ---- la lista ---- */
+/* ---- la lista: el estante ----
+   Cada categoría es una repisa de los estantes del local: el título, sus
+   productos parados encima como cajas y, abajo, el canto de madera
+   (.cat-fila). En el resumen de /catalogo, en "Lo más vendido" y en los
+   vecinos de un producto, la repisa es una fila que se desliza de costado;
+   al buscar, al elegir una categoría y en la página de cada categoría, las
+   mismas cajas van en grilla y el canto cierra la categoría. Sin placa
+   alrededor: la repisa ya ordena. Antes (hasta el 29 de octubre de 2026)
+   eran renglones de tabla con un icono repetido, y el usuario dijo que el
+   catálogo parecía una hoja de cálculo.
+
+   Las medidas van en la sección: --columnas (las de la grilla, un número fijo
+   por corte por la cuenta de content-visibility, abajo), --caja (el ancho de
+   cada caja en la fila), --hueco (entre cajas) y --margen (el lateral del
+   .wrap: la fila llega de borde a borde de la pantalla y la primera caja
+   arranca alineada con el resto). */
 #catalogo{display:block;padding:0 0 var(--aire)}
+/* padding:0 porque son <section> y el section{padding} de la portada les
+   ponía 44px arriba y abajo. */
+.cat-grupo,.cat-vitrina{--columnas:2;--caja:148px;--hueco:12px;--margen:28px;
+  padding:0;margin-bottom:clamp(34px,3.6vw,48px)}
+@media(max-width:560px){.cat-grupo,.cat-vitrina{--margen:20px}}
+@media(min-width:640px){.cat-grupo,.cat-vitrina{--columnas:3;--caja:172px}}
+@media(min-width:900px){.cat-grupo,.cat-vitrina{--columnas:4;--hueco:14px}}
+/* En la pantalla ancha, seis cajas justas por repisa, sin llegar al borde
+   (con el margen asomaba una tira de 14px de la séptima) y las flechas sobre
+   la orilla para correrla. */
+@media(min-width:1200px){
+  .cat-grupo,.cat-vitrina{--columnas:5;--margen:0px;--caja:calc((100% - 5 * var(--hueco)) / 6)}
+}
 
-/* Cada categoría es una placa clara con su título adentro.
-
-   content-visibility deja que el navegador se saltee el layout y el pintado de
-   las categorías que están fuera de pantalla. Medido en esta página: un
-   relayout completo pasa de 332 ms a 9 ms.
-
-   `contain-intrinsic-size` es la altura que el navegador asume mientras no la
-   mide. Cada sección trae su cantidad de productos en `--items` (lo escribe
-   lista-html.js) y la altura sale de una cuenta: `--fila` por renglón más
-   `--resto` (el título y el aire de la placa). `--fila` es lo que mide un
-   producto: 69px con la foto de 48px y 63px en el teléfono (ver el @media de
-   560px), y `--resto`, 76px (71 en el teléfono). Medido sobre el catálogo
-   real: un renglón promedia 69,4px en escritorio y 63 en el teléfono, y la
-   estimación queda a menos del 1%. No hace falta que la cuenta sea exacta; tiene que ser del orden
-   correcto para que la barra de desplazamiento no cambie de tamaño a cada
-   scroll. `--columnas` acompaña a las columnas de .cat-lista, y por eso esas
-   columnas son un número fijo por corte y no `auto-fill`. Si se cambian las
-   columnas, hay que cambiar --columnas en el mismo @media. En el resumen de
-   /catalogo, `--mostrar` (los que se ven) y `--pie` (el "Ver los N
-   productos") corrigen la cuenta: ver .cat-resumen. */
-.cat-grupo{--columnas:1;--fila:69px;--resto:76px;content-visibility:auto;margin-bottom:clamp(22px,2.6vw,32px);
-  padding:0 clamp(16px,2vw,26px) 10px;background:var(--placa);border-radius:14px;box-shadow:var(--sombra);
-  contain-intrinsic-size:auto calc(min(var(--items,60),var(--mostrar,9999)) / var(--columnas) * var(--fila)
-    + var(--resto) + var(--pie,0px))}
+/* content-visibility deja que el navegador se saltee el layout y el pintado
+   de las categorías que están fuera de pantalla (con la lista de renglones,
+   un relayout completo pasaba de 332 ms a 9 ms). La contra es que hay que
+   decirle cuánto mide lo que se saltea, o la barra de desplazamiento cambia
+   de tamaño a cada scroll: en grilla, --items cajas (lo escribe
+   lista-html.js) entre --columnas por --fila, más --resto (el título y el
+   canto); en el resumen, una repisa de una sola fila. Medido el 29 de
+   octubre de 2026: una caja mide 227px en el teléfono (245 con el hueco) y
+   menos con más ancho, donde el nombre ocupa menos renglones; una repisa del
+   resumen, 326 (título 62, caja 246, canto 12 y 6 de aire). */
+.cat-grupo{content-visibility:auto;--fila:245px;--resto:80px;
+  contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * var(--fila) + var(--resto))}
+@media(min-width:900px){.cat-grupo{--fila:232px}}
+.cat-resumen .cat-grupo{contain-intrinsic-size:auto 330px}
 .cat-grupo[hidden]{display:none}
+/* "Lo más vendido" va solo en el resumen: al buscar, cada producto aparece
+   una vez, en su categoría. */
+.cat-vitrina{display:none}
+.cat-resumen .cat-vitrina{display:block}
 
-/* El título va pegado arriba mientras pasan sus productos, con el mismo
-   fondo de la placa: los renglones se esconden debajo y no se ven pasar. Lo
-   abre el icono del tipo de producto en su color. El `top` es 1px menos que
-   donde termina .cat-barra (150px en escritorio, 144,8 en el teléfono): que
-   se monten un pixel, porque con el borde justo se asomaba una rayita de los
-   renglones entre los dos. */
-.cat-titulo{display:flex;align-items:center;gap:12px;font-size:clamp(1.15rem,2vw,1.4rem);font-weight:800;
-  letter-spacing:-.022em;margin:0;padding:16px 0 14px;border-bottom:1px solid var(--linea);
-  position:sticky;top:149px;background:var(--placa);z-index:20}
-.cat-titulo::before{content:"";flex:none;width:34px;height:34px;border-radius:var(--radio-ctl);
+/* El título de la repisa, abierto por el icono del tipo de producto en su
+   color. En grilla va pegado arriba mientras pasan sus cajas, con el fondo
+   del suelo para que se escondan debajo; el `top` es 1px menos que donde
+   termina .cat-barra (150px en escritorio, 144,8 en el teléfono), porque con
+   el borde justo se asomaba una rayita entre los dos. En la fila no hace
+   falta: la repisa entera entra en la pantalla. */
+.cat-titulo{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0 14px;
+  font-size:clamp(1.18rem,2vw,1.42rem);font-weight:800;letter-spacing:-.022em;
+  position:sticky;top:149px;z-index:20;background:var(--suelo)}
+.cat-resumen .cat-titulo,.cat-vitrina .cat-titulo,.ficha-vecinos .cat-titulo{position:static}
+.cat-titulo::before{content:"";flex:none;width:36px;height:36px;border-radius:var(--radio-ctl);
   background:var(--tono) var(--ico) center/21px no-repeat}
 /* En /catalogo el título entero lleva a la página de la categoría, con una
-   flechita a la derecha que lo dice, como la cabecera de una sección en
-   cualquier tienda. La flecha se corre un poco al pasar el mouse. */
+   flecha recta a la derecha que lo dice, como la cabecera de una sección en
+   cualquier tienda: recta y no el chevron, que es el de correr la repisa.
+   Con mouse, la flecha se corre un poco al pasar. */
 .cat-titulo a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;
   transition:color .15s ease}
-.cat-titulo a::after{content:"";flex:none;width:32px;height:32px;margin-left:auto;border-radius:var(--radio-ctl);
-  background:var(--verde-tenue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center/18px no-repeat;
+.cat-titulo a::after{content:"";flex:none;width:34px;height:34px;margin-left:auto;border-radius:var(--radio-ctl);
+  background:var(--verde-tenue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat;
   transition:transform .2s var(--curva),background-color .15s ease}
-.cat-titulo a:hover{color:var(--verde)}
-.cat-titulo a:hover::after{transform:translateX(3px);background-color:#CFE3D7}
-.cat-cuenta{padding:3px 8px;border-radius:6px;background:var(--suelo);font-size:.8rem;font-weight:650;
-  color:var(--tinta-2);letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){
+  .cat-titulo a:hover{color:var(--verde)}
+  .cat-titulo a:hover::after{transform:translateX(3px);background-color:#CFE3D7}
+}
+.cat-cuenta{padding:3px 8px;border-radius:6px;background:var(--verde-tenue);font-size:.8rem;font-weight:650;
+  color:var(--verde);letter-spacing:0;font-variant-numeric:tabular-nums}
 
-/* Número fijo de columnas por corte, no `auto-fill`: la estimación de altura
-   de .cat-grupo necesita saber cuántas son.
-   `minmax(0,1fr)` y no `1fr`: una columna `1fr` no se achica por debajo de su
-   contenido más ancho, y con 2.860 nombres siempre hay uno que no se puede
-   partir; en 375px la palabra de la derecha salía cortada en todos.
-   Renglones de tabla, no tarjetas: la línea de abajo separa y el renglón
-   entero es el blanco del toque. */
-.cat-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
-@media(min-width:640px){
-  .cat-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cat-grupo{--columnas:2}
-}
-/* Tres columnas recién desde 1200px: el .wrap no pasa de 1200, y con tres
-   columnas a 1024px al nombre le quedaban ~95px al lado de la foto y del
-   "Agregar", y "Acetaminofen ASOL. 500mg x 1 Tab. Uni." ocupaba cuatro
-   renglones. */
-@media(min-width:1200px){
-  .cat-lista{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cat-grupo{--columnas:3}
-}
-/* El resumen de /catalogo (.cat-resumen, lo escribe lista-html.js y lo saca
-   buscar.js al buscar o elegir una categoría): de cada una, sus más
-   vendidos, seis (tres renglones de dos, o seis en el teléfono) o nueve con
-   tres columnas, y abajo "Ver los N productos" a su página. Los demás siguen
-   en el HTML, escondidos: los lee Google y los encuentra el buscador. */
-.cat-ver-todos{display:none}
-.cat-resumen .cat-ver-todos{display:block}
-.cat-resumen .cat-grupo{--mostrar:6;--pie:52px}
-@media(max-width:1199px){
-  .cat-resumen .cat-item:nth-child(n+7){display:none}
-}
-@media(min-width:1200px){
-  .cat-resumen .cat-grupo{--mostrar:9}
-  .cat-resumen .cat-item:nth-child(n+10){display:none}
-}
-/* El renglón, como en las tiendas en línea: la foto y el nombre son un
-   enlace a la página del producto, y el botón de la derecha (.cat-agregar) lo
-   suma o lo quita de la lista de consulta sin salir de la lista
-   (catalogo/lista-consulta.js, que escribe `aria-pressed`). Es el mismo en
+/* La repisa: las cajas paradas y, abajo, el canto de madera de los estantes
+   del local, con su luz arriba y la sombra que deja. El canto va en la
+   repisa y no en la lista, que es la que se desliza. */
+.cat-fila{position:relative;padding-bottom:12px;
+  background:linear-gradient(#B4583A,#B4583A) 0 calc(100% - 9px)/100% 3px no-repeat,
+    linear-gradient(var(--madera),var(--madera)) 0 100%/100% 9px no-repeat;
+  box-shadow:0 12px 14px -10px rgba(80,32,14,.45)}
+.cat-resumen .cat-fila,.cat-vitrina .cat-fila,.ficha-vecinos .cat-fila{margin-inline:calc(var(--margen) * -1)}
+
+/* La grilla. `minmax(0,1fr)` y no `1fr`: una columna `1fr` no se achica por
+   debajo de su contenido más ancho, y entre 2.860 nombres siempre hay uno
+   que no se puede partir. */
+.cat-lista{list-style:none;margin:0;padding:6px 0 0;display:grid;
+  grid-template-columns:repeat(var(--columnas),minmax(0,1fr));gap:18px var(--hueco)}
+/* La fila: se desliza con el dedo y se detiene con una caja justo en el
+   borde (scroll-snap). La barra de desplazamiento no va: en el teléfono la
+   caja cortada en el borde ya dice que sigue, y con mouse están las
+   flechas. overscroll-behavior: al llegar a la punta no arrastra la página
+   ni dispara el "atrás" del navegador. */
+.cat-resumen .cat-lista,.cat-vitrina .cat-lista,.ficha-vecinos .cat-lista{
+  grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:var(--caja);
+  padding:6px var(--margen) 0;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding-inline:var(--margen);scrollbar-width:none}
+.cat-resumen .cat-lista::-webkit-scrollbar,.cat-vitrina .cat-lista::-webkit-scrollbar,
+.ficha-vecinos .cat-lista::-webkit-scrollbar{display:none}
+/* En el resumen, cada repisa muestra los que marcó lista-html.js (data-r):
+   sus más vendidos que no están ya en "Lo más vendido". */
+.cat-resumen .cat-item:not([data-r]){display:none}
+
+/* La caja, como en las tiendas en línea: el frente (la foto o el icono del
+   tipo) y el nombre son un enlace a la página del producto, y "Agregar" la
+   suma o la quita de la lista de consulta sin salir de acá
+   (catalogo/lista-consulta.js, que escribe `aria-pressed`). Esquinas de
+   12px arriba y 4px abajo: está parada sobre la madera. Es la misma en
    /catalogo, en cada categoría y entre los vecinos de cada producto. */
-.cat-item{display:flex;align-items:stretch;margin:0;border-bottom:1px solid #E8ECE5}
+.cat-lista>li{position:relative;display:flex;flex-direction:column;min-width:0;margin:0;
+  scroll-snap-align:start;background:var(--placa);border-radius:var(--radio) var(--radio) 4px 4px;
+  box-shadow:0 0 0 1px rgba(19,54,41,.09),0 10px 20px -14px rgba(19,54,41,.42);
+  transition:box-shadow .2s var(--curva)}
 .cat-item[hidden]{display:none}
-.cat-item>a{flex:1;min-width:0;height:100%;min-height:68px;display:flex;align-items:center;gap:14px;
-  border-radius:var(--radio-ctl);padding:10px 6px;
-  font-size:1rem;font-weight:550;color:var(--tinta);line-height:1.3;overflow-wrap:anywhere;
-  text-decoration:none;transition:background-color .15s ease}
-/* Al pasar, el renglón se aclara y el nombre se subraya: dice que lleva a
-   otra página. */
-.cat-item>a:hover{background-color:#F6F9F5;text-decoration:underline;text-decoration-color:var(--linea-fuerte)}
-/* "Agregar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
-   20 KB para decir siempre lo mismo. El `/ ""` le dice al lector de pantalla
-   que no lo lea: el botón ya tiene su etiqueta ("Agregar Pedialyte… a tu
-   lista") y el estado lo dice aria-pressed. El box-sizing va explícito
-   porque el `*{box-sizing}` de arriba no alcanza a los ::after. Los 104px son
-   lo que mide "Agregado": así el nombre no se corre al tocarlo. Sin borde:
-   una pastilla verde clara que invita, no un campo de formulario. */
-.cat-agregar::after{content:"Agregar";content:"Agregar" / "";flex:none;
-  box-sizing:border-box;min-width:104px;padding:8px 12px 8px 31px;border:0;
-  border-radius:var(--radio-ctl);font-size:.84rem;font-weight:650;line-height:1.2;color:var(--verde);
-  background:var(--verde-tenue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
-  transition:background-color .15s ease,color .15s ease}
-/* El botón es solo la pastilla, con el renglón entero de alto para que sea
-   fácil de tocar sin errarle y abrir la página por accidente. Sin el
-   resaltado azul que pone el teléfono al tocar: el cambio de la pastilla ya
-   es la respuesta. */
-.cat-agregar{flex:none;display:flex;align-items:center;min-height:68px;padding:0 6px;
-  border:0;border-radius:var(--radio-ctl);background:none;font:inherit;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;transition:background-color .15s ease}
-.cat-agregar:hover:not([aria-pressed="true"])::after{background-color:#CFE3D7}
-/* Elegido: el renglón entero se tiñe —el enlace y el botón, como una sola
-   pieza— y la pastilla pasa a verde lleno. */
-.cat-item:has(> .cat-agregar[aria-pressed="true"])>a{background-color:#EEF6F1;
-  border-radius:var(--radio-ctl) 0 0 var(--radio-ctl)}
-.cat-item>.cat-agregar[aria-pressed="true"]{background-color:#EEF6F1;border-radius:0 var(--radio-ctl) var(--radio-ctl) 0}
-.cat-item:has(> .cat-agregar[aria-pressed="true"]):hover>*{background-color:#E4F0E8}
-.cat-agregar[aria-pressed="true"]::after{
-  content:"Agregado";content:"Agregado" / "";color:#fff;
-  background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") 11px 50%/14px no-repeat;
-  animation:marcar .3s var(--curva)}
-@keyframes marcar{from{transform:scale(.9)}}
-/* La foto del producto, cuando alguien la aprobó en el panel. Va entera
-   (contain) y nunca recortada: un recorte puede comerse la concentración o el
-   tamaño escritos en la caja. */
-.cat-item img{flex:none;width:48px;height:48px;object-fit:contain;border-radius:var(--radio-ctl);
-  background:#fff;border:1px solid var(--linea)}
-/* Sin foto, el recuadro con el icono del tipo de producto en su color
-   (--tono e --ico, de [data-tipo] más abajo). Lo pone el CSS y no el HTML:
-   repetir un SVG en 2.800 renglones pesaría más que la lista. */
-.cat-item>a:not(:has(> img))::before{
-  content:"";flex:none;width:48px;height:48px;border-radius:var(--radio-ctl);
-  background:var(--tono) var(--ico) center/24px no-repeat}
+/* El nombre va entero, nunca cortado: "x 1 Tab. Uni." es lo que la farmacia
+   reconoce cuando le llega por WhatsApp. Las cajas de una fila se estiran a
+   la más alta, así "Agregar" queda a la misma altura en todas. */
+.cat-lista>li>a{flex:1;display:flex;flex-direction:column;padding:0 12px;border-radius:var(--radio) var(--radio) 0 0;
+  font-size:.95rem;font-weight:600;line-height:1.28;color:var(--tinta);text-decoration:none;
+  overflow-wrap:anywhere}
+/* El frente: la foto, entera (contain) y nunca recortada, porque un recorte
+   puede comerse la concentración o el tamaño escritos en la caja; sin foto,
+   el icono del tipo de producto en su color (--tono e --ico, de [data-tipo]
+   más abajo), que pone el CSS: repetir un SVG en 2.800 cajas pesaría más que
+   la lista. */
+.cat-lista>li>a>img,.cat-lista>li>a:not(:has(> img))::before{flex:none;display:block;box-sizing:border-box;
+  width:calc(100% + 24px);height:112px;margin:0 -12px 10px;border-radius:var(--radio) var(--radio) 0 0}
+/* max-width:none: el img{max-width:100%} general la dejaba 24px más angosta
+   que la caja. */
+.cat-lista>li>a>img{max-width:none;object-fit:contain;padding:10px;background:#fff;box-shadow:inset 0 -1px var(--linea)}
+.cat-lista>li>a:not(:has(> img))::before{content:"";background:var(--tono) var(--ico) center/44px no-repeat}
+/* En las repisas (y en la página de cada categoría) la caja sin foto lleva
+   su marca escrita en el frente, como la cara de la caja: la primera
+   palabra del nombre (data-marca, marcaDe en lista-html.js), grande y
+   abajo, en la tinta de su tono, y el icono del tipo chico arriba. Con el
+   mismo icono en las seis cajas, la repisa parecía vacía. El tamaño sigue
+   al ancho de la caja (cqi). Al buscar en /catalogo vuelven al icono: ahí
+   la marca solo va escrita en las de las repisas. */
+.cat-lista>li{container-type:inline-size}
+.cat-resumen .cat-lista>li>a[data-marca]::before,.cat-vitrina .cat-lista>li>a[data-marca]::before,
+.cat-con-marca .cat-lista>li>a[data-marca]::before,.ficha-vecinos .cat-lista>li>a[data-marca]::before{
+  content:attr(data-marca);content:attr(data-marca) / "";display:flex;align-items:flex-end;
+  padding:12px 12px 10px;font-size:clamp(.95rem,11cqi,1.5rem);font-weight:800;line-height:1.04;
+  letter-spacing:-.02em;color:var(--tinta-tono);text-align:left;overflow-wrap:anywhere;hyphens:auto;
+  background:var(--tono) var(--ico) right 10px top 10px/22px no-repeat}
+@media(hover:hover) and (pointer:fine){
+  .cat-lista>li>a:hover{text-decoration:underline;text-decoration-color:var(--linea-fuerte)}
+}
 /* Posiblemente agotado (data-agotado, de src/data/agotados.txt): la etiqueta
    va debajo del nombre y la pone el CSS, así el textContent del enlace sigue
-   siendo el nombre solo. En grilla, el texto suelto cae en la primera fila y
-   la etiqueta en la segunda, al lado de la foto. La segunda fila tiene alto
-   fijo porque la etiqueta va en position:absolute: fuera del flujo, el
-   subrayado del enlace al pasar el mouse no la cruza. Sin "/ """: el lector
-   de pantalla sí la lee. El botón de la lista no cambia: que pregunten. */
-.cat-item>a[data-agotado]{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);
-  grid-template-rows:auto 19px;row-gap:3px;align-content:center}
-.cat-item>a[data-agotado]>img,.cat-item>a[data-agotado]::before{grid-row:span 2}
-.cat-item>a[data-agotado]::after{content:"Posiblemente agotado";position:absolute;grid-area:2/2;
-  justify-self:start;align-self:center}
-/* La etiqueta, igual en la lista y en la página del producto: madera clara
+   siendo el nombre solo. Sin "/ """: el lector de pantalla sí la lee. El
+   botón de la lista no cambia: que pregunten. */
+.cat-lista>li>a[data-agotado]::after{content:"Posiblemente agotado";align-self:flex-start;margin-top:8px}
+/* La etiqueta, igual en la caja y en la página del producto: madera clara
    (el tono de la paleta de tipos) con el taco cuadrado del estado "Cerrado"
    adelante, en lugar de texto suelto en color. Radio de control, no
    píldora. */
-.cat-item>a[data-agotado]::after,.etiqueta-agotado{box-sizing:border-box;display:inline-block;
+.cat-lista>li>a[data-agotado]::after,.etiqueta-agotado{box-sizing:border-box;display:inline-block;
   padding:3px 8px 3px 20px;border-radius:6px;font-size:.74rem;font-weight:650;line-height:1.1;
   letter-spacing:.01em;white-space:nowrap;color:var(--madera);
   background:linear-gradient(var(--cerrado),var(--cerrado)) 8px 50%/6px 6px no-repeat,#F4E1D6;
   box-shadow:inset 0 0 0 1px #EBCDBC}
+
+/* "Agregar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
+   20 KB para decir siempre lo mismo. El `/ ""` le dice al lector de pantalla
+   que no lo lea: el botón ya tiene su etiqueta ("Agregar Pedialyte… a tu
+   lista") y el estado lo dice aria-pressed. Al apretarlo se achica un poco:
+   la respuesta llega antes que el cambio de color. Sin el resaltado azul que
+   pone el teléfono al tocar. */
+.cat-agregar{flex:none;display:flex;align-items:center;justify-content:center;min-height:42px;margin:12px;
+  padding:0 10px;border:0;border-radius:var(--radio-ctl);background:var(--verde-tenue);color:var(--verde);
+  font:inherit;font-size:.88rem;font-weight:650;line-height:1.2;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease,color .15s ease,transform .16s var(--curva)}
+.cat-agregar::after{content:"Agregar";content:"Agregar" / "";padding-left:21px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") 0 50%/14px no-repeat}
+.cat-agregar:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  .cat-agregar:hover:not([aria-pressed="true"]){background-color:#CFE3D7}
+}
+/* Elegido: el botón pasa a verde lleno con la tilde y la caja entera queda
+   marcada con el mismo verde. */
+.cat-agregar[aria-pressed="true"]{background-color:var(--verde);color:#fff}
+.cat-agregar[aria-pressed="true"]::after{content:"Agregado";content:"Agregado" / "";
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.cat-lista>li:has(> .cat-agregar[aria-pressed="true"]){
+  box-shadow:0 0 0 2px var(--verde),0 10px 20px -14px rgba(19,54,41,.42)}
+
+/* El puesto en "Lo más vendido", en un cuadrito blanco sobre el frente:
+   blanco y no cartulina, que ya marca el titular y la barra de la lista. */
+.cat-destacado::before{content:attr(data-puesto);position:absolute;z-index:1;top:8px;left:8px;
+  box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;display:grid;place-items:center;
+  border-radius:6px;background:#fff;color:var(--tinta);font-size:.84rem;font-weight:800;
+  font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(19,54,41,.18)}
+
+/* La última caja de cada repisa del resumen: la categoría entera. */
+.cat-lista>.cat-ver-mas{display:none;background:var(--verde-tenue);box-shadow:none}
+.cat-resumen .cat-lista>.cat-ver-mas{display:flex}
+.cat-lista>.cat-ver-mas>a{justify-content:center;gap:14px;padding:18px 16px;font-size:1rem;font-weight:700;
+  line-height:1.3;color:var(--verde)}
+.cat-lista>.cat-ver-mas>a::before{content:"";flex:none;width:44px;height:44px;margin:0;border-radius:var(--radio-ctl);
+  background:var(--placa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;
+  box-shadow:0 1px 2px rgba(19,54,41,.12);transition:transform .2s var(--curva)}
+@media(hover:hover) and (pointer:fine){
+  .cat-lista>.cat-ver-mas>a:hover::before{transform:translateX(3px)}
+}
+/* La de "Lo más vendido" no lleva a una categoría sino a WhatsApp. */
+.cat-lista>.cat-ver-wa>a::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 12a8.5 8.5 0 0 1-12.8 7.3L3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 12Z'/%3E%3Cpath d='M9.4 8.9c.6-.2 1 0 1.2.5l.4 1.2c.1.3 0 .5-.2.7l-.4.4c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2 2 .2.2.4.2.6 0l.4-.4c.2-.2.4-.3.7-.2l1.2.5c.5.2.7.5.5 1-.2.7-.9 1.2-1.7 1.1a7.7 7.7 0 0 1-6.3-6.3c-.1-.7.3-1.5 1-1.7Z'/%3E%3C/svg%3E")}
+
+/* Las flechas de la repisa (catalogo/estantes.js), solo con mouse: en el
+   teléfono se desliza con el dedo. Centradas en el borde de la primera y la
+   última caja, a la altura del frente para no tapar el nombre, y en la
+   punta desaparecen. */
+.cat-flecha{display:none;position:absolute;z-index:5;top:calc(6px + 56px);place-items:center;
+  width:44px;height:44px;padding:0;border:0;border-radius:var(--radio-ctl);background:var(--placa);color:var(--verde);
+  cursor:pointer;box-shadow:0 0 0 1px rgba(19,54,41,.1),0 10px 24px -12px rgba(19,54,41,.5);
+  translate:0 -50%;transition:opacity .2s var(--curva),scale .16s var(--curva),background-color .15s ease}
+@media(hover:hover) and (pointer:fine){
+  .cat-vitrina .cat-flecha,.cat-resumen .cat-grupo .cat-flecha,.ficha-vecinos .cat-flecha{display:grid}
+}
+.cat-flecha[data-sentido="-1"]{left:calc(var(--margen) - 22px)}
+.cat-flecha[data-sentido="1"]{right:calc(var(--margen) - 22px)}
+.cat-flecha[data-sentido="-1"] svg{rotate:180deg}
+.cat-flecha svg{width:20px;height:20px}
+.cat-flecha:hover{background-color:#F1F6F2}
+.cat-flecha:active{scale:.97}
+.cat-flecha[disabled]{opacity:0;pointer-events:none}
 
 /* El color y el icono de cada tipo de producto, en las miniaturas sin foto y
    en el título. lista-html.js escribe data-tipo en cada <section> deduciéndolo
@@ -859,6 +926,10 @@ footer a:hover{color:#fff;text-decoration:underline}
 [data-tipo="vitamina"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 18.5C4 14 6 6.5 19.5 5c0 0 1 11-6.5 14.5-3.5 1.6-7.5-1-7.5-1Z'/%3E%3Cpath d='M5.5 18.5C7 13 10.5 8.5 15.5 6'/%3E%3C/svg%3E")}
 [data-tipo="ovulo"]{--tono:#E1EEE6;--tinta-tono:#2F6B53;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6B53' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='12' rx='5' ry='8.5'/%3E%3Cpath d='M9 9.5c.6-1.6 1.6-2.5 3-2.8'/%3E%3C/svg%3E")}
 [data-tipo="femenino"]{--tono:#F4E1D6;--tinta-tono:#9A3E22;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3E22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8.2C10.3 6.4 10.6 3.8 12 3.2c1.4.6 1.7 3.2 0 5ZM12 13.8c-1.7 1.8-1.4 4.4 0 5 1.4-.6 1.7-3.2 0-5ZM9.2 11C7.4 9.3 4.8 9.6 4.2 11c.6 1.4 3.2 1.7 5 0ZM14.8 11c1.8-1.7 4.4-1.4 5 0-.6 1.4-3.2 1.7-5 0Z'/%3E%3Ccircle cx='12' cy='11' r='1.6'/%3E%3C/svg%3E")}
+/* "Lo más vendido": no es un tipo de producto sino la vitrina, en el verde de
+   actuar con la estrella en blanco. Solo lo usa su título: cada caja de esa
+   repisa lleva el tipo de su categoría. */
+[data-tipo="destacado"]{--tono:var(--verde);--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3.5 2.47 5.3 5.78.62-4.31 3.9 1.21 5.68L12 16.12 6.85 19l1.21-5.68-4.31-3.9 5.78-.62Z'/%3E%3C/svg%3E")}
 
 /* ---- la lista de consulta ----
    La barra que aparece abajo cuando se elige el primer producto. Flota sobre
@@ -938,17 +1009,7 @@ html.con-lista #pie footer{padding-bottom:88px}
   /* 16px y no menos: con letra más chica, Safari del iPhone agranda toda la
      página al tocar el campo. */
   .cat-caja input{padding:14px 0;font-size:1rem}
-  /* En el teléfono cada píxel de ancho es nombre del producto: la placa se
-     angosta, la foto baja a 42px y el "Agregar" queda en un cuadrito con el
-     signo, sin la palabra. */
-  .cat-grupo{--fila:63px;--resto:71px;padding:0 12px 6px}
   .cat-titulo{top:144px}
-  .cat-item>a{gap:12px;min-height:62px;font-size:.98rem;padding:10px 4px}
-  .cat-agregar{min-height:62px;padding-right:4px}
-  .cat-item img,.cat-item>a:not(:has(> img))::before{width:42px;height:42px}
-  .cat-item>a:not(:has(> img))::before{background-size:22px}
-  .cat-agregar::after,.cat-agregar[aria-pressed="true"]::after{content:"";min-width:0;width:36px;
-    height:36px;padding:0;background-position:center}
 }
 @media(max-width:420px){
   /* "6 en tu lista" tiene que entrar en un renglón al lado de "Enviar por
