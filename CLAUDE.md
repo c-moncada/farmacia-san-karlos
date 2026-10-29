@@ -297,7 +297,8 @@ backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, alta
 backend/db/altas.js           productos dados de alta desde el repositorio (los inserta migrar, una vez)
 backend/db/notas.js           notas cargadas desde el repositorio (migrar las escribe una vez, si no hay otra)
 backend/src/notas.js          las reglas de la nota (500 caracteres, sin precios), para el panel y migrar
-backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes
+backend/src/ventas.js         lee el reporte de ventas de a2 (para scripts/ventas.js; lo prueba npm test)
+backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes, ventas
 render.yaml                   el Blueprint de Render
 ```
 
@@ -752,9 +753,8 @@ que no sea fácil irse de la página.
   (a2), así que van primero los que se venden sueltos: Gasa Estéril x 1,
   Irbesartan x 1 Tab., Fenitoína x 1 Cap. De 2.876 visibles, 1.915 tienen 0 y
   quedan en orden alfabético después de los vendidos; las altas del panel y
-  de `altas.js` también arrancan en 0. El número no se actualiza solo: para
-  refrescarlo hay que cargar un inventario nuevo en esa columna (todavía no
-  hay herramienta para eso).
+  de `altas.js` también arrancan en 0. El número no se actualiza solo: ver
+  "Para actualizar las ventas", al final de esta lista.
 - **`/catalogo` arranca en un resumen** (`.cat-resumen`, en el `.wrap` de la
   lista): cada categoría muestra sus más vendidos, 6 (9 con tres columnas), y
   abajo "Ver los N productos de …", que lleva a su página. Los demás siguen
@@ -779,6 +779,30 @@ que no sea fácil irse de la página.
   compila con la API que esté en línea, y Render tarda unos minutos más en
   desplegar. Con este cambio se subió primero el backend, se esperó a que
   `/api/catalogo` llegara en el orden nuevo y recién ahí el sitio.
+- **Para actualizar las ventas**: `npm run ventas -- "C:/ruta/ventas.csv"`
+  en `backend/` (necesita `backend/.env`; no corre en Render ni en una sesión
+  en la nube, que no llegan a la base). Tiene que ser un reporte de
+  **ventas** de a2, las unidades de cada producto en un período, guardado
+  como CSV desde Excel ("Guardar como"; el .xls no lo lee). El inventario
+  común no sirve: el de agosto trae Descripción, Costo, Existencia y Valor
+  Inventario, sin ventas. Sin `--guardar` no toca nada y muestra cuántos
+  coinciden, cómo quedarían los primeros, los del archivo que no están en la
+  base (casi siempre renombrados en el panel: la clave sale del nombre) y
+  los que vendían y quedarían en 0. **El archivo manda**: lo que no aparece
+  queda en 0, porque un reporte de ventas solo trae lo vendido; si esa lista
+  es enorme, el reporte está incompleto. Con `--guardar`, antes de tocar la
+  base escribe al lado del archivo `ventas-antes-de-<fecha>.csv` con las de
+  antes: volver atrás es cargar ese respaldo con `--guardar`. Las ventas de
+  la carga inicial quedaron además en git: el tercer valor de cada renglón de
+  `src/data/catalogo-productos.js` antes del commit 4f6f4c5 (`git show
+  4f6f4c5^:src/data/catalogo-productos.js`). Después, "Publicar cambios" en
+  el panel (el panel ya lo marca como
+  cambio sin publicar). Reconoce solos los títulos Producto o Descripción, y
+  Unidades vendidas, Vendidas, Cantidad vendida, Unidades o Cantidad; otros
+  van con `--nombre="…"` y `--ventas="…"`. Lee CSV en UTF-8 o en
+  Windows-1252, con coma o punto y coma, y suma un producto que venga dos
+  veces. `npm test` en `backend/` prueba la lectura con un reporte inventado.
+  Los `.csv` están en `.gitignore`: traen ventas y a veces costos.
 
 ### Las categorías se deducen del nombre
 

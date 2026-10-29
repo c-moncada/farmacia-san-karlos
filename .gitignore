@@ -6,6 +6,9 @@ dist
 src/data/catalogo-categorias.js
 src/data/catalogo-productos.js
 backend/node_modules
+# Los reportes de a2 y los respaldos de backend/scripts/ventas.js: traen
+# ventas (y a veces costos), que no se publican.
+*.csv
 .vercel
 .DS_Store
 

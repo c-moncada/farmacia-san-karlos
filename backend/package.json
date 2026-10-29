@@ -11,7 +11,9 @@
     "start": "node --env-file-if-exists=.env src/servidor.js",
     "migrar": "node --env-file-if-exists=.env scripts/migrar.js",
     "sembrar": "node --env-file-if-exists=.env scripts/sembrar.js",
-    "imagenes": "node --env-file-if-exists=.env scripts/buscar-imagenes.js"
+    "imagenes": "node --env-file-if-exists=.env scripts/buscar-imagenes.js",
+    "ventas": "node --env-file-if-exists=.env scripts/ventas.js",
+    "test": "node --test"
   },
   "dependencies": {
     "pg": "^8.16.3"
