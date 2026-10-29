@@ -732,10 +732,53 @@ e553aea). Ese CSV ya no se usa: los productos se editan en el panel.
 | `src/data/catalogo-categorias.js` | 2 KB | El navegador: los quince chips del filtro y los créditos de fotos |
 | `src/data/catalogo-productos.js` | ~99 KB | Solo el pre-renderizado y el modo dev |
 
-La base guarda nombre, categoría, unidades vendidas (ordenan la cola de fotos,
-no se publican), visible, la foto aprobada y la nota. Cada producto viaja como
-`[nombre, categoría, miniatura, nota]`. **No guarda costo, existencia ni
-margen**: lo que no está en la base no se puede publicar por descuido.
+La base guarda nombre, categoría, unidades vendidas (ordenan la cola de fotos
+y las listas del sitio; las cantidades no se publican), visible, la foto
+aprobada y la nota. Cada producto viaja como `[nombre, categoría, miniatura,
+nota]`, en orden de ventas. **No guarda costo, existencia ni margen**: lo que
+no está en la base no se puede publicar por descuido.
+
+### Los más vendidos primero, y el resumen (29 de octubre de 2026)
+
+Pedido del usuario: que lo que más se vende salga primero y no en orden
+alfabético, con "una distribución más amigable" para encontrar productos y
+que no sea fácil irse de la página.
+
+- **El orden lo da la API** (`catalogo()` en `backend/src/servidor.js`): por
+  `vendidas`, de mayor a menor, y los empates por nombre (el mismo
+  `Intl.Collator('es')` de antes). Manda el orden, **nunca la cantidad**:
+  `/api/catalogo` es público. El sitio respeta el orden que llega.
+- `vendidas` son las unidades del período del inventario de la carga inicial
+  (a2), así que van primero los que se venden sueltos: Gasa Estéril x 1,
+  Irbesartan x 1 Tab., Fenitoína x 1 Cap. De 2.876 visibles, 1.915 tienen 0 y
+  quedan en orden alfabético después de los vendidos; las altas del panel y
+  de `altas.js` también arrancan en 0. El número no se actualiza solo: para
+  refrescarlo hay que cargar un inventario nuevo en esa columna (todavía no
+  hay herramienta para eso).
+- **`/catalogo` arranca en un resumen** (`.cat-resumen`, en el `.wrap` de la
+  lista): cada categoría muestra sus más vendidos, 6 (9 con tres columnas), y
+  abajo "Ver los N productos de …", que lleva a su página. Los demás siguen
+  en el HTML, escondidos por CSS: Google los lee, el buscador los encuentra y
+  la cuenta de `prerender.js` no cambió. `buscar.js` saca la clase apenas se
+  escribe algo o se elige una categoría, y la devuelve con "Todo el
+  catálogo". La página pasó de ~75.000 px de alto a ~7.200 en 1536 px, y de
+  ~215.000 a ~9.700 en el teléfono: antes había que pasar las 807 tabletas
+  para llegar a la segunda categoría.
+- Las páginas de categoría y los resultados del buscador van en el mismo
+  orden (el buscador esconde nodos, no los reordena): buscar "acetaminofen"
+  da primero el que más se vende.
+- **Los vecinos de cada producto siguen en orden alfabético**
+  (`paginasDeFichas` ordena una copia): son las otras presentaciones del
+  mismo producto, y esas casi tres mil páginas no cambiaron.
+- El contador dice "2,876 productos, los más vendidos primero"
+  (`CATALOGO.conteo`), para que nadie busque la "A" arriba. Lo escriben igual
+  el pre-renderizado y el buscador.
+- Tres columnas recién desde 1200 px (antes 1000): con el `.wrap` de 1200,
+  a 1024 px el nombre tenía ~95 px y ocupaba cuatro renglones.
+- **Si un cambio toca a la vez la API y el sitio, primero el backend**: Vercel
+  compila con la API que esté en línea, y Render tarda unos minutos más en
+  desplegar. Con este cambio se subió primero el backend, se esperó a que
+  `/api/catalogo` llegara en el orden nuevo y recién ahí el sitio.
 
 ### Las categorías se deducen del nombre
 
@@ -968,7 +1011,9 @@ catálogo real, la estimación queda a menos del 1%.
 Por eso **las columnas de `.cat-lista` son un número fijo por corte y no
 `auto-fill`**: con auto-fill no hay forma de saber en el CSS cuántas van a ser y
 la estimación volvería a errar por un factor de cuatro. Si se tocan las columnas
-hay que tocar `--columnas` en el mismo `@media`.
+hay que tocar `--columnas` en el mismo `@media`. En el resumen de `/catalogo`
+la cuenta usa `min(--items, --mostrar)` y suma `--pie` (el "Ver los N
+productos"): medido, 335 px estimados contra 330-345 reales.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
@@ -1032,10 +1077,11 @@ se hidrate sin saber en qué página está.
   arriba), el de WhatsApp entra en la primera pantalla también con foto.
   Sin foto, el recuadro del tipo de producto sigue chico (`:empty`): un icono
   no dice nada que el nombre no diga.
-- Sus doce vecinos en la lista de la categoría ("Más en Cuidado del bebé").
-  Como la lista va en orden alfabético, casi siempre son el mismo producto en
-  otra presentación. De paso, cada producto queda enlazado desde los de al
-  lado: Google puede recorrer una categoría entera de página en página.
+- Sus doce vecinos en la categoría ("Más en Cuidado del bebé"), en orden
+  alfabético aunque la lista de la categoría vaya por ventas: así casi
+  siempre son el mismo producto en otra presentación. De paso, cada producto
+  queda enlazado desde los de al lado: Google puede recorrer una categoría
+  entera de página en página.
 
 **Desde la portada** (3 de octubre de 2026): cuatro piezas del mosaico de
 "Qué encontrás" llevan a su categoría (cosméticos, vitaminas, higiene,

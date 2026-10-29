@@ -20,6 +20,7 @@
  */
 
 import { existe, FOTOS } from '../data/fotos.js';
+import { FICHAS } from '../data/negocio.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
 
 /* El nombre de un producto sale de la base de datos de la farmacia y lleva
@@ -255,7 +256,7 @@ export function htmlDeAvisos(textos, creditos) {
 
 /**
  * @param {{nombre: string, cuenta: number, ancla: string}[]} categorias
- * @param {[string, number, string|null][]} productos  [nombre, categoría, miniatura]
+ * @param {[string, number, string|null][]} productos  [nombre, categoría, miniatura], los más vendidos primero
  * @param {object} textos  los de CATALOGO en data/negocio.js
  * @param {{fuente: string, licencia: string, url: string}[]} creditos  de dónde son las fotos
  */
@@ -286,7 +287,13 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
 
   html += htmlDeBuscador(textos.placeholder, textos.etiquetaBuscador);
 
-  html += '<div class="wrap">';
+  /* .cat-resumen: sin búsqueda ni filtro, cada categoría muestra solo sus
+     más vendidos (seis, o nueve con tres columnas) y abajo "Ver los N
+     productos", en vez de 807 tabletas antes de llegar a la segunda
+     categoría. El HTML los lleva a todos igual (Google, el buscador): los
+     demás los esconde el CSS, y buscar.js saca la clase apenas se busca o
+     se elige una categoría. */
+  html += '<div class="wrap cat-resumen">';
 
   /* Los chips arrancan con "Todo el catálogo" apretado; de ahí en adelante el
      estado lo lleva el buscador con aria-pressed. */
@@ -301,22 +308,27 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
 
   /* aria-live: quien navega con lector de pantalla no ve la lista acortarse,
      así que se le dice cuántos resultados quedaron. */
-  html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${miles(productos.length)} productos</p>`;
+  html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${escapar(textos.conteo(miles(productos.length)))}</p>`;
 
   for (let i = 0; i < categorias.length; i++) {
     const grupo = porCategoria[i];
     if (!grupo.length) continue;
     const { nombre, ancla } = categorias[i];
+    const ruta = rutaCategoria(nombre);
 
     /* El título lleva a la página de la categoría (/catalogo/…), con su
-       introducción y su propia dirección para Google. */
+       introducción y su propia dirección para Google. El "Ver los N
+       productos" de abajo, también: solo se ve en el resumen. */
     html += htmlDeGrupo({
       ancla,
       nombre,
       titulo: escapar(nombre),
-      enlace: rutaCategoria(nombre),
+      enlace: ruta,
       cuantos: grupo.length,
       items: grupo.map(([producto, foto, agotado]) => htmlDeProducto(producto, foto, textos, agotado)).join(''),
+      pie:
+        `<p class="ficha-todos cat-ver-todos"><a href="${ruta}">` +
+        `${escapar(FICHAS.verTodos(miles(grupo.length), nombre))}</a></p>`,
     });
   }
 

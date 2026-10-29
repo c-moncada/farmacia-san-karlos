@@ -143,14 +143,16 @@ function creditosDe(fotos, creditos) {
   return creditos.filter((c) => usados.has(c));
 }
 
-/* Los vecinos de un producto en su categoría. La lista va en orden
-   alfabético, así que los más cercanos casi siempre son el mismo producto en
-   otra presentación ("Pedialyte Coco", "Pedialyte Fresa"…). Seis antes y seis
-   después; en las puntas, todos del lado que hay.
+/* Los vecinos de un producto en su categoría, en orden alfabético aunque la
+   lista de la categoría vaya por ventas: así los más cercanos casi siempre
+   son el mismo producto en otra presentación ("Pedialyte Coco", "Pedialyte
+   Fresa"…). Seis antes y seis después; en las puntas, todos del lado que hay.
 
    De paso, cada producto queda enlazado desde los doce de al lado: Google
    puede recorrer la categoría entera de página en página aunque no pase por
-   el sitemap. */
+   el sitemap. El orden es el mismo que tenía la API antes de ir por ventas:
+   los vecinos de cada página no cambiaron. */
+const alfabetico = new Intl.Collator('es', { sensitivity: 'base' });
 function vecinos(grupo, indice) {
   let desde = Math.max(0, indice - VECINOS / 2);
   const hasta = Math.min(grupo.length, desde + VECINOS + 1);
@@ -195,7 +197,10 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
     const grupo = porCategoria[i];
     if (!grupo.length) return;
     paginas.push(paginaDeCategoria(categorias, i, grupo, creditos));
-    grupo.forEach((_, j) => paginas.push(paginaDeProducto(categoria, grupo, j, creditos)));
+    /* La categoría va por ventas; los vecinos de cada producto, por nombre
+       (ver vecinos()). */
+    const porNombre = grupo.toSorted((a, b) => alfabetico.compare(a[0], b[0]));
+    porNombre.forEach((_, j) => paginas.push(paginaDeProducto(categoria, porNombre, j, creditos)));
   });
   return paginas;
 }
@@ -235,7 +240,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
   });
   html += '</nav>';
 
-  html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${cuantos} productos</p>`;
+  html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${escapar(CATALOGO.conteo(cuantos))}</p>`;
 
   html += htmlDeGrupo({
     nombre,

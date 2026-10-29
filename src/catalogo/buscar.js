@@ -9,7 +9,7 @@
  * El "Agregar" de cada producto no es cosa de este archivo: eso lo maneja
  * catalogo/lista-consulta.js.
  */
-import { enlaceWhatsApp, mensajeBusquedaSinResultados } from '../data/negocio.js';
+import { CATALOGO, enlaceWhatsApp, mensajeBusquedaSinResultados } from '../data/negocio.js';
 import { normalizar } from './normalizar.js';
 
 /* Cómo escribe la gente contra cómo está cargado en el sistema de la
@@ -252,6 +252,9 @@ export function iniciarBuscador(contenedor) {
   const vacioEco = vacio?.querySelector('.cat-vacio-eco');
   const vacioBoton = vacio?.querySelector('a.btn');
   const vacioTodo = vacio?.querySelector('.cat-vacio-todo');
+  /* Solo en /catalogo: el resumen con los más vendidos de cada categoría
+     (ver htmlDeLista). Se guarda el nodo porque la clase va y viene. */
+  const resumen = contenedor.querySelector('.cat-resumen');
 
   /* El índice se arma leyendo el HTML que ya está en la página. El
      textContent de cada renglón es exactamente el nombre del producto: es el
@@ -332,6 +335,10 @@ export function iniciarBuscador(contenedor) {
       }
     }
 
+    /* Quien busca o elige una categoría quiere todo lo que hay, no el
+       resumen. */
+    resumen?.classList.toggle('cat-resumen', categoriaActiva === TODAS && !consulta.length);
+
     let total = 0;
     for (let i = 0; i < grupos.length; i++) {
       const cuantos = visiblesPorGrupo[i];
@@ -382,7 +389,7 @@ export function iniciarBuscador(contenedor) {
       ? `No encontramos «${entrada.value.trim()}». Te mostramos ${resultados} de «${corregida}».`
       : consulta.length
         ? resultados
-        : `${formatearNumero(total)} productos`;
+        : CATALOGO.conteo(formatearNumero(total));
 
     if (llevarAlPrincipio) {
       llevarAlPrincipio = false;

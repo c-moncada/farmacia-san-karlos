@@ -691,10 +691,13 @@ footer a:hover{color:#fff;text-decoration:underline}
    correcto para que la barra de desplazamiento no cambie de tamaño a cada
    scroll. `--columnas` acompaña a las columnas de .cat-lista, y por eso esas
    columnas son un número fijo por corte y no `auto-fill`. Si se cambian las
-   columnas, hay que cambiar --columnas en el mismo @media. */
+   columnas, hay que cambiar --columnas en el mismo @media. En el resumen de
+   /catalogo, `--mostrar` (los que se ven) y `--pie` (el "Ver los N
+   productos") corrigen la cuenta: ver .cat-resumen. */
 .cat-grupo{--columnas:1;--fila:69px;--resto:76px;content-visibility:auto;margin-bottom:clamp(22px,2.6vw,32px);
   padding:0 clamp(16px,2vw,26px) 10px;background:var(--placa);border-radius:14px;box-shadow:var(--sombra);
-  contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * var(--fila) + var(--resto))}
+  contain-intrinsic-size:auto calc(min(var(--items,60),var(--mostrar,9999)) / var(--columnas) * var(--fila)
+    + var(--resto) + var(--pie,0px))}
 .cat-grupo[hidden]{display:none}
 
 /* El título va pegado arriba mientras pasan sus productos, con el mismo
@@ -733,9 +736,28 @@ footer a:hover{color:#fff;text-decoration:underline}
   .cat-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat-grupo{--columnas:2}
 }
-@media(min-width:1000px){
+/* Tres columnas recién desde 1200px: el .wrap no pasa de 1200, y con tres
+   columnas a 1024px al nombre le quedaban ~95px al lado de la foto y del
+   "Agregar", y "Acetaminofen ASOL. 500mg x 1 Tab. Uni." ocupaba cuatro
+   renglones. */
+@media(min-width:1200px){
   .cat-lista{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cat-grupo{--columnas:3}
+}
+/* El resumen de /catalogo (.cat-resumen, lo escribe lista-html.js y lo saca
+   buscar.js al buscar o elegir una categoría): de cada una, sus más
+   vendidos, seis (tres renglones de dos, o seis en el teléfono) o nueve con
+   tres columnas, y abajo "Ver los N productos" a su página. Los demás siguen
+   en el HTML, escondidos: los lee Google y los encuentra el buscador. */
+.cat-ver-todos{display:none}
+.cat-resumen .cat-ver-todos{display:block}
+.cat-resumen .cat-grupo{--mostrar:6;--pie:52px}
+@media(max-width:1199px){
+  .cat-resumen .cat-item:nth-child(n+7){display:none}
+}
+@media(min-width:1200px){
+  .cat-resumen .cat-grupo{--mostrar:9}
+  .cat-resumen .cat-item:nth-child(n+10){display:none}
 }
 /* El renglón, como en las tiendas en línea: la foto y el nombre son un
    enlace a la página del producto, y el botón de la derecha (.cat-agregar) lo

@@ -280,6 +280,10 @@ export const CATALOGO = {
   placeholder: 'Buscá: gasa, jarabe, pañales…',
   etiquetaBuscador: 'Buscar un producto en el catálogo',
   todas: 'Todo el catálogo',
+  /* El contador arriba de la lista mientras no se busca nada. Dice el orden
+     para que nadie busque la "A" al principio: ya no es alfabético. Lo
+     escriben igual el pre-renderizado y el buscador, o cambiaría al cargar. */
+  conteo: (cuantos) => `${cuantos} productos, los más vendidos primero`,
   /* La lista de consulta: la barra que aparece abajo cuando se elige algo. */
   ayudaProducto: 'Suma o quita el producto de tu lista de consulta.',
   listaTitulo: 'Tu lista',
@@ -345,8 +349,8 @@ export const FICHAS = {
      que `productoAgotado`, escrita en el CSS. */
   productoAgotado: 'Posiblemente agotado',
   productoAgotadoTexto: 'Puede que ya haya llegado: preguntanos igual.',
-  /* Los vecinos en la lista de su categoría: otras presentaciones del mismo
-     producto casi siempre, porque la lista va en orden alfabético. */
+  /* Los vecinos del producto en orden alfabético (las listas van por
+     ventas): otras presentaciones del mismo producto, casi siempre. */
   masEn: (categoria) => `Más en ${categoria}`,
   verTodos: (cuantos, categoria) => `Ver los ${cuantos} productos de ${categoria}`,
 

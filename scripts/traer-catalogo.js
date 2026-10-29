@@ -165,7 +165,8 @@ export const CREDITOS_FOTOS = ${JSON.stringify(creditos, null, 2)};
 const archivoProductos = `${AVISO}
 
 /* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null, nota o null,
-   true si está en src/data/agotados.txt]. Ordenados alfabéticamente. La
+   true si está en src/data/agotados.txt]. Los más vendidos primero (el
+   orden lo da la API; las ventas no viajan) y los empates por nombre. La
    miniatura solo existe si alguien la aprobó en el panel o si es una foto
    propia de public/img/productos/; la nota, si alguien la escribió en el
    panel. */
