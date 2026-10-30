@@ -206,7 +206,7 @@ el aviso aparece en el build de Vercel. Ver el pendiente 7.
 
 **El segundo lote** (28 de octubre de 2026): 51 fotos que la farmacia sacó
 en el mostrador, cada caja parada contra la laptop (la carpeta `img nuevas`,
-que no se versiona), y una más que el usuario mandó después por el chat
+versionada desde el 30 de octubre de 2026), y una más que el usuario mandó después por el chat
 (Irbesartan 300 mg). Dieron 58 productos: 53 que ya estaban y 5 que se
 dieron de alta (ver el pendiente 7). Lo que se decidió con el usuario:
 
