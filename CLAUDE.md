@@ -1078,6 +1078,21 @@ no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
   de «omeprazol»." Si la corregida tampoco encuentra nada, queda el vacío de
   siempre con WhatsApp. El vocabulario se arma la primera vez que algo da
   cero (~36 ms en escritorio), no al cargar.
+  **No corrige palabras de verdad** (`SIN_CORREGIR`, 30 de octubre de 2026):
+  "quemadura" llevaba a la levadura de cerveza, "infección" a 166 inyectables,
+  "antibiótico" a un jabón, "laxante" a un medicamento para el colesterol y
+  "dolor" a los colorantes. En salud, un producto equivocado es peor que el
+  vacío con WhatsApp. Si aparece otra, va en esa lista.
+- **Entiende lo que se pide por lo que es** (`SINONIMOS` y `FRASES`, 30 de
+  octubre de 2026): ningún nombre dice "condón", "pasta dental" ni "toalla
+  sanitaria", y esas búsquedas daban cero con Durex, Colgate Pasta y Kotex en
+  el catálogo. Se notó al preparar el reel, que promete "Encontrá lo que
+  buscás". Va en una sola dirección: "toalla" trae Kotex y "kotex" sigue
+  trayendo solo Kotex. **Solo productos de consumo: ni síntomas ni clases de
+  medicamentos** ("dolor de cabeza", "antibiótico", "laxante" dan cero a
+  propósito): decidir qué medicamento sirve para qué no le toca a un buscador.
+  Cuidado con el prefijo de `dice`, desde la quinta letra: "pañalitis" hacía
+  que "pañal" trajera Desitin (lo atrapó `npm test`).
 - **`npm test`** prueba todo esto contra el catálogo real
   (`src/catalogo/buscar.test.js`, con `node --test`, sin dependencias).
 - **Si la búsqueda se hace desde la mitad de la lista**, la vista vuelve al

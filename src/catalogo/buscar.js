@@ -36,6 +36,59 @@ const EQUIVALENCIAS = [
   { palabras: ['ACETAMINOFEN', 'PARACETAMOL'] },
 ];
 
+/* Lo que se pide por lo que es y en el sistema está por la marca: ningún nombre
+   dice "condón", "pasta dental" ni "toalla sanitaria"; dicen Durex, Colgate
+   Pasta y Kotex. Medido en octubre de 2026: esas búsquedas daban cero teniendo
+   el producto, y cero se lee como "no lo tienen".
+
+   Va en una sola dirección, al revés que EQUIVALENCIAS: "toalla" trae Kotex,
+   pero "kotex" sigue trayendo solo Kotex. `dice` se reconoce entera, en plural
+   o desde la quinta letra; `es` se busca como pedazo del nombre y `marcas` como
+   palabra entera ("NAN" suelto encontraría "Ranitidina" y compañía).
+
+   Solo productos de consumo. Ni síntomas ni clases de medicamentos ("dolor de
+   cabeza", "antibiótico", "laxante"): decidir qué medicamento sirve para qué
+   no le toca a un buscador. Eso sigue yendo por WhatsApp. */
+const SINONIMOS = [
+  { dice: ['SOLAR', 'SUNBLOCK', 'BLOQUEADOR'], es: ['SPF', 'FPS', 'BLOQUEADOR', 'UMBRELLA', 'FILTROSOL', 'NIVEA SUN'] },
+  { dice: ['TOALLA', 'SANITARIA'], es: ['KOTEX'], marcas: ['SABA'] },
+  { dice: ['DENTAL', 'DIENTE'], es: ['COLGATE', 'SENSODYNE', 'ORAL B', 'LISTERINE', 'DR FRESH'], marcas: ['GUM'] },
+  { dice: ['ENJUAGUE'], es: ['LISTERINE'] },
+  {
+    dice: ['CONDON', 'PRESERVATIVO', 'PROFILACTICO'],
+    es: ['DUREX', 'VIVE ORIG', 'VIVE AMOR', 'VIVE FRESA', 'VIVE RETARD', 'VIVE MENTA', 'VIVE UVA', 'VIVE CHICLE', 'VIVE CHOCOLATE', 'PIEL TEXTURIZADO', 'PIEL CLASICO'],
+  },
+  { dice: ['FORMULA'], es: ['ENFAMIL', 'ENFAGROW', 'NESTOGENO', 'SIMILAC', 'NUTRILON'], marcas: ['NAN', 'NIDO'] },
+  { dice: ['PERFUME', 'FRAGANCIA'], es: ['COLONIA', 'AGUA FLORIDA'] },
+  { dice: ['RASTRILLO', 'RASURADORA', 'RASURAR', 'AFEITADORA', 'AFEITAR'], es: ['PRESTOBARBA', 'GILLETTE HOJAS', 'SHAVE'] },
+  { dice: ['PACHA', 'BIBERON', 'TETERO'], es: ['MAMADERA'], marcas: ['PEPE'] },
+  { dice: ['CHUPON'], es: ['CHUPETE'] },
+  { dice: ['VENDITA'], es: ['CURITA'] },
+  { dice: ['CUBREBOCA', 'TAPABOCA'], es: ['MASCARILLA QUIRURGICA'] },
+  { dice: ['DESODORANTE', 'ANTITRANSPIRANTE'], es: ['DESOD'] },
+  { dice: ['SUERO'], es: ['PEDIALYTE', 'ORALECTRIL'] },
+  { dice: ['MAQUILLAJE', 'PINTALABIOS'], es: ['BRILLO LABIAL', 'ESMALTE', 'DELINEADOR'] },
+  { dice: ['CHAMPU'], es: ['SHAMPOO'] },
+  { dice: ['TINTE'], es: ['KOLESTON', 'BIGEN'] },
+  { dice: ['VAPORUB'], es: ['VICK X 1 LATA', 'VICK TARR'] },
+  { dice: ['ROZADURA'], es: ['DESITIN'] },
+];
+
+/* Dos palabras que juntas son una cosa y cada una sola es otra: como todas
+   tienen que aparecer en el nombre, "protector solar" se quedaba en cero aunque
+   "solar" solo encontrara. "Protector" solo sigue trayendo los de lactancia. */
+const FRASES = [
+  [/\b(PROTECTOR|BLOQUEADOR|FILTRO|CREMA)(E?S)? SOLAR(ES)?\b/g, 'SOLAR'],
+  [/\bTOALLAS? (SANITARIA|FEMENINA|HIGIENICA)S?\b/g, 'TOALLA'],
+  [/\bCREMAS? (DENTAL(ES)?|DE DIENTES)\b/g, 'PASTA DENTAL'],
+  [/\bENJUAGUES? BUCAL(ES)?\b/g, 'ENJUAGUE'],
+  [/\bTINTES? (PARA |DE )(EL )?(CABELLO|PELO)\b/g, 'TINTE'],
+  [/\b(CREMA|ESPUMA|GEL) (DE |PARA )?AFEITAR\b/g, 'SHAVE'],
+  [/\bSUEROS? ORAL(ES)?\b/g, 'SUERO'],
+  [/\bFORMULAS? (INFANTIL(ES)?|(PARA |DE )BEBES?)\b/g, 'FORMULA'],
+  [/\bLECHE ((PARA |DE )BEBES?|EN POLVO)\b/g, 'FORMULA'],
+];
+
 /* La gente escribe frases: "jarabe para la tos", "crema para quemaduras".
    Como cada palabra tiene que aparecer en el nombre, un "para" dejaba la
    búsqueda en cero. Se ignoran, salvo que sean lo único que se escribió. */
@@ -70,13 +123,22 @@ function variantes(termino) {
     for (const palabra of palabras) salida.push({ texto: palabra, entera: false });
     if (abreviatura) salida.push({ texto: abreviatura, entera: true });
   }
+  for (const { dice, es, marcas = [] } of SINONIMOS) {
+    const reconocida = dice.some(
+      (palabra) => (termino.length >= 5 && palabra.startsWith(termino)) || termino.startsWith(palabra),
+    );
+    if (!reconocida) continue;
+    for (const texto of es) salida.push({ texto, entera: false });
+    for (const texto of marcas) salida.push({ texto, entera: true });
+  }
   return salida;
 }
 
 /* De lo que se escribió, la lista de términos con sus variantes. Vacía si no
    hay nada escrito. */
 export function armarConsulta(texto) {
-  const terminos = normalizar(texto).split(' ').filter(Boolean);
+  const unida = FRASES.reduce((actual, [frase, una]) => actual.replace(frase, una), normalizar(texto));
+  const terminos = unida.split(' ').filter(Boolean);
   const utiles = terminos.filter((termino) => !PALABRAS_VACIAS.has(termino));
   return (utiles.length ? utiles : terminos).map(variantes);
 }
@@ -111,6 +173,16 @@ export function coincide(item, consulta) {
 
    Sin DOM, para que se pueda probar en Node (buscar.test.js).
 --------------------------------------------------------------------------- */
+
+/* Palabras de verdad que no están en ningún nombre: no son errores de tipeo, y
+   estaban a una o dos letras de otra cosa. "Quemadura" llevaba a la levadura de
+   cerveza, "infección" a 166 inyectables, "antibiótico" a un jabón, "laxante" a
+   un medicamento para el colesterol y "dolor" a los colorantes. En salud, un
+   producto equivocado es peor que el vacío, que ofrece preguntar por WhatsApp. */
+const SIN_CORREGIR = new Set([
+  'ANTIBIOTICO', 'ARTRITIS', 'CABEZA', 'CASPA', 'DOLOR', 'HONGO', 'INFECCION', 'INSOMNIO', 'LAXANTE', 'MAQUINA', 'QUEMADURA',
+]);
+
 function plegar(palabra) {
   return palabra
     .replace(/CH/g, '#')
@@ -174,9 +246,9 @@ export function crearCorrector(nombres) {
       else vocabulario.set(palabra, { escrita: cruda.toLocaleLowerCase('es'), plegada: plegar(palabra), cuantos: 1 });
     }
   }
-  /* "Jarabe" o "tableta" casi no están escritas, pero se buscan bien por sus
+  /* "Jarabe" o "condón" casi no están escritas, pero se buscan bien por sus
      equivalencias: "jarave" tiene que llevar a "jarabe" y de ahí a los Jbe. */
-  for (const { palabras } of EQUIVALENCIAS) {
+  for (const palabras of [...EQUIVALENCIAS.map((e) => e.palabras), ...SINONIMOS.map((s) => s.dice)]) {
     for (const palabra of palabras) {
       if (vocabulario.has(palabra)) continue;
       const cuantos = items.filter((item) => coincide(item, [variantes(palabra)])).length;
@@ -219,6 +291,7 @@ export function crearCorrector(nombres) {
       .map((cruda) => {
         const termino = normalizar(cruda);
         if (!/^[A-Z]{4,}$/.test(termino) || PALABRAS_VACIAS.has(termino) || aparece(termino)) return cruda;
+        if (SIN_CORREGIR.has(termino) || SIN_CORREGIR.has(singular(termino))) return cruda;
         const parecida = masParecida(termino);
         if (!parecida) return cruda;
         cambio = true;
