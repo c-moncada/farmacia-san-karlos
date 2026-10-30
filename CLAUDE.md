@@ -22,6 +22,10 @@ Todo esto vive en un solo lugar: `src/data/negocio.js`. No repetir estos textos 
 **Sitio en vivo: https://farmacia-san-karlos.vercel.app**
 Cuenta Vercel `c-moncada`, proyecto `farmacia-san-karlos`.
 Repositorio (privado): https://github.com/c-moncada/farmacia-san-karlos
+**Si alguna vez se hace público, antes hay que sacar del historial** `img nuevas/`
+(etiquetas con el precio a mano y papelitos de la familia en la pared),
+`productos-farmacia-san-karlos.xlsx` y el catálogo de antes del commit 4f6f4c5
+(unidades vendidas).
 
 **Publicar es hacer `git push` a `main`**: Vercel está conectado al repositorio
 y compila solo. Cualquier otra rama da un despliegue de vista previa, no toca
