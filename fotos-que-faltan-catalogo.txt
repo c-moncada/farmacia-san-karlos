@@ -1,0 +1,223 @@
+FOTOS QUE FALTAN EN EL CATÁLOGO
+farmacia-san-karlos.vercel.app/catalogo, como se ve el 29 de octubre de 2026
+
+La pantalla del catálogo muestra 191 productos: la repisa de "Lo más
+vendido" y una repisa por categoría. 20 ya tienen foto; faltan estos 171.
+
+Van en el orden en que salen en la pantalla: lo de arriba de cada grupo es lo
+que se ve sin deslizar. Si no da el tiempo para todas, empezar por las
+primeras 6 de cada grupo (85 fotos).
+
+Cómo sacarlas (igual que las del 28 de octubre):
+- Un producto por foto, con el frente de la caja derecho y a la vista.
+- La misma presentación que dice la lista: si dice 15G., la de 15 gramos.
+- Lo que se vende suelto ("x 1 Tab. Uni.", "x 1 Cap.", "x 1 Sobre",
+  "x 1 Amp.") va con la foto de la caja de donde sale.
+- La etiqueta de precio no importa, se borra antes de subirla. Que no tape
+  el nombre.
+- Fondo liso detrás, sin los papelitos de la pared.
+- Donde hay varios sabores o medidas (Pedialyte, Oralectril, jeringas,
+  Kotex), que se lea bien cuál es.
+
+LO MÁS VENDIDO (la primera repisa, la que más se ve): faltan 8 de 12
+[ ] Gasa Esteril 4"x 4" x 1 Unid.
+[ ] Fenitoina x 1 Cap. Uni.
+[ ] Carbamazepina ASOL. x 1Tab. Uni.
+[ ] Acetaminofen ASOL. 500mg x 1 Tab. Uni.
+[ ] Amoxicilina ASOL 500mg x 1 Cap. Uni.
+[ ] Acetaminofen MK 500mg x 1 Cap.
+[ ] Diclofenac Pot. ASOL. 100mg x 1Cap Uni.
+[ ] Aspirina Niño x 1 Tab. Uni.
+
+TABLETAS Y CÁPSULAS: faltan 9 de 12
+[ ] Ibuprofeno ASOL .600mg x 1Tableta
+[ ] Metformina ASOL 850mg x 1 Tab. Uni.
+[ ] Enalapril ASOL. 20mg x 1 Tab. Uni.
+[ ] Tiamina 300mg Ancalmo x 1 Tab. Uni.
+[ ] Viscof x 1 Cap. Uni.
+[ ] Lanzoprazol ASOL x 1 Cap. Uni.
+[ ] Sudagrip x 1 Cap. Uni.
+[ ] Diclofenac ASOL. 50mg x 1Tab. Uni.
+[ ] Doloneurobión x 1 Tab.
+
+JARABES Y SUSPENSIONES: faltan 11 de 12
+[ ] Molustec Comp Jbe 120ml
+[ ] Oxobron Jbe 120ml
+[ ] Lomeb 20/60 Susp. 10ml
+[ ] Broncopulmin Jbe. 120ml
+[ ] Muksolve "DX" Jbe 120ml
+[ ] Vick 44 Jbe 120ml
+[ ] Acetaminofen ASOL. Jbe 120ml
+[ ] Ambroxol Calox Jbe 120ml
+[ ] Viscof "D" Jbe 100ml
+[ ] Abrilar Jbe 100ml
+[ ] Albendazol MK Susp. 10ml
+
+CREMAS, UNGÜENTOS Y GELES: faltan 11 de 12
+[ ] Betaderm GC Crema 30G
+[ ] Genta+Beta+Clotri ASOL. Crema
+[ ] Betaderm GC Crema 15G.
+[ ] Ongus Pomada 20G.
+[ ] Fungifar Crema 15G.
+[ ] Triclor Plus Crema 20G.
+[ ] Andicort Crema 15G.
+[ ] Clotrimazol ASOL Crema 20G.
+[ ] Locion Escabicida 120ml
+[ ] Dovec "H" Plus Crema 20G.
+[ ] NeoEpitel Crema 30G.
+
+HIGIENE Y CUIDADO PERSONAL: faltan 9 de 12
+[ ] Colgate Cepillo Premier Clean Econo. x 1
+[ ] Jabon Neutro Andifar x 1
+[ ] Dermacare Jabon Hipo Alergenico 100G.
+[ ] Koleston Solf # 20 Negro
+[ ] Agua Florida 59ml "P"
+[ ] Colgate Pasta Orig. 22ml "P"
+[ ] Dermacare Jabon Miel 100G.
+[ ] Dermizol Shampoo 60ml
+[ ] Medicasp 130ml Shampoo
+
+INYECTABLES: faltan 12 de 12
+[ ] Alergil x 1 Vial 10ml
+[ ] Diclofenac ASOL x 1 Amp.
+[ ] Dexametasona ASOL x 1 Amp.
+[ ] Dexketoprofeno Calox x 1 Vial Bebib
+[ ] Tag Balsamico x 1 Amp.
+[ ] Dipirona x 1 Amp. Uni.
+[ ] Gynotren Depot x 1 Amp
+[ ] Cobalin x 1 Vial 10ml
+[ ] Enterogermina x 10 Amp. Beb.
+[ ] Mencetamol 1G.x 1 Vial Bebible
+[ ] Rocefort 1G. I.M. x 1 Vial
+[ ] Tiamina Finlay x 1 Vial
+
+GOTAS Y COLIRIOS: faltan 12 de 12
+[ ] Tevirin Gotas x 1
+[ ] Anestil Gotas x 1
+[ ] Lagrimax Colirio 10ml
+[ ] Clonadex Colirio 10ml
+[ ] Nafazolina Andi. Colirio
+[ ] Gotero x 1
+[ ] Hidroclor Colirio 5ml
+[ ] Nostrila Gotas 15ml
+[ ] Aeroom Gotas 15ml
+[ ] Neocortand Gotas 15ml
+[ ] Nostrila Spray Nasal 30ml
+[ ] Panadol Gotas 15ml
+
+PRIMEROS AUXILIOS Y MATERIAL MÉDICO: faltan 11 de 12
+[ ] Jeringa 5/22 x 1
+[ ] Curita Redonda x 1 Unid.
+[ ] Jeringa 3/22 x 1
+[ ] Jeringa 5/21
+[ ] Jeringa 3/23 x 1
+[ ] Jeringa 10ml x 1
+[ ] Jeringa de Prueba x 1
+[ ] Compresa Herdz Gasa/Alg 6 x 5
+[ ] Esparadrapo 3M 1/2 Pulg
+[ ] Alcohol Clinico 120ml
+[ ] Gasa Rollo 6 x 10 Yardas
+
+CUIDADO DEL BEBÉ: faltan 8 de 12
+[ ] Pedialyte Coco 500ml
+[ ] Pedialyte Fresa 500ml
+[ ] Pedialyte Manzana 500ml
+[ ] Pedialyte Cereza 500ml
+[ ] Pedialyte Uva 500 ml
+[ ] Gerber Paso 2 Pera
+[ ] Dermacover Baby Crema 60G.
+[ ] Gancho Pañal Gerber x 2 Pares
+
+SOBRES Y POLVOS: faltan 11 de 12
+[ ] Panadol Ultra x 1 Sobre
+[ ] Sudagrip Te x 1 Sobre Uni.
+[ ] Panadol Azul x 1 Sobre
+[ ] Suero Ancal. Frutas x 1 Sobre
+[ ] Sal Andrews Orig. x 1 Sobre
+[ ] Panadol Multisint. x 1 Sobre
+[ ] Suero Ancal. Coco x 1 Sobre
+[ ] Panadol Sinus x 1 Sobre
+[ ] Tapon x 1 Sobre
+[ ] Perenterol x 1 Sobre Uni.
+[ ] Panadol Dia x 1 Sobre
+
+SPRAYS E INHALADORES: faltan 11 de 12
+[ ] Salbutamol ASOL Spray
+[ ] Neobol Spray 30ml
+[ ] Fri Spray 20ml
+[ ] Off Spray Plastico 177ml
+[ ] Mometasona AQ Spray 18G. Adulto
+[ ] Septidex Spray
+[ ] Violeta Genciana Spray 120ml
+[ ] Zepol Inhalador x 1
+[ ] Anginovag Spray 10ml
+[ ] Mometasona AQ Spray 10G. Niño
+[ ] Nasakem Spray
+
+COSMÉTICOS Y CUIDADO DE LA PIEL: faltan 12 de 12
+[ ] Vaselina Harb. x 1 Libra
+[ ] Dermacare Azufre 100G.
+[ ] Vaselina Simple Harb. 2 Oz "P"
+[ ] Vaselina Simple Harb. 4 Oz. "G"
+[ ] Azufre x Bolsita y 1 Libra
+[ ] Dermacare Gel Zabila 8 Oz.
+[ ] Nivea Lata 50ml.
+[ ] Nivea Tarro 200 ml
+[ ] Nutrine Vaselina Sol 46G.
+[ ] Padies Algodon Facial x 100 Uni.
+[ ] Ponds "S" Azul 50 G.
+[ ] Roatan Tropic Kids 50 SPF   (posiblemente agotado: si no está, se salta)
+
+VITAMINAS Y SUPLEMENTOS: faltan 11 de 12
+[ ] Complejo "B" Pharma Inte x 1 Tab. Uni.
+[ ] Vitamina "C" x 1 Tab. Uni. Cevitran
+[ ] Oxido de Zinc x 1 Bolsita "P"
+[ ] Oralectril Manzana 450ml
+[ ] Oralectril Cereza 450ml
+[ ] Oralectril Coco x 1 Bote
+[ ] Oralectril Diabetic 450ml
+[ ] Cloruro de Magnesio 450ml.
+[ ] Oralectril Uva 450ml
+[ ] Complejo "B" Finlay x 1 Vial
+[ ] Oralectril Piña 450ml
+
+ÓVULOS Y SUPOSITORIOS: faltan 12 de 12
+[ ] Acromona x 1 Ovul. Uni.
+[ ] Andivagil "C" 500mg x 2 Ovul.
+[ ] Canesten x 1 Ovul. Uni.
+[ ] Andivagil "C" 100mg x 6 Ovul.
+[ ] Clovagil x 1 Ovulo
+[ ] Andivagil "N" x 10 Ovul.
+[ ] Andivagil Duo x 7 Ovulos
+[ ] ILana x 1 Ovulo
+[ ] Klovul x 6 Ovulos
+[ ] Albothyl Laprin x 6 Ovul.
+[ ] Andivagil "C" 100 mg x 1 Ovul. Uni.   (si sale de la caja de 6, con esa foto alcanza)
+[ ] Andivagil "C" 500mg x 1 Ovul. Uni   (si sale de la caja de 2, con esa foto alcanza)
+
+CUIDADO FEMENINO: faltan 11 de 11
+[ ] Prueba Embarazo ASOL
+[ ] Prueba Embarazo X-Acto
+[ ] Prueba Embarazo Acierto
+[ ] Kotex Rosa C/ Alas x 10
+[ ] Kotex Nocturna Con Alas x 8
+[ ] Kotex Rosa S/ Alas SOLx 10
+[ ] Kotex Nocturna Sin Alas Sol x 8
+[ ] Kotex Tampon x 8
+[ ] Kotex Dasys x 15
+[ ] Kotex Manzanilla C/ Alas x 10
+[ ] Saba Protector Diario x 20
+
+OTROS PRODUCTOS: faltan 12 de 12
+[ ] Bicarbonato x 1 Bolsita
+[ ] Manteca de Cacao x 1 Barra
+[ ] Frasco Esteril Nipro x 1
+[ ] Mentolina Te x 1 Uni
+[ ] Zorritone Caramelos Bolsita x 10
+[ ] Enantyum x 1 Bebible Uni.
+[ ] Zorritone x 1 Barra
+[ ] Pulmogrip Te x 1 Uni.
+[ ] Solucion Salina Bolsa 100 ml
+[ ] Mentolina x 1 Latita
+[ ] Vive Orig. x 1 Cart.
+[ ] Mariposa # 25 Azul
