@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font-family:Archivo,system-ui,sans-serif;background:#fff;color:#16201B;position:relative}
+svg{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #E8ECE5}
+.logo{font-size:18px;letter-spacing:.08em;font-weight:500}
+.ham{width:42px;height:42px;border:1px solid #B2BBB2;border-radius:8px}
+.cab{padding:16px 20px 0}
+h1{font-size:26px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.caja{margin-top:12px;height:50px;border:1px solid #B2BBB2;border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:16px;color:#4A5851}
+.caja svg{width:20px;height:20px;stroke:#22604A}
+.sub{display:flex;justify-content:space-between;align-items:baseline;padding:18px 20px 0}
+.sub h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.sub span{font-size:14px;color:#4A5851;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 20px}
+.card{background:#FEFEFC;border-radius:14px;box-shadow:0 0 0 1px rgba(19,54,41,.08),0 14px 28px -18px rgba(19,54,41,.45);overflow:hidden}
+.img{height:96px;display:grid;place-items:center}
+.img svg{width:42px;height:42px}
+.nom{padding:9px 12px 0;font-size:14px;font-weight:600;line-height:1.25;height:46px;overflow:hidden}
+.add{margin:8px 12px 12px;height:36px;border-radius:9px;background:#DDEAE2;color:#22604A;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.add.si{background:#22604A;color:#fff}
+.tb{background:#E1EEE6}.tb svg{stroke:#2F6B53}
+.ax{background:#F4E1D6}.ax svg{stroke:#9A3E22}
+.receta{position:absolute;left:12px;right:12px;bottom:12px;border-radius:18px;background:#FEFEFC;box-shadow:0 0 0 1px rgba(19,54,41,.1),0 -18px 40px -16px rgba(19,54,41,.45);overflow:hidden}
+.rc{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.rc strong{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.num{min-width:30px;height:30px;border-radius:7px;background:#F5D13D;font-weight:800;font-size:16px;display:grid;place-items:center}
+.rl{list-style:none;padding:0 16px}
+.rl li{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #E8ECE5;font-size:15px;font-weight:550}
+.rl li i{width:22px;height:22px;border-radius:6px;background:#EEF2EC}
+.env{margin:10px 12px 12px;height:52px;border-radius:12px;background:#133629;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.env svg{width:20px;height:20px;stroke:#fff}
+</style></head><body>
+<div class="top"><span class="logo">Farmacia San Karlos</span><span class="ham"></span></div>
+<div class="cab">
+  <h1>Armá tu receta y mandánosla</h1>
+  <div class="caja"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>Buscá: gasa, jarabe, pañales…</div>
+</div>
+<div class="sub"><h2>Lo más vendido</h2><span>2,876 en total</span></div>
+<div class="grid">
+  <div class="card"><div class="img ax"><svg viewBox="0 0 24 24"><path d="M9 6V4.75A1.75 1.75 0 0 1 10.75 3h2.5A1.75 1.75 0 0 1 15 4.75V6"/><rect x="2.75" y="6" width="18.5" height="14.25" rx="2.75"/><path d="M12 10.5v5.25M9.375 13.125h5.25"/></svg></div><p class="nom">Gasa Esteril 4"x 4" x 1 Unid.</p><div class="add si">✓ En tu receta</div></div>
+  <div class="card"><div class="img tb"><svg viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><rect x="7.5" y="3" width="9" height="18" rx="4.5"/><path d="M7.5 12h9"/></g></svg></div><p class="nom">Irbesartan 300mg ASOL x 1 Tab. Uni.</p><div class="add">+ Agregar</div></div>
+  <div class="card"><div class="img tb"><svg viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><rect x="7.5" y="3" width="9" height="18" rx="4.5"/><path d="M7.5 12h9"/></g></svg></div><p class="nom">Acetaminofen ASOL. 500mg x 1 Tab. Uni.</p><div class="add si">✓ En tu receta</div></div>
+  <div class="card"><div class="img tb"><svg viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><rect x="7.5" y="3" width="9" height="18" rx="4.5"/><path d="M7.5 12h9"/></g></svg></div><p class="nom">Amoxicilina ASOL 500mg x 1 Cap. Uni.</p><div class="add">+ Agregar</div></div>
+</div>
+<aside class="receta">
+  <div class="rc"><strong>Tu receta</strong><span class="num">3</span></div>
+  <ul class="rl">
+    <li>Gasa Esteril 4"x 4" x 1 Unid.<i></i></li>
+    <li>Acetaminofen ASOL. 500mg x 1 Tab. Uni.<i></i></li>
+    <li>Curitas Larga x 1 Uni.<i></i></li>
+  </ul>
+  <div class="env"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.8 7.3L3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 12Z"/></svg>Mandala por WhatsApp</div>
+</aside>
+</body></html>

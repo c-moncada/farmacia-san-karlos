@@ -1,0 +1,71 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/receta.html"
+        ],
+        "createdAt": "2026-10-29T18:00:10.941Z",
+        "reason": "DESIGN.md (Elevation): la sombra de la casa va teñida del verde rgba(19,54,41); boceto de decisión que no se publica"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/pestanas.html"
+        ],
+        "createdAt": "2026-10-29T18:01:38.576Z",
+        "reason": "boceto de decisión que no se publica: los cuadritos de número (28px) siguen el patrón del número de la barra de la lista"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/receta.html"
+        ],
+        "createdAt": "2026-10-29T18:01:38.834Z",
+        "reason": "boceto de decisión que no se publica: los cuadritos de número (28px) siguen el patrón del número de la barra de la lista"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/estante.html"
+        ],
+        "createdAt": "2026-10-29T18:01:39.076Z",
+        "reason": "boceto de decisión que no se publica: los cuadritos de número (28px) siguen el patrón del número de la barra de la lista"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "redes/reels/reel.html"
+        ],
+        "createdAt": "2026-10-30T14:39:29.358Z",
+        "reason": "Claude: falso positivo. Es la sombra de la casa de DESIGN.md (One Shadow Rule, tenida de verde #133629) sobre pared mostaza, no un halo sobre fondo oscuro."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "redes/reels/reel.html"
+        ],
+        "createdAt": "2026-10-30T14:41:43.819Z",
+        "reason": "Claude: falso positivo. Son la pantalla y la barra de direcciones del telefono dibujado en el video, que van pegadas al borde como en un telefono; el texto de la barra tiene aire."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "redes/reels/reel.html"
+        ],
+        "createdAt": "2026-10-30T14:41:44.071Z",
+        "reason": "Claude: falso positivo. Es el marco del telefono con su pantalla adentro, no tarjetas anidadas."
+      }
+    ]
+  }
+}
