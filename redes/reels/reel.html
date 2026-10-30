@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Ahora tenemos página web</title>
+<!-- El reel: 1080 × 1920, 30 cuadros por segundo. video.mjs llama a iniciar()
+     con el manifiesto de capturar.mjs y después a cuadro(n) por cada cuadro:
+     todas las animaciones van pausadas y se colocan a mano, así el resultado
+     no depende de cuánto tarde cada foto.
+
+     Zonas que tapa la app: arriba ~170 px, abajo desde ~1500 y a la derecha
+     desde 950. Lo que hay que leer queda adentro. -->
+<style>
+@font-face{font-family:Archivo;src:url(../../public/fonts/archivo.woff2) format('woff2');font-weight:400 850;font-display:block}
+:root{
+  --tinta:#16201B;--tinta-2:#4A5851;--pared:#EAD37C;--madera:#9A3E22;--madera-luz:#B4583A;
+  --verde:#22604A;--cartulina:#F5D13D;--placa:#FEFEFC;--sombra:0 0 0 1px rgba(19,54,41,.08),0 2px 4px rgba(19,54,41,.1),0 26px 50px -22px rgba(19,54,41,.55);
+  --baldosa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .24 0 0 0 -.09'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23F2F5F0'/%3E%3Crect x='9' y='9' width='82' height='82' fill='%2384B89D'/%3E%3Cpath d='M9 9h82L50 50zM9 91h82L50 50z' fill='%237BB195'/%3E%3Crect x='9' y='9' width='82' height='82' filter='url(%23m)'/%3E%3Cpath d='M0 0h9v9H0zM91 0h9v9h-9zM0 91h9v9H0zM91 91h9v9h-9z' fill='%23325F4C'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--pared);font-family:Archivo,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+
+/* El local: la pared, el zócalo y el piso, como el hero del sitio. */
+#piso{position:absolute;left:0;right:0;top:1400px;bottom:0;overflow:hidden;perspective:1300px;perspective-origin:50% 0;background:#7BB195}
+#piso::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:16px;background:var(--madera);border-top:5px solid var(--madera-luz)}
+#piso::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to bottom,rgba(28,29,26,.2),rgba(28,29,26,0) 30%)}
+#plano{position:absolute;top:16px;left:50%;width:calc(120px * 14);margin-left:calc(120px * -7);display:grid;grid-template-columns:repeat(14,120px);grid-auto-rows:120px;transform-origin:50% 0;transform:rotateX(63deg);transform-style:preserve-3d}
+#plano i{display:block;background:var(--baldosa) 0 0/100% 100%;animation:colocar .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 34ms - 300ms)}
+@keyframes colocar{from{opacity:0;transform:translateZ(90px)}}
+
+#titular{position:absolute;left:70px;top:238px;margin:0;font-size:124px;line-height:1.02;font-weight:800;letter-spacing:-.035em}
+#titular span{display:inline-block;margin-top:14px;padding:.03em .2em .1em;background:var(--verde);color:#fff;border-radius:10px;transform:rotate(-1.2deg)}
+
+/* El teléfono: coordenadas de la captura (390 × 664), escalado entero. */
+#telefono{position:absolute;left:0;top:0;width:414px;height:740px;transform-origin:0 0}
+.sombra{position:absolute;left:6%;right:6%;bottom:-20px;height:44px;border-radius:50%;background:rgba(14,40,28,.6);filter:blur(16px)}
+.cuerpo{position:absolute;inset:0;background:#101512;border-radius:48px;box-shadow:0 30px 50px -24px rgba(0,0,0,.42);padding:12px}
+.ventana{position:relative;width:390px;height:716px;background:#fff;border-radius:36px;overflow:hidden}
+.dir{height:52px;display:flex;align-items:flex-end;justify-content:center;padding:0 14px 8px;background:#F4F5F1}
+.dir div{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:34px;border-radius:17px;background:#E6E9E2;font-size:14px;font-weight:500;color:var(--tinta-2)}
+.dir svg{width:13px;height:13px;flex:none}
+.vista{position:relative;width:390px;height:664px;overflow:hidden}
+#pantalla{display:block;width:390px;height:664px}
+.toque{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(22,32,27,.34);border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0}
+
+/* La conversación: lo que abre "Enviar por WhatsApp", con el mensaje real. */
+#chat{position:absolute;left:0;right:0;bottom:0;height:356px;border-radius:22px 22px 0 0;overflow:hidden;background:#EFE7DD;box-shadow:0 -12px 30px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.chat-cabeza{display:flex;align-items:center;gap:11px;padding:11px 15px;background:var(--placa);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.chat-cabeza img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(19,54,41,.14)}
+.chat-cabeza b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.chat-cabeza span{font-size:13.5px;color:var(--tinta-2)}
+.chat-cuerpo{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px}
+#burbuja{max-width:358px;padding:11px 13px 12px;border-radius:12px 12px 3px 12px;background:#D9FDD3;box-shadow:0 1px 1px rgba(0,0,0,.12);font-size:19px;line-height:1.3;white-space:pre-line;color:#111B21}
+
+/* Los rótulos: cartulina del estante, sobre la pantalla. Justo debajo del
+   buscador, para tapar los chips y dejar a la vista el título y las cajas. */
+.rotulo{position:absolute;left:62px;top:344px;max-width:900px;padding:20px 32px 24px;background:var(--cartulina);border-radius:10px;box-shadow:var(--sombra);opacity:0;transform-origin:0 50%}
+.rotulo b{display:block;font-size:70px;line-height:1.04;font-weight:800;letter-spacing:-.034em;white-space:nowrap}
+.rotulo span{display:block;margin-top:6px;font-size:42px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+
+/* El cierre. Lo que hay que leer termina antes de 950: más allá van los
+   iconos de la app, y la placa de la dirección puede pasar por debajo. */
+#cierre>*{position:absolute;opacity:0}
+#c-logo{left:50%;top:190px;width:640px;margin-left:-320px}
+#c-foto{left:70px;top:386px;width:940px;height:400px;margin:0;border-radius:10px;overflow:hidden;box-shadow:var(--sombra)}
+#c-foto img{display:block;width:100%;height:100%;object-fit:cover}
+#c-frase{left:70px;top:816px;margin:0;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.032em;white-space:nowrap}
+#c-url{left:70px;width:940px;top:892px;padding:20px 32px 28px;background:var(--verde);color:#fff;border-radius:10px;font-size:84px;line-height:1.05;font-weight:800;letter-spacing:-.03em;box-shadow:var(--sombra)}
+#c-wa{left:70px;top:1150px;margin:0;display:flex;align-items:center;gap:18px;font-size:45px;line-height:1.12;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+#c-wa svg{width:76px;height:76px;flex:none;color:var(--verde)}
+#c-wa b{font-weight:800}
+#c-lugar{left:70px;top:1276px;margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+</style>
+
+<body>
+<div id="piso"><div id="plano"></div></div>
+<h1 id="titular">Ahora tenemos<br><span>página web</span></h1>
+
+<section id="cierre">
+  <img id="c-logo" src="../../public/logo.svg" alt="">
+  <figure id="c-foto"><img src="../../public/img/interior.jpg" alt=""></figure>
+  <p id="c-frase">Entrá y buscá lo que necesitás</p>
+  <div id="c-url">farmacia-san-karlos<br>.vercel.app</div>
+  <p id="c-lugar">Frente a Banco de Occidente, Barrio Guanacaste</p>
+  <p id="c-wa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 0 1-12.8 7.3L3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 12Z"/><path d="M9.4 8.9c.6-.2 1 0 1.2.5l.4 1.2c.1.3 0 .5-.2.7l-.4.4c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2 2 .2.2.4.2.6 0l.4-.4c.2-.2.4-.3.7-.2l1.2.5c.5.2.7.5.5 1-.2.7-.9 1.2-1.7 1.1a7.7 7.7 0 0 1-6.3-6.3c-.1-.7.3-1.5 1-1.7Z"/></svg>
+    <span>Preguntá el precio y si hay<br>por WhatsApp: <b>3282-8249</b></span>
+  </p>
+</section>
+
+<div id="telefono">
+  <div class="sombra"></div>
+  <div class="cuerpo"><div class="ventana">
+    <div class="dir"><div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      farmacia-san-karlos.vercel.app
+    </div></div>
+    <div class="vista"><img id="pantalla" src="captura/0001.jpg" alt=""><div id="toques"></div></div>
+    <div id="chat">
+      <div class="chat-cabeza"><img src="../../public/favicon.svg" alt=""><div><b>Farmacia San Karlos</b><span>3282-8249</span></div></div>
+      <div class="chat-cuerpo"><div id="burbuja"></div></div>
+    </div>
+  </div></div>
+</div>
+
+<div class="rotulo" id="r-buscar"><b>Encontrá lo que buscás</b><span>entre más de 2,800 productos</span></div>
+<div class="rotulo" id="r-agregar"><b>Agregalo a tu lista</b></div>
+<div class="rotulo" id="r-sumar"><b>Sumá lo que necesitás</b></div>
+<div class="rotulo" id="r-enviar"><b>Mandala por WhatsApp</b></div>
+<div class="rotulo" id="r-precio"><b>Te decimos el precio</b><span>y si lo tenemos</span></div>
+
+<script>
+const FPS = 30;
+const CURVA = 'cubic-bezier(.16,1,.3,1)';
+const REBOTE = 'cubic-bezier(.2,1.16,.36,1)';
+const ENTRA = 'cubic-bezier(.55,0,.8,.2)';
+const $ = (s) => document.querySelector(s);
+
+// El piso, como Piso.jsx: se coloca desde el fondo y el centro hacia adelante.
+const plano = $('#plano');
+for (let hilera = 0; hilera < 6; hilera++) for (let columna = 0; columna < 14; columna++) {
+  const i = document.createElement('i');
+  i.style.setProperty('--d', Math.floor(Math.abs(columna - 6.5) * 0.9) + hilera * 3);
+  plano.append(i);
+}
+
+let TOTAL = 0;
+let M = null;
+const animaciones = [];
+
+// claves: [cuadro, estilos, curva hasta la clave siguiente]
+function linea(el, claves) {
+  const marcos = claves.map(([f, estilos, easing = 'linear']) => ({ ...estilos, offset: f / TOTAL, easing }));
+  if (marcos[0].offset > 0) marcos.unshift({ ...claves[0][1], offset: 0 });
+  if (marcos.at(-1).offset < 1) marcos.push({ ...claves.at(-1)[1], offset: 1 });
+  const a = el.animate(marcos, { duration: TOTAL / FPS * 1000, fill: 'both' });
+  a.pause();
+  animaciones.push(a);
+}
+
+function rotulo(el, desde, hasta) {
+  const giro = 'rotate(-1deg)';
+  linea(el, [
+    [desde, { opacity: 0, transform: `translateY(20px) scale(.92) ${giro}` }, CURVA],
+    [desde + 9, { opacity: 1, transform: `translateY(0) scale(1) ${giro}` }],
+    [hasta - 4, { opacity: 1, transform: `translateY(0) scale(1) ${giro}` }, ENTRA],
+    [hasta, { opacity: 0, transform: `translateY(-14px) scale(.97) ${giro}` }],
+  ]);
+}
+
+function aparece(el, desde, dy = 40) {
+  linea(el, [
+    [desde, { opacity: 0, transform: `translateY(${dy}px)` }, CURVA],
+    [desde + 16, { opacity: 1, transform: 'translateY(0)' }],
+  ]);
+}
+
+// Devuelve los cuadros totales, que video.mjs necesita para la pista de sonido.
+window.iniciar = async (manifiesto) => {
+  M = manifiesto;
+  const m = M.marcas;
+  const { finChat } = m;
+  const inicioCierre = finChat + 4;
+  TOTAL = inicioCierre + 104;
+
+  $('#burbuja').textContent = M.mensaje;
+
+  // El teléfono sube del borde, y después se acerca hasta casi llenar la pantalla.
+  const LEJOS = { x: (1080 - 414 * 1.6) / 2, y: 612, s: 1.6 };
+  const CERCA = { x: (1080 - 414 * 2.2) / 2, y: 1500 - (12 + 52 + 664) * 2.2, s: 2.2 };
+  const pos = ({ x, y, s }) => ({ transform: `translate(${x}px,${y}px) scale(${s})` });
+  linea($('#telefono'), [
+    [0, pos({ ...LEJOS, y: 1720 }), REBOTE],
+    [28, pos(LEJOS)],
+    [m.catalogo - 6, pos(LEJOS), CURVA],
+    [m.catalogo + 22, pos(CERCA)],
+    [finChat, pos(CERCA), ENTRA],
+    [finChat + 16, pos({ ...CERCA, y: 2100 })],
+  ]);
+  linea($('#titular'), [
+    [m.catalogo - 2, { opacity: 1 }],
+    [m.catalogo + 6, { opacity: 0 }],
+  ]);
+
+  for (const t of M.toques) {
+    const d = document.createElement('i');
+    d.className = 'toque';
+    d.style.left = `${t.x - 22}px`;
+    d.style.top = `${t.y - 22}px`;
+    $('#toques').append(d);
+    linea(d, [
+      [t.f - 9, { opacity: 0, transform: 'scale(1.5)' }, CURVA],
+      [t.f - 2, { opacity: 1, transform: 'scale(1)' }],
+      [t.f + 1, { opacity: 1, transform: 'scale(.76)' }, 'ease-out'],
+      [t.f + 10, { opacity: 0, transform: 'scale(1.25)' }],
+    ]);
+  }
+
+  linea($('#chat'), [
+    [m.enviar + 5, { transform: 'translateY(105%)' }, CURVA],
+    [m.enviar + 19, { transform: 'translateY(0)' }],
+  ]);
+
+  const primerAgregar = M.toques.find((t) => t.tipo === 'agregar').f;
+  rotulo($('#r-buscar'), m.buscador - 10, primerAgregar - 14);
+  rotulo($('#r-agregar'), primerAgregar - 14, m.escribe1 + 8);
+  rotulo($('#r-sumar'), m.escribe1 + 8, m.enviar - 10);
+  rotulo($('#r-enviar'), m.enviar - 10, m.enviar + 27);
+  rotulo($('#r-precio'), m.enviar + 27, finChat);
+
+  aparece($('#c-logo'), inicioCierre);
+  linea($('#c-foto'), [
+    [inicioCierre + 3, { opacity: 0, transform: 'translateY(420px)' }, REBOTE],
+    [inicioCierre + 23, { opacity: 1, transform: 'translateY(0)' }],
+  ]);
+  linea($('#c-foto img'), [
+    [inicioCierre, { transform: 'scale(1)' }],
+    [TOTAL, { transform: 'scale(1.08)' }],
+  ]);
+  aparece($('#c-frase'), inicioCierre + 12);
+  aparece($('#c-url'), inicioCierre + 16);
+  aparece($('#c-wa'), inicioCierre + 22);
+  aparece($('#c-lugar'), inicioCierre + 26);
+
+  // Las del piso son de CSS: entran a la misma lista y se pausan igual.
+  for (const a of document.getAnimations()) {
+    if (!animaciones.includes(a)) { a.pause(); animaciones.push(a); }
+  }
+  await document.fonts.load('800 80px Archivo');
+  await Promise.all([...document.images].filter((i) => i.src).map((i) => i.decode().catch(() => {})));
+  return TOTAL;
+};
+
+let actual = '';
+window.cuadro = async (n) => {
+  for (const a of animaciones) a.currentTime = n / FPS * 1000;
+  const nombre = M.pantalla[Math.min(n, M.pantalla.length - 1)];
+  if (nombre !== actual) {
+    const img = $('#pantalla');
+    img.src = `captura/${nombre}`;
+    await img.decode();
+    actual = nombre;
+  }
+};
+</script>
+</body>
+</html>
