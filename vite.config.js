@@ -1,7 +1,9 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+
+const WHATSAPP_SITIO = resolve(import.meta.dirname, 'src/data/whatsapp-sitio.txt');
 
 // Sin router, sin CSS-in-JS, sin nada más.
 // Lo único no obvio es que `npm run build` no termina en `vite build`.
@@ -22,6 +24,10 @@ export default defineConfig({
     __FOTOS_DISPONIBLES__: JSON.stringify(
       readdirSync(resolve(import.meta.dirname, 'public/img')).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)),
     ),
+    /* A qué número van los botones de WhatsApp en esta compilación. Lo pregunta
+       a la API scripts/traer-catalogo.js, que corre antes. Sellado acá, el HTML y
+       el navegador dicen lo mismo aunque cambie mientras se compila. */
+    __WHATSAPP_SITIO__: JSON.stringify(existsSync(WHATSAPP_SITIO) ? readFileSync(WHATSAPP_SITIO, 'utf8').trim() : ''),
   },
   build: {
     /* Dos páginas, dos HTML de entrada, y sigue sin haber router.

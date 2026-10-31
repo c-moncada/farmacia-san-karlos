@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { NEGOCIO, mensajeLista, mensajeProducto } from '../../src/data/negocio.js';
-import { DIRECCION, DISCULPA, HORARIO, MAPA, NUMERO_FARMACIA, crearCatalogo, responder } from './bot.js';
+import { DIRECCION, DISCULPA, HORARIO, MAPA, NUMERO_FARMACIA, crearCatalogo, responder, sinCupo } from './bot.js';
 
 const CATALOGO = crearCatalogo([
   { nombre: 'Acetaminofen 500 mg x 1 Tab. Uni.', precio: '2.00', hay: true },
@@ -189,15 +189,45 @@ test('una lista demasiado larga va a una persona, y el enlace no crece sin fin',
   assert.equal(conversar(mensajeLista(lista)).mensajes[0].boton, 'Chat con la farmacia');
 });
 
+test('sin cupo: el botón lleva lo anotado y lo que preguntó, y la conversación termina', () => {
+  const r = sinCupo(conversar('omeprazol', '1', '2').estado, 'tienen pedialyte?');
+  assert.equal(r.estado, null);
+  assert.equal(r.mensajes.length, 1);
+  assert.equal(r.mensajes[0].texto, DISCULPA.texto);
+  assert.equal(r.mensajes[0].boton, DISCULPA.boton);
+  assert.equal(
+    escrito(r.mensajes[0]),
+    'Hola, vengo del asistente. Tengo una consulta: tienen pedialyte?\nEsto es lo que llevo:\n- 2 x Omeprazol 20 mg x 1 Cap.: L. 39.98',
+  );
+
+  const lista = sinCupo(null, mensajeLista(['Omeprazol 20 mg x 1 Cap.', 'Naipes x 1 Caja']));
+  assert.match(escrito(lista.mensajes[0]), /- Omeprazol 20 mg x 1 Cap\.\n- Naipes x 1 Caja/);
+  assert.match(escrito(sinCupo(null, undefined).mensajes[0]), /Quiero hacer una consulta\.$/);
+});
+
+test('sin cupo: una cantidad, un nombre o una dirección no son una pregunta', () => {
+  for (const [estado, texto] of [
+    [conversar('omeprazol', '1', '1', 'acetaminofen', '1').estado, '2'],
+    [conversar('omeprazol', '1', '1', 'listo').estado, 'Ana Pérez'],
+    [conversar('omeprazol', '1', '1', 'listo', 'Ana').estado, 'Col. Kennedy'],
+  ]) {
+    const pedido = escrito(sinCupo(estado, texto).mensajes[0]);
+    assert.match(pedido, /Quiero hacer un pedido\.\nEsto es lo que llevo:\n- 1 x Omeprazol/, texto);
+    assert.ok(!pedido.includes(`consulta: ${texto}`), texto);
+  }
+});
+
 test('lo que tiene que coincidir con el sitio y con los límites de Meta', () => {
   assert.equal(NUMERO_FARMACIA, NEGOCIO.telefono.tel.replace(/\D/g, ''));
+  /* Sin el número que sella la compilación, los botones del sitio van a la farmacia. */
+  assert.equal(NEGOCIO.whatsapp.numero, NUMERO_FARMACIA);
   for (const [, horas] of NEGOCIO.horario.filas) assert.ok(HORARIO.includes(horas), horas);
   const { calle, referencia, barrio, ciudad } = NEGOCIO.direccion;
   assert.equal(DIRECCION, `${calle}, ${referencia}, ${barrio}, ${ciudad}`);
   assert.equal(MAPA, NEGOCIO.mapaBusqueda);
 
   const final = conversar('omeprazol', '1', '1', 'listo', 'Ana', 'Kennedy');
-  for (const mensaje of [final.mensajes[1], DISCULPA, conversar('persona').mensajes[0]]) {
+  for (const mensaje of [final.mensajes[1], DISCULPA, conversar('persona').mensajes[0], sinCupo(null, 'hola').mensajes[0]]) {
     assert.ok(mensaje.boton.length <= 20, mensaje.boton);
     assert.ok(mensaje.texto.length <= 1024, mensaje.texto);
   }

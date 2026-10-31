@@ -31,6 +31,7 @@ const SALIDA_CATEGORIAS = path.resolve(process.cwd(), 'src/data/catalogo-categor
 const SALIDA_PRODUCTOS = path.resolve(process.cwd(), 'src/data/catalogo-productos.js');
 const FOTOS_PROPIAS = path.resolve(process.cwd(), 'public/img/productos');
 const AGOTADOS = path.resolve(process.cwd(), 'src/data/agotados.txt');
+const SALIDA_WHATSAPP = path.resolve(process.cwd(), 'src/data/whatsapp-sitio.txt');
 
 function morir(mensaje) {
   console.error(`\n  traer-catalogo: ${mensaje}\n`);
@@ -62,12 +63,16 @@ const datos = await traer();
 
 /* Lo mínimo para no escribir un catálogo roto. El conteo final contra el
    HTML lo hace scripts/prerender.js. */
-const { categorias, productos, total, creditos = [] } = datos;
+const { categorias, productos, total, creditos = [], whatsapp = null } = datos;
 if (!Array.isArray(categorias) || !categorias.length) morir('la API no devolvió categorías');
 if (!Array.isArray(productos) || !productos.length) morir('la API no devolvió productos');
 if (productos.length !== total) morir(`la API dice ${total} productos y mandó ${productos.length}`);
 const fueraDeRango = productos.find(([, c]) => !categorias[c]);
 if (fueraDeRango) morir(`"${fueraDeRango[0]}" apunta a una categoría que no existe`);
+/* Un número mal escrito rompería el botón de WhatsApp de todas las páginas. */
+if (whatsapp !== null && !/^\d{10,15}$/.test(whatsapp)) {
+  morir(`la API dice que los botones de WhatsApp van a "${whatsapp}", y eso no es un número con su código de país`);
+}
 
 /* Las fotos propias: las que la farmacia le sacó al producto en el local (las
    de sus estados de WhatsApp, por ejemplo). Viven en public/img/productos/ y
@@ -177,9 +182,13 @@ ${productos.map((p) => JSON.stringify(p)).join(',\n')},
 
 writeFileSync(SALIDA_CATEGORIAS, archivoCategorias);
 writeFileSync(SALIDA_PRODUCTOS, archivoProductos);
+/* A qué número van los botones de WhatsApp: el del bot mientras le queden
+   mensajes del mes. Vacío, al de la farmacia. Lo sella vite.config.js. */
+writeFileSync(SALIDA_WHATSAPP, whatsapp ?? '');
 
 const conFoto = productos.filter((p) => p[2]).length;
 console.log(
   `  traer-catalogo: ${total} productos en ${categorias.length} categorías, ${conFoto} con foto` +
     ` (${conFotoPropia} propias), ${conAgotado} posiblemente agotados (de ${API})`,
 );
+console.log(`  traer-catalogo: los botones de WhatsApp van ${whatsapp ? `al bot (${whatsapp})` : 'a la farmacia'}`);

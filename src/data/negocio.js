@@ -7,14 +7,16 @@ export const NEGOCIO = {
     visible: '3282-8249',
     tel: '+50432828249',
   },
-  /* El mismo número de arriba, en el formato que pide wa.me: solo dígitos,
-     con código de país y sin el signo +. No se escribe aparte a propósito;
-     si el teléfono cambia, cambia en un solo lugar. */
+  /* El número de los botones de WhatsApp, en el formato que pide wa.me: solo
+     dígitos, con código de país y sin el signo +. Es el mismo de arriba, y no se
+     escribe aparte a propósito; si el teléfono cambia, cambia en un solo lugar.
+     La excepción es el bot, mientras le queden mensajes del mes: eso lo decide la
+     API y lo sella vite.config.js al compilar. El `typeof` es porque fuera de Vite
+     (las pruebas) no existe. Las llamadas y Google siguen con `telefono`. */
   get whatsapp() {
-    return {
-      numero: this.telefono.tel.replace(/\D/g, ''),
-      url: `https://wa.me/${this.telefono.tel.replace(/\D/g, '')}`,
-    };
+    const numero =
+      (typeof __WHATSAPP_SITIO__ === 'string' && __WHATSAPP_SITIO__) || this.telefono.tel.replace(/\D/g, '');
+    return { numero, url: `https://wa.me/${numero}` };
   },
   url: 'https://farmacia-san-karlos.vercel.app/',
   instagram: {

@@ -44,3 +44,7 @@ services:
         sync: false
       - key: WHATSAPP_VERIFY_TOKEN
         sync: false
+      # El número del bot, con el 504. Con esto, los botones de WhatsApp del sitio
+      # van al bot mientras le queden mensajes del mes; sin esto, a la farmacia.
+      - key: WHATSAPP_NUMERO
+        sync: false

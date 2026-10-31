@@ -203,13 +203,23 @@ function aPersona(estado, texto, consulta) {
   };
 }
 
-/* Para cuando algo falla o se acabó el cupo del mes: que nadie se quede
-   hablándole a la pared. */
+/* Para cuando algo falla: que nadie se quede hablándole a la pared. */
 export const DISCULPA = {
   texto: 'Ahorita no puedo atenderte. Escribile a la farmacia y te responden por ahí:',
   boton: BOTON_PERSONA,
   url: enlace('Hola, quiero hacer una consulta.'),
 };
+
+/* Se acabó el cupo del mes y el bot no sigue: el botón lleva lo anotado y lo que
+   acaba de preguntar, para que no tenga que escribirlo otra vez. Si está dando su
+   nombre, su dirección o una cantidad, lo que escribió no es una pregunta. */
+export function sinCupo(guardado, texto) {
+  const estado = guardado ?? { paso: 'buscar', carrito: [] };
+  const escrito = estado.paso === 'nombre' || estado.paso === 'entrega' ? '' : (texto ?? '').trim().slice(0, 1000);
+  let consulta = estado.carrito.length ? 'Quiero hacer un pedido.' : 'Quiero hacer una consulta.';
+  if (/\D/.test(escrito)) consulta = `Tengo una consulta: ${escrito}`;
+  return { ...aPersona(estado, DISCULPA.texto, consulta), estado: null };
+}
 
 function mostrarCarrito(estado, carrito, encabezado) {
   return {

@@ -5,8 +5,9 @@
  * /webhook/whatsapp da 404 y la API sigue como siempre. Nada de acá puede tumbar
  * el servidor: de él depende cada compilación del sitio.
  */
-import { DISCULPA, crearCatalogo, responder } from './bot.js';
+import { DISCULPA, crearCatalogo, responder, sinCupo } from './bot.js';
 import { consulta } from './db.js';
+import { PUEDE_PUBLICAR, pedirCompilacion } from './publicar.js';
 import { cuerpoDeMensaje, firmaValida, mensajesDe } from './whatsapp.js';
 
 const {
@@ -14,20 +15,26 @@ const {
   WHATSAPP_PHONE_ID: NUMERO_ID,
   WHATSAPP_APP_SECRET: SECRETO,
   WHATSAPP_VERIFY_TOKEN: VERIFICACION,
+  WHATSAPP_NUMERO: NUMERO = '',
 } = process.env;
 
 export const BOT_ACTIVO = Boolean(TOKEN && NUMERO_ID && SECRETO && VERIFICACION);
+
+/* El número del bot, con código de país. Sin esto el bot contesta igual, pero el
+   sitio no le manda a nadie: es para probarlo antes de abrirlo a la gente. */
+const NUMERO_BOT = NUMERO.replace(/\D/g, '');
 
 const API_META = 'https://graph.facebook.com/v26.0';
 const HORA_MS = 60 * 60_000;
 
 /* Desde octubre de 2026 Meta regala 1.000 mensajes por número y por mes y, sin
-   forma de pago cargada, después no entrega ninguno. Los últimos 50 mandan a la
-   farmacia en vez de atender, para que un pedido no se corte a la mitad sin
-   explicación; al llegar a 1.000 el bot se calla hasta el mes siguiente. Si un
-   día se carga una tarjeta, se sube este número. */
+   forma de pago cargada, después no entrega ninguno: ni siquiera un aviso. Por eso
+   los últimos 50 mandan a la farmacia en vez de atender, uno por cliente al día
+   (con uno por mensaje, "hola", "hola?" y "hay alguien?" gastarían tres), y el
+   sitio deja de mandar gente al bot. Al llegar a 1.000 el bot se calla hasta el
+   mes siguiente. Si un día se carga una tarjeta, se sube este número. */
 const CUPO_MES = 1000;
-const AVISO_MES = 950;
+const AVISO_MES = CUPO_MES - 50;
 /* Otro bot contestándole a este gastaría el cupo del mes en minutos.
    shortcut: se cuenta en memoria y un reinicio lo pone en cero; alcanza mientras
    el servicio sea uno solo. */
@@ -94,6 +101,42 @@ async function contar(cuantos) {
 }
 
 /* ---------------------------------------------------------------------------
+   A qué número manda el sitio a la gente
+--------------------------------------------------------------------------- */
+
+/* Lo pregunta el sitio al compilar (/api/catalogo). null es el de la farmacia. */
+export async function whatsappDelSitio() {
+  if (!BOT_ACTIVO || !NUMERO_BOT) return null;
+  return (await enviadosEsteMes()) < AVISO_MES ? NUMERO_BOT : null;
+}
+
+/* Llegó al aviso: el sitio tiene que compilar otra vez para enterarse. La vuelta
+   al bot, el mes siguiente, la pide una tarea programada (LEEME-bot.md).
+   shortcut: se recuerda en memoria y un reinicio pide una compilación de más, que
+   no cuesta nada; a cambio, si Vercel falla, lo vuelve a intentar con el próximo
+   mensaje. */
+let sitioAvisado = false;
+
+function avisarAlSitio(enviados) {
+  if (enviados < AVISO_MES) {
+    sitioAvisado = false;
+    return;
+  }
+  if (sitioAvisado || !NUMERO_BOT || !PUEDE_PUBLICAR) return;
+  sitioAvisado = true;
+  /* Sin esperarlo: el cliente no tiene por qué pagar lo que tarde Vercel. */
+  pedirCompilacion()
+    .then(({ ok, detalle }) => {
+      sitioAvisado = ok;
+      console.log(`  bot: ${ok ? 'pedí' : 'no pude pedir'} que el sitio pase a la farmacia (${detalle})`);
+    })
+    .catch((error) => {
+      sitioAvisado = false;
+      console.error(`  bot: ${error.message}`);
+    });
+}
+
+/* ---------------------------------------------------------------------------
    Contestar
 --------------------------------------------------------------------------- */
 async function llamarMeta(cuerpo) {
@@ -122,12 +165,14 @@ async function mandar(cliente, mensaje) {
 }
 
 const porCliente = new Map();
+const yaAvisados = new Set();
 let diaContado = '';
 
 function pasoElTopeDelDia(cliente) {
   const hoy = new Date().toDateString();
   if (hoy !== diaContado) {
     porCliente.clear();
+    yaAvisados.clear();
     diaContado = hoy;
   }
   const cuenta = (porCliente.get(cliente) ?? 0) + 1;
@@ -137,21 +182,25 @@ function pasoElTopeDelDia(cliente) {
 
 async function atender({ cliente, texto, ubicacion }) {
   const enviados = await enviadosEsteMes();
+  avisarAlSitio(enviados);
   if (enviados >= CUPO_MES) {
     console.warn('  bot: se acabó el cupo del mes, no contesto');
     return;
   }
   if (pasoElTopeDelDia(cliente)) return;
+  const avisar = enviados >= AVISO_MES;
+  if (avisar && yaAvisados.has(cliente)) return;
 
-  const { estado, mensajes } =
-    enviados >= AVISO_MES
-      ? { estado: null, mensajes: [DISCULPA] }
-      : responder(await estadoDe(cliente), { texto, ubicacion }, await catalogoAlDia());
+  const guardado = await estadoDe(cliente);
+  const { estado, mensajes } = avisar
+    ? sinCupo(guardado, texto)
+    : responder(guardado, { texto, ubicacion }, await catalogoAlDia());
 
   /* Primero se manda y después se guarda: si Meta falla, el cliente vuelve a
      escribir lo mismo y sigue en el mismo paso. */
   for (const mensaje of mensajes) await mandar(cliente, mensaje);
   if (mensajes.length) await contar(mensajes.length);
+  if (avisar) yaAvisados.add(cliente);
   await guardar(cliente, estado);
 }
 

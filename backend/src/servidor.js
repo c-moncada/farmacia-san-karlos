@@ -19,14 +19,14 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { BOT_ACTIVO, MES_ACTUAL, webhookWhatsApp } from './atencion.js';
+import { BOT_ACTIVO, MES_ACTUAL, webhookWhatsApp, whatsappDelSitio } from './atencion.js';
 import { CATEGORIAS, SIN_CATEGORIA, categorizar, normalizar } from './categorias.js';
 import { consulta, pool } from './db.js';
 import { limpiarNota } from './notas.js';
+import { PUEDE_PUBLICAR, pedirCompilacion } from './publicar.js';
 
 const PUERTO = Number(process.env.PORT) || 3000;
 const CLAVE = process.env.ADMIN_CLAVE ?? '';
-const GANCHO_VERCEL = process.env.VERCEL_DEPLOY_HOOK ?? '';
 
 if (CLAVE.length < 16) {
   console.error('\n  Falta ADMIN_CLAVE (16 caracteres o más). Sin eso el panel no tiene llave.\n');
@@ -152,6 +152,8 @@ async function catalogo() {
 
   return {
     generado: new Date().toISOString(),
+    /* A qué número van los botones de WhatsApp del sitio. null: al de la farmacia. */
+    whatsapp: await whatsappDelSitio(),
     total: rows.length,
     categorias: nombres.map((nombre, i) => ({
       nombre,
@@ -384,25 +386,13 @@ async function resumen() {
     sin_publicar: Boolean(
       r.ultimo_cambio && (!r.ultima_publicacion || r.ultimo_cambio > r.ultima_publicacion),
     ),
-    puede_publicar: Boolean(GANCHO_VERCEL),
+    puede_publicar: PUEDE_PUBLICAR,
   };
 }
 
-/* El sitio es HTML estático: un cambio en la base no se ve hasta que Vercel
-   vuelve a compilar. El "deploy hook" de Vercel es una URL que dispara esa
-   compilación; la compilación, a su vez, le pide el catálogo a esta API. */
 async function publicar() {
-  if (!GANCHO_VERCEL) throw new Fallo(503, 'Falta VERCEL_DEPLOY_HOOK en el servidor.');
-  let ok = false;
-  let detalle;
-  try {
-    const respuesta = await fetch(GANCHO_VERCEL, { method: 'POST' });
-    ok = respuesta.ok;
-    detalle = `HTTP ${respuesta.status}`;
-  } catch (error) {
-    detalle = error.message;
-  }
-  await consulta('insert into publicaciones (ok, detalle) values ($1, $2)', [ok, detalle]);
+  if (!PUEDE_PUBLICAR) throw new Fallo(503, 'Falta VERCEL_DEPLOY_HOOK en el servidor.');
+  const { ok, detalle } = await pedirCompilacion();
   if (!ok) throw new Fallo(502, `Vercel no aceptó el pedido (${detalle}).`);
   return { ok: true };
 }

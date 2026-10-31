@@ -26,6 +26,10 @@ const raiz = process.cwd();
 const dist = path.join(raiz, 'dist');
 const SITIO = NEGOCIO.url.replace(/\/$/, '');
 const SSR_CATALOGO = '.ssr-catalogo/entry-server-catalogo.js';
+/* A qué número dijo la API que van los botones de WhatsApp en esta compilación
+   (scripts/traer-catalogo.js). Vacío, al de la farmacia. Un botón que sigue en el
+   bot sin mensajes no se nota mirando el sitio: por eso se controla abajo. */
+const WHATSAPP = (await readFile(path.join(raiz, 'src/data/whatsapp-sitio.txt'), 'utf8')).trim() || NEGOCIO.whatsapp.numero;
 
 /* Un enlace de verdad: un <a> con la dirección en su href, escrito en el HTML.
  * Es lo único que Google sigue para llegar a otra página. Un botón que lleve a
@@ -66,6 +70,7 @@ const PAGINAS = [
       ['el horario de apertura', '"opens": "08:00"'],
       ['el titular del hero', 'farmacia'],
       ['el enlace a Google Maps', 'google.com/maps'],
+      ['el botón de WhatsApp', `href="https://wa.me/${WHATSAPP}?`],
       ['las preguntas frecuentes', '"@type": "FAQPage"'],
       ['el enlace al catálogo', enlaceA('/catalogo"')],
       /* Los rubros del mosaico llevan a su categoría. Que esas páginas
@@ -273,7 +278,7 @@ for (const pagina of paginas) {
       html,
       [
         ['el nombre del producto como titular', `<h1>${escapar(pagina.nombre)}</h1>`],
-        ['el enlace a WhatsApp', 'href="https://wa.me/'],
+        ['el enlace a WhatsApp', `href="https://wa.me/${WHATSAPP}?`],
       ],
       quien,
     );

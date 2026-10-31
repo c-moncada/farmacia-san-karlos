@@ -12,7 +12,7 @@ React + Vite, con **pre-renderizado a HTML estático** en el paso de compilació
 - **Servicio a domicilio:** sí
 - **Instagram:** @farmaciasankarlos
 - **Facebook:** facebook.com/farmaciasankarlos, página de negocio creada el 14 de octubre de 2026 (categorías Farmacia, Tienda de cosméticos y Salud/belleza; dirección, horario y área de servicio cargados). Vive en `NEGOCIO.facebook`, sale en el footer, en "Visitanos" y en el `sameAs` del JSON-LD. La administra un perfil personal: conviene sumar a otra persona como administradora. Faltan el botón y la conexión de WhatsApp, que piden un código que llega al 3282-8249. Hasta el 28 de octubre de 2026 tenía 9 publicaciones, todas del 14 (la presentación fijada, domicilio, piel, vitaminas, catálogo, cómo llegar, Keri y "Si volvés"); las 10 que faltaban de la segunda tanda (`redes/facebook/publicaciones/`) se programaron el 28 de octubre en el Planificador, una por día del 29 de octubre al 7 de noviembre, a las 12:00 (ver `TEXTOS.md`). Si una lleva horarios en el texto, Facebook pregunta "¿Organizas un evento?": se elige "Realizar publicación original", o no queda programada. El 30 de octubre se programó también el primer reel, "Ahora tenemos página web", para ese día a las 17:00 (cómo se hizo y cómo se sube otro: `redes/reels/LEEME.md`).
-- **Teléfono:** 3282-8249 (+504), desde el 29 de septiembre de 2026; antes era 9978-3019. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:`, en el JSON-LD (`telephone`), en el aviso sin JavaScript del catálogo y es **también el número de WhatsApp** de todos los botones de consulta. El Perfil de Empresa de Google ya lo tiene, con WhatsApp como chat (confirmado el 15 de octubre de 2026): si un día cambia, se cambia en los dos, porque si el sitio y el perfil dicen números distintos Google desconfía de los dos.
+- **Teléfono:** 3282-8249 (+504), desde el 29 de septiembre de 2026; antes era 9978-3019. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:`, en el JSON-LD (`telephone`), en el aviso sin JavaScript del catálogo y es **también el número de WhatsApp** de todos los botones de consulta (hasta que el bot esté prendido: ver "El bot de WhatsApp"). El Perfil de Empresa de Google ya lo tiene, con WhatsApp como chat (confirmado el 15 de octubre de 2026): si un día cambia, se cambia en los dos, porque si el sitio y el perfil dicen números distintos Google desconfía de los dos.
 - **Propietario:** el papá de Carlos. Farmacia atendida por su dueño.
 
 Todo esto vive en un solo lugar: `src/data/negocio.js`. No repetir estos textos dentro de los componentes.
@@ -232,7 +232,7 @@ El objetivo del proyecto es que **Google entienda que acá hay una farmacia, dó
 
 Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadenados:
 
-0. `node scripts/traer-catalogo.js` → le pide los productos a la API del backend y escribe `src/data/catalogo-*.js`.
+0. `node scripts/traer-catalogo.js` → le pide los productos a la API del backend y escribe `src/data/catalogo-*.js` (y `whatsapp-sitio.txt`: a qué número van los botones de WhatsApp).
 1. `vite build` → los bundles del navegador, los dos HTML con los contenedores vacíos y la plantilla `ficha.html`.
 2. `vite build --ssr src/entry-server.jsx --outDir .ssr` → la portada compilada para Node.
 3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo, y las páginas de cada categoría y cada producto.
@@ -277,6 +277,7 @@ src/AppCatalogo.jsx           el header del catálogo, el de las fichas y por qu
 src/data/negocio.js           textos y datos del negocio, los menús, WhatsApp, FICHAS, INTRO_CATEGORIAS
 src/data/fotos.js             las 6 fotos
 src/data/catalogo-*.js        GENERADOS al compilar desde la API, no versionados
+src/data/whatsapp-sitio.txt   GENERADO al compilar: el número del bot, o vacío si los botones van a la farmacia
 src/data/agotados.txt         los que el inventario daba en 0: "Posiblemente agotado"
 src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React (y sus piezas)
 src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
@@ -303,6 +304,7 @@ backend/src/busqueda.js       cómo se entiende lo que escribe la gente (equival
 backend/src/bot.js            el bot: la conversación con el cliente, sin base ni red
 backend/src/whatsapp.js       el idioma de Meta: la firma, los mensajes de un aviso, cómo se escribe uno
 backend/src/atencion.js       el bot en marcha: el webhook, la base y los envíos
+backend/src/publicar.js       pedirle a Vercel una compilación (el deploy hook): lo usan el panel y el bot
 backend/LEEME-bot.md          cómo se prende el bot: Meta, las variables, el cupo
 backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, altas, notas_cargadas, precios, conversaciones, mensajes_bot
 backend/db/altas.js           productos dados de alta desde el repositorio (los inserta migrar, una vez)
@@ -1291,8 +1293,33 @@ Render:             cliente ↔ WhatsApp ↔ bot ← precios
 - **Costo.** Desde el 1 de octubre de 2026 Meta cobra las respuestas, con 1.000
   gratis por número y por mes; **sin forma de pago no cobra: deja de entregar**. Son
   unos 140 pedidos al mes. `atencion.js` cuenta los mensajes (`mensajes_bot`; se ven
-  en el panel): a los 950 manda a todos a la farmacia y a los 1.000 se calla. Y 40 por
-  cliente al día, porque otro bot contestándole gastaría el cupo en minutos.
+  en el panel). Y 40 por cliente al día, porque otro bot contestándole gastaría el cupo
+  en minutos.
+- **Cuando se acaba el cupo** (el usuario preguntó si podía redirigir directo a una
+  persona). A los 1.000 ya no se puede decir nada desde ese número: Meta no lo entrega.
+  Por eso todo pasa antes, a los 950:
+  - El bot deja de atender y le manda a cada cliente, una vez al día, un botón al
+    3282-8249 con lo anotado y lo que acaba de preguntar (`sinCupo`). Con un aviso por
+    mensaje, una sola persona podía gastar 40 de los 50.
+  - **El sitio pasa solo a la farmacia**, que es lo único que de verdad lleva directo a
+    una persona. `/api/catalogo` trae `whatsapp`, el número del bot o `null`;
+    `traer-catalogo.js` lo deja en `src/data/whatsapp-sitio.txt`, `vite.config.js` lo
+    sella en `__WHATSAPP_SITIO__` (el HTML y el navegador dicen lo mismo aunque cambie
+    mientras se compila) y `NEGOCIO.whatsapp` lo usa, o el teléfono de siempre si está
+    vacío. Las llamadas, el JSON-LD y los textos que dicen el número no cambian: el
+    3282-8249 siempre contesta. `prerender.js` controla que los botones vayan al número
+    de esa compilación: un botón que sigue en el bot sin mensajes no se nota mirando
+    el sitio.
+  - El primer mensaje desde los 950 pide la compilación (`avisarAlSitio`); si Vercel
+    falla, lo intenta con el siguiente. La vuelta al bot, el día 1, la pide una tarea
+    de cron-job.org al deploy hook (`LEEME-bot.md`, paso 11). Sin esa tarea se queda en
+    la farmacia hasta la próxima publicación, que es la falla segura. Esas compilaciones
+    publican también lo que esté sin publicar en el panel.
+  - Sin `WHATSAPP_NUMERO` en Render el sitio no le manda a nadie al bot, aunque esté
+    prendido: así se prueba antes de abrirlo. Abrirlo no pide tocar código.
+  - Queda sin cubrir quien ya tiene guardado el número del bot y le escribe después de
+    los 1.000: no recibe nada, y solo ve la descripción del perfil (`LEEME-bot.md`,
+    paso 8).
 - **Sin IA**: no cuesta nada y no puede inventar, que es la misma regla de las notas.
   Una pregunta de salud, una foto de receta o un audio van a una persona. La lista
   `PREGUNTA_DE_SALUD` no puede coincidir con ningún nombre del catálogo:
@@ -1306,7 +1333,8 @@ Render:             cliente ↔ WhatsApp ↔ bot ← precios
 - **No guarda pedidos.** `conversaciones` lleva el nombre y la dirección solo mientras
   se arma; se borra al terminar, y lo que quedó a medias, al otro día. El historial está
   en el chat del 3282-8249. `public/privacidad.html` lo dice así (Meta la pide para
-  publicar la app): si esto cambia, hay que cambiarla.
+  publicar la app): si esto cambia, hay que cambiarla. Su enlace de WhatsApp va siempre
+  al 3282-8249: el borrado lo pide una persona.
 - **Sin precio también funciona**: "precio por confirmar", y el total avisa lo que falta.
   Un precio en 0 cuenta como sin precio: a2 tiene fichas muertas con todo en 0.
 - **Lo posiblemente agotado** se dice igual que en el sitio y se puede pedir igual. Sale
@@ -1316,13 +1344,14 @@ Render:             cliente ↔ WhatsApp ↔ bot ← precios
   0,25 CU gastaría sus 100 horas gratis, y con eso se caerían también las compilaciones.
 - Apagado mientras falte una variable: `/webhook/whatsapp` da 404. El servicio es uno
   solo, así que la cola y el "ya vi este mensaje" van en memoria (`shortcut:` en el código).
-- Los botones del sitio siguen yendo al 3282-8249 hasta que el bot esté prendido. Lo que
+- Los botones del sitio van al 3282-8249 hasta que se cargue `WHATSAPP_NUMERO`. Lo que
   arman `mensajeProducto` y `mensajeLista` el bot lo entiende por el formato:
   `bot.test.js` usa las funciones de verdad, y también compara el teléfono, el horario y
   la dirección, que Render no puede leer de `negocio.js`.
 - Para probarlo de punta a punta sin dejar nada en la base: Meta simulado con un `fetch`
   falso, `pool.query` apuntando a una sola conexión con `begin`, solo los `create table`
   nuevos (el `alter table productos` de `esquema.sql` bloquearía producción) y `rollback`.
+  Y un `VERCEL_DEPLOY_HOOK` falso: el de `backend/.env` compilaría producción de verdad.
 
 ### El proceso de la PC de la farmacia (sin hacer)
 
