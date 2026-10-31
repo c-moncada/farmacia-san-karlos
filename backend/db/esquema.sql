@@ -4,9 +4,10 @@
 -- todo es "if not exists". Si algún día hay que cambiar una columna, se
 -- agrega una sentencia nueva al final, no se edita una vieja.
 --
--- Lo que NO está acá, a propósito: precio, existencia, costo, margen. El
--- precio y la disponibilidad los da la farmacia por WhatsApp (decisión del
--- dueño) y lo que no se guarda no se puede publicar por descuido.
+-- Lo que NO está acá, a propósito: costo, margen y cantidades en existencia. Lo
+-- que no se guarda no se puede publicar por descuido. El precio sí, desde
+-- octubre de 2026, y aparte (tabla `precios`, al final): solo lo lee el bot, que
+-- lo dice por WhatsApp como lo decía la farmacia. El sitio no publica precios.
 
 create table if not exists productos (
   id          serial primary key,
@@ -95,4 +96,30 @@ create table if not exists altas (
 create table if not exists notas_cargadas (
   clave   text primary key,
   cargada timestamptz not null default now()
+);
+
+-- Lo único que comparten las dos piezas: el proceso de la PC de la farmacia
+-- escribe acá lo que lee de a2 y el bot lo lee para contestarle al cliente. Por
+-- la clave del producto (productos.clave), aparte de `productos` para que
+-- ninguna consulta del sitio o del panel se lo lleve sin querer. De a2 no viene
+-- más que esto: ni el costo ni cuántas unidades quedan.
+create table if not exists precios (
+  clave       text primary key,
+  precio      numeric(10, 2) not null check (precio >= 0),
+  hay         boolean not null,
+  actualizado timestamptz not null default now()
+);
+
+-- Por dónde va cada cliente con el bot. Lleva su nombre y su dirección mientras
+-- arma el pedido: se borra al terminar, y lo que quedó a medias, al otro día.
+create table if not exists conversaciones (
+  cliente     text primary key,
+  estado      jsonb not null,
+  actualizado timestamptz not null default now()
+);
+
+-- Cuántos mensajes mandó el bot cada mes: Meta regala 1.000 (ver atencion.js).
+create table if not exists mensajes_bot (
+  mes      text primary key,
+  enviados integer not null default 0
 );

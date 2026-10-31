@@ -7,7 +7,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PRODUCTOS } from '../data/catalogo-productos.js';
-import { armarConsulta, coincide, crearCorrector } from './buscar.js';
+import { CONSULTAS_DEL_LOCAL, PREGUNTA_DE_SALUD, crearCatalogo, sinRelleno } from '../../backend/src/bot.js';
+import { armarConsulta, coincide, crearCorrector } from '../../backend/src/busqueda.js';
 import { normalizar } from './normalizar.js';
 
 const nombres = PRODUCTOS.map(([nombre]) => nombre);
@@ -121,4 +122,22 @@ test('deja intacto lo que no hace falta corregir', () => {
   assert.equal(corregir('omeprazol'), null);
   assert.equal(corregir('para la tos'), null);
   assert.equal(corregir('omeprasol 20mg'), 'omeprazol 20mg');
+});
+
+/* El bot lee las mismas búsquedas en una frase: lo que le saca a la frase y lo
+   que manda a una persona no pueden comerse el nombre de un producto. */
+test('el bot: ningún producto del catálogo parece una pregunta de salud o del local', () => {
+  const preguntas = [PREGUNTA_DE_SALUD, ...CONSULTAS_DEL_LOCAL.map(([pregunta]) => pregunta)];
+  assert.deepEqual(nombres.filter((nombre) => preguntas.some((pregunta) => pregunta.test(normalizar(nombre)))), []);
+});
+
+test('el bot encuentra los productos que tienen palabras de relleno en el nombre', () => {
+  const catalogo = crearCatalogo(nombres.map((nombre) => ({ nombre, precio: null, hay: null })));
+  const perdidos = nombres
+    .filter((nombre) => sinRelleno(nombre) !== normalizar(nombre))
+    .filter((nombre) => {
+      const pedido = sinRelleno(nombre);
+      return pedido.length < 3 || !catalogo.buscar(pedido).encontrados.some((item) => item.nombre === nombre);
+    });
+  assert.deepEqual(perdidos, []);
 });

@@ -244,6 +244,7 @@ async function refrescarResumen() {
     el('span', {}, el('b', { texto: miles(r.visibles) }), ` visibles de ${miles(r.total)}`),
     el('span', {}, el('b', { texto: miles(r.con_foto) }), ' con foto'),
     el('span', { texto: r.sin_publicar ? 'Hay cambios sin publicar' : 'Todo publicado' }),
+    ...(r.mensajes_bot == null ? [] : [el('span', {}, el('b', { texto: miles(r.mensajes_bot) }), ' de 1,000 mensajes del bot este mes')]),
   );
   $('cuenta-fotos').textContent = r.fotos_por_revisar ? `(${miles(r.fotos_por_revisar)})` : '';
   $('publicar').disabled = !(r.sin_publicar && r.puede_publicar);

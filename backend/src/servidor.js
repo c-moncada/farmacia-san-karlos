@@ -12,12 +12,14 @@
  *   GET  /api/catalogo          lo público: lo que el sitio escribe en su HTML
  *   GET  /admin                 el panel
  *   *    /api/admin/...         lo que usa el panel, con la clave
+ *   *    /webhook/whatsapp      el bot (atencion.js), si tiene sus variables
  *
  * Sin framework: son una docena de rutas y la única dependencia es `pg`.
  */
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { BOT_ACTIVO, MES_ACTUAL, webhookWhatsApp } from './atencion.js';
 import { CATEGORIAS, SIN_CATEGORIA, categorizar, normalizar } from './categorias.js';
 import { consulta, pool } from './db.js';
 import { limpiarNota } from './notas.js';
@@ -372,7 +374,8 @@ async function resumen() {
          join productos p on p.id = c.producto_id
         where c.estado = 'pendiente' and p.imagen_url is null) as fotos_por_revisar,
       (select max(actualizado) from productos) as ultimo_cambio,
-      (select max(pedido) from publicaciones where ok) as ultima_publicacion
+      (select max(pedido) from publicaciones where ok) as ultima_publicacion,
+      (select enviados from mensajes_bot where mes = ${MES_ACTUAL}) as mensajes_bot
   `);
   const r = rows[0];
   return {
@@ -423,9 +426,16 @@ const RUTAS = [
 const servidor = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
+    /* Sin tocar la base: Render pregunta acá todo el tiempo que el servicio está
+       despierto y, si cada pregunta fuera una consulta, Neon no se dormiría
+       nunca y gastaría sus 100 horas gratis del mes. `migrar` ya comprueba la
+       base en cada arranque. */
     if (req.method === 'GET' && url.pathname === '/salud') {
-      await consulta('select 1');
       return json(res, 200, { ok: true });
+    }
+
+    if (BOT_ACTIVO && url.pathname === '/webhook/whatsapp') {
+      return await webhookWhatsApp(req, res, url);
     }
 
     /* Público y sin clave. Lo lee el sitio al compilar, desde el servidor de

@@ -34,3 +34,13 @@ services:
       # botón "Publicar cambios" del panel para recompilar el sitio.
       - key: VERCEL_DEPLOY_HOOK
         sync: false
+      # El bot de WhatsApp (backend/LEEME-bot.md). Mientras falte alguna de las
+      # cuatro, /webhook/whatsapp da 404 y la API sigue como siempre.
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false

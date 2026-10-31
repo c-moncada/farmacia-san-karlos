@@ -51,7 +51,7 @@ tienen sus secciones propias más abajo.
 
 ```
 /            el sitio (frontend). Vercel. HTML estático pre-renderizado.
-backend/     la API y el panel. Render (plan gratis, Ohio). Blueprint: render.yaml
+backend/     la API, el panel y el bot. Render (plan gratis, Ohio). Blueprint: render.yaml
              la base: Neon, proyecto farmacia-san-karlos (fragrant-shape-13966302),
              aws-us-east-2, base "farmacia"
 ```
@@ -281,24 +281,30 @@ src/data/agotados.txt         los que el inventario daba en 0: "Posiblemente ago
 src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React (y sus piezas)
 src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
-src/catalogo/buscar.js        el buscador, trabajando sobre el DOM
+src/catalogo/buscar.js        el buscador, trabajando sobre el DOM (lo que entiende, en backend/src/busqueda.js)
 src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
-src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador
+src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador. La definición está en backend/src/normalizar.js
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
 src/hooks/                    useEstadoTienda, useScroll (header compacto, <body class=cargado>)
 src/index.css                 todo el CSS, en un archivo
 scripts/traer-catalogo.js     el primer paso del build: la API → src/data/catalogo-*.js
 scripts/prerender.js          el último paso del build: todas las páginas y el sitemap
-public/                       logo.svg, logo-claro.svg, favicon.svg, apple-touch-icon.png, robots.txt, img/, fonts/
+public/                       logo.svg, logo-claro.svg, favicon.svg, apple-touch-icon.png, robots.txt, privacidad.html, img/, fonts/
 public/img/productos/         las fotos propias de producto, con la dirección del producto como nombre
 DESIGN.md                     el sistema visual: el piso del local (tokens, reglas)
 PRODUCT.md                    la verdad del producto, resumida para trabajo de diseño
 .impeccable/briefs/sitio.md   el contrato de la dirección visual (solo desarrollo)
 backend/src/servidor.js       la API y las rutas del panel (node:http, sin framework)
 backend/src/admin.html        el panel, HTML y JS sin dependencias
-backend/src/categorias.js     normalizar() y las reglas de categoría
-backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, altas, notas_cargadas
+backend/src/categorias.js     las reglas de categoría
+backend/src/normalizar.js     normalizar(): la clave de cada producto, el buscador, el bot y las direcciones del sitio
+backend/src/busqueda.js       cómo se entiende lo que escribe la gente (equivalencias, plural, errores de tipeo); lo usan el buscador y el bot
+backend/src/bot.js            el bot: la conversación con el cliente, sin base ni red
+backend/src/whatsapp.js       el idioma de Meta: la firma, los mensajes de un aviso, cómo se escribe uno
+backend/src/atencion.js       el bot en marcha: el webhook, la base y los envíos
+backend/LEEME-bot.md          cómo se prende el bot: Meta, las variables, el cupo
+backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, altas, notas_cargadas, precios, conversaciones, mensajes_bot
 backend/db/altas.js           productos dados de alta desde el repositorio (los inserta migrar, una vez)
 backend/db/notas.js           notas cargadas desde el repositorio (migrar las escribe una vez, si no hay otra)
 backend/src/notas.js          las reglas de la nota (500 caracteres, sin precios), para el panel y migrar
@@ -713,6 +719,10 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    y Gencloben Forte Crema 20G. (gentamicina, betametasona, tolnaftato y
    clioquinol, otra fórmula que la de 30 g). Falta lo mismo: que el dueño los
    deje con el nombre de su sistema.
+8. **Prender el bot y hacer el proceso de la farmacia** (ver "El bot de WhatsApp").
+   El código del bot está en línea y apagado; prenderlo lo hace el usuario
+   (`backend/LEEME-bot.md`). El proceso no se puede escribir sin ver las tablas de
+   a2: faltan una copia de `Sinventario.*` y `Sfixed.*`.
 
 ## El catálogo (`/catalogo`)
 
@@ -741,8 +751,10 @@ e553aea). Ese CSV ya no se usa: los productos se editan en el panel.
 La base guarda nombre, categoría, unidades vendidas (ordenan la cola de fotos
 y las listas del sitio; las cantidades no se publican), visible, la foto
 aprobada y la nota. Cada producto viaja como `[nombre, categoría, miniatura,
-nota]`, en orden de ventas. **No guarda costo, existencia ni margen**: lo que
-no está en la base no se puede publicar por descuido.
+nota]`, en orden de ventas. **No guarda costo, cantidades en existencia ni
+margen**: lo que no está en la base no se puede publicar por descuido. El precio
+de venta y si hay o no están aparte, en `precios`, y solo los lee el bot (ver "El
+bot de WhatsApp"): ni `/api/catalogo` ni el panel tocan esa tabla.
 
 ### Los más vendidos primero, y el resumen (29 de octubre de 2026)
 
@@ -907,9 +919,11 @@ buscador es lo primero que se ve y la categoría es un filtro secundario**.
 Un detalle que costó encontrar: los nombres traen el número pegado a la palabra
 (`x 1Tab. Uni.`, `Jbe 120ml`). Sin separarlos, `1TAB` no coincide con `TAB` y
 cientos de medicamentos se quedaban fuera de su categoría. La normalización mete
-un espacio entre dígito y letra, y **tiene que ser idéntica en
-`backend/src/categorias.js` y en `src/catalogo/normalizar.js`**: una arma la clave
-de cada producto y la otra la consulta del buscador y la dirección de cada página.
+un espacio entre dígito y letra, y **es una sola** (`backend/src/normalizar.js`,
+desde el 31 de octubre de 2026; antes había dos copias que tenían que coincidir):
+arma la clave de cada producto, la consulta del buscador y del bot, y la dirección
+de cada página. Vive en `backend/` porque Render solo ve esa carpeta; el sitio la
+importa de ahí y Vite la empaqueta al compilar.
 
 ### Por qué la lista no pasa por React
 
@@ -1044,7 +1058,9 @@ con un producto por renglón (`mensajeLista` en `negocio.js`).
 
 ### El buscador
 
-`src/catalogo/buscar.js`, ~270 líneas, sin dependencias. Arma su índice leyendo
+`src/catalogo/buscar.js`, sin dependencias. Lo que entiende (equivalencias,
+sinónimos, plurales, errores de tipeo) está en `backend/src/busqueda.js`, porque
+también lo usa el bot; acá queda lo que toca la página. Arma su índice leyendo
 el `textContent` de los renglones que ya están en la página, así que los nombres
 no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
 
@@ -1247,6 +1263,93 @@ licencia que pide crédito, y una vista previa de WhatsApp no lo muestra.
 En `npm run dev` se ven con `/ficha.html?p=pedialyte-coco-500-ml` o
 `/ficha.html?c=cuidado-del-bebe` (sin parámetro, la 404).
 
+## El bot de WhatsApp y el proceso de la farmacia (31 de octubre de 2026)
+
+Pedido: un bot sin costo que atienda las consultas, pida el nombre y dónde
+entregar, saque el total y le pase el pedido al colaborador, con los precios de
+a2. **Son dos piezas que no se conocen**, y el usuario lo pidió así: "el bot no
+tiene que manejar ambas cosas, solo lo que le toca". Lo único que comparten es la
+tabla `precios`:
+
+```
+PC de la farmacia:  a2 → proceso cada hora → precios (Neon)
+Render:             cliente ↔ WhatsApp ↔ bot ← precios
+                    al terminar: botón con el pedido escrito → el 3282-8249
+```
+
+### El bot (hecho, falta prenderlo: `backend/LEEME-bot.md`)
+
+- **WhatsApp oficial (Cloud API) en un número aparte.** Compartir el 3282-8249
+  entre la app y el bot ("coexistencia") solo se puede por una empresa intermediaria
+  de Meta. Las librerías no oficiales (whatsapp-web.js, Baileys) son gratis y usarían
+  el mismo número, pero van contra las condiciones de WhatsApp: un bloqueo se llevaría
+  el número del Perfil de Google y de todo el sitio.
+- **WhatsApp y no un formulario en el sitio**, porque en el sitio los precios
+  tendrían que llegar al navegador, y eso rompe dos reglas (no publicar precios, no
+  llamar a la API desde el navegador). Por WhatsApp los dice de a uno, como los decía
+  la farmacia.
+- **Costo.** Desde el 1 de octubre de 2026 Meta cobra las respuestas, con 1.000
+  gratis por número y por mes; **sin forma de pago no cobra: deja de entregar**. Son
+  unos 140 pedidos al mes. `atencion.js` cuenta los mensajes (`mensajes_bot`; se ven
+  en el panel): a los 950 manda a todos a la farmacia y a los 1.000 se calla. Y 40 por
+  cliente al día, porque otro bot contestándole gastaría el cupo en minutos.
+- **Sin IA**: no cuesta nada y no puede inventar, que es la misma regla de las notas.
+  Una pregunta de salud, una foto de receta o un audio van a una persona. La lista
+  `PREGUNTA_DE_SALUD` no puede coincidir con ningún nombre del catálogo:
+  "Gripex Alergia" y "Oxa B 1 Dosis" chocaron con la primera versión, y las atrapó
+  la prueba contra el catálogo real (`src/catalogo/buscar.test.js`).
+- **La entrega al colaborador es un botón** (`wa.me` con el pedido escrito) que el
+  cliente le manda al 3282-8249. Es gratis, llega al WhatsApp de siempre y la
+  conversación sigue ahí. Escribirle directo al colaborador pediría una plantilla paga.
+  Si el cliente no toca el botón, el pedido no llega. Puede editar el mensaje: se cobra
+  lo que diga a2.
+- **No guarda pedidos.** `conversaciones` lleva el nombre y la dirección solo mientras
+  se arma; se borra al terminar, y lo que quedó a medias, al otro día. El historial está
+  en el chat del 3282-8249. `public/privacidad.html` lo dice así (Meta la pide para
+  publicar la app): si esto cambia, hay que cambiarla.
+- **Sin precio también funciona**: "precio por confirmar", y el total avisa lo que falta.
+  Un precio en 0 cuenta como sin precio: a2 tiene fichas muertas con todo en 0.
+- **Lo posiblemente agotado** se dice igual que en el sitio y se puede pedir igual. Sale
+  de `precios.hay`, no de `agotados.txt`.
+- **`/salud` ya no toca la base.** Render pregunta ahí todo el tiempo que el servicio
+  está despierto: con el servicio despierto todo el día, Neon no se dormiría nunca y a
+  0,25 CU gastaría sus 100 horas gratis, y con eso se caerían también las compilaciones.
+- Apagado mientras falte una variable: `/webhook/whatsapp` da 404. El servicio es uno
+  solo, así que la cola y el "ya vi este mensaje" van en memoria (`shortcut:` en el código).
+- Los botones del sitio siguen yendo al 3282-8249 hasta que el bot esté prendido. Lo que
+  arman `mensajeProducto` y `mensajeLista` el bot lo entiende por el formato:
+  `bot.test.js` usa las funciones de verdad, y también compara el teléfono, el horario y
+  la dirección, que Render no puede leer de `negocio.js`.
+- Para probarlo de punta a punta sin dejar nada en la base: Meta simulado con un `fetch`
+  falso, `pool.query` apuntando a una sola conexión con `begin`, solo los `create table`
+  nuevos (el `alter table productos` de `esquema.sql` bloquearía producción) y `rollback`.
+
+### El proceso de la PC de la farmacia (sin hacer)
+
+Una tarea programada de Windows, cada hora, solo en el horario de la farmacia: lee a2,
+escribe `precios` y nada más. **No se escribió porque hay que ver las tablas**: sin eso,
+adivinaría qué columna es el precio.
+
+- a2 guarda en DBISAM, sin servidor: un archivo por tabla. Según el blog de a2,
+  `Sinventario.dat` es el inventario y `Sfixed.dat` trae costos y precios. No se pudo
+  comprobar: a2 no está en esta PC.
+- El driver ODBC de DBISAM es pago. **PyDBISAM** (Python, ISC, solo lectura) lee los
+  `.dat` sin driver, pero no lee campos BLOB, no menciona tablas cifradas y su autor dice
+  que "probablemente apenas funciona" en una versión específica, seguramente la 4. Si el
+  precio estuviera en un BLOB, habría que ver otra cosa.
+- **Leer una copia, nunca el original**: acceder a esas tablas por fuera de a2 las puede
+  dejar inutilizables. Copiar los archivos a una carpeta temporal y leer ahí.
+- **Solo `precio` y `hay`.** Ni el costo ni las cantidades salen de esa PC, aunque estén
+  en la misma tabla. Sin la credencial de la base entera: una cuenta que solo pueda
+  escribir `precios`.
+- Que compare Postgres, en una sola sentencia (`insert … on conflict … where precio is
+  distinct from …`), y no un archivo local: no hay estado que se desincronice. Son unos
+  150 KB por hora y Neon despierto unos minutos, dentro del plan gratis.
+- A confirmar al ver las tablas: qué lista de precios se usa (a2 tiene varias), si el
+  precio trae el ISV (la medicina no lo lleva y los cosméticos sí) y cómo cruzar los nombres
+  con la base. La clave sale del nombre: lo renombrado en el panel queda sin precio hasta
+  corregirlo, y el proceso tiene que avisarlo, como `npm run ventas`.
+
 ## Contexto: el Perfil de Empresa de Google
 
 Este proyecto nació de un problema mayor: la farmacia no aparecía en Google Maps.
@@ -1398,8 +1501,8 @@ primeras notas (13). Con tres días no se puede saber cuál de las dos lo movió
 - **Nada de `Product` ni `Offer` en el JSON-LD.** Google los exige con precio o reseñas, y sin eso son un error por página en Search Console; con precio, se rompe la regla de no publicar precios.
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
 - **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
-- **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE` y `VERCEL_DEPLOY_HOOK` viven en Render (y en `backend/.env` en local, que git ignora).
-- **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido. La única excepción es la etiqueta "Posiblemente agotado" (ver su sección), pedida por el usuario el 17 de octubre de 2026: sin cantidades y sin sacar el WhatsApp.
+- **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE`, `VERCEL_DEPLOY_HOOK` y las cuatro `WHATSAPP_*` viven en Render (y en `backend/.env` en local, que git ignora).
+- **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido. La única excepción es la etiqueta "Posiblemente agotado" (ver su sección), pedida por el usuario el 17 de octubre de 2026: sin cantidades y sin sacar el WhatsApp. El bot dice precios, de a uno y por WhatsApp, que es lo mismo que hacía la farmacia: el sitio y `/api/catalogo` siguen sin ellos.
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
 - **No cambiar el nombre del negocio** ni agregarle palabras clave ("Farmacia San Karlos - los mejores precios..."). Causa suspensión directa.
 - **Google prohíbe en la descripción:** comparaciones con la competencia ("mejores precios que las cadenas"), contenido promocional, precios, ofertas, descuentos y enlaces. Por eso el mensaje de "más barato que las cadenas" se expresa de forma descriptiva: "acá no sos un número de fila", "si volvés, te reconocemos".
