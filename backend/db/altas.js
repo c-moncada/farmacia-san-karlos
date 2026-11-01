@@ -45,4 +45,6 @@ export const ALTAS = [
   { nombre: 'Psyllium Natural 200G.', categoria: 'Otros productos' },
   // Gentamicina, betametasona, tolnaftato y clioquinol: otra fórmula que la de 30 g.
   { nombre: 'Gencloben Forte Crema 20G.', categoria: 'Cremas, ungüentos y geles' },
+  // La caja de 100 que salía arriba de la Nipro en esas fotos; se llama como la Nipro.
+  { nombre: 'Jeringa Insulina x 1 Hospro', categoria: 'Primeros auxilios y material médico' },
 ];

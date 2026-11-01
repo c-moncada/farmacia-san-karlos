@@ -217,8 +217,11 @@ dieron de alta (ver el pendiente 7). Lo que se decidió con el usuario:
 - Lo que se vende suelto ("x 1 Tab. Uni.", la jeringa de insulina Nipro, las
   "Curitas Larga x 1 Uni.") lleva la foto de la caja de donde sale. Las
   curitas largas son las CureBand Venditas Standard.
-- Quedó afuera la caja de jeringas de insulina Hospro: el catálogo solo tiene
-  la Nipro.
+- La caja de jeringas de insulina Hospro quedó afuera ese día (el catálogo solo
+  tenía la Nipro) y se dio de alta el 1 de noviembre de 2026, a pedido del
+  usuario: revisadas las 51 fotos otra vez, era el único producto de la carpeta
+  que faltaba. El recorte termina arriba de la solapa, que trae dos letras
+  escritas a mano.
 - Se borraron las etiquetas de Minot, Daflon 1000, las dos Umbrella,
   Sarpiol, Calamina Lancasco, Fixodent, Lactibón Fem, Gencloben Forte y las
   de la tapa de las cajitas de Brisa Marina y Decalan spray.
@@ -721,6 +724,9 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    y Gencloben Forte Crema 20G. (gentamicina, betametasona, tolnaftato y
    clioquinol, otra fórmula que la de 30 g). Falta lo mismo: que el dueño los
    deje con el nombre de su sistema.
+   **Del 1 de noviembre de 2026**: Jeringa Insulina x 1 Hospro, con el nombre
+   armado como el de la Nipro. Falta lo mismo, y confirmar que se vende por
+   unidad: la foto es de la caja de 100 (1cc 29G).
 8. **Prender el bot y hacer el proceso de la farmacia** (ver "El bot de WhatsApp").
    El código del bot está en línea y apagado; prenderlo lo hace el usuario
    (`backend/LEEME-bot.md`). El proceso no se puede escribir sin ver las tablas de
