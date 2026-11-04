@@ -1590,7 +1590,10 @@ DuckDuckGo.
   La clave está publicada en `public/46a3e2e7fa6989241d67ed4f35b04b96.txt`
   (no es secreta: IndexNow la pide a la vista); si ese archivo se borra,
   IndexNow contesta 403. Conviene correrlo cuando entran productos nuevos o
-  cambian nombres; Bing también vuelve solo al sitemap.
+  cambian nombres; Bing también vuelve solo al sitemap. La primera vez (4 de
+  noviembre de 2026) contestó 403 `SiteVerificationNotCompleted` durante unos
+  cinco minutos, mientras Bing verificaba la clave, y después 200 con las
+  2.894 direcciones: un 403 con ese código se reintenta, no es un error.
 - Lo que hace el usuario: dar de alta el sitio en Bing Webmaster Tools con
   "Importar desde Google Search Console" (queda verificado y con el sitemap),
   y en esos directorios corregir el nombre y agregar el sitio.
