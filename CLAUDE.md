@@ -1594,9 +1594,14 @@ DuckDuckGo.
   noviembre de 2026) contestó 403 `SiteVerificationNotCompleted` durante unos
   cinco minutos, mientras Bing verificaba la clave, y después 200 con las
   2.894 direcciones: un 403 con ese código se reintenta, no es un error.
-- Lo que hace el usuario: dar de alta el sitio en Bing Webmaster Tools con
-  "Importar desde Google Search Console" (queda verificado y con el sitemap),
-  y en esos directorios corregir el nombre y agregar el sitio.
+- **Bing Webmaster Tools, hecho el 4 de noviembre de 2026**: el usuario
+  importó el sitio desde Search Console (queda verificado y con el sitemap).
+  Ahí se ven las páginas que Bing leyó, las búsquedas (Search Performance, a
+  los pocos días) y los avisos de IndexNow. La importación copia también las
+  dos entradas basura de Sitemaps de Search Console (ver "Tercera lectura"):
+  si salen con error, se borran y no pasa nada.
+- Falta, cuando haya tiempo: en esos directorios, corregir el nombre y
+  agregar el sitio.
 - **En Bing Maps la farmacia no estaba**: "farmacia san karlos tegucigalpa" daba
   Farmacia PuntoFarma. **Hecho el 4 de noviembre de 2026**: el usuario la
   importó en Bing Places (`bing.com/forbusiness`) desde el Perfil de Empresa de
