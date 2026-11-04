@@ -760,8 +760,11 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
      mensaje para pedir opinión como respuesta rápida.
    - Pegar la descripción corregida en el Perfil de Empresa
      (`redes/google/descripcion-perfil.txt`).
-   - Contestar las opiniones de Google, todas (29 el 4 de noviembre, ninguna
-     contestada el 15 de octubre).
+   - Contestar las opiniones de Google que faltan (29 el 4 de noviembre; el
+     dueño ya contestó algunas, como las de Restrepo y Cristian). Tres
+     respuestas listas y la guía en `redes/google/respuestas-opiniones.md`.
+   - Publicar una "Novedad" por semana en el Perfil, con botón al sitio
+     (`redes/google/publicaciones.md`, cuatro listas).
    - Reclamar la farmacia en Apple Business Connect.
    - Aprobar o no el lote 13 de notas (pendiente 6).
    - Si las respuestas automáticas de Messenger se cargaron con "si no lo
@@ -1622,6 +1625,8 @@ redes/local/                      cartel A5 para el mostrador y 10 tarjetas por 
 redes/whatsapp/estados/           4 estados de 1080 × 1920 y sus textos, y el mensaje para pedir opinión
 redes/facebook/tercera-tanda/     9 publicaciones del 8 al 16 de noviembre, cada una lleva a una página del sitio
 redes/google/descripcion-perfil.txt  la descripción del Perfil de Empresa sin "si no lo tenemos, lo conseguimos"
+redes/google/respuestas-opiniones.md respuestas para las opiniones sin contestar, y cómo escribir las demás
+redes/google/publicaciones.md     cuatro "Novedades" para el Perfil, con botón al sitio
 ```
 
 - **Los QR** (cartel y tarjetas) llevan al cuadro de opiniones de Google y a
