@@ -32,7 +32,10 @@ export function Footer({ cenefa = true }) {
           </div>
 
           <div>
-            <h4>Dónde estamos</h4>
+            {/* h2 y no h4: en las páginas de producto y en la 404 el título
+                anterior es el h1 o un h2, y saltar a h4 es un error de
+                accesibilidad (Lighthouse, 4 de noviembre de 2026). */}
+            <h2>Dónde estamos</h2>
             <p>{direccion.calle}</p>
             <p>{conMayuscula(direccion.referencia)}</p>
             <p>
@@ -41,7 +44,7 @@ export function Footer({ cenefa = true }) {
           </div>
 
           <div>
-            <h4>Horario</h4>
+            <h2>Horario</h2>
             <p>{horario.filas[0][0]}</p>
             <p>{horario.filas[0][1]}</p>
             <p>{horario.filas[1][0]}</p>
@@ -49,7 +52,7 @@ export function Footer({ cenefa = true }) {
           </div>
 
           <div>
-            <h4>Contacto</h4>
+            <h2>Contacto</h2>
             <a href={`tel:${telefono.tel}`}>{telefono.visible}</a>
             <a href={enlaceWhatsApp(mensajeGeneral())} target="_blank" rel="noopener">
               WhatsApp

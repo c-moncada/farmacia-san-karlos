@@ -526,7 +526,7 @@ footer{background:var(--verde-noche);color:#E6EEE9}
 .f-logo img{display:block;width:min(100%,640px);height:auto}
 .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;gap:34px;padding-bottom:32px;
   border-bottom:1px solid rgba(250,251,247,.16)}
-footer h4{margin:0 0 12px;font-size:1rem;font-weight:700;color:#fff}
+footer h2{margin:0 0 12px;font-size:1rem;font-weight:700;color:#fff;letter-spacing:normal;line-height:inherit}
 footer p,footer a{color:#C9D8CF;font-size:.96rem;margin:0 0 7px;text-decoration:none;display:block}
 footer a:hover{color:#fff;text-decoration:underline}
 .f-desc{max-width:34ch}
