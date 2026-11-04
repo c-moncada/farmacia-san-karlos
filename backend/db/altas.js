@@ -47,4 +47,19 @@ export const ALTAS = [
   { nombre: 'Gencloben Forte Crema 20G.', categoria: 'Cremas, ungüentos y geles' },
   // La caja de 100 que salía arriba de la Nipro en esas fotos; se llama como la Nipro.
   { nombre: 'Jeringa Insulina x 1 Hospro', categoria: 'Primeros auxilios y material médico' },
+
+  /* De las fotos que mandó la farmacia el 4 de noviembre de 2026 (carpetas
+     "Fotos nuevas 2" y "fotoschat"): los productos que no estaban en el
+     catálogo. Los nombres siguen a los de al lado ("Dermacare Jabon Miel
+     100G.", "Gancho Pañal Gerber x 2 Pares"). */
+  { nombre: 'Jabon Miel SolFarma 100G.', categoria: 'Higiene y cuidado personal' },
+  { nombre: 'Jabon Neutro Hipoalergenico SolFarma 100G.', categoria: 'Higiene y cuidado personal' },
+  { nombre: 'Sanibon Jabon Neutro 85G.', categoria: 'Higiene y cuidado personal' },
+  { nombre: 'Sanibon Jabon Intimo 85G.', categoria: 'Higiene y cuidado personal' },
+  // El catálogo tenía la de 0.05% y la "H"; esta es de 0.025% (tretinoína, 30 g).
+  { nombre: 'Betarretin Crema 0.025%', categoria: 'Cremas, ungüentos y geles' },
+  { nombre: 'Chupete Applebear Silicona x 1', categoria: 'Cuidado del bebé' },
+  { nombre: 'Tetinas Latex First Essentials x 3', categoria: 'Cuidado del bebé' },
+  { nombre: 'Alfileres Pañal First Essentials x 4', categoria: 'Cuidado del bebé' },
+  { nombre: 'Extractor Manual Leche Noor x 1', categoria: 'Cuidado del bebé' },
 ];

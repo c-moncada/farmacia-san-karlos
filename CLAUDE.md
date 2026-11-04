@@ -245,6 +245,26 @@ recortó la de 60/20, que es la del catálogo. **Sin producto**: el
 Diclofenaco potásico 50 mg en cápsulas de Caplin Point, que el catálogo no
 tiene (solo el de 100 mg en cápsulas y el de 50 mg en tabletas).
 
+**El cuarto lote** (4 de noviembre de 2026): las 35 fotos nuevas de `Fotos nuevas 2`
+(las `1.49.xx`, que ya están en git) y las 18 de `fotoschat` que no estaban en
+ninguna otra carpeta (`fotoschat` no se versiona: trae videos y capturas). Se
+comparó todo con un hash de imagen: 120 de las 145 fotos de `fotoschat` eran copias
+exactas de `img nuevas` y `Fotos nuevas 2`. Entraron 52 fotos: 43 de productos que ya
+estaban y 9 **altas nuevas** en `backend/db/altas.js` (Jabón de Miel y Neutro
+Hipoalergénico SolFarma, Sanibon Neutro e Íntimo, Betarretin 0.025 %, el chupete
+Applebear, las tetinas y los alfileres First Essentials, el extractor de leche Noor).
+Los precios de las tapas de las cajas se evitaron recortando debajo de la tapa; los
+que estaban en el frente (Betarretin, Pedialyte Uva y Manzana, Applebear, tetinas,
+alfileres, Genial, el envase de leche, los Gerber) se tapan con interpolación o
+*inpainting*. **Dudosas, para que el dueño confirme**: "Gynotren Depot x 1 Amp" (la
+caja dice Gytrogen Depot, medroxiprogesterona de Arsal; se asumió que es la misma),
+"Gerber Paso Frutas Mix" y "Gerber Paso 2 Manzana" (los frascos dicen Puré 6+), la
+caja de Dipirona y la de Diclofenaco ASOL en ampolla (son cajas de 100: se usa la caja
+con la ampolla para el "x 1"), y "Mordedor Genial x 1" (el único Genial del catálogo).
+**Sin producto o sin usar**: la cinta 3M Transpore (el catálogo tiene el esparadrapo
+de 1/2 y de 1 pulgada y la foto no dice el ancho), un esparadrapo de tela, la caja de
+Irbesartan (ya tenía foto) y una foto movida de Dermacover Baby.
+
 ## La regla que sostiene todo: el HTML sale escrito
 
 El objetivo del proyecto es que **Google entienda que acá hay una farmacia, dónde queda y a qué hora abre**. Una SPA normal entrega un `<div id="root">` vacío y deja que el rastreador ejecute JavaScript para enterarse.
