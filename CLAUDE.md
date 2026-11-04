@@ -368,6 +368,8 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **El mapa embebido usa el código `pb=` oficial de "Compartir > Incorporar un mapa".** Cuidado con esto: `https://www.google.com/maps?q=place_id:XXX&output=embed` **no funciona** — ese endpoint ignora el `place_id` y cae a la vista del mundo entero (pasó, se vio en producción). El formato `pb=` es el único que centra el mapa y muestra la ficha real del negocio sin clave de API. Si algún día hay que regenerarlo: Maps > la ficha > Compartir > Incorporar un mapa > copiar el `src` del iframe.
 - **Los enlaces de Maps usan el Place ID, no una búsqueda por texto.** `mapaBusqueda` y `mapaEmbed` (`negocio.js`) pasan de buscar `"Farmacia San Karlos Avenida Gutemberg..."` al Place ID `ChIJtzEnbnCjb48RNfKx-dlHFsM`. Dos motivos: existe una **"Farmacia San Carlos"** (con C) sin ninguna relación que una búsqueda por texto puede mezclar, y el mapa embebido con una búsqueda genérica mostraba un pin suelto con "No hay opiniones" en vez del Perfil de Empresa real (reseñas, fotos, horario). El Place ID es el mismo que usa el enlace para pedir reseñas — está anotado en la memoria del proyecto, no solo acá.
 - **"Cómo llegar" usa el formato de enlace que documenta Google** (5 de octubre de 2026): `https://www.google.com/maps/search/?api=1&query=<lat>%2C<lng>&query_place_id=<Place ID>`, armado en `negocio.js` con `placeId` y `geo`. Antes era `/maps/place/?q=place_id:…`, un atajo sin documentar: el formato con `api=1` es el que Google promete que abre igual en el navegador y en la app de Maps del teléfono (19 de 23 impresiones de Search Console fueron en teléfono), y el mismo atajo `q=place_id:` ya había fallado en el mapa embebido. `query` son las coordenadas y no el nombre: Maps solo lo usa si no encuentra el Place ID, y en ese caso es mejor un pin en la farmacia que una búsqueda por texto que puede dar con la "San Carlos". **Para comprobar sin abrir Maps que el enlace y el mapa son la misma ficha**: el Place ID es base64 y, decodificado, trae el par que va en el `!1s` del código de inserción, donde Google la rotula "Farmacia San Karlos". `node -e "const b=Buffer.from('ChIJtzEnbnCjb48RNfKx-dlHFsM','base64url');console.log(b.readBigUInt64LE(3).toString(16), b.readBigUInt64LE(12).toString(16))"` da `8f6fa3706e2731b7 c31647d9f9b1f235`. Si un día se cambia uno de los dos, ese par tiene que seguir coincidiendo.
+- **"¿Ya nos visitaste?" en Visitanos** (4 de noviembre de 2026): un bloque con estrella (`estrella` en `Iconos.jsx`) y el enlace "Dejanos tu opinión en Google", que abre directo el cuadro para escribir una opinión (`NEGOCIO.resenas`, armado con el Place ID). Las opiniones son lo que más pesa para salir en Maps. Se pide a todos igual, sin "si te gustó": filtrar a quién se le pide va contra las reglas de Google.
+- **Los títulos del pie son `h2`** (eran `h4`, 4 de noviembre de 2026): en las páginas de producto y en la 404 el título anterior es el h1 o un h2, y Lighthouse marcaba el salto. Con eso, portada y producto dan 100 en accesibilidad, buenas prácticas y SEO (Lighthouse en el teléfono, ese día).
 - **Bloque "Llamanos" en Visitanos**, con `tel:` para que en el teléfono el número sea un toque, no texto para copiar. El ícono nuevo (`telefono` en `Iconos.jsx`) sigue el mismo lenguaje visual que los demás: rejilla 24, grosor 1.75.
 - **Vercel Web Analytics** con el `<script>` de `/_vercel/insights/script.js` en el `<head>` de `index.html` y `catalogo.html`, **no con el paquete `@vercel/analytics`**: el paquete sumaría una dependencia y hace lo mismo. Sin cookies, así que no pide aviso de consentimiento. Tiene que estar activado en Vercel > Analytics; en `npm run dev` y `preview` ese archivo da 404, y es normal.
   **Las visitas propias no cuentan** (13 de octubre de 2026): un navegador que entra una vez con `?no-contar` queda marcado (`localStorage['va-disable']`) y el `beforeSend` descarta sus visitas; `?contar` lo desmarca. El script de Vercel ya descarta solo los navegadores automatizados (`navigator.webdriver`, "Headless"). Hacía falta: en la primera lectura, el 40% de las visitas venía de EE. UU. desde el 2 de octubre, casi todas a `/catalogo/cuidado-del-bebe` y sin referencia de Google, que coincide con las sesiones de Claude en la nube probando producción. **Al probar producción, entrar primero con `?no-contar`.** Los clics en WhatsApp no se miden (los eventos son del plan Pro): la cuenta real son los mensajes que llegan con "les escribo desde la página".
@@ -701,6 +703,20 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    Risperidona…), en la hoja "Siguientes, sin publicar" de
    `notas-propuestas-lote-12.xlsx`: el siguiente lote por ventas empieza en
    el puesto 1208 y puede arrancar por esas.
+   **Lote 13, por impresiones** (4 de noviembre de 2026,
+   `notas-propuestas-lote-13.xlsx`, **sin publicar, para aprobar**): de los 60
+   primeros sin nota de la cuarta lectura de Search Console, **15 listas**
+   (Naftalina, Clivan Plus, Nestógeno 2, Dayamineral, Delor Flex, Qualizol HC,
+   Higastion, Venda de yeso 6 x 5, Sargenor Forte, Viscof-D jarabe, Pozaril
+   1000, Rupax jarabe, Diplona, Clinfol Duo y Clozapina 100, del pendiente 4),
+   **8 dudosas** (Sufrexal óvulos, Novavit Infantil, Aceite Carminativo 5 ml,
+   Apetifeno, Recoveron N, Dipirona jarabe, NeuroFortan cápsulas, y Obeclox,
+   clobenzorex, que no se escribió a propósito) y **19 sin datos**. Punto
+   Farma se buscó por primera vez en sus siete categorías (antes solo en
+   "salud y medicamentos"): así apareció Viscof-D, que en el lote 5 quedó sin
+   datos. Las direcciones de MedlinePlus salen de MedlinePlus Connect
+   (`connect.medlineplus.gov/service?mainSearchCriteria.v.cs=2.16.840.1.113883.6.88&mainSearchCriteria.v.dn=<principio activo en inglés>&informationRecipient.languageCode.c=es&knowledgeResponseType=application/json`),
+   que devuelve la ficha en español exacta, sin adivinar el número.
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de diciembre de 2026**: el título cambió el 4 de noviembre (ver
    la cuarta lectura de Search Console) y, si cambia otra cosa en el medio, no
@@ -734,6 +750,26 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    El código del bot está en línea y apagado; prenderlo lo hace el usuario
    (`backend/LEEME-bot.md`). El proceso no se puede escribir sin ver las tablas de
    a2: faltan una copia de `Sinventario.*` y `Sfixed.*`.
+9. **Lo que quedó para el usuario el 4 de noviembre de 2026**: todo
+   preparado, nada publicado (ver "Difusión"):
+   - Programar la tercera tanda de Facebook, del 8 al 16 de noviembre
+     (`redes/facebook/tercera-tanda/TEXTOS.md`).
+   - Imprimir el cartel y las tarjetas (`redes/local/`), y poner las tarjetas
+     en cada bolsa de domicilio.
+   - Subir los estados de WhatsApp (`redes/whatsapp/estados/`) y guardar el
+     mensaje para pedir opinión como respuesta rápida.
+   - Pegar la descripción corregida en el Perfil de Empresa
+     (`redes/google/descripcion-perfil.txt`).
+   - Contestar las opiniones de Google, todas (29 el 4 de noviembre, ninguna
+     contestada el 15 de octubre).
+   - Reclamar la farmacia en Apple Business Connect.
+   - Aprobar o no el lote 13 de notas (pendiente 6).
+   - Si las respuestas automáticas de Messenger se cargaron con "si no lo
+     tenemos, lo conseguimos", editarlas.
+   - Los horarios del 24, 25 y 31 de diciembre y del 1 de enero: cuando el
+     dueño los dé, van al Perfil (horario especial) y al sitio, donde hoy el
+     "Abierto ahora" no sabe de feriados.
+   - Corregir el nombre y agregar el sitio en ArchivoBiz, Cybo e Infobel.
 
 ## El catálogo (`/catalogo`)
 
@@ -1575,6 +1611,35 @@ hasta el 1 de noviembre): 16.456 impresiones, 226 clics, CTR 1,4 %, posición
   sale en el resultado de Google: lo más probable es que sean productos
   difíciles de conseguir, que se buscan más.
 
+## Difusión: material para traer clientes (4 de noviembre de 2026)
+
+Pedido: "hacé el último esfuerzo de atraer más clientes". Todo está listo para
+usar y **nada se publicó solo**: programar, imprimir y subir lo hace el
+usuario.
+
+```
+redes/local/                      cartel A5 para el mostrador y 10 tarjetas por hoja A4, con dos QR
+redes/whatsapp/estados/           4 estados de 1080 × 1920 y sus textos, y el mensaje para pedir opinión
+redes/facebook/tercera-tanda/     9 publicaciones del 8 al 16 de noviembre, cada una lleva a una página del sitio
+redes/google/descripcion-perfil.txt  la descripción del Perfil de Empresa sin "si no lo tenemos, lo conseguimos"
+```
+
+- **Los QR** (cartel y tarjetas) llevan al cuadro de opiniones de Google y a
+  `/catalogo`. Se comprobaron leyéndolos con un lector (zxing) en las vistas
+  previas: los 22 abren lo que dicen.
+- Las imágenes se armaron como HTML con la tipografía, el logo, los iconos y
+  la cenefa del sitio, y se pasaron a JPG/PDF con Chrome sin cabeza; el
+  generador quedó fuera del repositorio. Las de producto usan las fotos
+  propias (`public/img/productos/*.400.jpg`), ya sin etiquetas de precio.
+- `redes/facebook/LEEME.md`: se sacó "si no lo tenemos, lo conseguimos" de la
+  respuesta de genéricos de Messenger y de la presentación, y se sumó la
+  pregunta de pedidos desde afuera.
+- **Apple Maps ya tiene la farmacia** ("Farmacia San Karlos", Av. Juan
+  Gutemberg, el sitio, el +504 3282-8249 y las coordenadas del sitio), con
+  "Reclamar este lugar": nadie la administra. Reclamarla es gratis en Apple
+  Business Connect (businessconnect.apple.com, con un Apple ID) y deja
+  corregir el horario del domingo y subir fotos. Lo hace el usuario.
+
 ## Bing (y lo que usan ChatGPT y Copilot para buscar)
 
 El 4 de noviembre de 2026 **Bing no tenía ninguna página del sitio**:
@@ -1630,6 +1695,10 @@ DuckDuckGo.
 - El límite de la descripción de Google son 750 caracteres, y solo se ven los primeros ~250.
 
 ## Descripción publicada en Google (682 caracteres)
+
+**La versión corregida, lista para pegar en el panel del Perfil** (Editar
+perfil → Descripción), está en `redes/google/descripcion-perfil.txt` (688
+caracteres): la misma, sin esa frase. Pegarla lo hace el usuario.
 
 **Ojo**: la frase "Si no lo tenemos, lo conseguimos" ya no vale (el usuario
 aclaró el 17 de octubre de 2026 que no es así) y se sacó del sitio y, el 28
