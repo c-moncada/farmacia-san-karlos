@@ -330,8 +330,11 @@ export const CATALOGO = {
 --------------------------------------------------------------------------- */
 export const FICHAS = {
   /* El título de la pestaña y del resultado de Google. El nombre del negocio
-     va al final y sin agregados: esa regla es del Perfil de Empresa. */
-  tituloProducto: (producto) => `${producto}: precio en Tegucigalpa — ${NEGOCIO.nombre}`,
+     va al final y sin agregados: esa regla es del Perfil de Empresa.
+     "precio" y "Honduras" porque es como busca la gente: en Search Console
+     (3 meses hasta el 1 de noviembre de 2026) "honduras" sale en 112
+     consultas y "tegucigalpa" en 20. */
+  tituloProducto: (producto) => `${producto}: precio en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
   tituloCategoria: (categoria) => `${categoria} en Tegucigalpa — ${NEGOCIO.nombre}`,
   /* Lo que Google muestra debajo del título; en el teléfono corta a ~120
      caracteres. El precio va primero porque es lo que más se busca junto al

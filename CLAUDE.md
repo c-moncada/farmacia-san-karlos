@@ -699,9 +699,9 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    `notas-propuestas-lote-12.xlsx`: el siguiente lote por ventas empieza en
    el puesto 1208 y puede arrancar por esas.
    **No tocar el título ni la descripción de las páginas de producto hasta
-   principios de noviembre de 2026**: "el precio primero" se publicó el 12 de
-   octubre y, si cambia otra cosa en el medio, no se va a saber qué movió el
-   CTR.
+   principios de diciembre de 2026**: el título cambió el 4 de noviembre (ver
+   la cuarta lectura de Search Console) y, si cambia otra cosa en el medio, no
+   se va a saber qué movió el CTR.
 7. **Revisar con la farmacia los productos de los estados de WhatsApp** (13
    de octubre de 2026). Se dieron de alta once desde `backend/db/altas.js`,
    con nombres escritos a partir de la caja: CeraVe Hydrating Cleanser 236ml,
@@ -1183,7 +1183,7 @@ se hidrate sin saber en qué página está.
 
 **Cada página de producto** lleva:
 
-- Título "Pedialyte Coco 500ml: precio en Tegucigalpa — Farmacia San Karlos" (con "precio" desde el 4 de noviembre de 2026; medir el CTR en unas semanas contra el 1,4% de los 3 meses hasta el 1 de noviembre) y una
+- Título "Pedialyte Coco 500ml: precio en Tegucigalpa, Honduras — Farmacia San Karlos" (con "precio" y "Honduras" desde el 4 de noviembre de 2026; antes "… en Tegucigalpa — …". Se mide contra la cuarta lectura de Search Console) y una
   descripción que abre con el nombre y "preguntá el precio por WhatsApp", y
   después el barrio y el domicilio (todo en `FICHAS`, `negocio.js`). El
   precio va primero desde la segunda lectura de Search Console: es lo que más
@@ -1527,6 +1527,49 @@ primeras notas (13). Con tres días no se puede saber cuál de las dos lo movió
 - El 88% fue en el teléfono (4.088, posición 7,6); en computadora, 533 en la
   posición 14,4. Honduras puso 3.914; Estados Unidos 300, España 147 y El
   Salvador 64, que no son clientes.
+
+**Cuarta lectura** (exportada el 4 de noviembre de 2026, 3 meses con datos
+hasta el 1 de noviembre): 16.456 impresiones, 226 clics, CTR 1,4 %, posición
+8,8. El 87 % en el teléfono (posición 7,1; en computadora, 20,4).
+
+- Por semana: del 12 al 18 de octubre, 787 impresiones y 8,7 clics por día
+  (CTR 1,1 %); del 19 al 25, 655 y 10 (1,5 %); del 26 al 1 de noviembre, 637 y
+  11,7 (1,8 %). Las impresiones bajaron después del salto de las páginas por
+  producto y se quedaron ahí; los clics siguen subiendo. La posición estuvo
+  entre 8 y 9 todo el tiempo.
+- Productos: 992 páginas, 14.398 impresiones, 203 clics (1,41 %). Por
+  posición, el CTR es 10 % del 1 al 3, 4,8 % del 3 al 5, 1,3 % del 5 al 8 y
+  0,4 % del 8 al 11, y 11.000 de las 14.400 impresiones están entre el 5 y el
+  11: lo que más clics daría es subir de posición, más que el texto del
+  resultado.
+- **Las notas no muestran efecto todavía.** Con nota, 327 páginas, CTR 1,16 % y
+  posición 8,8; sin nota, 664, CTR 1,59 % y posición 8,9 (contando solo las de
+  20 impresiones o más, 0,92 % y 8,6 contra 1,36 % y 8,1). No prueba que no
+  sirvan: se escribieron para los más vendidos y los más mostrados, que
+  compiten con más farmacias, y el export suma tres meses, la mitad de antes
+  de las notas. Para saberlo hay que exportar con dos períodos (Search
+  Console › Fecha › Comparar) y ver cada página antes y después de su nota.
+  Hasta entonces, un lote nuevo de notas no está respaldado por los números.
+- Las consultas visibles son solo 3.394 impresiones y 11 de los 226 clics:
+  Google oculta el resto. Entre las visibles, "honduras" está en 112 (710
+  impresiones) y "tegucigalpa" en 20 (80): por eso el título de los productos
+  lleva las dos desde el 4 de noviembre. El precio sale en 196 (776). Las de
+  "para qué sirve" son 42 y en la posición 45: ahí casi no aparecemos.
+- "farmacias en tegucigalpa" en 15,9 y "farmacias tegucigalpa" en 19,4 (la
+  tercera lectura era de 28 días: no se comparan del todo). "farmacia san
+  carlos" sigue en 1.
+- Una sola dirección muerta con impresiones: `/producto/algodon-bolsa-50-g-36-00`
+  (10, el nombre que traía el precio viejo). No lleva redirección: escrita a
+  mano en `vercel.json` dejaría de coincidir con la base al próximo cambio de
+  nombre.
+- Fuera de Honduras, Estados Unidos (1.019 impresiones, 11 clics) y España
+  (561, 14). Si la farmacia toma pedidos pagados desde afuera para la familia
+  en Tegucigalpa, eso es una pregunta para "Preguntas"; si no, no hay nada que
+  hacer con ese tráfico.
+- Categorías y `/catalogo`: 269 impresiones, ningún clic.
+- Los posiblemente agotados tienen 2,6 % de CTR contra 1,25 %. La etiqueta no
+  sale en el resultado de Google: lo más probable es que sean productos
+  difíciles de conseguir, que se buscan más.
 
 ## Reglas que NO se pueden romper
 
