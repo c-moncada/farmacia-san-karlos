@@ -352,7 +352,7 @@ export const FICHAS = {
      (3 meses hasta el 1 de noviembre de 2026) "honduras" sale en 112
      consultas y "tegucigalpa" en 20. */
   tituloProducto: (producto) => `${producto}: precio en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
-  tituloCategoria: (categoria) => `${categoria} en Tegucigalpa — ${NEGOCIO.nombre}`,
+  tituloCategoria: (categoria) => `${categoria} en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
   /* Lo que Google muestra debajo del título; en el teléfono corta a ~120
      caracteres. El precio va primero porque es lo que más se busca junto al
      nombre ("nexium 40 mg precio honduras", Search Console, octubre 2026). */
