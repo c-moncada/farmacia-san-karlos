@@ -231,6 +231,20 @@ dieron de alta (ver el pendiente 7). Lo que se decidió con el usuario:
   familia: los recortes de Fleet, Decalan tabletas y Alka-Seltzer se cortaron
   justo debajo. Mirar eso en cada foto nueva antes de recortar.
 
+**El tercer lote** (4 de noviembre de 2026): 34 fotos de la carpeta
+`Fotos nuevas 2` (sin versionar), de las que entraron 33: 31 productos que ya
+estaban (jarabes, genéricos ASOL, jeringas, Sudagrip, Viscof…) y las dos
+jeringas de insulina, que **reemplazan** las de las cajas de 100 de Hospro y
+Nipro por la jeringa suelta, que es lo que se vende "x 1". Ninguna traía
+etiquetas de precio. Dudosas, para que el dueño las confirme: "Ibuprofeno
+ASOL .600mg" (la caja no dice la dosis ni la marca; se asignó por las
+tabletas grandes y el estilo de la caja), "Aspirina Niño x 1 Tab." (la caja
+es la Aspirina de Bayer de 100 mg) y "Sudagrip Te x 1 Sobre Uni." (el sobre
+granulado de Paill). La foto de Lomeb trae las dos cajas (60/10 y 60/20): se
+recortó la de 60/20, que es la del catálogo. **Sin producto**: el
+Diclofenaco potásico 50 mg en cápsulas de Caplin Point, que el catálogo no
+tiene (solo el de 100 mg en cápsulas y el de 50 mg en tabletas).
+
 ## La regla que sostiene todo: el HTML sale escrito
 
 El objetivo del proyecto es que **Google entienda que acá hay una farmacia, dónde queda y a qué hora abre**. Una SPA normal entrega un `<div id="root">` vacío y deja que el rastreador ejecute JavaScript para enterarse.
