@@ -70,6 +70,14 @@ export const NEGOCIO = {
     const { lat, lng } = this.geo;
     return `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}&query_place_id=${this.placeId}`;
   },
+  /* Abre directo el cuadro para escribir una opinión en el Perfil de Empresa.
+     Pide el Place ID en formato ChIJ (el CID hexadecimal de la URL de Maps da
+     404 ahí). Las opiniones son lo que más pesa para salir en Maps: 29 el 4
+     de noviembre de 2026. Se pide a todos por igual, sin "si te gustó": filtrar
+     a quién se le pide va contra las reglas de Google. */
+  get resenas() {
+    return `https://search.google.com/local/writereview?placeid=${this.placeId}`;
+  },
   /* Este es el código de inserción oficial, sacado de "Compartir > Incorporar
      un mapa" en el propio Maps. OJO: `...?q=place_id:XXX&output=embed` NO
      sirve — ese endpoint se traga el place_id y cae a la vista del mundo

@@ -98,6 +98,10 @@ const ICONOS = {
 
   /* --- el hueco de foto que todavía no tiene foto --- */
   /* --- catálogo --- */
+  /* La de "Dejanos tu opinión" en Visitanos: las opiniones de Google. */
+  estrella: (
+    <path d="M12 3.5l2.6 5.3 5.85.85-4.23 4.12 1 5.83L12 16.85 6.78 19.6l1-5.83L3.55 9.65l5.85-.85Z" />
+  ),
   lupa: (
     <>
       <circle cx="11" cy="11" r="7" />

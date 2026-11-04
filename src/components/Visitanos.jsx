@@ -99,6 +99,19 @@ export function Visitanos() {
                   </p>
                 </div>
               </div>
+
+              <div className="bloque">
+                <h3>
+                  <Icono nombre="estrella" />
+                  ¿Ya nos visitaste?
+                </h3>
+                <p>Contá cómo te atendimos. Tu opinión ayuda a que más vecinos nos encuentren en Google.</p>
+                <p>
+                  <a className="ig" href={NEGOCIO.resenas} target="_blank" rel="noopener">
+                    Dejanos tu opinión en Google
+                  </a>
+                </p>
+              </div>
             </div>
 
             <iframe
