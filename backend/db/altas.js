@@ -56,8 +56,6 @@ export const ALTAS = [
   { nombre: 'Jabon Neutro Hipoalergenico SolFarma 100G.', categoria: 'Higiene y cuidado personal' },
   { nombre: 'Sanibon Jabon Neutro 85G.', categoria: 'Higiene y cuidado personal' },
   { nombre: 'Sanibon Jabon Intimo 85G.', categoria: 'Higiene y cuidado personal' },
-  // El catálogo tenía la de 0.05% y la "H"; esta es de 0.025% (tretinoína, 30 g).
-  { nombre: 'Betarretin Crema 0.025%', categoria: 'Cremas, ungüentos y geles' },
   { nombre: 'Chupete Applebear Silicona x 1', categoria: 'Cuidado del bebé' },
   { nombre: 'Tetinas Latex First Essentials x 3', categoria: 'Cuidado del bebé' },
   { nombre: 'Alfileres Pañal First Essentials x 4', categoria: 'Cuidado del bebé' },

@@ -250,8 +250,8 @@ tiene (solo el de 100 mg en cápsulas y el de 50 mg en tabletas).
 ninguna otra carpeta (`fotoschat` no se versiona: trae videos y capturas). Se
 comparó todo con un hash de imagen: 120 de las 145 fotos de `fotoschat` eran copias
 exactas de `img nuevas` y `Fotos nuevas 2`. Entraron 52 fotos: 43 de productos que ya
-estaban y 9 **altas nuevas** en `backend/db/altas.js` (Jabón de Miel y Neutro
-Hipoalergénico SolFarma, Sanibon Neutro e Íntimo, Betarretin 0.025 %, el chupete
+estaban y 9 **altas nuevas** (8 hoy: el Betarretin 0.025 % se ocultó en la base a pedido del usuario el mismo día y se quitó su foto) en `backend/db/altas.js` (Jabón de Miel y Neutro
+Hipoalergénico SolFarma, Sanibon Neutro e Íntimo, el chupete
 Applebear, las tetinas y los alfileres First Essentials, el extractor de leche Noor).
 Los precios de las tapas de las cajas se evitaron recortando debajo de la tapa; los
 que estaban en el frente (Betarretin, Pedialyte Uva y Manzana, Applebear, tetinas,
