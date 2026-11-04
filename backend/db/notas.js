@@ -1167,4 +1167,38 @@ export const NOTAS = [
   { nombre: "Litiocar x 30 Tab.", nota: "Litiocar 300 mg, comprimidos de carbonato de litio, de Quimifar. Caja de 30.\nPara el trastorno bipolar: previene las crisis de manía y de depresión.\nHay que hacerse exámenes de sangre seguidos para medir el litio. Tomá bastante agua y no cambies de golpe la sal en la comida. Solo con receta y control médico." },
   // 1207
   { nombre: "Loratadina MK x 1 Tab. Uni.", nota: "Loratadina en tableta, de laboratorios MK. Se vende por tableta.\nAntialérgico para la rinitis alérgica (estornudos, moquera, picazón de nariz y ojos) y las ronchas.\nCasi no da sueño." },
+  // Lote 13 (4 de noviembre de 2026): por impresiones, los 60 primeros sin nota
+  // de la cuarta lectura de Search Console, aprobadas por el usuario ("Todas van").
+  // La fuente de cada una, en notas-propuestas-lote-13.xlsx. El número es el puesto
+  // en impresiones entre los productos sin nota.
+  // 9
+  { nombre: "Naftalina Bolsita x 7", nota: "Naftalina, bolsita de 7 bolitas, para alejar las polillas de la ropa guardada.\nEs tóxica: si se traga, daña los glóbulos rojos y puede afectar otros órganos.\nGuardala lejos de los niños y las mascotas. Si alguien la traga, buscá atención médica enseguida." },
+  // 12
+  { nombre: "Clivan Plus Crema Vag. 20G.", nota: "Clivan Plus, crema vaginal de clindamicina 2 % y miconazol 2 %, tubo de 20 g con aplicador.\nCombina un antibiótico y un antimicótico para infecciones vaginales por bacterias y por hongos.\nSolo con receta médica. Terminá el tratamiento aunque ya estés mejor." },
+  // 24
+  { nombre: "Nestogeno 2 900g", nota: "Nestógeno 2, fórmula infantil de Nestlé, lata de 900 g.\nEl número va según la etapa del bebé: preguntale al pediatra cuál le corresponde.\nLa leche materna es el mejor alimento para el bebé." },
+  // 25
+  { nombre: "Dayamineral Jbe 240 ml.", nota: "Dayamineral, jarabe multivitamínico con minerales, frasco de 240 ml.\nTrae vitamina C, B6 y B12, niacinamida, hierro, calcio, fósforo, magnesio, manganeso, yodo e inositol, entre otros.\nEs un suplemento: no reemplaza una alimentación variada. En niños, preguntá la dosis." },
+  // 26
+  { nombre: "Delorflex x 1 Tab", nota: "Delor Flex, naproxeno con carisoprodol. Se vende por tableta.\nCombina un antiinflamatorio y un relajante muscular para el dolor de espalda, las torceduras y las contracturas.\nPuede dar sueño: no manejes ni tomes alcohol. El carisoprodol puede crear dependencia: solo con indicación médica." },
+  // 33
+  { nombre: "Higastion x 20 Amp.", nota: "Higastion, ampollas bebibles con alcachofa, rábano negro, hinojo, menta, papaya, piña, magnesio y Lactobacillus acidophilus. Caja de 20.\nEs un producto natural.\nSi tenés molestias del estómago que no se van, consultá a tu médico." },
+  // 34
+  { nombre: "Venda de Yeso 6 X 5", nota: "Venda de yeso de 6 pulgadas de ancho por 5 yardas de largo, por rollo.\nSe usa para hacer las férulas y los yesos que inmovilizan fracturas y torceduras.\nLa coloca el médico o el personal de salud." },
+  // 40
+  { nombre: "Qualizol HC Crema 25G.", nota: "Qualizol HC, crema de clotrimazol, clioquinol, neomicina e hidrocortisona, tubo de 25 g.\nPara infecciones de la piel por hongos o bacterias que vienen con inflamación y picazón.\nSolo con indicación médica. No la uses por mucho tiempo ni en la cara sin que te la indiquen." },
+  // 43
+  { nombre: "Viscof \"D\" Jbe 100ml", nota: "Viscof-D, jarabe de cetirizina, fenilefrina y dextrometorfano, con mentol. Frasco de 100 ml.\nPara la tos seca con alergia o resfriado: nariz tapada, estornudos y moqueo.\nPuede dar sueño. En niños, solo con indicación médica. Con presión alta, consultá antes." },
+  // 46
+  { nombre: "Sargenor Forte x 10 Bebibles", nota: "Sargenor Forte, aspartato de arginina 5 g por ampolla, caja de 10 ampollas bebibles.\nPreguntanos cómo se toma o consultá a tu médico." },
+  // 47
+  { nombre: "Clinfol Duo x 7 Ovulos", nota: "Clinfol Duo, óvulos vaginales de clindamicina con ketoconazol, caja de 7.\nCombina un antibiótico y un antimicótico para infecciones vaginales por bacterias y por hongos.\nSolo con receta médica. Terminá el tratamiento aunque ya estés mejor." },
+  // 50
+  { nombre: "Pozaril 1000 x 30 Cap", nota: "Pozaril 1000, cápsulas de omega 3 de 1000 mg, caja de 30.\nEs un suplemento alimenticio: no reemplaza un medicamento ni una alimentación variada." },
+  // 54
+  { nombre: "Rupax Jarabe 120 ml", nota: "Rupax, rupatadina en solución oral (jarabe), frasco de 120 ml.\nAntialérgico (antihistamínico) para la rinitis alérgica (estornudos, moqueo, nariz tapada, picazón de nariz y ojos) y la urticaria.\nEs para niños de 2 a 11 años: la dosis va según el peso, con indicación médica." },
+  // 57
+  { nombre: "N Clozapina 100mg x 30 tabletas", nota: "Clozapina 100 mg, caja de 30 tabletas.\nAntipsicótico para la esquizofrenia cuando otros tratamientos no dieron resultado.\nSolo con receta y control médico, con análisis de sangre periódicos. No la dejes sin hablar antes con tu médico." },
+  // 59
+  { nombre: "Diplona Tonico 180ml", nota: "Diplona, tónico capilar con resorcina, bálsamo del Perú, tintura de quina y extracto de cebolla. Frasco de 180 ml.\nSe aplica en el cuero cabelludo.\nEvitá que llegue a los ojos." },
 ];

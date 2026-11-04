@@ -704,8 +704,9 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    `notas-propuestas-lote-12.xlsx`: el siguiente lote por ventas empieza en
    el puesto 1208 y puede arrancar por esas.
    **Lote 13, por impresiones** (4 de noviembre de 2026,
-   `notas-propuestas-lote-13.xlsx`, **sin publicar, para aprobar**): de los 60
-   primeros sin nota de la cuarta lectura de Search Console, **15 listas**
+   `notas-propuestas-lote-13.xlsx`): de los 60 primeros sin nota de la cuarta
+   lectura de Search Console, **15 listas**, aprobadas por el usuario el mismo
+   día ("Todas van") y cargadas en `backend/db/notas.js`
    (Naftalina, Clivan Plus, Nestógeno 2, Dayamineral, Delor Flex, Qualizol HC,
    Higastion, Venda de yeso 6 x 5, Sargenor Forte, Viscof-D jarabe, Pozaril
    1000, Rupax jarabe, Diplona, Clinfol Duo y Clozapina 100, del pendiente 4),
@@ -766,7 +767,6 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    - Publicar una "Novedad" por semana en el Perfil, con botón al sitio
      (`redes/google/publicaciones.md`, cuatro listas).
    - Reclamar la farmacia en Apple Business Connect.
-   - Aprobar o no el lote 13 de notas (pendiente 6).
    - Si las respuestas automáticas de Messenger se cargaron con "si no lo
      tenemos, lo conseguimos", editarlas.
    - Los horarios del 24, 25 y 31 de diciembre y del 1 de enero: cuando el
