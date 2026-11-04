@@ -222,12 +222,13 @@ export const PREGUNTAS = [
     r: `Sí, llevamos el pedido hasta tu puerta. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} o pasá a preguntar por la cobertura en tu zona.`,
   },
   /* Confirmado por el usuario el 4 de noviembre de 2026: de Estados Unidos y
-     España salen 1.580 impresiones en Search Console. El pago desde afuera no
-     lo manejan, así que la respuesta no lo menciona. El +504 es porque desde
-     afuera el número sin código de país no funciona. */
+     España salen 1.580 impresiones en Search Console. Solo aceptan lempiras,
+     ni dólares ni euros (lo pidió el usuario el mismo día): coincide con el
+     `currenciesAccepted: 'HNL'` del JSON-LD. El +504 es porque desde afuera el
+     número sin código de país no funciona. */
   {
     q: '¿Puedo hacer un pedido desde Estados Unidos o España para mi familia en Tegucigalpa?',
-    r: `Sí. Escribinos por WhatsApp al +504 ${NEGOCIO.telefono.visible} desde donde estés, decinos qué necesitás y coordinamos con vos el lugar de entrega en Tegucigalpa.`,
+    r: `Sí. Escribinos por WhatsApp al +504 ${NEGOCIO.telefono.visible} desde donde estés, decinos qué necesitás y coordinamos con vos el lugar de entrega en Tegucigalpa. Solo aceptamos pagos en lempiras: no recibimos dólares ni euros.`,
   },
   {
     q: '¿Tienen medicamentos genéricos?',
