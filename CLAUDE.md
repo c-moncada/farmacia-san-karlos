@@ -158,6 +158,8 @@ buscan en Google ni en sitios de fabricantes**: tienen derechos de autor.
   algún día hace falta, se copian a un almacenamiento propio y se cambia la URL
   en la base.
 
+**Fotos de internet quitadas** (4 de noviembre de 2026, a pedido del usuario): se sacaron de la base las 56 aprobadas (37 de Open Food Facts y 19 de Open Beauty Facts) para que el sitio quede solo con fotos propias; los candidatos aprobados pasaron a rechazados. Respaldo para volver atrás: `redes/respaldo-fotos-internet.json` (id, URLs y fuente de cada una). Con eso el crédito `.cat-creditos` deja de salir. **Si se vuelve a correr `npm run imagenes`, que no se aprueben de nuevo sin que el usuario lo pida.**
+
 **Fotos propias** (13 de octubre de 2026): las que la farmacia le saca al
 producto en el local, como las de sus estados de WhatsApp. Van en
 `public/img/productos/`, en dos tamaños, y **el nombre del archivo es la
