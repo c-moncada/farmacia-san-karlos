@@ -12,7 +12,7 @@ React + Vite, con **pre-renderizado a HTML estático** en el paso de compilació
 - **Servicio a domicilio:** sí
 - **Pedidos desde afuera:** sí (confirmado por el usuario el 4 de noviembre de 2026). Quien vive en Estados Unidos, España u otro país escribe por WhatsApp y se coordina el lugar de entrega en Tegucigalpa. **Solo aceptan lempiras**, ni dólares ni euros (lo pidió el usuario el mismo día): la respuesta lo dice, y coincide con el `currenciesAccepted: 'HNL'` del JSON-LD. Es la cuarta pregunta de "Preguntas", con el número en `+504`, porque desde afuera sin el código no funciona.
 - **Instagram:** @farmaciasankarlos
-- **Facebook:** facebook.com/farmaciasankarlos, página de negocio creada el 14 de octubre de 2026 (categorías Farmacia, Tienda de cosméticos y Salud/belleza; dirección, horario y área de servicio cargados). Vive en `NEGOCIO.facebook`, sale en el footer, en "Visitanos" y en el `sameAs` del JSON-LD. La administra un perfil personal: conviene sumar a otra persona como administradora. Faltan el botón y la conexión de WhatsApp, que piden un código que llega al 3282-8249. Hasta el 28 de octubre de 2026 tenía 9 publicaciones, todas del 14 (la presentación fijada, domicilio, piel, vitaminas, catálogo, cómo llegar, Keri y "Si volvés"); las 10 que faltaban de la segunda tanda (`redes/facebook/publicaciones/`) se programaron el 28 de octubre en el Planificador, una por día del 29 de octubre al 7 de noviembre, a las 12:00 (ver `TEXTOS.md`). Si una lleva horarios en el texto, Facebook pregunta "¿Organizas un evento?": se elige "Realizar publicación original", o no queda programada. El 30 de octubre se programó también el primer reel, "Ahora tenemos página web", para ese día a las 17:00 (cómo se hizo y cómo se sube otro: `redes/reels/LEEME.md`).
+- **Facebook:** facebook.com/farmaciasankarlos, página de negocio creada el 14 de octubre de 2026 (categorías Farmacia, Tienda de cosméticos y Salud/belleza; dirección, horario y área de servicio cargados). Vive en `NEGOCIO.facebook`, sale en el footer, en "Visitanos" y en el `sameAs` del JSON-LD. La administra un perfil personal: conviene sumar a otra persona como administradora. Faltan el botón y la conexión de WhatsApp, que piden un código que llega al 3282-8249. Hasta el 28 de octubre de 2026 tenía 9 publicaciones, todas del 14 (la presentación fijada, domicilio, piel, vitaminas, catálogo, cómo llegar, Keri y "Si volvés"); las 10 que faltaban de la segunda tanda (`redes/facebook/publicaciones/`) se programaron el 28 de octubre en el Planificador, una por día del 29 de octubre al 7 de noviembre, a las 12:00 (ver `TEXTOS.md`). Si una lleva horarios en el texto, Facebook pregunta "¿Organizas un evento?": se elige "Realizar publicación original", o no queda programada. El 30 de octubre se programó también el primer reel, "Ahora tenemos página web", para ese día a las 17:00 (cómo se hizo y cómo se sube otro: `redes/reels/LEEME.md`). La tercera tanda (`redes/facebook/tercera-tanda/`, 9 publicaciones) la programó Claude el 4 de noviembre de 2026 desde Business Suite, con Claude in Chrome y el permiso del usuario: una por día del 8 al 16 de noviembre, a las 12:00 (comprobado en el Planificador).
 - **Teléfono:** 3282-8249 (+504), desde el 29 de septiembre de 2026; antes era 9978-3019. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:`, en el JSON-LD (`telephone`), en el aviso sin JavaScript del catálogo y es **también el número de WhatsApp** de todos los botones de consulta (hasta que el bot esté prendido: ver "El bot de WhatsApp"). El Perfil de Empresa de Google ya lo tiene, con WhatsApp como chat (confirmado el 15 de octubre de 2026): si un día cambia, se cambia en los dos, porque si el sitio y el perfil dicen números distintos Google desconfía de los dos.
 - **Propietario:** el papá de Carlos. Farmacia atendida por su dueño.
 
@@ -753,8 +753,6 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    a2: faltan una copia de `Sinventario.*` y `Sfixed.*`.
 9. **Lo que quedó para el usuario el 4 de noviembre de 2026**: todo
    preparado, nada publicado (ver "Difusión"):
-   - Programar la tercera tanda de Facebook, del 8 al 16 de noviembre
-     (`redes/facebook/tercera-tanda/TEXTOS.md`).
    - Imprimir el cartel y las tarjetas (`redes/local/`), y poner las tarjetas
      en cada bolsa de domicilio.
    - Subir los estados de WhatsApp (`redes/whatsapp/estados/`) y guardar el
@@ -764,8 +762,9 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    - Contestar las opiniones de Google que faltan (29 el 4 de noviembre; el
      dueño ya contestó algunas, como las de Restrepo y Cristian). Tres
      respuestas listas y la guía en `redes/google/respuestas-opiniones.md`.
-   - Publicar una "Novedad" por semana en el Perfil, con botón al sitio
-     (`redes/google/publicaciones.md`, cuatro listas).
+   - Las cuatro novedades de `redes/google/publicaciones.md` ya están
+     cargadas (ver "Difusión"): después del 25 de noviembre, seguir con una
+     por semana.
    - Reclamar la farmacia en Apple Business Connect.
    - Si las respuestas automáticas de Messenger se cargaron con "si no lo
      tenemos, lo conseguimos", editarlas.
@@ -1616,9 +1615,25 @@ hasta el 1 de noviembre): 16.456 impresiones, 226 clics, CTR 1,4 %, posición
 
 ## Difusión: material para traer clientes (4 de noviembre de 2026)
 
-Pedido: "hacé el último esfuerzo de atraer más clientes". Todo está listo para
-usar y **nada se publicó solo**: programar, imprimir y subir lo hace el
-usuario.
+Pedido: "hacé el último esfuerzo de atraer más clientes". Imprimir el cartel
+y las tarjetas y subir los estados de WhatsApp lo hace el usuario. La tercera
+tanda de Facebook y las cuatro novedades del Perfil de Google las cargó Claude
+el mismo 4 de noviembre, con Claude in Chrome, cuando el usuario lo pidió
+("Sí, publicá todo"):
+
+- **Facebook**: 9 programadas en Business Suite, una por día del 8 al 16 de
+  noviembre a las 12:00. El botón "Agregar foto/video" abre el selector de
+  archivos de Windows, que la extensión no puede manejar: antes de tocarlo se
+  reemplaza `HTMLInputElement.prototype.click` para que el `input[type=file]`
+  que crea Facebook quede en la página en vez de abrir el selector, y se le
+  sube la foto con la herramienta de archivos. Después de programar, Business
+  Suite ofrece promocionar la publicación (pago): siempre "Tal vez más tarde".
+- **Google**: el editor de novedades se abre solo, sin la búsqueda alrededor,
+  en `google.com/local/business/13112832910335736286/promote/updates`. Tiene
+  "Programa esta publicación" (fecha dd/mm/aaaa y hora de una lista). Quedaron
+  la del catálogo publicada ese día, pedidos desde afuera el 11, trámites
+  (botón "Llamar ahora") el 18 e higiene el 25 de noviembre, a las 12:00.
+  Google revisa cada una antes de mostrarla ("Pendiente").
 
 ```
 redes/local/                      cartel A5 para el mostrador y 10 tarjetas por hoja A4, con dos QR
