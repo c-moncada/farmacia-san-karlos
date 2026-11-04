@@ -108,7 +108,13 @@ Ahora estamos cerrados. Abrimos de lunes a sábado, de 8:00 a.m. a 7:00 p.m., y 
 | ¿Dónde quedan? | Estamos sobre la Avenida Gutemberg, calle principal, frente a banco de Occidente, en el Barrio Guanacaste de Tegucigalpa. |
 | ¿A qué hora abren? | De lunes a sábado abrimos de 8:00 a.m. a 7:00 p.m., y los domingos de 8:00 a.m. a 2:00 p.m. |
 | ¿Hacen entregas a domicilio? | Sí, llevamos el pedido hasta tu puerta. Escribinos por WhatsApp al 3282-8249 o pasá a preguntar por la cobertura en tu zona. |
-| ¿Tienen genéricos? | Sí. Siempre te mostramos la opción genérica equivalente al lado de la de marca para que decidás vos. Y si no lo tenemos, lo conseguimos y te avisamos apenas llegue. |
+| ¿Tienen genéricos? | Sí. Siempre te mostramos la opción genérica equivalente al lado de la de marca para que decidás vos. |
+| ¿Puedo pedir desde Estados Unidos o España? | Sí. Escribinos por WhatsApp al +504 3282-8249 desde donde estés, decinos qué necesitás y coordinamos con vos el lugar de entrega en Tegucigalpa. Solo aceptamos pagos en lempiras: no recibimos dólares ni euros. |
+
+"Si no lo tenemos, lo conseguimos" ya no va en ninguna respuesta (el usuario
+aclaró el 17 de octubre de 2026 que no es así): se sacó de acá el 4 de
+noviembre. Si las respuestas automáticas ya estaban cargadas con esa frase,
+hay que editarlas en Meta Business Suite.
 
 ---
 
@@ -128,7 +134,7 @@ En Farmacia San Karlos vas a encontrar lo que necesitás y, sobre todo, a alguie
 
 Acá no sos un número de fila. Te ayudamos a encontrar la presentación exacta, te explicamos cómo tomarla las veces que haga falta y siempre te mostramos la opción genérica equivalente. En cosméticos te asesoramos según tu tipo de piel, con honestidad y sin empujarte productos.
 
-Si no lo tenemos, lo conseguimos. Si volvés, te reconocemos.
+Si volvés, te reconocemos.
 
 📍 Avenida Gutemberg, frente a Banco de Occidente, Barrio Guanacaste
 🕗 Lunes a sábado, 8:00 a.m. a 7:00 p.m.; domingo, 8:00 a.m. a 2:00 p.m.
