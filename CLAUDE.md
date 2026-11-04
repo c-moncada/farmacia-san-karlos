@@ -1597,10 +1597,13 @@ DuckDuckGo.
 - Lo que hace el usuario: dar de alta el sitio en Bing Webmaster Tools con
   "Importar desde Google Search Console" (queda verificado y con el sitemap),
   y en esos directorios corregir el nombre y agregar el sitio.
-- **En Bing Maps la farmacia no está**: "farmacia san karlos tegucigalpa" daba
-  Farmacia PuntoFarma. Bing Places for Business deja importar el Perfil de
-  Empresa de Google entrando con la cuenta de Google del perfil (lo hace el
-  usuario; no es otro perfil de Google, así que no choca con esa regla).
+- **En Bing Maps la farmacia no estaba**: "farmacia san karlos tegucigalpa" daba
+  Farmacia PuntoFarma. **Hecho el 4 de noviembre de 2026**: el usuario la
+  importó en Bing Places (`bing.com/forbusiness`) desde el Perfil de Empresa de
+  Google. Quedó verificada, "Publicación pendiente" de 7 a 12 días y
+  **sincronizada con Google**: los datos se cambian en el perfil de Google, no
+  en Bing. Las categorías las tradujo Bing (Farmacia, Suministros de cosmética
+  y belleza, Belleza y spas).
 - En Google Maps, "farmacia san carlos avenida gutemberg" lleva directo al
   perfil verificado (5,0 con 29 opiniones el 4 de noviembre de 2026): ahí no
   hay duplicado, y el "San Carlos" es cosa de los directorios.
