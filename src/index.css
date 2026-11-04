@@ -668,6 +668,9 @@ footer a:hover{color:#fff;text-decoration:underline}
 .cat-chips button:hover,.cat-chips a:hover{border-color:var(--linea-fuerte)}
 .cat-chips button[aria-pressed="true"],.cat-chips a[aria-current="page"]{background:var(--verde);border-color:var(--verde);color:#fff}
 .cat-chips button[aria-pressed="true"] span,.cat-chips a[aria-current="page"] span{background:rgba(255,255,255,.18);color:#fff}
+/* Al buscar, buscar.js esconde las categorías sin resultados: el display de
+   arriba le gana al [hidden] del navegador. */
+.cat-chips [hidden]{display:none}
 
 .cat-conteo{margin:6px 0 18px;font-size:.92rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 
@@ -716,6 +719,16 @@ footer a:hover{color:#fff;text-decoration:underline}
   contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * var(--fila) + var(--resto))}
 @media(min-width:900px){.cat-grupo{--fila:232px}}
 .cat-resumen .cat-grupo{contain-intrinsic-size:auto 330px}
+/* content-visibility recorta lo que se sale de la sección, y en las repisas
+   (el resumen y los vecinos de un producto) se salen dos cosas a propósito:
+   la fila, que llega de borde a borde (--margen), y las flechas, que van
+   22px afuera, sobre la orilla. Así la sección se estira hasta el borde del
+   .wrap sin mover nada de adentro. Hasta el 4 de noviembre de 2026 las
+   flechas salían cortadas por la mitad y, en el teléfono, la fila y el canto
+   se cortaban a 20px de cada borde. */
+.cat-resumen .cat-grupo,.cat-grupo.ficha-vecinos{--orilla:var(--margen);
+  margin-inline:calc(var(--orilla) * -1);padding-inline:var(--orilla)}
+@media(min-width:1200px){.cat-resumen .cat-grupo,.cat-grupo.ficha-vecinos{--orilla:28px}}
 .cat-grupo[hidden]{display:none}
 /* "Lo más vendido" va solo en el resumen: al buscar, cada producto aparece
    una vez, en su categoría. */
@@ -790,6 +803,15 @@ footer a:hover{color:#fff;text-decoration:underline}
   box-shadow:0 0 0 1px rgba(19,54,41,.09),0 10px 20px -14px rgba(19,54,41,.42);
   transition:box-shadow .2s var(--curva)}
 .cat-item[hidden]{display:none}
+/* Al buscar, los resultados van todos en una sola lista (.cat-unidos, la arma
+   buscar.js), y una letra sola trae unas 2.600 cajas: dibujadas todas, el
+   primer tecleo tardaba el triple que con las categorías, que se salteaban
+   enteras fuera de pantalla. Acá se saltea cada caja; 227px es lo que mide
+   una en el teléfono, y con `auto` la que ya se dibujó recuerda su medida.
+   El recorte de content-visibility tapaba el anillo de foco del enlace, que
+   va 3px afuera: en estas cajas va adentro. */
+.cat-unidos .cat-item{content-visibility:auto;contain-intrinsic-size:auto 227px}
+.cat-unidos .cat-item>a:focus-visible{outline-offset:-3px}
 /* El nombre va entero, nunca cortado: "x 1 Tab. Uni." es lo que la farmacia
    reconoce cuando le llega por WhatsApp. Las cajas de una fila se estiran a
    la más alta, así "Agregar" queda a la misma altura en todas. */

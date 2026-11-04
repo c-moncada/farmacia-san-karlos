@@ -830,9 +830,10 @@ que no sea fácil irse de la página.
   y la devuelve con "Todo el catálogo". La página pasó de ~75.000 px de alto
   a ~7.300 en 1440 px, y de ~215.000 a ~7.500 en el teléfono: antes había
   que pasar las 807 tabletas para llegar a la segunda categoría.
-- Las páginas de categoría y los resultados del buscador van en el mismo
-  orden (el buscador esconde nodos, no los reordena): buscar "acetaminofen"
-  da primero el que más se vende.
+- Las páginas de categoría van en el mismo orden. Los resultados del
+  buscador, desde el 4 de noviembre de 2026, van primero por parecido a lo
+  escrito y después por ventas (ver "Una sola lista al buscar", en "El
+  buscador").
 - **Los vecinos de cada producto siguen en orden alfabético**
   (`paginasDeFichas` ordena una copia): son las otras presentaciones del
   mismo producto, y esas casi tres mil páginas no cambiaron.
@@ -928,9 +929,11 @@ contrato de la dirección está en `.impeccable/surfaces/catalogo-html.md`.
   los cuatro renglones de chips arriba, a 1536×730 la vitrina no entraba en
   la primera pantalla. Al buscar, la vitrina se esconde y los chips quedan
   otra vez abajo del buscador.
-- **Al buscar, al elegir una categoría y en la página de cada categoría**, las
-  mismas cajas van en grilla (2 columnas, 3 desde 640px, 4 desde 900 y 5
-  desde 1200), con el título pegado arriba y el canto al final.
+- **Al elegir una categoría y en la página de cada categoría**, las mismas
+  cajas van en grilla (2 columnas, 3 desde 640px, 4 desde 900 y 5 desde
+  1200), con el título pegado arriba y el canto al final. **Al buscar**, en
+  la misma grilla pero todas juntas, sin un título por categoría (ver "Una
+  sola lista al buscar", en "El buscador").
 - **Los vecinos de un producto** son una repisa que arranca donde estaría ese
   producto en el estante (`mostrarVecinosCercanos`, en `main-ficha.jsx`): en
   la de Pedialyte Coco se ven primero Cereza, Fresa y Manzana, y no pañales.
@@ -946,8 +949,17 @@ contrato de la dirección está en `.impeccable/surfaces/catalogo-html.md`.
   246, canto 12 y 6 de aire). Una captura de página entera no dibuja las
   repisas fuera de pantalla: para capturar, `.cat-grupo{content-visibility:
   visible!important}` desde la consola.
-- Peso: `/catalogo`, 584 KB (62 comprimidos; con los renglones eran 549 sin
-  comprimir); la página de Tabletas, 178 KB (21); la de un producto, 14 (4).
+- **`content-visibility` recorta lo que se sale de la sección**, y en las
+  repisas (el resumen y los vecinos de un producto) se salen dos cosas a
+  propósito: la fila, que llega de borde a borde, y las flechas, que van 22px
+  afuera, sobre la orilla. Por eso esas secciones se estiran hasta el borde
+  del `.wrap` (`--orilla`, con margen negativo y el mismo relleno), sin mover
+  nada de adentro. Hasta el 4 de noviembre de 2026 las flechas salían
+  cortadas por la mitad (el usuario lo vio en su pantalla de 1536 px) y, en
+  el teléfono, la fila y el canto se cortaban a 20px de cada borde.
+- Peso: `/catalogo`, 587 KB (63 comprimidos, 1,7 de ellos el `data-orden`
+  del buscador; con los renglones eran 549 sin comprimir); la página de
+  Tabletas, 178 KB (21); la de un producto, 14 (4).
 
 ### Las categorías se deducen del nombre
 
@@ -1170,6 +1182,43 @@ no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
 - **Cuando el filtro de categoría es lo que deja la pantalla vacía**, aparece un
   botón "Ver los N resultados en todo el catálogo". Sin eso, filtrar por
   "Tabletas" y buscar "crema" decía "no lo tenemos" habiendo 172.
+- **Una sola lista al buscar** (4 de noviembre de 2026). El usuario lo notó:
+  "uno no se da cuenta que está un producto, porque está separado en
+  categorías". Medido ese día: 17 de 41 búsquedas comunes repartían los
+  resultados en dos o más secciones, siempre en el orden de las categorías.
+  «alcohol» mostraba primero las tabletas Antialcohólicas y los 14 alcoholes
+  en otra sección; en «panadol», el más vendido (Ultra en sobre) salía quinto,
+  en la cuarta. Se le mostraron dos ideas con maquetas (una lista que se
+  despliega mientras se escribe, como las cadenas grandes, y esta) y eligió
+  esta. Ahora, al buscar, los resultados se mudan a una sola sección sin
+  título (`.cat-unidos`, que `buscar.js` arma la primera vez) y vuelven a su
+  categoría al borrar. Se mudan y no se copian: el "Agregar" es el mismo
+  botón y el orden de la página es el que se ve, también con el teclado y el
+  lector de pantalla. Fuera de su sección, cada caja lleva su `data-tipo`
+  para no perder el color.
+  - **El orden**: primero lo más parecido (`parecido`, en
+    `backend/src/busqueda.js`: palabra entera, principio de palabra o en el
+    medio, y si el nombre arranca con lo buscado) y, entre parecidos, lo que
+    más se vende en todo el catálogo. La página tiene los productos por
+    ventas solo adentro de cada categoría, así que `lista-html.js` escribe en
+    `data-orden` una letra por producto, del más vendido al menos, que dice
+    en qué categoría está (`ordenDeVentas`), y `puestosDeVenta` (`buscar.js`)
+    la lee. Viaja el orden, nunca la cantidad. Si no cuadra con la página,
+    desempata por el orden de la página. `npm test` prueba las dos cosas.
+  - **Los chips**, mientras se busca, dicen cuántos resultados hay en cada
+    categoría (sin contar el filtro elegido), van de la que más tiene a la que
+    menos y esconden las que no tienen ninguno, salvo la elegida. Sin
+    búsqueda vuelven las cuentas y el orden de siempre. En la página de una
+    categoría son enlaces y no cambian.
+  - **El peso**: una letra sola trae unas 2.600 cajas en una sola sección.
+    Dibujadas todas, el primer tecleo tardaba el triple que con las
+    categorías (207 ms contra 65 en la computadora). Cada caja de
+    `.cat-unidos` lleva su propio `content-visibility`, y en la compilación
+    de producción quedó en 68-86 ms. Ese recorte tapaba el anillo de foco
+    del enlace, que en esas cajas va hacia adentro.
+  - La maqueta llevaba el tipo escrito en cada caja ("Sobre", "Tableta"). No
+    se hizo: lo dicen el color y el icono, y casi siempre el nombre ("x 1
+    Sobre").
 
 **Nada de esto puede volver a un componente de React.** Cuando el contador
 estaba en el árbol, el buscador le escribía el texto antes de que `hydrateRoot`

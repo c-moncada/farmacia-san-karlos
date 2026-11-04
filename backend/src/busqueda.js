@@ -148,6 +148,28 @@ export function coincide(item, consulta) {
   );
 }
 
+/* Qué tanto se parece a lo buscado un nombre que ya coincide, para ordenar
+   los resultados: 0 es lo más parecido. Cada término suma 0 si está como
+   palabra entera, 1 si está al principio de una palabra y 2 si está en el
+   medio de una, y se suma 1 si el nombre no arranca con ninguno. Así
+   «alcohol» pone primero «Alcohol Clinico» y al final «Antialcoholicas», y
+   «vitamina c» pone «Vitamina "C"» antes que «Vitamina "E"… Cap». Entre dos
+   igual de parecidos, el que llama desempata por ventas. */
+export function parecido(item, consulta) {
+  let puntos = 0;
+  let arranca = false;
+  for (const opciones of consulta) {
+    let mejor = 2;
+    for (const { texto } of opciones) {
+      if (item.palabras.startsWith(` ${texto}`)) arranca = true;
+      if (item.palabras.includes(` ${texto} `)) mejor = 0;
+      else if (mejor === 2 && item.palabras.includes(` ${texto}`)) mejor = 1;
+    }
+    puntos += mejor;
+  }
+  return puntos * 2 + (arranca ? 0 : 1);
+}
+
 /* ---------------------------------------------------------------------------
    Errores de tipeo
 

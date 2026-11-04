@@ -9,7 +9,7 @@
  * El "Agregar" de cada producto no es cosa de este archivo: eso lo maneja
  * catalogo/lista-consulta.js.
  */
-import { armarConsulta, coincide, crearCorrector } from '../../backend/src/busqueda.js';
+import { armarConsulta, coincide, crearCorrector, parecido } from '../../backend/src/busqueda.js';
 import { CATALOGO, enlaceWhatsApp, mensajeBusquedaSinResultados } from '../data/negocio.js';
 import { normalizar } from './normalizar.js';
 
@@ -20,6 +20,28 @@ const TODAS = 'todas';
    Honduras usa la coma para los miles: 2,860. */
 export function formatearNumero(numero) {
   return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+/* Lee data-orden (ver ordenDeVentas en lista-html.js): un carácter por
+   producto, en el orden de ventas de todo el catálogo, que dice en qué
+   categoría de la página está. Como adentro de cada categoría la página ya
+   los tiene por ventas, con eso alcanza para saber el puesto de cada uno.
+   `grupos` es la categoría de cada producto, en el orden de la página. Si la
+   cadena no cuadra con la página, null: se desempata por el orden de la
+   página. */
+export function puestosDeVenta(orden, grupos) {
+  if (!orden || orden.length !== grupos.length) return null;
+  const porGrupo = [];
+  grupos.forEach((grupo, i) => (porGrupo[grupo] ??= []).push(i));
+  const usados = new Array(porGrupo.length).fill(0);
+  const puestos = new Array(grupos.length);
+  for (let puesto = 0; puesto < orden.length; puesto++) {
+    const grupo = parseInt(orden[puesto], 36);
+    const i = porGrupo[grupo]?.[usados[grupo]++];
+    if (i === undefined) return null;
+    puestos[i] = puesto;
+  }
+  return puestos;
 }
 
 /* Devuelve la función que desengancha todo. En desarrollo, cada recarga en
@@ -55,11 +77,30 @@ export function iniciarBuscador(contenedor) {
     }
   });
 
+  /* El puesto de cada uno en las ventas de todo el catálogo, para desempatar
+     al buscar. Sin data-orden, como en la página de una categoría (que tiene
+     una sola), el de la página, que ya va por ventas. */
+  const puestos = puestosDeVenta(
+    contenedor.querySelector('[data-orden]')?.dataset.orden,
+    items.map((item) => item.grupo),
+  );
+  items.forEach((item, i) => (item.puesto = puestos ? puestos[i] : i));
+  /* De cada categoría: su tipo (el color y el icono de sus cajas) y su lista,
+     adonde vuelven sus productos cuando se deja de buscar. */
+  const tipos = grupos.map((grupo) => grupo.dataset.tipo);
+  const casas = grupos.map((grupo) => grupo.querySelector('.cat-lista'));
+
   /* El número que se ve en el título de cada categoría cuando no hay
      búsqueda. Se guarda para poder devolverlo tal cual. */
   const totales = grupos.map((grupo) => grupo.querySelectorAll('.cat-item').length);
   const cuentasGrupo = grupos.map((grupo) => grupo.querySelector('.cat-cuenta'));
   const botonesChip = [...chips.querySelectorAll('button')];
+  /* Los que filtran por una categoría, con su cuenta y la de siempre. En la
+     página de una categoría los chips son enlaces y no hay ninguno. */
+  const chipTodas = botonesChip.find((boton) => boton.dataset.cat === TODAS);
+  const chipsCategoria = botonesChip.filter((boton) => boton !== chipTodas);
+  const cuentasChip = chipsCategoria.map((boton) => boton.querySelector('span'));
+  const totalesChip = cuentasChip.map((cuenta) => cuenta?.textContent ?? '');
 
   let categoriaActiva = TODAS;
   let pendiente = false;
@@ -81,27 +122,102 @@ export function iniciarBuscador(contenedor) {
      busca nunca paga el vocabulario. */
   let corregir = null;
 
+  /* Cuántos quedan a la vista en cada categoría, y cuántos coinciden con lo
+     escrito sin contar el filtro de categoría: esos son la cuenta de cada
+     chip mientras se busca. */
   function filtrar(consulta) {
     const visiblesPorGrupo = new Array(grupos.length).fill(0);
+    const coincidenPorGrupo = new Array(grupos.length).fill(0);
     for (const item of items) {
-      const porCategoria = categoriaActiva === TODAS || item.grupo === categoriaActiva;
-      const visible = porCategoria && (!consulta.length || coincide(item, consulta));
+      const coincidente = !consulta.length || coincide(item, consulta);
+      const visible = coincidente && (categoriaActiva === TODAS || item.grupo === categoriaActiva);
 
       /* Solo se escribe cuando cambia. Con 2.860 nodos, tocar el atributo de
          todos en cada tecla es la diferencia entre un filtro instantáneo y uno
          que se siente pegajoso en un teléfono. */
       if (item.li.hidden === visible) item.li.hidden = !visible;
       if (visible) visiblesPorGrupo[item.grupo]++;
+      if (coincidente) coincidenPorGrupo[item.grupo]++;
     }
-    return visiblesPorGrupo;
+    return { visiblesPorGrupo, coincidenPorGrupo };
   }
 
   const sumar = (cuentas) => cuentas.reduce((a, b) => a + b, 0);
 
+  /* Al buscar, los resultados no van cada uno en su categoría sino todos en
+     una sola lista: el más parecido a lo escrito primero y, entre parecidos,
+     el que más se vende. Partidos por categoría, el que uno buscaba quedaba
+     secciones más abajo sin que nadie lo viera: «alcohol» mostraba primero
+     unas tabletas Antialcohólicas y los 14 alcoholes iban en otra sección.
+
+     La lista es una categoría más, sin título, que se arma la primera vez que
+     se busca, delante de las demás. Los productos se mudan a ella y no se
+     copian: el "Agregar" sigue siendo el mismo botón, y el orden de la página
+     es el que se ve, también con el teclado y con el lector de pantalla. */
+  let unidos = null;
+  let listaUnida = null;
+  let mostrados = [];
+
+  function juntar(consulta) {
+    const enOrden = items.filter((item) => !item.li.hidden);
+    for (const item of enOrden) item.parecido = parecido(item, consulta);
+    enOrden.sort((a, b) => a.parecido - b.parecido || a.puesto - b.puesto);
+
+    if (!unidos) {
+      unidos = document.createElement('section');
+      unidos.className = 'cat-grupo cat-unidos';
+      unidos.innerHTML = '<div class="cat-fila"><ul class="cat-lista"></ul></div>';
+      listaUnida = unidos.querySelector('ul');
+      grupos[0].before(unidos);
+    }
+    unidos.hidden = enOrden.length === 0;
+    unidos.style.setProperty('--items', enOrden.length);
+
+    if (enOrden.length === mostrados.length && enOrden.every((item, i) => item === mostrados[i])) return;
+    const fragmento = document.createDocumentFragment();
+    for (const item of enOrden) {
+      /* El color y el icono de la caja vienen de su categoría (data-tipo en
+         la sección); fuera de ella, los lleva el producto. */
+      item.li.dataset.tipo ??= tipos[item.grupo];
+      fragmento.append(item.li);
+    }
+    listaUnida.append(fragmento);
+    mostrados = enOrden;
+  }
+
+  /* Sin búsqueda, cada producto vuelve a su categoría, en el orden de
+     siempre y antes del "Ver los N" que cierra la repisa. */
+  function separar() {
+    if (!listaUnida?.firstElementChild) return;
+    const devueltos = grupos.map(() => document.createDocumentFragment());
+    for (const item of items) devueltos[item.grupo].append(item.li);
+    devueltos.forEach((fragmento, i) => casas[i].prepend(fragmento));
+    unidos.hidden = true;
+    mostrados = [];
+  }
+
+  /* Mientras se busca, cada chip dice cuántos resultados hay en su
+     categoría, van de la que más tiene a la que menos y los que no tienen
+     ninguno se esconden (menos el elegido, para poder soltarlo). Sin búsqueda
+     vuelven las cuentas y el orden de siempre. */
+  function pintarChips(coinciden) {
+    chipsCategoria.forEach((chip, i) => {
+      const cuantos = coinciden?.[Number(chip.dataset.cat)];
+      const texto = coinciden ? formatearNumero(cuantos) : totalesChip[i];
+      if (cuentasChip[i] && cuentasChip[i].textContent !== texto) cuentasChip[i].textContent = texto;
+      const oculto = cuantos === 0 && chip.getAttribute('aria-pressed') !== 'true';
+      if (chip.hidden !== oculto) chip.hidden = oculto;
+    });
+    const orden = coinciden
+      ? [...chipsCategoria].sort((a, b) => coinciden[Number(b.dataset.cat)] - coinciden[Number(a.dataset.cat)])
+      : chipsCategoria;
+    if (orden.some((chip, i) => chips.children[i + 1] !== chip)) chips.append(chipTodas, ...orden);
+  }
+
   function aplicar() {
     pendiente = false;
     let consulta = armarConsulta(entrada.value);
-    let visiblesPorGrupo = filtrar(consulta);
+    let { visiblesPorGrupo, coincidenPorGrupo } = filtrar(consulta);
 
     /* Cero resultados: antes de decir que no está, se prueba con las palabras
        corregidas. Si así aparece algo, se muestra y el contador avisa. */
@@ -112,10 +228,10 @@ export function iniciarBuscador(contenedor) {
       if (propuesta) {
         const otra = armarConsulta(propuesta);
         const conOtra = filtrar(otra);
-        if (sumar(conOtra) > 0) {
+        if (sumar(conOtra.visiblesPorGrupo) > 0) {
           corregida = propuesta;
           consulta = otra;
-          visiblesPorGrupo = conOtra;
+          ({ visiblesPorGrupo, coincidenPorGrupo } = conOtra);
         }
       }
     }
@@ -124,11 +240,16 @@ export function iniciarBuscador(contenedor) {
        resumen. */
     resumen?.classList.toggle('cat-resumen', categoriaActiva === TODAS && !consulta.length);
 
+    const unida = consulta.length > 0 && grupos.length > 0;
+    if (unida) juntar(consulta);
+    else separar();
+    pintarChips(unida ? coincidenPorGrupo : null);
+
     let total = 0;
     for (let i = 0; i < grupos.length; i++) {
       const cuantos = visiblesPorGrupo[i];
       total += cuantos;
-      const oculto = cuantos === 0;
+      const oculto = unida || cuantos === 0;
       if (grupos[i].hidden !== oculto) grupos[i].hidden = oculto;
       if (cuentasGrupo[i]) {
         const texto = formatearNumero(consulta.length ? cuantos : totales[i]);
@@ -153,10 +274,7 @@ export function iniciarBuscador(contenedor) {
         vacioTodo.href = `/catalogo?q=${encodeURIComponent(buscado)}`;
         vacioTodo.textContent = `Buscar «${buscado}» en todo el catálogo`;
       } else if (vacioTodo) {
-        let enOtras = 0;
-        if (categoriaActiva !== TODAS && consulta.length) {
-          for (const item of items) if (coincide(item, consulta)) enOtras++;
-        }
+        const enOtras = categoriaActiva !== TODAS && consulta.length ? sumar(coincidenPorGrupo) : 0;
         vacioTodo.hidden = enOtras === 0;
         vacioTodo.textContent =
           enOtras === 1
@@ -222,8 +340,7 @@ export function iniciarBuscador(contenedor) {
 
   /* Quita el filtro de categoría sin borrar lo que se escribió. */
   function alVerTodo() {
-    const chipTodas = botonesChip.find((b) => b.dataset.cat === TODAS);
-    if (chipTodas) chipTodas.click();
+    chipTodas?.click();
   }
 
   /* /catalogo?q=jarabe llega con la búsqueda hecha. Lo usan la 404 (que

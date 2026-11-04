@@ -182,6 +182,25 @@ export function marcaDe(nombre) {
 /* Cuántos se ven en cada repisa del resumen, y en la de lo más vendido. */
 const POR_REPISA = 12;
 
+/* El orden de ventas de todo el catálogo, para el buscador (data-orden): un
+   carácter por producto, del más vendido al menos, que dice en qué categoría
+   de la página está (0-9 y a-z). Al buscar, los resultados van todos juntos,
+   y entre dos igual de parecidos va primero el que más se vende, sea de la
+   categoría que sea; la página los tiene por ventas solo adentro de cada
+   categoría. Un número por producto eran ~30 KB más; así son ~2.900 letras.
+   Viaja el orden y nunca la cantidad, como en la API. Con más de 36
+   categorías no alcanza un carácter: sin el atributo, el buscador desempata
+   por el orden de la página. */
+export function ordenDeVentas(categorias, productos) {
+  let siguiente = 0;
+  const enPagina = categorias.map((_, i) => (productos.some(([, c]) => c === i) ? siguiente++ : -1));
+  if (siguiente > 36) return '';
+  return productos
+    .filter(([, c]) => enPagina[c] >= 0)
+    .map(([, c]) => enPagina[c].toString(36))
+    .join('');
+}
+
 /* "Lo más vendido", la primera repisa de /catalogo: los más vendidos de todo
    el catálogo (la API los manda primero), con su puesto. Son una copia: cada
    uno sigue en su categoría como .cat-item, que es lo que cuenta prerender.js
@@ -358,7 +377,7 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
      todos igual (Google, el buscador): los demás los esconde el CSS, y
      buscar.js saca la clase apenas se busca o se elige una categoría, y la
      lista pasa a grilla. */
-  html += '<div class="wrap cat-resumen">';
+  html += `<div class="wrap cat-resumen" data-orden="${ordenDeVentas(categorias, productos)}">`;
 
   /* Lo más vendido va primero, pegado al buscador: es lo que tiene que verse
      sin bajar. Los chips vienen después, como índice de las repisas de cada

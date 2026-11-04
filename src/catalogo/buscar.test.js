@@ -8,7 +8,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PRODUCTOS } from '../data/catalogo-productos.js';
 import { CONSULTAS_DEL_LOCAL, PREGUNTA_DE_SALUD, crearCatalogo, sinRelleno } from '../../backend/src/bot.js';
-import { armarConsulta, coincide, crearCorrector } from '../../backend/src/busqueda.js';
+import { armarConsulta, coincide, crearCorrector, parecido } from '../../backend/src/busqueda.js';
+import { CATEGORIAS_CATALOGO } from '../data/catalogo-categorias.js';
+import { puestosDeVenta } from './buscar.js';
+import { ordenDeVentas } from './lista-html.js';
 import { normalizar } from './normalizar.js';
 
 const nombres = PRODUCTOS.map(([nombre]) => nombre);
@@ -116,6 +119,42 @@ test('no cambia una palabra de verdad por otro producto', () => {
     assert.equal(corregir(palabra), null, palabra);
   }
   assert.equal(corregir('dolor de cabeza'), null);
+});
+
+/* Los resultados como los ordena buscar.js: el más parecido primero y, entre
+   parecidos, el que más se vende (PRODUCTOS ya viene por ventas). */
+const enOrden = (texto) => {
+  const consulta = armarConsulta(texto);
+  return items
+    .map((item, puesto) => ({ item, puesto }))
+    .filter(({ item }) => coincide(item, consulta))
+    .sort((a, b) => parecido(a.item, consulta) - parecido(b.item, consulta) || a.puesto - b.puesto)
+    .map(({ puesto }) => nombres[puesto]);
+};
+
+test('al buscar, primero lo más parecido y, entre parecidos, lo más vendido', () => {
+  const alcohol = enOrden('alcohol');
+  assert.match(alcohol[0], /^Alcohol /);
+  assert.match(alcohol.at(-1), /^Antialcoholicas/);
+  assert.match(enOrden('panadol')[0], /^Panadol Ultra/);
+  assert.match(normalizar(enOrden('vitamina c')[0]), /^VITAMINA C /);
+  assert.match(enOrden('suero')[0], /^Suero /);
+});
+
+test('data-orden devuelve el puesto de ventas de cada producto de la página', () => {
+  /* La página: categoría por categoría y, adentro, por ventas. */
+  const enPagina = CATEGORIAS_CATALOGO.flatMap((_, c) =>
+    PRODUCTOS.map(([, categoria], puesto) => [categoria, puesto]).filter(([categoria]) => categoria === c),
+  );
+  const puestos = puestosDeVenta(
+    ordenDeVentas(CATEGORIAS_CATALOGO, PRODUCTOS),
+    enPagina.map(([categoria]) => categoria),
+  );
+  assert.deepEqual(
+    puestos,
+    enPagina.map(([, puesto]) => puesto),
+  );
+  assert.equal(puestosDeVenta('0', [0, 0]), null, 'una cadena que no cuadra se descarta');
 });
 
 test('deja intacto lo que no hace falta corregir', () => {
