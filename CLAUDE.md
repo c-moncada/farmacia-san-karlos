@@ -39,6 +39,7 @@ npm run build        # compila + pre-renderiza todas las páginas a dist/
 npm run preview      # sirve dist/ en http://localhost:4173
 npm run catalogo     # vuelve a traer src/data/catalogo-*.js desde la API
 npm test             # el buscador contra el catálogo real
+npm run indexnow     # DESPUÉS de publicar: le avisa a Bing de todas las direcciones
 git push             # publica en producción
 ```
 
@@ -295,6 +296,7 @@ src/hooks/                    useEstadoTienda, useScroll (header compacto, <body
 src/index.css                 todo el CSS, en un archivo
 scripts/traer-catalogo.js     el primer paso del build: la API → src/data/catalogo-*.js
 scripts/prerender.js          el último paso del build: todas las páginas y el sitemap
+scripts/indexnow.js           le avisa a Bing de las direcciones del sitemap en línea (a mano, después de publicar)
 public/                       logo.svg, logo-claro.svg, favicon.svg, apple-touch-icon.png, robots.txt, privacidad.html, img/, fonts/
 public/img/productos/         las fotos propias de producto, con la dirección del producto como nombre
 DESIGN.md                     el sistema visual: el piso del local (tokens, reglas)
@@ -1572,6 +1574,28 @@ hasta el 1 de noviembre): 16.456 impresiones, 226 clics, CTR 1,4 %, posición
 - Los posiblemente agotados tienen 2,6 % de CTR contra 1,25 %. La etiqueta no
   sale en el resultado de Google: lo más probable es que sean productos
   difíciles de conseguir, que se buscan más.
+
+## Bing (y lo que usan ChatGPT y Copilot para buscar)
+
+El 4 de noviembre de 2026 **Bing no tenía ninguna página del sitio**:
+`site:farmacia-san-karlos.vercel.app` no daba nada, y "farmacia san karlos
+tegucigalpa" mostraba directorios (ArchivoBiz, Cybo, Infobel) con la farmacia
+como "Farmacia San Carlos", con C, en la Av. Gutemberg (Plus Code 4R42+F73, a
+unos 14 m de las coordenadas del sitio) y sin el sitio web. Bing pesa más que
+su parte de las búsquedas: es el índice con el que buscan ChatGPT, Copilot y
+DuckDuckGo.
+
+- `npm run indexnow` (`scripts/indexnow.js`) le manda a IndexNow todas las
+  direcciones del sitemap **en línea**, así que se corre después de publicar.
+  La clave está publicada en `public/46a3e2e7fa6989241d67ed4f35b04b96.txt`
+  (no es secreta: IndexNow la pide a la vista); si ese archivo se borra,
+  IndexNow contesta 403. Conviene correrlo cuando entran productos nuevos o
+  cambian nombres; Bing también vuelve solo al sitemap.
+- Lo que hace el usuario: dar de alta el sitio en Bing Webmaster Tools con
+  "Importar desde Google Search Console" (queda verificado y con el sitemap),
+  y en esos directorios corregir el nombre y agregar el sitio. Si Google Maps
+  tiene también un pin "Farmacia San Carlos" en esa dirección, es un duplicado
+  y se reporta desde Maps: no se crea otro perfil.
 
 ## Reglas que NO se pueden romper
 
