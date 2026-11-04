@@ -70,6 +70,17 @@ export function iniciarListaConsulta(contenedor, { descartar = true } = {}) {
   const bandeja = document.getElementById('cat-bandeja');
   if (!contenedor || !bandeja) return () => {};
 
+  /* Con el teclado abierto, la barra sube y queda a la vista. Chrome en
+     Android ya achica la página (interactive-widget en el <meta>), y ahí esto
+     da 0; Safari en iPhone no, y el teclado tapaba la barra. */
+  const vv = window.visualViewport;
+  if (vv) {
+    const subir = () => document.documentElement.style.setProperty(
+      '--teclado', Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px');
+    vv.addEventListener('resize', subir);
+    vv.addEventListener('scroll', subir);
+  }
+
   const detalle = document.getElementById('cat-bandeja-detalle');
   const itemsLista = bandeja.querySelector('.cat-bandeja-items');
   const ver = bandeja.querySelector('.cat-bandeja-ver');
