@@ -1183,7 +1183,7 @@ se hidrate sin saber en qué página está.
 
 **Cada página de producto** lleva:
 
-- Título "Pedialyte Coco 500ml en Tegucigalpa — Farmacia San Karlos" y una
+- Título "Pedialyte Coco 500ml: precio en Tegucigalpa — Farmacia San Karlos" (con "precio" desde el 4 de noviembre de 2026; medir el CTR en unas semanas contra el 1,4% de los 3 meses hasta el 1 de noviembre) y una
   descripción que abre con el nombre y "preguntá el precio por WhatsApp", y
   después el barrio y el domicilio (todo en `FICHAS`, `negocio.js`). El
   precio va primero desde la segunda lectura de Search Console: es lo que más

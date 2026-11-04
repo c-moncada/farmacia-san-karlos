@@ -5,7 +5,7 @@
  * Con los 2.860 productos en una sola página, para Google había una página:
  * "Catálogo de Farmacia San Karlos". Quien buscaba "Pedialyte en Tegucigalpa"
  * no tenía un resultado al que llegar. Ahora cada producto tiene su dirección,
- * su título ("Pedialyte Coco 500ml en Tegucigalpa — Farmacia San Karlos"), su
+ * su título ("Pedialyte Coco 500ml: precio en Tegucigalpa — Farmacia San Karlos"), su
  * descripción y sus migas de pan, y cada categoría es una página que los
  * enlaza a todos.
  *
