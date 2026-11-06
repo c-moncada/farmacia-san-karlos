@@ -754,6 +754,32 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    datos. Las direcciones de MedlinePlus salen de MedlinePlus Connect
    (`connect.medlineplus.gov/service?mainSearchCriteria.v.cs=2.16.840.1.113883.6.88&mainSearchCriteria.v.dn=<principio activo en inglés>&informationRecipient.languageCode.c=es&knowledgeResponseType=application/json`),
    que devuelve la ficha en español exacta, sin adivinar el número.
+   **Lote 14, lo que se ve en `/catalogo`** (6 de noviembre de 2026,
+   `notas-propuestas-lote-14.xlsx`): el usuario pidió descripción para
+   "todos los productos que se muestran en la pantalla del catálogo", o sea
+   el resumen sin buscar: la vitrina y las doce de cada repisa, 191
+   productos, de los que 72 no tenían nota. Entraron **56 listas** el mismo
+   día. 19 tienen foto propia y la composición se leyó en la caja (en los
+   originales de `img nuevas/` y `Fotos nuevas 2/` cuando la de 400 px no
+   alcanzaba): así salieron Muksolve DX, Vick 44, Lagrimax, Gencloben,
+   Dermizol, Nostrila y Gytrogen, que en lotes anteriores quedaron dudosas.
+   Fuente nueva: **Farmacias San Nicolás** (`farmaciasannicolas.com`, El
+   Salvador), que publica la composición de Ancalmo, Paill, Finlay, Vijosa y
+   Medikem (Nervotiamin D es doxilamina, Nasakem es nafazolina). Su buscador
+   es JavaScript: se llega a cada ficha buscando en la web con el dominio.
+   Punto Farma nombra el clotrimazol por su nombre químico
+   (bis-fenil-imidazolil metano: Betaderm GC, Fungifar C). Las de consumo
+   (Kotex, Nivea, Pond's, Vive, Johnson's) siguen el texto de sus hermanas
+   que ya tenían nota. **6 dudosas** (Dovec H Plus, que es ungüento rectal y
+   el "Plus" no se sabe qué suma; Tag Balsámico, cuya ficha no cuadra con la
+   ampolla de 2 ml; Anestil, que no se sabe si es para el oído o las muelas;
+   Dermacare Azufre, Azufre en bolsita y Mentolina Té) y **10 sin datos**
+   (Molustec, Oxobron, Andicort crema, Cobalin vial, Neocortand gotas,
+   Tapón, Zepol inhalador, Andivagil N, Klovul y Pulmogrip Té): para esas
+   hace falta la foto de la caja, del frente y del costado donde va la
+   fórmula. Con un cambio de ventas o de productos, el resumen muestra otros:
+   la lista se saca con el mismo cálculo de `htmlDeLista` (12 de la vitrina
+   y 12 por categoría que no están en ella).
    **No tocar el título ni la descripción de las páginas de producto hasta
    principios de diciembre de 2026**: el título cambió el 4 de noviembre (ver
    la cuarta lectura de Search Console) y, si cambia otra cosa en el medio, no

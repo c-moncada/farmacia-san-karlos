@@ -1201,4 +1201,122 @@ export const NOTAS = [
   { nombre: "N Clozapina 100mg x 30 tabletas", nota: "Clozapina 100 mg, caja de 30 tabletas.\nAntipsicótico para la esquizofrenia cuando otros tratamientos no dieron resultado.\nSolo con receta y control médico, con análisis de sangre periódicos. No la dejes sin hablar antes con tu médico." },
   // 59
   { nombre: "Diplona Tonico 180ml", nota: "Diplona, tónico capilar con resorcina, bálsamo del Perú, tintura de quina y extracto de cebolla. Frasco de 180 ml.\nSe aplica en el cuero cabelludo.\nEvitá que llegue a los ojos." },
+  // Lote 14 (6 de noviembre de 2026): los productos que se ven en /catalogo sin
+  // buscar (la repisa "Lo más vendido" y las doce de cada categoría) y no tenían
+  // nota, a pedido del usuario. Las de los productos con foto propia salen de la
+  // caja de la foto; las demás, de Punto Farma, Farmacias San Nicolás, PLM y
+  // MedlinePlus. La fuente de cada una, en notas-propuestas-lote-14.xlsx. El
+  // comentario dice la repisa y el puesto en ella.
+  // Tabletas y cápsulas, 7
+  { nombre: "Nervotiamin x 1 Tab Uni.", nota: "Nervotiamin D, tableta de doxilamina 25 mg, de Ancalmo. Se vende por tableta.\nAyuda a dormir cuando cuesta conciliar el sueño, y solo por poco tiempo: media o una tableta 30 minutos antes de acostarte.\nDa sueño: no manejes ni tomes alcohol. No es para menores de 15 años. Si la necesitás más de 2 semanas, consultá a tu médico." },
+  // Jarabes y suspensiones, 3
+  { nombre: "Lomeb 20/60 Susp. 10ml", nota: "Lomeb 60/20, suspensión oral de mebendazol 60 mg y quinfamida 20 mg, de Pharmaética. Frasco de 10 ml.\nAntiparasitario: el mebendazol actúa contra las lombrices intestinales y la quinfamida contra las amebas.\nAgitalo antes de usarlo. En niños pequeños y en el embarazo, solo con indicación médica." },
+  // Jarabes y suspensiones, 5
+  { nombre: "Broncopulmin Jbe. 120ml", nota: "Bronco Pulmín Multisíntomas, jarabe sabor cereza, frasco de 120 ml: cada 5 ml trae dextrometorfano 15 mg, guaifenesina 100 mg y clorfeniramina 4 mg.\nPara la tos, la flema, el moqueo y los estornudos de la gripe y la alergia.\nDa sueño: no manejes. No se da a menores de 4 años; en niños más grandes, preguntá la dosis." },
+  // Jarabes y suspensiones, 6
+  { nombre: "Muksolve \"DX\" Jbe 120ml", nota: "Muksolve DX, de Henie, frasco de 120 ml: ambroxol 15 mg y dextrometorfano 7,5 mg por 5 ml. La caja dice que es apto para diabéticos.\nPara la tos: el dextrometorfano la calma y el ambroxol afloja la flema.\nPuede dar sueño. No se da a menores de 4 años; en niños más grandes, solo con indicación médica." },
+  // Jarabes y suspensiones, 7
+  { nombre: "Vick 44 Jbe 120ml", nota: "Vick 44, jarabe de guaifenesina 200 mg y dextrometorfano 20 mg por cada 15 ml. Frasco de 120 ml con vasito dosificador.\nPara la tos seca y la tos con flema: calma la tos y afloja la flema del pecho.\nNo se da a menores de 4 años. Si la tos dura más de una semana o viene con fiebre, consultá a tu médico." },
+  // Cremas, ungüentos y geles, 1
+  { nombre: "Betaderm GC Crema 30G", nota: "Betaderm GC, crema de betametasona 0,05 %, gentamicina 0,1 % y clotrimazol 1 %. Tubo de 30 g.\nUne un corticoide, un antibiótico y un antimicótico: para inflamaciones de la piel con infección por hongos o bacterias.\nEs de uso externo: no la pongas en los ojos ni en heridas profundas, ni en bebés menores de un año. Usala solo por el tiempo que te indique tu médico." },
+  // Cremas, ungüentos y geles, 3
+  { nombre: "Betaderm GC Crema 15G.", nota: "Betaderm GC, crema de betametasona 0,05 %, gentamicina 0,1 % y clotrimazol 1 %. Tubo de 15 g.\nUne un corticoide, un antibiótico y un antimicótico: para inflamaciones de la piel con infección por hongos o bacterias.\nEs de uso externo: no la pongas en los ojos ni en heridas profundas, ni en bebés menores de un año. Usala solo por el tiempo que te indique tu médico." },
+  // Cremas, ungüentos y geles, 5
+  { nombre: "Fungifar Crema 15G.", nota: "Fungifar C, crema antimicótica de clotrimazol 1 %. Tubo de 15 g.\nPara los hongos de la piel, como el pie de atleta y la tiña del cuerpo o de la ingle.\nSe pone en la piel limpia y seca. Si no mejora en unas semanas, consultá a tu médico." },
+  // Cremas, ungüentos y geles, 10
+  { nombre: "Gencloben Crema 30G.", nota: "Gencloben Triple Acción, crema de gentamicina, betametasona y clotrimazol, de Caplin Point. Tubo de 30 g.\nUne un antibiótico, un corticoide y un antimicótico: para inflamaciones de la piel con infección por hongos o bacterias.\nEs de uso externo. Usala solo por el tiempo que te indique tu médico." },
+  // Cremas, ungüentos y geles, 12
+  { nombre: "NeoEpitel Crema 30G.", nota: "Neo-Epitel, crema de neomicina y acetato de clostebol. Tubo de 30 g.\nCicatrizante con antibiótico: el clostebol ayuda a que sanen las heridas, raspones y quemaduras leves, y la neomicina evita que se infecten.\nEs de uso externo. Ponela en poca cantidad y no en heridas grandes: la neomicina puede pasar a la sangre por la piel lastimada. En el embarazo o la lactancia, consultá antes." },
+  // Higiene y cuidado personal, 11
+  { nombre: "Dermizol Shampoo 60ml", nota: "Dermizol, champú anticaspa de ketoconazol 2 %. Frasco de 60 ml.\nControla la caspa, la descamación y la picazón del cuero cabelludo.\nEs de uso externo: evitá que llegue a los ojos." },
+  // Inyectables, 1
+  { nombre: "Alergil x 1 Vial 10ml", nota: "Alergil inyectable, difenhidramina 10 mg/ml. Vial de 10 ml, para el músculo o la vena.\nAntialérgico para reacciones alérgicas como ronchas, picazón o hinchazón.\nDa sueño. La aplica un profesional y solo con indicación médica. No se usa en niños menores de 3 años." },
+  // Inyectables, 7
+  { nombre: "Gynotren Depot x 1 Amp", nota: "La caja dice Gytrogen Depot: acetato de medroxiprogesterona 150 mg/ml en suspensión inyectable, de Arsal. Vial de 1 ml.\nAnticonceptivo inyectable: una inyección cada 3 meses, en el músculo.\nUsada por mucho tiempo puede bajar el calcio de los huesos. No protege de las infecciones de transmisión sexual. Solo con indicación médica." },
+  // Inyectables, 11
+  { nombre: "Rocefort 1G. I.M. x 1 Vial", nota: "Rocefort 1 g I.M., ceftriaxona de Vijosa: un vial de 1 g con su diluyente de lidocaína al 1 % (3,5 ml).\nAntibiótico inyectable para infecciones como neumonía, bronquitis, otitis, sinusitis, faringitis, infecciones urinarias y de la piel, y gonorrea.\nSolo con receta médica: se aplica en el músculo y la aplica un profesional. Avisá si sos alérgico a la penicilina o a otro antibiótico." },
+  // Gotas y colirios, 1
+  { nombre: "Tevirin Gotas x 1", nota: "Tevirin, solución oftálmica estéril de nafazolina 0,02 %, de Andifar. Frasco de 5 ml.\nRefresca y quita el rojo de los ojos irritados.\nNo lo uses más de 3 días seguidos sin indicación médica ni si tenés glaucoma. Si te duele el ojo o ves distinto, dejalo y consultá." },
+  // Gotas y colirios, 3
+  { nombre: "Lagrimax Colirio 10ml", nota: "Lagrimax, colirio de nafazolina 0,02 % con hidroxipropilmetilcelulosa 0,3 %, de Andifar. Frasco de 10 ml.\nQuita el rojo de los ojos irritados y los lubrica, como una lágrima artificial.\nNo lo uses más de 3 días seguidos sin indicación médica ni si tenés glaucoma. Si te duele el ojo o ves distinto, dejalo y consultá." },
+  // Gotas y colirios, 7
+  { nombre: "Hidroclor Colirio 5ml", nota: "Hidroclor, colirio de cloranfenicol (antibiótico) y dexametasona (corticoide). Frasco de 5 ml.\nPara infecciones de los ojos por bacterias que vienen con inflamación.\nSolo con indicación médica y por pocos días: el corticoide usado de más puede dañar el ojo. No se usa con glaucoma ni con herpes en el ojo, ni en niños menores de 3 años." },
+  // Gotas y colirios, 8
+  { nombre: "Nostrila Gotas 15ml", nota: "Nostrila gotas, solución salina de cloruro de sodio al 0,9 %. Frasco de 15 ml, con un aspirador nasal de perilla.\nLimpia y humedece la nariz tapada o reseca y ayuda a sacar el moco.\nNo lleva medicamento ni alcohol." },
+  // Gotas y colirios, 9
+  { nombre: "Aeroom Gotas 15ml", nota: "Aero-OM gotas, simeticona 100 mg/ml en suspensión oral sabor fresa, de OM. Frasco de 15 ml.\nPara los gases, la llenura y el estómago inflado.\nSe puede mezclar con un poco de agua o con la fórmula del bebé. En bebés y niños, preguntale al pediatra la dosis." },
+  // Gotas y colirios, 11
+  { nombre: "Nostrila Spray Nasal 30ml", nota: "Nostrila spray, solución salina de cloruro de sodio al 0,9 %. Frasco de 30 ml, unas 200 aplicaciones, con un aspirador nasal de perilla.\nLimpia y humedece la nariz tapada o reseca y ayuda a sacar el moco.\nNo lleva medicamento ni alcohol." },
+  // Primeros auxilios y material médico, 7
+  { nombre: "Jeringa de Prueba x 1", nota: "Jeringa desechable de 1 ml con aguja, estéril, por unidad.\nSirve para medir y aplicar dosis pequeñas.\nEs de un solo uso." },
+  // Cuidado del bebé, 10
+  { nombre: "Johnsons Shampoo 50ml", nota: "Champú Johnson's Baby, frasco de 50 ml.\nSuave, para lavar el pelo del bebé y de los niños.\nTamaño chico, para la pañalera o los viajes." },
+  // Cuidado del bebé, 11
+  { nombre: "Enfamil \"1\" 800G.", nota: "Enfamil 1, fórmula infantil de Mead Johnson, lata de 800 g.\nEl número va según la etapa del bebé: preguntale al pediatra cuál le corresponde.\nLa leche materna es el mejor alimento para el bebé." },
+  // Cuidado del bebé, 12
+  { nombre: "Gancho Pañal Gerber x 2 Pares", nota: "Ganchos de seguridad Gerber para el pañal de tela, 2 pares.\nSirven para cerrar el pañal de tela.\nRevisá que queden bien cerrados y guardalos lejos del alcance del bebé." },
+  // Sobres y polvos, 2
+  { nombre: "Sudagrip Te x 1 Sobre Uni.", nota: "Sudagrip Té, antigripal en polvo de Paill, sobre de 15 g: acetaminofén 500 mg, fenilefrina 10 mg, clorfeniramina 4 mg, amantadina 50 mg y vitamina C.\nSe disuelve en agua. Alivia el dolor de cabeza y de cuerpo, la fiebre, la nariz tapada, los estornudos y el lagrimeo de la gripe.\nDa sueño. No lo juntes con otros productos con acetaminofén. No se usa en el embarazo ni con presión alta, glaucoma o próstata agrandada." },
+  // Sobres y polvos, 5
+  { nombre: "Decalan x 1 Sobre de 4 Tab.", nota: "Decalan, tabletas para chupar de lidocaína 3 mg y cloruro de cetilpiridinio 1,5 mg, sabor menta. Sobre de 4 tabletas.\nAnestésico y antiséptico: alivian el dolor de garganta, la faringitis, las aftas y las molestias de la boca por gripe o catarro.\nSe dejan disolver en la boca. Si los síntomas siguen más de una semana, consultá a tu médico." },
+  // Sprays e inhaladores, 2
+  { nombre: "Decalan Spray 20ml", nota: "Decalan, spray nasal descongestionante de oximetazolina 0,05 %, menta fresca. Frasco de 20 ml.\nDestapa la nariz en el resfriado, la gripe o la alergia.\nNo lo uses más de 3 días seguidos: la nariz se puede volver a tapar peor. En niños o con presión alta, consultá antes." },
+  // Sprays e inhaladores, 4
+  { nombre: "Fri Spray 20ml", nota: "Fri, spray nasal de nafazolina 0,1 %, de Andifar.\nDescongestionante: alivia la nariz tapada.\nEs para adultos y mayores de 12 años. No lo uses más de 3 días seguidos: la nariz se puede volver a tapar peor." },
+  // Sprays e inhaladores, 7
+  { nombre: "Septidex Spray", nota: "Septidex, aerosol para la piel con lidocaína (anestésico) y tres antibióticos: neomicina, polimixina B y bacitracina.\nPara cortaduras, raspones y quemaduras leves: calma el dolor y ayuda a que no se infecten.\nEs de uso externo. Usalo en poca cantidad y no en heridas grandes o profundas: la neomicina puede pasar a la sangre por la piel lastimada." },
+  // Sprays e inhaladores, 8
+  { nombre: "Violeta Genciana Spray 120ml", nota: "Violeta de genciana en spray, frasco de 120 ml.\nAntiséptico de uso externo: un colorante que se pone sobre la piel para desinfectar.\nMancha la piel y la ropa, a veces para siempre. No la uses en la cara ni en las partes íntimas, y dejala si irrita." },
+  // Sprays e inhaladores, 12
+  { nombre: "Nasakem Spray", nota: "Nasakem, spray nasal descongestionante de nafazolina, de Medikem.\nPara la nariz tapada por gripe, resfriado, rinitis alérgica o sinusitis.\nNo lo uses más de 3 días seguidos: la nariz se puede volver a tapar peor. Con presión alta, en el embarazo o la lactancia, consultá antes." },
+  // Cosméticos y cuidado de la piel, 6
+  { nombre: "Dermacare Gel Zabila 8 Oz.", nota: "Gel de zábila (aloe vera) de Dermacare, frasco de 8 onzas.\nPara refrescar e hidratar la piel.\nEs de uso externo." },
+  // Cosméticos y cuidado de la piel, 7
+  { nombre: "Nivea Lata 50ml.", nota: "Crema Nivea en lata de 50 ml, la clásica.\nHidrata la piel seca de la cara, las manos y el cuerpo.\nNo protege del sol." },
+  // Cosméticos y cuidado de la piel, 8
+  { nombre: "Nivea Tarro 200 ml", nota: "Crema Nivea en tarro de 200 ml, la clásica.\nHidrata la piel seca de la cara, las manos y el cuerpo.\nNo protege del sol." },
+  // Cosméticos y cuidado de la piel, 9
+  { nombre: "Nutrine Vaselina Sol 46G.", nota: "Vaselina Nutrine (jalea pura de petróleo), tarro de 46 g.\nProtege y suaviza la piel seca, los labios partidos y la piel del bebé con pañalitis.\nRinde más si la ponés con la piel todavía húmeda. Si tenés acné, no la uses en la cara." },
+  // Cosméticos y cuidado de la piel, 10
+  { nombre: "Padies Algodon Facial x 100 Uni.", nota: "Algodón facial Padies, paquete de 100.\nPara desmaquillarte, limpiar la cara y aplicar tónicos o lociones.\nSe usa una vez y se bota." },
+  // Cosméticos y cuidado de la piel, 11
+  { nombre: "Ponds \"S\" Azul 50 G.", nota: "Crema Pond's S humectante, frasco de 50 g.\nHidrata y nutre la piel de la cara; está pensada para la piel seca a muy seca.\nNo protege del sol." },
+  // Cosméticos y cuidado de la piel, 12
+  { nombre: "Roatan Tropic Kids 50 SPF", nota: "Bloqueador solar Roatán Kids, FPS 50+, para niños.\nPonéselo 15 minutos antes de salir al sol y volvé a ponerlo por lo menos cada 2 horas, y más seguido si se mete al agua o suda.\nEn bebés menores de 6 meses no se recomienda: mejor sombra y ropa, y preguntale al pediatra." },
+  // Vitaminas y suplementos, 4
+  { nombre: "Oxido de Zinc x 1 Bolsita \"P\"", nota: "Óxido de zinc en polvo, bolsita pequeña.\nProtector de la piel: la seca un poco y alivia las irritaciones y rozaduras.\nEs de uso externo. Guardalo lejos de los niños." },
+  // Vitaminas y suplementos, 5
+  { nombre: "Oralectril Manzana 450ml", nota: "Oralectril sabor manzana, suero oral de Finlay: sales de rehidratación oral.\nPara prevenir y tratar la deshidratación leve o moderada por diarrea, también en niños.\nTomalo a sorbos. Si los vómitos no paran o el bebé tiene menos de un mes, consultá al médico." },
+  // Vitaminas y suplementos, 6
+  { nombre: "Oralectril Cereza 450ml", nota: "Oralectril sabor cereza, suero oral de Finlay: sales de rehidratación oral.\nPara prevenir y tratar la deshidratación leve o moderada por diarrea, también en niños.\nTomalo a sorbos. Si los vómitos no paran o el bebé tiene menos de un mes, consultá al médico." },
+  // Vitaminas y suplementos, 7
+  { nombre: "Oralectril Coco x 1 Bote", nota: "Oralectril sabor coco, suero oral de Finlay: sales de rehidratación oral. Se vende por bote.\nPara prevenir y tratar la deshidratación leve o moderada por diarrea, también en niños.\nTomalo a sorbos. Si los vómitos no paran o el bebé tiene menos de un mes, consultá al médico." },
+  // Vitaminas y suplementos, 8
+  { nombre: "Oralectril Diabetic 450ml", nota: "Oralectril Diabetic, suero oral de Finlay sin azúcar: sales de rehidratación oral.\nPara reponer el agua y las sales que se pierden con la diarrea, sin sumar azúcar.\nTomalo a sorbos. Si los vómitos no paran, consultá al médico." },
+  // Vitaminas y suplementos, 10
+  { nombre: "Oralectril Uva 450ml", nota: "Oralectril sabor uva, suero oral de Finlay: sales de rehidratación oral.\nPara prevenir y tratar la deshidratación leve o moderada por diarrea, también en niños.\nTomalo a sorbos. Si los vómitos no paran o el bebé tiene menos de un mes, consultá al médico." },
+  // Vitaminas y suplementos, 12
+  { nombre: "Oralectril Piña 450ml", nota: "Oralectril sabor piña, suero oral de Finlay: sales de rehidratación oral.\nPara prevenir y tratar la deshidratación leve o moderada por diarrea, también en niños.\nTomalo a sorbos. Si los vómitos no paran o el bebé tiene menos de un mes, consultá al médico." },
+  // Óvulos y supositorios, 2
+  { nombre: "Andivagil \"C\" 500mg x 2 Ovul.", nota: "Andi-Vagil C 500, óvulos vaginales de clotrimazol 500 mg, de Andifar. Caja de 2.\nAntimicótico para la infección vaginal por hongos (candidiasis). Se pone de noche, al acostarte.\nSi es la primera vez que tenés estos síntomas, o si estás embarazada, consultá a tu médico antes. Mientras dure el tratamiento, no uses tampones ni duchas vaginales." },
+  // Óvulos y supositorios, 10
+  { nombre: "Albothyl Laprin x 6 Ovul.", nota: "Albothyl, óvulos vaginales de policresuleno. Caja de 6.\nSe usan en el flujo vaginal por bacterias, tricomonas u hongos y en las erosiones del cuello del útero: ayudan a que el tejido dañado sane.\nSe pone uno de noche, al acostarte. Durante el tratamiento, evitá las relaciones sexuales y los jabones irritantes. Puede dar resequedad. Solo con indicación médica." },
+  // Óvulos y supositorios, 11
+  { nombre: "Andivagil \"C\" 100 mg x 1 Ovul. Uni.", nota: "Andi-Vagil C, óvulo vaginal de clotrimazol 100 mg, de Andifar. Se vende por unidad.\nAntimicótico para la infección vaginal por hongos (candidiasis): un óvulo por noche, al acostarte, 6 días seguidos.\nSi es la primera vez que tenés estos síntomas, consultá a tu médico antes. Mientras dure el tratamiento, no uses tampones ni duchas vaginales." },
+  // Óvulos y supositorios, 12
+  { nombre: "Andivagil \"C\" 500mg x 1 Ovul. Uni", nota: "Andi-Vagil C 500, óvulo vaginal de clotrimazol 500 mg, de Andifar. Se vende por unidad.\nAntimicótico para la infección vaginal por hongos (candidiasis). Se pone de noche, al acostarte.\nSi es la primera vez que tenés estos síntomas, o si estás embarazada, consultá a tu médico antes. Mientras dure el tratamiento, no uses tampones ni duchas vaginales." },
+  // Cuidado femenino, 8
+  { nombre: "Kotex Tampon x 8", nota: "Tampones Kotex, caja de 8.\nPara la menstruación: se ponen adentro de la vagina.\nCambialo por lo menos cada 8 horas y usá el de menor absorción que te sirva: así baja el riesgo del síndrome de choque tóxico." },
+  // Cuidado femenino, 9
+  { nombre: "Kotex Dasys x 15", nota: "Protectores diarios Kotex, paquete de 15.\nPara el flujo de todos los días o los días de poco sangrado.\nSe vende por paquete." },
+  // Cuidado femenino, 10
+  { nombre: "Kotex Manzanilla C/ Alas x 10", nota: "Toallas sanitarias Kotex con manzanilla y con alas, paquete de 10.\nPara la menstruación: las alas las sujetan a la ropa interior.\nSe vende por paquete." },
+  // Cuidado femenino, 11
+  { nombre: "Saba Protector Diario x 20", nota: "Protectores diarios Saba, paquete de 20.\nPara el flujo de todos los días o los días de poco sangrado.\nSe vende por paquete." },
+  // Otros productos, 7
+  { nombre: "Zorritone x 1 Barra", nota: "Caramelos Zorritone de mentol, de Ancalmo. Se vende por barra.\nRefrescan y alivian la garganta irritada.\nLlevan azúcar: con diabetes, tenelo en cuenta. No abuses: el mentol en exceso puede irritar el estómago." },
+  // Otros productos, 10
+  { nombre: "Mentolina x 1 Latita", nota: "Mentolina, ungüento mentolado en latita: mentol, alcanfor, eucalipto, esencia de trementina y salicilato de metilo.\nSe frota sobre la piel para aliviar la congestión del resfriado y las molestias musculares.\nEs de uso externo: el alcanfor es tóxico si se traga. No la pongas en heridas y guardala lejos de los niños." },
+  // Otros productos, 11
+  { nombre: "Vive Orig. x 1 Cart.", nota: "Condones Vive Original, de látex.\nBien usados de principio a fin, ayudan a prevenir el embarazo y las infecciones de transmisión sexual, incluido el VIH.\nUsá uno nuevo cada vez y no lo combines con lubricantes de aceite, que debilitan el látex." },
 ];
