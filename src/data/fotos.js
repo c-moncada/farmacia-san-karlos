@@ -21,16 +21,6 @@ export const FOTOS = {
     pie: 'FOTO: interior desde la puerta',
     ayuda: 'horizontal, que se vean los estantes',
   },
-  mostrador: {
-    orden: 2,
-    src: '/img/mostrador.jpg',
-    alt: 'Atención al cliente en el mostrador de Farmacia San Karlos',
-    w: 800,
-    h: 1000,
-    lazy: true,
-    pie: 'FOTO: mostrador o atención al cliente',
-    ayuda: 'vertical u horizontal, se vale una foto de tu papá atendiendo',
-  },
   estantes: {
     orden: 3,
     src: '/img/estantes.jpg',

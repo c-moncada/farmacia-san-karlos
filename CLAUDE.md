@@ -10,7 +10,7 @@ React + Vite, con **pre-renderizado a HTML estático** en el paso de compilació
 - **Horario:** Lunes a sábado 8:00 a.m. – 7:00 p.m. Domingo 8:00 a.m. – 2:00 p.m. (confirmado por el usuario el 15 de octubre de 2026; hasta entonces el sitio decía "domingo cerrado" y el Perfil de Empresa, el horario de domingo)
 - **Rubro:** medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal, primeros auxilios
 - **Servicio a domicilio:** sí
-- **Pedidos desde afuera:** sí (confirmado por el usuario el 4 de noviembre de 2026). Quien vive en Estados Unidos, España u otro país escribe por WhatsApp y se coordina el lugar de entrega en Tegucigalpa. **Solo aceptan lempiras**, ni dólares ni euros (lo pidió el usuario el mismo día): la respuesta lo dice, y coincide con el `currenciesAccepted: 'HNL'` del JSON-LD. Es la cuarta pregunta de "Preguntas", con el número en `+504`, porque desde afuera sin el código no funciona.
+- **Pedidos desde afuera:** sí (confirmado por el usuario el 4 de noviembre de 2026). Quien vive en Estados Unidos, España u otro país escribe por WhatsApp y se coordina el lugar de entrega en Tegucigalpa. **Solo aceptan lempiras**, ni dólares ni euros (lo pidió el usuario el mismo día): la respuesta lo dice, y coincide con el `currenciesAccepted: 'HNL'` del JSON-LD. Es la quinta pregunta de "Preguntas" (la cuarta es la de la receta, desde el 7 de noviembre de 2026), con el número en `+504`, porque desde afuera sin el código no funciona.
 - **Instagram:** @farmaciasankarlos
 - **Facebook:** facebook.com/farmaciasankarlos, página de negocio creada el 14 de octubre de 2026 (categorías Farmacia, Tienda de cosméticos y Salud/belleza; dirección, horario y área de servicio cargados). Vive en `NEGOCIO.facebook`, sale en el footer, en "Visitanos" y en el `sameAs` del JSON-LD. La administra un perfil personal: conviene sumar a otra persona como administradora. Faltan el botón y la conexión de WhatsApp, que piden un código que llega al 3282-8249. Hasta el 28 de octubre de 2026 tenía 9 publicaciones, todas del 14 (la presentación fijada, domicilio, piel, vitaminas, catálogo, cómo llegar, Keri y "Si volvés"); las 10 que faltaban de la segunda tanda (`redes/facebook/publicaciones/`) se programaron el 28 de octubre en el Planificador, una por día del 29 de octubre al 7 de noviembre, a las 12:00 (ver `TEXTOS.md`). Si una lleva horarios en el texto, Facebook pregunta "¿Organizas un evento?": se elige "Realizar publicación original", o no queda programada. El 30 de octubre se programó también el primer reel, "Ahora tenemos página web", para ese día a las 17:00 (cómo se hizo y cómo se sube otro: `redes/reels/LEEME.md`). La tercera tanda (`redes/facebook/tercera-tanda/`, 9 publicaciones) la programó Claude el 4 de noviembre de 2026 desde Business Suite, con Claude in Chrome y el permiso del usuario: una por día del 8 al 16 de noviembre, a las 12:00 (comprobado en el Planificador).
 - **Teléfono:** 3282-8249 (+504), desde el 29 de septiembre de 2026; antes era 9978-3019. Vive en `NEGOCIO.telefono` (`src/data/negocio.js`), sale en la sección "Visitanos" con `tel:`, en el JSON-LD (`telephone`), en el aviso sin JavaScript del catálogo y es **también el número de WhatsApp** de todos los botones de consulta (hasta que el bot esté prendido: ver "El bot de WhatsApp"). El Perfil de Empresa de Google ya lo tiene, con WhatsApp como chat (confirmado el 15 de octubre de 2026): si un día cambia, se cambia en los dos, porque si el sitio y el perfil dicen números distintos Google desconfía de los dos.
@@ -279,9 +279,9 @@ Por eso `npm run build` **no termina en `vite build`**. Son cinco pasos encadena
 3. `vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo` → ídem el catálogo, y las páginas de cada categoría y cada producto.
 4. `node scripts/prerender.js` → los renderiza a texto y los escribe dentro de sus contenedores; copia la plantilla una vez por categoría, por producto y para la 404; escribe el sitemap entero. Borra la plantilla y los dos `.ssr*` al terminar.
 
-El resultado son 31 KB de HTML en la portada, 522 KB (53 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
+El resultado son 74 KB de HTML en la portada (13 comprimidos; 31 antes de la vitrina), 522 KB (53 KB comprimidos) en el catálogo y unos 13 KB (4 comprimidos) en cada página de producto, con todo el texto, la dirección, el JSON-LD y los 2.860 productos ya escritos; el React que se descarga después solo **hidrata** lo que ya está. En total, `dist/` son unos 47 MB y 2.900 archivos, y el build entero tarda unos 7 segundos más lo que tarde en despertar la API.
 
-`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo y los de las categorías; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. Los enlaces los busca como `<a href>` de verdad y no como un `href="…"` suelto, que también está dentro de un `data-href`; y en todas las páginas cada renglón de producto tiene que empezar con su `<a href="/producto/…">`, porque un renglón que llevara a su página con JavaScript seguiría contando como `.cat-item`. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
+`scripts/prerender.js` tiene una lista de `CONTROLES` por página (el JSON-LD, la dirección, el horario, el titular, el enlace a Maps, el `FAQPage`, el enlace al catálogo, la vitrina, un enlace a un producto y los de las categorías; del lado del catálogo, el `OfferCatalog`, el buscador, los chips, la lista y un producto conocido). Además cuenta los `.cat-item` del HTML y los compara con `TOTAL_PRODUCTOS`: eso es lo que atrapa una lista escrita a medias, que ningún control de texto vería. Los enlaces los busca como `<a href>` de verdad y no como un `href="…"` suelto, que también está dentro de un `data-href`; y en todas las páginas cada renglón de producto tiene que empezar con su `<a href="/producto/…">`, porque un renglón que llevara a su página con JavaScript seguiría contando como `.cat-item`. A las páginas generadas les controla en cada una el header, el footer, el titular, la canónica exacta, las migas, el aviso y la barra de la lista; en las de producto, que el titular sea el nombre y que esté el enlace a WhatsApp; en las de categoría, que la cuenta de renglones sea la de la categoría. Cuenta que haya una página por producto y por categoría, que ninguna dirección se repita y que **todo enlace a `/catalogo/…` o `/producto/…` apunte a una página que existe**. Si algo falta, **la compilación se cae a propósito**. Publicar un HTML vacío sin enterarse sería peor que no compilar. No aflojar esos controles para "que pase el build": si fallan, algo se rompió de verdad.
 
 Esto es lo primero que se pierde si alguien agrega un router, mueve contenido a `useEffect` o trae una librería que solo corre en el navegador. Cualquier cosa que se dibuje únicamente después de montar **no la ve Google**.
 
@@ -322,6 +322,7 @@ src/data/whatsapp-sitio.txt   GENERADO al compilar: el número del bot, o vacío
 src/data/agotados.txt         los que el inventario daba en 0: "Posiblemente agotado"
 src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React (y sus piezas)
 src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
+src/catalogo/vitrina-html.js  la vitrina de la portada: los productos por necesidad, como texto, al compilar
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM (lo que entiende, en backend/src/busqueda.js)
 src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
@@ -374,7 +375,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 
 ### Hecho
 
-- Secciones de la portada: hero, "Qué encontrás" (mosaico de 6 rubros), "Por qué la gente vuelve", galería mosaico, "Preguntas" (7 preguntas frecuentes), "Visitanos" con horario y mapa, footer.
+- Secciones de la portada (desde el 7 de noviembre de 2026): hero, la vitrina por necesidad (ver "La vitrina de la portada"), galería mosaico, "Preguntas" (8 preguntas frecuentes), "Visitanos" con horario y mapa, footer. "Qué encontrás" (el mosaico de 6 rubros) y "Por qué la gente vuelve" salieron ese día, a pedido del usuario.
 - **Segunda página `/catalogo`** con los 2.860 productos reales y consulta por WhatsApp. Tiene su propia sección más abajo.
 - `Header.jsx` recibe `nav`, `inicio` y `cta`, porque el header se usa en las dos páginas y no dicen lo mismo: en la portada el logo lleva al tope y el botón es "Cómo llegar"; en el catálogo el logo vuelve a la portada y el botón es WhatsApp.
 - JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00 y Su 08:00-14:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
@@ -387,14 +388,14 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - Badge "Abierto ahora / Cerrado": se calcula en horario de Tegucigalpa (`America/Tegucigalpa`), no en el del visitante, y se refresca cada minuto.
 - El año del footer se congela al compilar (`__ANIO__` en `vite.config.js`). Si se calculara en el navegador, entre el 1 de enero y el siguiente despliegue no coincidiría con el HTML pre-renderizado y React avisaría del desajuste.
 - **El trazo amarillo del titular (`.destaca`) va como `background-image` del span, no como un `::after` absoluto.** Un absoluto sobre un inline que se parte en dos líneas toma como bloque contenedor el rectángulo que va del borde izquierdo del último trozo al derecho del primero: cuando "de verdad" quedaba a caballo entre dos renglones ese rectángulo era de ancho cero y Chrome pintaba una astilla verde vertical de 6px al lado del texto. Con `background-size` + `box-decoration-break:clone` cada renglón recibe su propia banda. No volver a la versión con `::after`.
-- **El hero tiene que entrar en una pantalla de poca altura.** Muchos monitores de 1080p con escala al 125% dejan ~640-700px de alto útil (1536×~700, la pantalla del usuario). Desde el titular y el lead largos (13 de octubre de 2026: el lead es un párrafo, una lista de cuatro y un cierre; la cuarta es el servicio a domicilio, que el usuario pidió más arriba que el mosaico), el `h1` del hero tiene su propio tope, `3.15rem` (`.hero h1`), y queda en 4 renglones; el lead del hero va más chico y a 58ch, y el aire de arriba del hero bajó a `clamp(28px,2.4vw,36px)`. La foto ya no va pegada abajo: arranca a la altura del titular, en 5:4, con la placa justo debajo (`.hero-media{align-self:start}`). Pegada abajo dejaba un hueco vacío al lado del titular, y estirada a la altura de la columna era un retrato que se salía de la pantalla: el usuario dijo que las dos se veían raras. En 1280×720 los botones terminan en 640px, la placa en 657 y el estado en 690; en 1536×700, 680, 661 y 730. Si se agranda el titular o el lead, lo primero que se cae abajo del corte son los dos CTA. El titular dice "farmacia" desde el 15 de octubre de 2026 ("Tu bienestar y el de tu economía, en tu farmacia del Barrio Guanacaste."), porque es la palabra que más pesa después del `<title>`. Con "Tegucigalpa" pasaba a 5 renglones y los botones terminaban en 731 px en 1536×700: la ciudad queda en el `<title>` y en el lead.
+- **El hero tiene que entrar en una pantalla de poca altura.** (Desde el 7 de noviembre de 2026 el lead es una sola frase, medicamentos, cosméticos y domicilio, y los trámites, así que sobra aire: las medidas de este párrafo son de antes.) Muchos monitores de 1080p con escala al 125% dejan ~640-700px de alto útil (1536×~700, la pantalla del usuario). Desde el titular y el lead largos (13 de octubre de 2026: el lead es un párrafo, una lista de cuatro y un cierre; la cuarta es el servicio a domicilio, que el usuario pidió más arriba que el mosaico), el `h1` del hero tiene su propio tope, `3.15rem` (`.hero h1`), y queda en 4 renglones; el lead del hero va más chico y a 58ch, y el aire de arriba del hero bajó a `clamp(28px,2.4vw,36px)`. La foto ya no va pegada abajo: arranca a la altura del titular, en 5:4, con la placa justo debajo (`.hero-media{align-self:start}`). Pegada abajo dejaba un hueco vacío al lado del titular, y estirada a la altura de la columna era un retrato que se salía de la pantalla: el usuario dijo que las dos se veían raras. En 1280×720 los botones terminan en 640px, la placa en 657 y el estado en 690; en 1536×700, 680, 661 y 730. Si se agranda el titular o el lead, lo primero que se cae abajo del corte son los dos CTA. El titular dice "farmacia" desde el 15 de octubre de 2026 ("Tu bienestar y el de tu economía, en tu farmacia del Barrio Guanacaste."), porque es la palabra que más pesa después del `<title>`. Con "Tegucigalpa" pasaba a 5 renglones y los botones terminaban en 731 px en 1536×700: la ciudad queda en el `<title>` y en el lead.
 - **Ritmo vertical con dos tokens**: `--aire` (entre secciones) y `--aire-corto` (del encabezado a su contenido) son `clamp()`, así que escalan solos con el ancho. Los pisos son 44px y 22px (llegaron a ser 54 y 30): en teléfono siempre manda el mínimo y entre sección y sección quedaban 108px de blanco seguidos. No volver a poner `section{padding:…}` dentro de un `@media`: los overrides le ganan al clamp y en pantallas medianas el espacio crecía en vez de achicarse. Si hay que apretar o soltar el sitio entero, se tocan esas dos líneas del `:root` y listo.
 - **Iconos SVG de línea, dibujados en `src/components/Iconos.jsx`** (rejilla 24, grosor 1.75, `currentColor`, `aria-hidden`). Antes eran emoji: los dibuja el sistema operativo, así que la pastilla se veía azul en Windows, verde en Android y con otro peso en iPhone. No se trajo una librería de iconos porque las dependencias siguen siendo solo `react` y `react-dom`; son diez trazos escritos a mano. Al ser SVG en el JSX salen escritos en el HTML pre-renderizado.
 - **Placa de datos en el hero**, bajo la foto (en el teléfono, parada sobre el piso): dirección y horario, con la placa entera enlazada a `mapaBusqueda` y "Cómo llegar" a la derecha. **No lleva rótulos encima de cada dato**: el pin ya dice "dónde" y el reloj "cuándo", y esos dos renglones sacaban el hero del pliegue.
 - Los textos de la placa se arman con plantillas (`` `${a}, ${b}` ``) y no con expresiones JSX pegadas: React SSR mete un `<!-- -->` entre cada par de nodos de texto adyacentes y la dirección salía picada en seis trozos dentro del HTML.
 - **Placeholder de foto**: solo aparece si un archivo declarado falla (ver "Cómo entran las fotos"). Una versión vieja con rayas diagonales y borde punteado se leía como "imagen rota": no volver a eso.
 - **Sección "Preguntas" (`#preguntas`) + `FAQPage` en el JSON-LD.** Es el lugar donde la página habla con las palabras que la gente escribe en Google ("a qué hora abre", "hacen entregas a domicilio", "farmacia en Barrio Guanacaste"), que no son las palabras del resto del sitio. Las 7 preguntas viven en `PREGUNTAS` (`negocio.js`) y de ahí salen las dos cosas: el texto visible y el marcado. **No duplicar el texto en el componente**, o un día dirán cosas distintas. Van siempre abiertas, sin acordeón: el texto de las respuestas es justo lo que se quiere que Google lea.
-- El JSON-LD pasó a un `@graph` con `Pharmacy` + `FAQPage`. A la farmacia se le agregaron `areaServed` (Tegucigalpa, Francisco Morazán), `knowsLanguage`, `currenciesAccepted` y un `hasOfferCatalog` armado desde los mismos `RUBROS` que se ven en pantalla. Después llegaron `telephone`, `geo`, `hasMap`, `sameAs` y (15 de octubre de 2026) `image` con las fotos del local que existen y `logo` (`apple-touch-icon.png`: Google pide un logo de al menos 112×112, y el `logo.svg` mide 182×48).
+- El JSON-LD pasó a un `@graph` con `Pharmacy` + `FAQPage`. A la farmacia se le agregaron `areaServed` (Tegucigalpa, Francisco Morazán), `knowsLanguage`, `currenciesAccepted` y un `hasOfferCatalog`, que desde el 7 de noviembre de 2026 lista las 15 categorías del catálogo con su página: las mismas que la vitrina enlaza al pie (antes salía de los `RUBROS` del mosaico). Después llegaron `telephone`, `geo`, `hasMap`, `sameAs` y (15 de octubre de 2026) `image` con las fotos del local que existen y `logo` (`apple-touch-icon.png`: Google pide un logo de al menos 112×112, y el `logo.svg` mide 182×48).
 - El `<title>` dice qué es y dónde queda: "Farmacia San Karlos | Barrio Guanacaste, Tegucigalpa". El **nombre no se toca** (esa regla es del Perfil de Empresa); lo que se agrega es el lugar, después de la barra. La descripción (5 de octubre de 2026, texto del usuario) dice cómo encontrarla y cómo pedir: "Farmacia frente a Banco de Occidente, Barrio Guanacaste. Servicio a domicilio y pedidos por WhatsApp." Los dos viven escritos en el `<head>` de `index.html`: el sitio es Vite, no Next.js, y un `export const metadata` no haría nada. Los `og:` de al lado (la vista previa al compartir por WhatsApp) no cambiaron y siguen con sus propios textos.
 - **El corte de la hamburguesa está en 1040px** (era 900, y antes 760). Cada vez que entró un enlace al menú hubo que subirlo. Con "Catálogo" son seis: el logo pide ~180px, los seis enlaces con sus separaciones ~600, el botón de la derecha ~150 y el respiro del `.wrap` 56 — unos 990px de mínimo. El número está en dos lados —el `@media` del bloque "menú hamburguesa" y `CORTE_MOVIL` en `Header.jsx`, que cierra el panel al agrandar la ventana— y **tienen que coincidir**. Los otros ajustes de móvil (galería, footer) siguen en 760px: son otro problema.
 - **En teléfono el sitio se sentía trabado y con demasiado blanco.** Las causas medidas fueron el `backdrop-filter:blur()` del header pegajoso (obliga a desenfocar el fondo **en cada cuadro del scroll**), los revelados escalonados sin tope y un `IntersectionObserver` que disparaba tarde. Con el rediseño del piso no queda ninguna: el header es de cemento liso y sin desenfoque en todos los tamaños, y no hay revelados. **No volver a poner `backdrop-filter` en el header** ni revelados por sección.
@@ -527,8 +528,9 @@ sigue afuera, y **no hay que volver a ponerlo**:
   productos abre el párrafo del catálogo.
 - **Sin halos radiales** de fondo en el hero, el catálogo ni el footer. Ahora
   ni siquiera hay lavado: el suelo es cemento liso.
-- **Sin seis tarjetas iguales con el icono en una cajita.** "Qué encontrás" es
-  un mosaico (`.rubros`, áreas de grilla): medicamentos grande y con enlace al
+- **Sin seis tarjetas iguales con el icono en una cajita.** (Desde el 7 de
+  noviembre de 2026 el mosaico no está: lo reemplazó la vitrina, que muestra
+  productos.) "Qué encontrás" era un mosaico (`.rubros`, áreas de grilla): medicamentos grande y con enlace al
   catálogo, domicilio en la pieza negra con WhatsApp, el resto iguales y cada
   uno con enlace a su categoría (ver "Las páginas de cada categoría"). Ninguna
   pieza se mueve al pasar el mouse: en las enlazadas se mueve la flecha. El
@@ -562,13 +564,13 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 
 ### Pendiente
 
-1. **Faltan 3 de las 6 fotos** (`rotulo`, `cosmeticos`, `mostrador`). Ya están `fachada.jpg`, `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow; el interior va en el hero, los estantes en la pieza de medicamentos y en la galería, y la fachada en la galería y en el `og:image`. Las que faltan no se ven (no hay huecos); cuando lleguen, se copian y se vuelve a compilar. `mostrador.jpg` es la que más suma: vuelve la foto fija al lado de "Por qué la gente vuelve". Ver `public/img/LEEME.txt`.
+1. **Faltan 2 de las fotos del local** (`rotulo`, `cosmeticos`). Ya están `fachada.jpg`, `interior.jpg` y `estantes.jpg`, procesadas a 1200px de ancho y ~160 KB con Pillow; el interior va en el hero, los estantes en la galería y arriba del catálogo, y la fachada en la galería y en el `og:image`. Las que faltan no se ven (no hay huecos); cuando lleguen, se copian y se vuelve a compilar. `mostrador.jpg` iba al lado de "Por qué la gente vuelve", que salió el 7 de noviembre de 2026: ya no tiene lugar y se sacó de `fotos.js`. Ver `public/img/LEEME.txt`.
    **`interior.jpg` está retocada** (13 de octubre de 2026, pedido del usuario): con Nano Banana 2.1 (Higgsfield) se limpió la pared y el piso, el mueble quedó con un barniz parejo y se sacaron el banco y la foto pegada en el refri (con GPT Image 2, pegando solo esa zona), pidiendo no tocar productos, encuadre ni piso. La original está en el historial de git (la versión anterior al commit "Foto del interior retocada"). Si se vuelve a retocar, que siga siendo el mismo mueble y el mismo local: quien llega tiene que reconocerlo.
    **`fachada.jpg` está limpiada** (13 de octubre de 2026, pedido del usuario), **sin IA**: Higgsfield se quedó sin créditos y Weave no está vinculado a la cuenta de Figma. Con OpenCV, en un entorno de Python aparte, se borraron los cables sueltos de la pared (*inpainting* Telea) y la franja de púas oxidadas sobre la cornisa (tapada con la pared que tiene justo arriba; donde un cable cruzaba la cornisa se copió la cornisa de al lado, porque el inpainting le mellaba el filo), y la pared, que tiraba a azul, quedó blanca. **Siguen las tres motos, el guardia y la persona en la puerta**: sacarlos pide un modelo generativo (el mismo pedido que el interior, con créditos). La original está en el historial de git (la versión anterior al commit "Fachada sin cables ni la franja oxidada"). Lo que más sumaría sigue siendo una foto nueva, temprano y sin motos, con el rótulo a la vista: esta no muestra el nombre.
    **`estantes.jpg` está mejorada** (13 de octubre de 2026, también sin IA y con OpenCV): estaba oscura (mediana 118, la pared y los cajones en sombra). Se levantaron medios y sombras, contraste local suave para que se lean las cartulinas, vibrancia y un enfoque leve; las manchas de la pared crema se suavizaron solo sobre la pared (máscara por tono y por superficie lisa, sin tocar cajas, cartulinas ni madera). Productos, cartulinas y encuadre no cambiaron.
 2. **Hecho** (confirmado el 15 de octubre de 2026): el Perfil de Empresa de Google tiene el sitio web, el 3282-8249, WhatsApp como chat y los enlaces a Facebook e Instagram.
 3. **Revisar el catálogo con el dueño antes de publicarlo.** Entran los 2.860 productos tal como están en el sistema, que fue lo pedido, pero adentro hay 385 fichas con existencia 0, costo 0 y sin ventas que el informe del adaptador ya marcó como fichas muertas que nunca se depuraron, y descripciones con números viejos pegados al nombre (cinco "Algodon Bolsa" traían el precio, "(36.00)": se les sacó el 13 de octubre de 2026 directo en la base). Depurar el catálogo es decisión de él, no de la página; ahora se hace desde el panel, ocultando productos, y "Publicar cambios". **Con las páginas por producto esto pesa más**: cada ficha muerta es ahora una página que Google puede indexar y mostrar. Ocultarla en el panel y publicar la saca del sitio y del sitemap (su dirección pasa a la 404).
-4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google. **Con las páginas por producto cada uno de esos medicamentos tiene ahora su propio resultado en Google** ("Tramacet en Tegucigalpa"), así que la consulta es más urgente que antes. Si hiciera falta sacarlos, lo más simple es ocultarlos en el panel; si hiciera falta dejarlos en la lista pero sin página propia, se filtra en `paginasDeFichas` (`fichas-html.js`) y el sitemap y los controles se acomodan solos.
+4. **Consultar si publicar una lista de medicamentos con receta necesita algún resguardo.** La página no publica precios, no vende en línea y avisa que hay que llevar receta, que es lo más conservador posible, pero la lista incluye antibióticos y medicamentos controlados por su nombre comercial. Vale una consulta antes de que la indexe Google. **Con las páginas por producto cada uno de esos medicamentos tiene ahora su propio resultado en Google** ("Tramacet en Tegucigalpa"), así que la consulta es más urgente que antes. Si hiciera falta sacarlos, lo más simple es ocultarlos en el panel; si hiciera falta dejarlos en la lista pero sin página propia, se filtra en `paginasDeFichas` (`fichas-html.js`) y el sitemap y los controles se acomodan solos. **Desde el 7 de noviembre de 2026 también salen en la portada**, en la vitrina (diabetes, presión y corazón…), con el aviso "traé tu receta": lo decidió el usuario. Los controlados no (`NO_EN_VITRINA` en `negocio.js`); si la consulta dice que tampoco los de receta, se suma su principio activo ahí.
 5. **Mandar el sitemap en Search Console** (Sitemaps → `sitemap.xml`) después del primer despliegue con las páginas por producto, y mirar en unas semanas el informe de páginas: es normal que Google indexe primero las categorías y los productos más buscados, y que deje parte de los demás en "Rastreada, sin indexar". Al enviarlo, las URLs descubiertas tienen que dar unas 2.877 (las dos páginas, las 15 categorías y los productos visibles); si dan 2, en producción sigue el sitemap viejo, el de antes de las páginas por producto. La primera lectura de Search Console está en su sección, más abajo.
 6. **Escribir las notas de los productos con más impresiones** (ver "El
    panel"). Las 10 primeras de Search Console (los dos Ultimox Plus,
@@ -1314,6 +1316,106 @@ la estimación volvería a errar por un factor de cuatro. Si se tocan las column
 hay que tocar `--columnas` en el mismo `@media`. En el resumen de `/catalogo`
 cada categoría es una repisa de una sola fila y lleva un alto fijo.
 
+## La vitrina de la portada (7 de noviembre de 2026)
+
+Pedido del usuario: que la portada "ya no sea tan informativa, sino se enfoque
+en los productos que vendemos", sin perder lo que la hace salir en las
+búsquedas. Salieron "Qué encontrás" y "Por qué la gente vuelve", el lead del
+hero quedó en una frase y entró `#vitrina`: seis bloques por necesidad
+(Diabetes, Presión y corazón, Niños y bebés, Gripe y alergia, Dolor y fiebre,
+Estómago), cada uno con su franja de color y sus productos, más "Mandanos la
+foto de tu receta" y "Ver todo el catálogo". Se quedaron el titular, la placa
+con dirección y horario, la galería, las preguntas (con su `FAQPage`),
+Visitanos y el JSON-LD.
+
+- **Cómo se eligió**: con Impeccable, dos rondas de tres estructuras en su
+  página de decisión. La primera (pastillero, recorrido del mostrador,
+  pizarra) el usuario la descartó entera; en la segunda eligió "Seis bloques
+  a la vista" sobre "Las vitrinas" (vitrinas oscuras apiladas) y "Pestañas
+  por necesidad". El contrato está en `.impeccable/surfaces/index-html.md` y
+  los bocetos en `.impeccable/mocks/decision/`.
+- **Qué entra en cada bloque** (`NECESIDADES` en `negocio.js`,
+  `productosPorNecesidad` en `src/catalogo/vitrina-html.js`): un producto
+  entra si su nombre, o el primer renglón de su nota (la composición
+  aprobada), nombra un principio activo o un aparato de la regla del bloque
+  (metformina, losartán, loratadina, glucómetro…). Es la clase de cada
+  principio activo, la de cualquier vademécum, no una búsqueda por síntoma.
+  `excepto` saca los falsos parecidos por el nombre ("Pañal Adulto" no es de
+  niños, "Cardiodelor" no es para el dolor, el Zepol muscular no es para la
+  gripe, el chicle con Alka no es del estómago) y Niños y bebés suma la
+  categoría "Cuidado del bebé". **Los controlados nunca van**
+  (`NO_EN_VITRINA`: tramadol, benzodiacepinas, ergotamina, misoprostol…),
+  aunque coincidan. Los de receta sí, con el aviso "traé tu receta": lo
+  decidió el usuario (ver el pendiente 4). **"Aspirina Niño" no va** ni en
+  Niños ni en Dolor y fiebre: es la de 100 mg de Bayer (ver el tercer lote de
+  fotos) y la aspirina no se le da a un niño; abría el bloque de Niños hasta
+  que lo marcó la revisión final.
+- **Cuáles y en qué orden**: de todos los que coinciden, por ventas y sin los
+  posiblemente agotados (es una vitrina; siguen en el catálogo), cada bloque
+  muestra 24. La franja dice cuántos coinciden en total, "Ver N más" (un
+  `<details>` sin JavaScript) abre hasta los 24 y al final dice "Hay N más en
+  el catálogo" con su enlace. Sin tope, "Ver 112 más" desplegaba unos
+  13.000px en el teléfono y empujaba los otros bloques lejísimos. Arriba se
+  ven 6 (tres por fila y dos filas; en el teléfono, dos por fila), elegidos
+  por `elegirArriba()`: primero los que tienen foto propia, **nunca uno que ya
+  esté arriba de un bloque anterior** (el mismo Pedialyte salía en Niños y en
+  Estómago) **ni dos con la misma primera palabra** (tres diclofenacos dicen
+  menos que tres productos distintos); si no alcanza, esas reglas se sueltan
+  de a una. Con el catálogo del 7 de noviembre: 438 coincidencias, 140 en la
+  página. El boceto elegido ponía seis cajas en una sola fila por bloque, de
+  ~85px y con los nombres partidos: se armó en dos filas para que se lean.
+- **Por qué no es React**: armarla pide `catalogo-productos.js` entero
+  (~99 KB), que no puede viajar en el JavaScript de la portada.
+  `entry-server.jsx` la arma al compilar y `App.jsx` la mete en
+  `<section id="vitrina">` con `dangerouslySetInnerHTML`. En el navegador,
+  `main.jsx`, **antes de hidratar**, lee el HTML que ya está en la página y se
+  lo pasa a React como esa misma prop: hidrata sin diferencias y, si algo hace
+  que React vuelva a dibujar, la pone igual. Con una cadena vacía y
+  `suppressHydrationWarning` también hidrata, pero un desajuste en cualquier
+  otro lado que llevara a React a redibujar la vaciaría para el visitante sin
+  que Google se enterara. En `npm run dev` la arma `main.jsx` con imports
+  dinámicos detrás de `import.meta.env.DEV`, que la compilación descarta.
+- **Al pie**, "¿Buscás otra cosa?" con las 15 categorías: son los enlaces de
+  la portada a cada una (antes los daba el mosaico) y lo mismo que lista el
+  `hasOfferCatalog` del JSON-LD.
+- **El estilo**, distinto del catálogo como pidió el usuario: sin madera ni
+  repisas. Cada bloque es una placa clara con la franja de su tono lleno
+  arriba (agua, madera, mostaza, verde, verde noche y gris verde) y el nombre
+  en blanco, con "N productos" a la derecha; cada producto, una caja blanca
+  de 10px con la foto propia contenida en un cuadrado o, sin foto, la cara de
+  una caja de verdad: el tono claro del bloque con el icono de su tipo grande
+  arriba (la máscara del `--ico` de `[data-tipo]`, en la tinta del bloque) y
+  la marca en blanco sobre una franja del color del bloque abajo (`content:
+  attr(data-marca) / ""`: la marca no entra en el nombre accesible). Con la
+  marca suelta y un icono chico en la esquina, el cuadrado se veía como una
+  foto que no cargó: lo marcó dos veces la revisión final. La foto va `position:absolute` dentro del
+  cuadrado: una vertical, como el Pedialyte, estiraba la fila entera. Al
+  apretar una caja baja a .97 con `--curva`; solo con mouse se levanta 2px.
+  "Ver más" es el pie del bloque, separado por una línea y sin caja propia
+  (una caja ahí adentro era una tarjeta dentro de otra).
+- **Controles**: `prerender.js` exige la vitrina y un enlace a un producto, y
+  que todo enlace de la portada lleve a una página que existe. `npm test` corre
+  `src/catalogo/vitrina-html.test.js` contra el catálogo real: que los seis
+  bloques se llenen, que cada principio activo caiga en su bloque, que no
+  entren los falsos parecidos, la aspirina en lo de niños ni los
+  controlados, que nada se repita arriba de dos bloques, que arriba no haya
+  dos con la misma primera palabra y que ningún bloque pase de 24.
+- **Peso**: la portada pasó de ~31 a 74 KB de HTML (13 comprimidos), con los
+  140 productos escritos; los de "Ver más" no se dibujan hasta abrirlo y sus
+  fotos son perezosas. El JavaScript solo suma las 15
+  categorías del JSON-LD (`catalogo-categorias.js`, 2 KB). En el teléfono la
+  página mide ~11.400 px, la vitrina ~5.400 con los "Ver más" cerrados.
+- **El botón de la receta** (`BOTON_RECETA` y `mensajeReceta` en
+  `negocio.js`): en la vitrina, en el encabezado de `/catalogo` y como
+  pregunta nueva en "Preguntas". Va a `NEGOCIO.whatsapp`, como todos los
+  botones: si el bot está prendido, pasa las fotos a una persona.
+- **Para sumar una necesidad**: una entrada en `NECESIDADES` con su tono (si es
+  un tono nuevo, su regla `.vit-bloque[data-tono]` en `index.css`), un caso en
+  la prueba, y revisar a mano la lista que sale. `texto` tiene que nombrar solo
+  lo que hay adentro, como `INTRO_CATEGORIAS`.
+- **Falta**: que el dueño mire la lista de cada bloque. Sale de reglas, no de
+  una persona.
+
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
 Pedido: "que el catálogo se pueda indexar por producto". Con los 2.860 en una
@@ -1382,7 +1484,9 @@ se hidrate sin saber en qué página está.
   queda enlazado desde los de al lado: Google puede recorrer una categoría
   entera de página en página.
 
-**Desde la portada** (3 de octubre de 2026): cuatro piezas del mosaico de
+**Desde la portada**: desde el 7 de noviembre de 2026 los enlaces a las
+categorías los da la vitrina ("¿Buscás otra cosa?", las 15); lo que sigue es
+cómo era con el mosaico. (3 de octubre de 2026): cuatro piezas del mosaico de
 "Qué encontrás" llevan a su categoría (cosméticos, vitaminas, higiene,
 primeros auxilios; `categoria` en `RUBROS`). La portada es la única página que
 Google mostraba en la primera lectura de Search Console, y un enlace desde ahí
@@ -1417,8 +1521,14 @@ nombre ya escrito (lo saca de la dirección). Por eso el producto va en
 la dirección.
 
 **Lo que no llevan**: precio, existencia y marcado `Product` (ver las reglas).
-El `og:image` sigue siendo la fachada: la foto del producto es de una base con
-licencia que pide crédito, y una vista previa de WhatsApp no lo muestra.
+
+**La miniatura al compartir** (`og:image`, la escribe `cabeza()` en
+`fichas-html.js`): desde el 7 de noviembre de 2026, la foto propia del
+producto (la de 400) cuando la tiene, así un enlace mandado por WhatsApp o
+puesto en Facebook muestra la caja; los demás, la fachada. Una foto de Open
+Food Facts no va: pide crédito y la vista previa no lo muestra. Google puede
+usarla de miniatura en el resultado: al medir en diciembre el título nuevo,
+esas páginas (unas 159) se miran aparte.
 
 En `npm run dev` se ven con `/ficha.html?p=pedialyte-coco-500-ml` o
 `/ficha.html?c=cuidado-del-bebe` (sin parámetro, la 404).

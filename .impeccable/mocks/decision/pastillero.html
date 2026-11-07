@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boceto: el pastillero</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:Archivo,system-ui,sans-serif;color:#16201B;background:#fff}
+.piso{height:48px;background:
+  repeating-linear-gradient(90deg,transparent 0 44px,#F2F7F3 44px 48px),
+  repeating-linear-gradient(0deg,transparent 0 44px,#F2F7F3 44px 48px),#A9CDB9}
+.wrap{width:1200px;margin:0 auto}
+.cabeza{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px}
+h2{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.sub{font-size:19px;color:#4A5851;margin-top:10px;max-width:620px;line-height:1.4}
+.btn{height:52px;padding:0 24px;border-radius:8px;display:inline-flex;align-items:center;font-weight:650;font-size:17px;white-space:nowrap}
+.p{background:#22604A;color:#fff;box-shadow:0 2px 0 #133629}
+.s{background:#fff;box-shadow:inset 0 0 0 1px #B2BBB2}
+.caja{margin-top:26px;background:#E9EEE8;border-radius:22px;padding:14px;box-shadow:inset 0 2px 0 #fff,0 22px 40px -24px rgba(19,54,41,.5)}
+.tapas{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;perspective:1100px}
+.tapa{height:138px;border-radius:14px;padding:16px 16px 14px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 -8px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.22)}
+.tapa b{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.02}
+.tapa span{font-size:15px;font-weight:600;opacity:.92}
+.tapa i{width:30px;height:30px;border-radius:50%;border:2.5px solid rgba(255,255,255,.85);display:block}
+.abierta{transform:rotateX(52deg) translateY(-16px);transform-origin:50% 0;filter:brightness(1.08)}
+.d{background:#23656A}.c{background:#9A3E22}.n{background:#7F620F}
+.g{background:#2F6B53}.f{background:#133629}.e{background:#4A4322}
+.bandeja{margin-top:10px;background:#FEFEFC;border-radius:14px;padding:20px 20px 18px;box-shadow:inset 0 0 0 1px rgba(19,54,41,.1)}
+.bandeja-cabeza{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.bandeja-cabeza b{font-size:30px;font-weight:800;letter-spacing:-.025em;color:#23656A}
+.bandeja-cabeza a{font-size:17px;font-weight:650;color:#22604A}
+.prods{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.prod{border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(19,54,41,.1),0 10px 18px -14px rgba(19,54,41,.45);padding:10px;height:214px;display:flex;flex-direction:column;gap:9px}
+.frente{height:116px;border-radius:7px;background:#DAECEC;display:flex;align-items:flex-end;padding:10px;font-weight:800;font-size:23px;color:#23656A;line-height:1;letter-spacing:-.02em}
+.foto{background:#fff;box-shadow:inset 0 0 0 1px #E3E7E1;justify-content:center;align-items:center}
+.foto em{width:62px;height:92px;border-radius:6px;background:linear-gradient(#F7F7F2,#D9DED6);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.prod p{font-size:15px;font-weight:600;line-height:1.25}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.aviso{font-size:15px;color:#4A5851}
+.acc{display:flex;gap:12px}
+</style>
+</head>
+<body>
+<div class="piso"></div>
+<div class="wrap">
+  <div class="cabeza">
+    <div>
+      <h2>¿Qué estás buscando?</h2>
+      <p class="sub">Abrí la tapa de lo que necesitás y te mostramos lo que tenemos en el estante.</p>
+    </div>
+    <a class="btn s">Ver todo el catálogo</a>
+  </div>
+
+  <div class="caja">
+    <div class="tapas">
+      <div class="tapa d abierta"><i></i><div><b>Diabetes</b><br><span>14 productos</span></div></div>
+      <div class="tapa c"><i></i><div><b>Presión y corazón</b><br><span>21 productos</span></div></div>
+      <div class="tapa n"><i></i><div><b>Niños y bebés</b><br><span>79 productos</span></div></div>
+      <div class="tapa g"><i></i><div><b>Gripe y alergia</b><br><span>54 productos</span></div></div>
+      <div class="tapa f"><i></i><div><b>Dolor y fiebre</b><br><span>29 productos</span></div></div>
+      <div class="tapa e"><i></i><div><b>Estómago</b><br><span>21 productos</span></div></div>
+    </div>
+    <div class="bandeja">
+      <div class="bandeja-cabeza"><b>Diabetes</b><a>Ver los 14 →</a></div>
+      <div class="prods">
+        <div class="prod"><div class="frente">Glibenclamida</div><p>Glibenclamida ASOL x 1 Tab. Uni.</p></div>
+        <div class="prod"><div class="frente foto"><em></em></div><p>Jeringa Insulina x 1 Nipro</p></div>
+        <div class="prod"><div class="frente">Metformina</div><p>Metformina ASOL 850mg x 1 Tab. Uni.</p></div>
+        <div class="prod"><div class="frente">Metformina Denk</div><p>Metformina Denk 500mg x 30 Tab.</p></div>
+        <div class="prod"><div class="frente">Insulex</div><p>Insulex N x 1 Frasco</p></div>
+        <div class="prod"><div class="frente">Glucometro</div><p>Glucometro True Result</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie">
+    <p class="aviso">Para los medicamentos que la requieren, traé tu receta.</p>
+    <div class="acc">
+      <a class="btn s">Mandanos la foto de tu receta</a>
+      <a class="btn p">Escribinos por WhatsApp</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

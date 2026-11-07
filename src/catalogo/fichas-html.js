@@ -52,11 +52,17 @@ import {
   tipoDeCategoria,
 } from './lista-html.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
+import { FOTOS } from '../data/fotos.js';
 
 /* Sin la barra del final: NEGOCIO.url termina en "/" y las rutas empiezan con
    "/". La canónica tiene que ser exactamente la dirección que sirve Vercel
    (cleanUrls, sin barra final), o Google las cuenta como dos páginas. */
 const SITIO = NEGOCIO.url.replace(/\/$/, '');
+
+/* La miniatura al compartir por WhatsApp o Facebook: la fachada, salvo en los
+   productos con foto propia (public/img/productos/), que muestran la caja.
+   Una de Open Food Facts no: pide crédito y la vista previa no lo muestra. */
+const FACHADA = { src: `${SITIO}${FOTOS.fachada.src}`, alt: FOTOS.fachada.alt };
 
 /* Cuántos vecinos se muestran en la página de un producto. */
 const VECINOS = 12;
@@ -69,9 +75,9 @@ function jsonEnScript(datos) {
 }
 
 /* Lo que va en el <head> de cada página: lo único del head que cambia de una
-   a otra. El resto (la tipografía, el favicon, Analytics, la imagen al
-   compartir) está fijo en ficha.html. */
-function cabeza({ titulo, descripcion, ruta, jsonld }) {
+   a otra. El resto (la tipografía, el favicon, Analytics) está fijo en
+   ficha.html. */
+function cabeza({ titulo, descripcion, ruta, jsonld, imagen = FACHADA }) {
   const lineas = [`<title>${escapar(titulo)}</title>`, `<meta name="description" content="${escapar(descripcion)}">`];
   if (ruta) {
     lineas.push(`<link rel="canonical" href="${SITIO}${ruta}">`);
@@ -82,6 +88,8 @@ function cabeza({ titulo, descripcion, ruta, jsonld }) {
   }
   lineas.push(`<meta property="og:title" content="${escapar(titulo)}">`);
   lineas.push(`<meta property="og:description" content="${escapar(descripcion)}">`);
+  lineas.push(`<meta property="og:image" content="${escapar(imagen.src)}">`);
+  lineas.push(`<meta property="og:image:alt" content="${escapar(imagen.alt)}">`);
   if (jsonld) lineas.push(`<script type="application/ld+json">${jsonEnScript(jsonld)}</script>`);
   return lineas.join('\n');
 }
@@ -398,6 +406,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       descripcion: FICHAS.descripcionProducto(nombre),
       ruta,
       jsonld,
+      imagen: foto?.startsWith('/img/productos/') ? { src: SITIO + fotoGrande(foto), alt: nombre } : undefined,
     }),
     contenido: html,
   };

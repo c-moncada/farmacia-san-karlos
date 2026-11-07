@@ -1,0 +1,84 @@
+/* La vitrina de la portada contra el catálogo real: `npm test` (necesita
+ * src/data/catalogo-productos.js, que escribe `npm run catalogo`).
+ *
+ * Lo que importa no es el HTML sino que cada producto caiga donde va: es
+ * información de salud y sale en la página más vista del sitio.
+ */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { CATEGORIAS_CATALOGO } from '../data/catalogo-categorias.js';
+import { PRODUCTOS } from '../data/catalogo-productos.js';
+import { escapar } from './lista-html.js';
+import { htmlDeVitrina, productosPorNecesidad } from './vitrina-html.js';
+
+const bloques = Object.fromEntries(
+  productosPorNecesidad(CATEGORIAS_CATALOGO, PRODUCTOS).map(({ necesidad, productos }) => [
+    necesidad.id,
+    productos.map(([nombre]) => nombre),
+  ]),
+);
+const VISIBLES = 6;
+const hay = (id, patron) => bloques[id].some((nombre) => patron.test(nombre));
+
+test('los seis bloques se llenan', () => {
+  assert.equal(Object.keys(bloques).length, 6);
+  for (const [id, nombres] of Object.entries(bloques)) assert.ok(nombres.length >= 6, `${id} tiene ${nombres.length}`);
+});
+
+test('cada principio activo cae en su bloque', () => {
+  assert.ok(hay('diabetes', /Metformina/));
+  assert.ok(hay('corazon', /Losartan|Irbesartan/));
+  assert.ok(hay('ninos', /Pedialyte|Gerber/));
+  assert.ok(hay('gripe', /Loratadina|Gripex/));
+  assert.ok(hay('dolor', /Acetaminofen/));
+  assert.ok(hay('estomago', /Omeprazol/));
+});
+
+test('lo que se parece y no es', () => {
+  assert.ok(!hay('diabetes', /Dologlucoflex/), 'glucosamina no es glucosa');
+  assert.ok(!hay('dolor', /cardio/i), 'la aspirina del corazón no va en dolor');
+  assert.ok(!hay('ninos', /Adulto/), 'el pañal de adulto no es de niños');
+  assert.ok(!hay('gripe', /Muscular/), 'el Zepol muscular no es para la gripe');
+  assert.ok(!hay('ninos', /Aspirina/) && !hay('dolor', /Aspirina Niño/), 'la aspirina no se le da a un niño');
+});
+
+test('arriba de cada bloque no hay dos con la misma primera palabra, si alcanza', () => {
+  for (const [id, nombres] of Object.entries(bloques)) {
+    const primera = (nombre) => nombre.split(/\s+/)[0].toLowerCase();
+    const distintas = new Set(nombres.map(primera)).size;
+    const arriba = new Set(nombres.slice(0, VISIBLES).map(primera)).size;
+    assert.ok(arriba >= Math.min(VISIBLES, distintas) - 1, `${id}: ${nombres.slice(0, VISIBLES).join(' · ')}`);
+  }
+});
+
+test('cada bloque muestra 24 como mucho y la franja dice cuántos hay', () => {
+  for (const { necesidad, productos, total } of productosPorNecesidad(CATEGORIAS_CATALOGO, PRODUCTOS)) {
+    assert.ok(productos.length <= 24 && total >= productos.length, necesidad.id);
+  }
+});
+
+test('arriba de cada bloque no se repite nada de los bloques anteriores', () => {
+  const vistos = new Set();
+  for (const [id, nombres] of Object.entries(bloques)) {
+    for (const nombre of nombres.slice(0, VISIBLES)) {
+      assert.ok(!vistos.has(nombre), `${nombre} se ve arriba de dos bloques (el segundo, ${id})`);
+      vistos.add(nombre);
+    }
+  }
+});
+
+test('ningún controlado en la portada', () => {
+  for (const nombres of Object.values(bloques)) {
+    assert.ok(!nombres.some((nombre) => /Tramadol|Tramacet|Rivotril|Clonazepam|Avamigran|Cytotec/i.test(nombre)));
+  }
+});
+
+test('el HTML enlaza cada producto, cada categoría y la receta', () => {
+  const html = htmlDeVitrina(CATEGORIAS_CATALOGO, PRODUCTOS);
+  const productos = Object.values(bloques).reduce((suma, nombres) => suma + nombres.length, 0);
+  assert.equal((html.match(/<a class="vit-p" href="\/producto\//g) ?? []).length, productos);
+  for (const categoria of CATEGORIAS_CATALOGO.filter((c) => c.cuenta > 0)) {
+    assert.ok(html.includes(`>${escapar(categoria.nombre)}</a>`), categoria.nombre);
+  }
+  assert.ok(html.includes('href="https://wa.me/'), 'el botón de la receta');
+});

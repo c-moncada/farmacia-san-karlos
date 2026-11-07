@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-29T18:45:18.620Z",
+  "generatedAt": "2026-11-07T20:37:50.955Z",
   "title": "Design System: Farmacia San Karlos",
   "extensions": {
     "colorMeta": {
@@ -259,36 +259,6 @@
           "#E8F1EC"
         ]
       },
-      "pared": {
-        "role": "secondary",
-        "displayName": "Pared mostaza",
-        "canonical": "#EAD37C",
-        "tonalRamp": [
-          "#130A00",
-          "#322500",
-          "#544400",
-          "#796500",
-          "#9C883B",
-          "#BEAE6F",
-          "#DFD19D",
-          "#FAEFC4"
-        ]
-      },
-      "pared-2": {
-        "role": "secondary",
-        "displayName": "Sombra de la pared",
-        "canonical": "#4A4322",
-        "tonalRamp": [
-          "#0E0B01",
-          "#2B2713",
-          "#4B452B",
-          "#6D6746",
-          "#908A6A",
-          "#B4AF93",
-          "#D6D2BA",
-          "#F3EFDB"
-        ]
-      },
       "madera": {
         "role": "secondary",
         "displayName": "Madera",
@@ -363,20 +333,155 @@
           "#FDC2A3",
           "#FFE2C8"
         ]
+      },
+      "placa-vitrina": {
+        "role": "neutral",
+        "displayName": "Placa de la vitrina",
+        "canonical": "#F6F8F5",
+        "tonalRamp": [
+          "#141612",
+          "#2C3329",
+          "#495742",
+          "#657C5A",
+          "#869F79",
+          "#AAB9A2",
+          "#CFD6CC",
+          "#EDEFEB"
+        ]
+      },
+      "tono-agua": {
+        "role": "secondary",
+        "displayName": "Agua",
+        "canonical": "#23656A",
+        "tonalRamp": [
+          "#0F191A",
+          "#1F3B3D",
+          "#2E666B",
+          "#3A959C",
+          "#56BBC3",
+          "#8CCACE",
+          "#C2DEE0",
+          "#E8F1F2"
+        ]
+      },
+      "tono-agua-claro": {
+        "role": "secondary",
+        "displayName": "Agua clara",
+        "canonical": "#DAECEC",
+        "tonalRamp": [
+          "#111818",
+          "#243737",
+          "#396060",
+          "#4C8A8A",
+          "#69AFAF",
+          "#98C2C2",
+          "#C8DBDB",
+          "#EAF0F0"
+        ]
+      },
+      "tono-madera-claro": {
+        "role": "secondary",
+        "displayName": "Madera clara",
+        "canonical": "#F4E1D6",
+        "tonalRamp": [
+          "#1B130E",
+          "#3F291D",
+          "#6F432A",
+          "#A35C33",
+          "#CB7C4E",
+          "#D3A388",
+          "#E2CDC0",
+          "#F3ECE8"
+        ]
+      },
+      "tono-mostaza": {
+        "role": "secondary",
+        "displayName": "Mostaza honda",
+        "canonical": "#7F620F",
+        "tonalRamp": [
+          "#1D190C",
+          "#453916",
+          "#7C631D",
+          "#B8901E",
+          "#E2B537",
+          "#E1C67A",
+          "#E9DCBA",
+          "#F5F1E6"
+        ]
+      },
+      "tono-mostaza-claro": {
+        "role": "secondary",
+        "displayName": "Mostaza clara",
+        "canonical": "#F5EBC8",
+        "tonalRamp": [
+          "#1C190D",
+          "#423919",
+          "#766323",
+          "#AF9127",
+          "#D7B641",
+          "#DBC780",
+          "#E6DDBD",
+          "#F4F1E7"
+        ]
+      },
+      "tono-verde-claro": {
+        "role": "secondary",
+        "displayName": "Verde claro de producto",
+        "canonical": "#E1EEE6",
+        "tonalRamp": [
+          "#111714",
+          "#26362C",
+          "#3C5D49",
+          "#508665",
+          "#6EAA85",
+          "#9BC0A9",
+          "#C9D9CF",
+          "#EBF0ED"
+        ]
+      },
+      "tono-gris": {
+        "role": "secondary",
+        "displayName": "Gris verdoso",
+        "canonical": "#56635C",
+        "tonalRamp": [
+          "#141514",
+          "#2C302E",
+          "#48514C",
+          "#64726B",
+          "#85948C",
+          "#A9B2AD",
+          "#CFD3D1",
+          "#ECEEED"
+        ]
+      },
+      "tono-gris-claro": {
+        "role": "secondary",
+        "displayName": "Gris verdoso claro",
+        "canonical": "#E8ECE6",
+        "tonalRamp": [
+          "#141613",
+          "#2D322A",
+          "#4A5544",
+          "#67785E",
+          "#879B7D",
+          "#AAB6A4",
+          "#D0D5CD",
+          "#EDEEEC"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "El titular del hero y el del catálogo; tres renglones en escritorio."
+        "purpose": "El titular del hero (tope 3.15rem) y el del catálogo; tres renglones en escritorio."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Los títulos de sección de la portada."
+        "purpose": "Los títulos de sección, \"¿Qué necesitás hoy?\" incluido."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Rubros, razones, preguntas, bloques y el título de cada repisa (800, clamp 1.18rem a 1.42rem)."
+        "purpose": "Preguntas, bloques de Visitanos y el título de cada repisa (800, clamp 1.18rem a 1.42rem)."
       },
       "body": {
         "displayName": "Body",
@@ -385,18 +490,27 @@
       "label": {
         "displayName": "Label",
         "purpose": "Botones, chips, navegación; números con tabular-nums."
+      },
+      "rotulo-vitrina": {
+        "displayName": "Rótulo de la vitrina",
+        "purpose": "El nombre de cada necesidad, en blanco sobre su franja; al lado, \"N productos\" en 650, 0.9rem, tabular-nums."
       }
     },
     "shadows": [
       {
         "name": "sombra",
         "value": "0 0 0 1px rgba(19,54,41,.08),0 1px 2px rgba(19,54,41,.07),0 18px 38px -18px rgba(19,54,41,.34)",
-        "purpose": "Lo que está apoyado encima: fotos, placas, mosaico, preguntas."
+        "purpose": "Lo que está apoyado encima: fotos, placas, preguntas, los bloques de la vitrina."
       },
       {
         "name": "caja-parada",
         "value": "0 0 0 1px rgba(19,54,41,.09),0 10px 20px -14px rgba(19,54,41,.42)",
-        "purpose": "La caja de producto parada sobre la repisa."
+        "purpose": "La caja de producto parada sobre la repisa, y la caja de la vitrina."
+      },
+      {
+        "name": "caja-vitrina-hover",
+        "value": "0 0 0 1px rgba(19,54,41,.12),0 16px 26px -16px rgba(19,54,41,.5)",
+        "purpose": "La caja de la vitrina levantada 2px, solo con mouse."
       },
       {
         "name": "caja-elegida",
@@ -423,7 +537,7 @@
       {
         "name": "curva",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "La curva de la casa: el piso que se coloca, el menú, la flecha que se corre, Agregar que se achica a .97."
+        "purpose": "La curva de la casa: el piso que se coloca, el menú, la flecha que se corre, Agregar y las cajas de la vitrina que se achican a .97."
       },
       {
         "name": "colocar",
@@ -434,6 +548,11 @@
         "name": "repisa",
         "value": "scrollBy 80% del ancho, smooth (auto con prefers-reduced-motion)",
         "purpose": "Lo que corre una flecha de la repisa: una tanda menos una caja."
+      },
+      {
+        "name": "vit-abre",
+        "value": ".24s cubic-bezier(.16,1,.3,1), desde opacity 0 y translateY(-6px)",
+        "purpose": "Lo que abre \"Ver más\" en un bloque de la vitrina; respuesta a un toque, no entrada. Con prefers-reduced-motion, de una."
       }
     ],
     "breakpoints": [
@@ -484,7 +603,7 @@
       "name": "Botón secundario",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Sobre placa, con borde que se oscurece al pasar el mouse.",
+      "description": "Sobre placa, con borde que se oscurece al pasar el mouse. \"Mandanos la foto de tu receta\" va siempre así, con el globo de WhatsApp.",
       "html": "<button class=\"ds-btn2\">Ver el catálogo</button>",
       "css": ".ds-btn2{display:inline-flex;align-items:center;height:50px;padding:0 24px;border:1px solid #B2BBB2;border-radius:8px;background:#FEFEFC;color:#16201B;font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-weight:650;font-size:.97rem;cursor:pointer;transition:border-color .2s ease,transform .15s cubic-bezier(.16,1,.3,1)}.ds-btn2:hover{border-color:#4A5851}.ds-btn2:active{transform:translateY(1px)}.ds-btn2:focus-visible{outline:3px solid #22604A;outline-offset:2px}"
     },
@@ -503,6 +622,14 @@
       "description": "La caja de búsqueda pegada bajo el header, con la lupa verde.",
       "html": "<label class=\"ds-caja\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" fill=\"none\" stroke=\"#22604A\" stroke-width=\"1.75\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg><input type=\"search\" placeholder=\"Buscá: gasa, jarabe, pañales...\"></label>",
       "css": ".ds-caja{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #B2BBB2;border-radius:12px;padding:0 8px 0 18px;box-shadow:0 1px 2px rgba(19,54,41,.06),0 10px 24px -16px rgba(19,54,41,.38);transition:border-color .2s ease,box-shadow .2s ease}.ds-caja:focus-within{border-color:#22604A;box-shadow:0 0 0 4px rgba(34,96,74,.14),0 10px 24px -16px rgba(19,54,41,.38)}.ds-caja input{flex:1;border:0;outline:0;background:none;font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-size:1.05rem;font-weight:500;color:#16201B;padding:16px 0}.ds-caja input::placeholder{color:#4A5851}"
+    },
+    {
+      "name": "El bloque de la vitrina",
+      "kind": "custom",
+      "refersTo": "vitrina-bloque",
+      "description": "Firma de la portada: una necesidad en su placa, la franja en el tono lleno con el nombre y la cuenta, las cajas blancas (marca e icono del tipo en la tinta del bloque sobre su claro, o la foto propia sobre blanco) y \"Ver más\" como pie.",
+      "html": "<section class=\"ds-vit\" data-tono=\"agua\"><div class=\"ds-rot\"><h3>Diabetes</h3><p class=\"ds-cta\">32 productos</p><p>Glucómetros, tiras, lancetas, insulina y jeringas.</p></div><ul class=\"ds-gr\"><li><a class=\"ds-p\" href=\"#\"><span class=\"ds-f\" data-marca=\"Glucometro\"></span><span class=\"ds-n\">Glucometro Accu-Chek Instant</span></a></li><li><a class=\"ds-p\" href=\"#\"><span class=\"ds-f\" data-marca=\"Metformina\"></span><span class=\"ds-n\">Metformina 850mg x 1 Tab. Uni.</span></a></li><li><a class=\"ds-p\" href=\"#\"><span class=\"ds-f\" data-marca=\"Jeringa Insulina\"></span><span class=\"ds-n\">Jeringa Insulina x 1 Nipro</span></a></li></ul><details class=\"ds-mas\"><summary>Ver 26 más</summary></details></section>",
+      "css": ".ds-vit{--fondo:#23656A;--claro:#DAECEC;max-width:560px;background:#F6F8F5;border-radius:10px;overflow:hidden;font-family:Archivo,\"Segoe UI\",system-ui,sans-serif;color:#16201B;box-shadow:0 0 0 1px rgba(19,54,41,.08),0 1px 2px rgba(19,54,41,.07),0 18px 38px -18px rgba(19,54,41,.34)}.ds-rot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 16px;background:var(--fondo);color:#fff;padding:18px 22px 16px}.ds-rot h3{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}.ds-rot p{grid-column:1/-1;margin:6px 0 0;font-size:.96rem;line-height:1.4;color:rgba(255,255,255,.88)}.ds-rot .ds-cta{grid-column:2;grid-row:1;margin:0;color:#fff;font-size:.9rem;font-weight:650;font-variant-numeric:tabular-nums}.ds-gr{list-style:none;margin:0;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ds-p{display:flex;flex-direction:column;height:100%;background:#FEFEFC;border-radius:10px;overflow:hidden;color:#16201B;text-decoration:none;box-shadow:0 0 0 1px rgba(19,54,41,.09),0 10px 20px -14px rgba(19,54,41,.42);transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .2s ease}.ds-f{position:relative;display:grid;aspect-ratio:1;place-items:end start;padding:12px;background:var(--claro)}.ds-f::after{content:attr(data-marca);color:var(--fondo);font-size:1.15rem;font-weight:800;line-height:1.04;letter-spacing:-.02em;overflow-wrap:anywhere}.ds-f::before{content:\"\";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:4px;border:2px solid var(--fondo);opacity:.8}.ds-n{min-height:calc(1.28em * 3 + 22px);padding:10px 12px 12px;font-size:.92rem;font-weight:600;line-height:1.28}.ds-p:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(19,54,41,.12),0 16px 26px -16px rgba(19,54,41,.5)}.ds-p:hover .ds-n{text-decoration:underline;text-decoration-color:#B2BBB2;text-underline-offset:3px}.ds-p:active{transform:scale(.97)}.ds-p:focus-visible{outline:2px solid #22604A;outline-offset:3px}.ds-mas summary{display:flex;align-items:center;justify-content:center;min-height:52px;border-top:1px solid #DADFD6;color:var(--fondo);font-weight:700;cursor:pointer;list-style:none;transition:transform .16s cubic-bezier(.16,1,.3,1),background-color .2s ease}.ds-mas summary::-webkit-details-marker{display:none}.ds-mas summary:hover{background:var(--claro)}.ds-mas summary:active{transform:scale(.97)}.ds-mas summary:focus-visible{outline:2px solid #22604A;outline-offset:-4px}"
     },
     {
       "name": "La repisa con sus cajas",
@@ -531,10 +658,11 @@
   ],
   "narrative": {
     "northStar": "El local por dentro.",
-    "overview": "**\"El local por dentro.\"** Todo el sitio sale del interior de la farmacia, que está en sus fotos: el piso de ladrillo hidráulico verde jade con cintas blancas y un taco negro en cada cruce, las paredes mostaza con su zócalo, la madera rojiza de los estantes y las cartulinas amarillas escritas a mano. Nadie más tiene ese local; es lo que separa este sitio de la farmacia de catálogo en serie (blanco clínico, cruz verde, tarjetas con icono).\n\nLa primera versión (30 de septiembre de 2026) tomó solo el piso y quedó gris, plana y vacía. La segunda tomó el local entero: piso, pared, madera y las fotos de verdad. La tercera lo hizo profesional: el mismo local dibujado con oficio, los pisos en tonos suaves verde sobre verde en vez de negro y blanco a todo contraste, las fotos a todo color, las razones en tarjetas con icono. La cuarta (29 de octubre de 2026) llevó el mismo mundo al catálogo: dejó de ser una tabla y pasó a ser los estantes del local.\n\nLa portada persuade: en una pantalla dice que es una farmacia de barrio real, con estantes llenos, y deja a mano WhatsApp y el catálogo. El catálogo opera: son los estantes del local, cada categoría una repisa con sus productos parados encima como cajas, y arriba de todo la repisa de lo más vendido. Lo único que importa ahí es encontrar un producto y mandarlo a la lista.",
+    "overview": "**\"El local por dentro.\"** Todo el sitio sale del interior de la farmacia, que está en sus fotos: el piso de ladrillo hidráulico verde jade con cintas blancas y un taco negro en cada cruce, las paredes mostaza con su zócalo, la madera rojiza de los estantes y las cartulinas amarillas escritas a mano. Nadie más tiene ese local; es lo que separa este sitio de la farmacia de catálogo en serie (blanco clínico, cruz verde, tarjetas con icono).\n\nLa primera versión (30 de septiembre de 2026) tomó solo el piso y quedó gris, plana y vacía. La segunda tomó el local entero: piso, pared, madera y las fotos de verdad. La tercera lo hizo profesional: el mismo local dibujado con oficio, los pisos en tonos suaves verde sobre verde en vez de negro y blanco a todo contraste, las fotos a todo color. La cuarta (29 de octubre de 2026) llevó el mismo mundo al catálogo: dejó de ser una tabla y pasó a ser los estantes del local. La quinta (7 de noviembre de 2026) cambió el cuerpo de la portada: el mosaico de rubros (\"Qué encontrás\") y la pared mostaza con las cuatro razones (\"Por qué la gente vuelve\") salieron, y en su lugar va la vitrina por necesidad, seis bloques con productos reales que muestran en vez de explicar.\n\nLa portada persuade: en una pantalla dice que es una farmacia de barrio real, con estantes llenos, y deja a mano WhatsApp y el catálogo; debajo, la vitrina deja encontrar el producto sin buscar, por lo que a uno le pasa. El catálogo opera: son los estantes del local, cada categoría una repisa con sus productos parados encima como cajas, y arriba de todo la repisa de lo más vendido. Lo único que importa ahí es encontrar un producto y mandarlo a la lista.",
     "keyCharacteristics": [
       "El hero es una escena: la pared arriba, el piso en perspectiva abajo, y la foto y su placa paradas encima.",
-      "El piso de ladrillo, la pared mostaza y la madera, cada uno con un significado fijo (ver la leyenda).",
+      "El piso de ladrillo y la madera, cada uno con un significado fijo (ver la leyenda).",
+      "La portada es una vitrina: seis bloques por necesidad, cada uno con su franja de color lleno y sus productos en cajas blancas.",
       "El catálogo es un estante: cajas paradas sobre el canto de madera, en repisas que se deslizan de costado.",
       "Fotos reales en lugar de adornos; las que no existen no se dibujan.",
       "Una sola familia tipográfica (Archivo), autoalojada, con saltos de peso claros.",
@@ -543,17 +671,17 @@
     "rules": [
       {
         "name": "The Craft Rule",
-        "body": "El local se cita, no se calca: los materiales van bajados de",
+        "body": "El local se cita, no se calca: los materiales van bajados de tono para acompañar a las fotos reales, nunca para competir con ellas.",
         "section": "overview"
       },
       {
         "name": "The Legend Rule",
-        "body": "El piso va donde se habla del lugar (hero, \"Qué encontrás\", Visitanos); la pared, donde habla la gente del local (\"Por qué la gente vuelve\"); la madera, como zócalo y canto de estante (el pie del encabezado del catálogo y el canto bajo cada repisa del catálogo, donde se paran los productos); la cenefa, en el borde del footer del catálogo. Fuera de ahí no aparecen. La madera nunca es un adorno: siempre sostiene algo.",
+        "body": "El piso va donde se habla del lugar (el hero y Visitanos); la madera, como zócalo y canto de estante (el zócalo del hero, el pie del encabezado del catálogo y el canto bajo cada repisa del catálogo, donde se paran los productos); la cenefa, en el borde del footer del catálogo. Fuera de ahí no aparecen. La madera nunca es un adorno: siempre sostiene algo. Por eso la vitrina de la portada va sin madera ni repisas: sus cajas no están paradas en el estante, están en bloques de color sobre el suelo. La pared mostaza ya no aparece desde que salió \"Por qué la gente vuelve\".",
         "section": "colors"
       },
       {
         "name": "The Cartulina Rule",
-        "body": "El amarillo nunca es un botón ni un fondo de sección. Si aparece en más de tres lugares por pantalla, dejó de marcar. Por eso el puesto de \"Lo más vendido\" va en blanco y no en cartulina.",
+        "body": "El amarillo nunca es un botón ni un fondo de sección. Si aparece en más de tres lugares por pantalla, dejó de marcar. Por eso el puesto de \"Lo más vendido\" va en blanco y no en cartulina, y la mostaza de la vitrina es el tono hondo (#7F620F), no la cartulina.",
         "section": "colors"
       },
       {
@@ -579,7 +707,7 @@
     ],
     "dos": [
       "**Do** usar solo fotos reales del local.",
-      "**Do** respetar la leyenda (piso, pared, madera, cenefa).",
+      "**Do** respetar la leyenda (piso, madera, cenefa).",
       "**Do** poner el canto de madera bajo cada repisa del catálogo, donde se paran los productos.",
       "**Do** dibujar el piso en tonos suaves y el taco en verde oscuro.",
       "**Do** mantener el suelo claro (#FFFFFF).",
@@ -587,21 +715,23 @@
       "**Do** dejar el titular del hero en tres renglones en escritorio.",
       "**Do** dibujar iconos nuevos en `Iconos.jsx` (rejilla 24, trazo 1.75).",
       "**Do** mantener una sola animación de entrada (el piso).",
-      "**Do** mostrar cada producto como una caja parada con su frente (foto, o marca en su tono).",
+      "**Do** mostrar cada producto como una caja con su frente (foto, o marca e icono en su tono).",
+      "**Do** darle a cada necesidad de la vitrina su tono lleno en la franja y su claro en los frentes.",
       "**Do** escribir el nombre del producto entero.",
       "**Do** dejar las flechas de la repisa solo para el mouse."
     ],
     "donts": [
       "**Don't** dibujar huecos de fotos que faltan: las que no existen no se muestran.",
-      "**Don't** usar el piso o la pared de fondo de adorno.",
-      "**Don't** usar la madera como franja decorativa donde no sostiene nada.",
+      "**Don't** usar el piso de fondo de adorno.",
+      "**Don't** usar la madera como franja decorativa donde no sostiene nada, ni ponerla en la vitrina de la portada.",
       "**Don't** volver al negro y blanco puros ni al verde saturado a todo contraste.",
       "**Don't** volver al gris cemento, al blanco hueso ni pasar a crema.",
       "**Don't** traer una segunda familia ni volver a Google Fonts.",
       "**Don't** subir el tope de 3.65rem.",
       "**Don't** usar emoji ni caracteres como ✕ o →.",
       "**Don't** volver a revelar cada sección al hacer scroll.",
-      "**Don't** volver a los renglones de tabla con el mismo icono repetido, ni meter las categorías en placas.",
+      "**Don't** volver a los renglones de tabla con el mismo icono repetido, ni meter las categorías del catálogo en placas.",
+      "**Don't** volver a un mosaico de rubros con icono ni a una fila de tarjetas iguales que explican en vez de mostrar productos.",
       "**Don't** cortarlo con puntos suspensivos ni \"limpiarlo\".",
       "**Don't** mostrar una barra de desplazamiento en la repisa.",
       "**Don't** usar píldoras (radio completo), halos, texto en degradé ni bordes laterales gruesos."

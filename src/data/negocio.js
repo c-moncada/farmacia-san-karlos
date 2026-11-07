@@ -121,8 +121,7 @@ export function conMayuscula(texto) {
    900px y por eso CORTE_MOVIL (Header.jsx e index.css) subió a 1040. */
 export const NAV = [
   { href: '/catalogo', texto: 'Catálogo' },
-  { href: '#que-encontras', texto: 'Qué encontrás' },
-  { href: '#por-que', texto: 'Por qué aquí' },
+  { href: '#vitrina', texto: 'Qué necesitás' },
   { href: '#local', texto: 'El local' },
   { href: '#preguntas', texto: 'Preguntas' },
   { href: '#visitanos', texto: 'Visitanos' },
@@ -158,53 +157,6 @@ export const CATEGORIAS = [
   'Servicio a domicilio',
 ];
 
-/* `ico` es el nombre de un trazo de components/Iconos.jsx, no un emoji:
-   el emoji lo dibuja cada sistema operativo a su manera y salía con un
-   color y un peso distintos en cada teléfono.
-
-   `categoria` es el nombre exacto de una categoría del catálogo
-   (backend/src/categorias.js): el título del rubro lleva a su página. Si un
-   día no coincide, o la categoría se queda sin productos, la compilación se
-   cae, porque el enlace apuntaría a una página que no existe. */
-export const RUBROS = [
-  {
-    ico: 'capsula',
-    titulo: 'Medicamentos de marca y genéricos',
-    texto:
-      'Siempre te mostramos la alternativa genérica equivalente para que tu tratamiento sea accesible.',
-  },
-  {
-    ico: 'gota',
-    titulo: 'Cosméticos y cuidado de la piel',
-    categoria: 'Cosméticos y cuidado de la piel',
-    texto:
-      'Te asesoramos según tu tipo de piel, con honestidad y sin empujarte productos que no necesitás.',
-  },
-  {
-    ico: 'hoja',
-    titulo: 'Vitaminas y suplementos',
-    categoria: 'Vitaminas y suplementos',
-    texto: 'Multivitamínicos, hierro, calcio y suplementos para acompañar tu día a día.',
-  },
-  {
-    ico: 'frasco',
-    titulo: 'Cuidado personal',
-    categoria: 'Higiene y cuidado personal',
-    texto: 'Higiene, cuidado del bebé, productos de uso diario para toda la familia.',
-  },
-  {
-    ico: 'botiquin',
-    titulo: 'Primeros auxilios',
-    categoria: 'Primeros auxilios y material médico',
-    texto: 'Vendas, gasas, antisépticos y todo lo básico para tener el botiquín de la casa listo.',
-  },
-  {
-    ico: 'moto',
-    titulo: 'Servicio a domicilio',
-    texto: 'Te llevamos el pedido hasta la puerta. Consultanos por la cobertura en tu zona.',
-  },
-];
-
 /* Preguntas frecuentes.
 
    No son de adorno: es el texto que hace que la página aparezca cuando
@@ -229,6 +181,12 @@ export const PREGUNTAS = [
     q: '¿Hacen entregas a domicilio?',
     r: `Sí, llevamos el pedido hasta tu puerta. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} o pasá a preguntar por la cobertura en tu zona.`,
   },
+  /* La del botón "Mandanos la foto de tu receta" de la vitrina y del
+     catálogo (7 de noviembre de 2026). */
+  {
+    q: '¿Puedo mandar la foto de mi receta por WhatsApp?',
+    r: `Sí. Mandanos la foto al ${NEGOCIO.telefono.visible} y te decimos al momento qué tenemos y cuánto cuesta.`,
+  },
   /* Confirmado por el usuario el 4 de noviembre de 2026: de Estados Unidos y
      España salen 1.580 impresiones en Search Console. Solo aceptan lempiras,
      ni dólares ni euros (lo pidió el usuario el mismo día): coincide con el
@@ -252,29 +210,108 @@ export const PREGUNTAS = [
   },
 ];
 
-/* `ico` es un trazo de components/Iconos.jsx, como en RUBROS. */
-export const RAZONES = [
+/* ---------------------------------------------------------------------------
+   La vitrina de la portada (#vitrina, src/catalogo/vitrina-html.js)
+
+   Desde el 7 de noviembre de 2026 la portada muestra productos en vez de
+   explicar: seis bloques por necesidad, cada uno con los más vendidos del
+   catálogo que le tocan. Reemplazó a "Qué encontrás" y a "Por qué la gente
+   vuelve", a pedido del usuario.
+
+   Un producto entra a un bloque cuando su nombre, o el primer renglón de su
+   nota (la composición, escrita con su fuente y aprobada), nombra un
+   principio activo o un aparato de `regla`. No es una recomendación ni una
+   búsqueda por síntoma (el buscador no la hace, a propósito): es la clase de
+   cada principio activo, la que trae cualquier vademécum. `excepto` mira solo
+   el nombre ("Pañal Adulto" no es de niños, "Cardiodelor" no es para el
+   dolor) y `categoria` suma una categoría entera del catálogo. Las reglas van
+   sobre normalizar() (mayúsculas, sin tildes), como las de categorías.
+
+   `texto` nombra lo que hay adentro: si un día se ocultan todos los de un
+   tipo, hay que sacarlo de la frase, como en INTRO_CATEGORIAS. `tono` es el
+   color del bloque (.vit-bloque[data-tono] en index.css). */
+export const NECESIDADES = [
   {
-    ico: 'persona',
-    titulo: 'Acá no sos un número de fila',
-    texto: 'Nos tomamos el tiempo que haga falta. Preguntá con confianza, para eso estamos.',
+    id: 'diabetes',
+    titulo: 'Diabetes',
+    texto: 'Metformina, glibenclamida, insulina, jeringas, el glucómetro y sus tiras.',
+    tono: 'agua',
+    regla:
+      /\b(METFORMINA|GLIBENCLAMIDA|GLIMEPIRIDA|GLICLAZIDA|SITAGLIPTINA|VILDAGLIPTINA|LINAGLIPTINA|DAPAGLIFLOZINA|EMPAGLIFLOZINA|PIOGLITAZONA|INSULINA|INSULEX|GLUCOMETRO|LANCETAS?|GLUCERNA|TIRAS REACTIVAS|TIRAS TRUE)\b/,
   },
   {
-    ico: 'charla',
-    titulo: 'Te explicamos cómo tomarlo',
-    texto: 'Dosis, horarios y precauciones, las veces que necesités escucharlo.',
+    id: 'corazon',
+    titulo: 'Presión y corazón',
+    texto: 'Losartán, irbesartán, enalapril, amlodipino, atorvastatina y la cardioaspirina.',
+    tono: 'madera',
+    regla:
+      /\b(LOSARTAN|IRBESARTAN|VALSARTAN|CANDESARTAN|TELMISARTAN|OLMESARTAN|AZILSARTAN|ENALAPRIL|CAPTOPRIL|LISINOPRIL|RAMIPRIL|AMLODIPINO|AMLODIPINA|NIFEDIPINA|ATENOLOL|METOPROLOL|BISOPROLOL|CARVEDILOL|PROPRANOLOL|NEBIVOLOL|HIDROCLOROTIAZIDA|CLORTALIDONA|INDAPAMIDA|ESPIRONOLACTONA|FUROSEMIDA|ATORVASTATINA|ROSUVASTATINA|SIMVASTATINA|PRAVASTATINA|EZETIMIBA|FENOFIBRATO|GEMFIBROZILO|CLOPIDOGREL|ISOSORBIDE|ISOSORBIDA|DIGOXINA|TENSIOMETRO|CARDIO\w*)\b/,
   },
   {
-    ico: 'capsula',
-    titulo: 'Siempre te ofrecemos el genérico',
-    texto: 'Si existe la alternativa equivalente más accesible, te la mostramos. Vos decidís.',
+    id: 'ninos',
+    titulo: 'Niños y bebés',
+    texto: 'Leches, Pedialyte, Gerber, pañales, mamaderas y medicina para niños.',
+    tono: 'mostaza',
+    categoria: 'Cuidado del bebé',
+    regla:
+      /\b(NINO|NINOS|NINA|INFANTIL|INFANTILES|PEDIATRIC|PEDIATRICO|PEDIATRICA|KIDS|BEBE|BEBES|BABY|GERBER|NESTOGENO|ENFAMIL|SIMILAC|NAN|NIDO|PEDIASURE|PEDIALYTE|PANAL|PANALES|HUGGIES|PAMPERS|CHUPETE|CHUPON|TETINAS?|MAMADERA|PACHA|BIBERON|MORDEDOR)\b/,
+    /* "Aspirina Niño" es la de 100 mg de Bayer (ver el tercer lote de fotos en
+       CLAUDE.md), y la aspirina no se le da a un niño: no va acá aunque el
+       nombre diga "Niño". Sigue en el catálogo. */
+    excepto: /\b(ADULTO|ASPIRINA)\b/,
   },
   {
-    ico: 'corazon',
-    titulo: 'Si volvés, te reconocemos',
-    texto: 'Te atiende siempre la misma gente. Con el tiempo ya sabemos qué usás.',
+    id: 'gripe',
+    titulo: 'Gripe y alergia',
+    texto: 'Antigripales, jarabes para la tos, Vick y antialérgicos como loratadina y cetirizina.',
+    tono: 'verde',
+    regla:
+      /\b(GRIPEX|TABCIN|COLDEX|ANTIGRIPAL|RESFRIADO|RESFRIOS?|ZEPOL|VICK|VAPORUB|SINUFAR|ALICOL|VISCOF|MUKSOLVE|BROMHEXINA|AMBROXOL|DEXTROMETORFANO|GUAIFENESINA|CARBOCISTEINA|ACETILCISTEINA|LORATADINA|DESLORATADINA|CETIRIZINA|LEVOCETIRIZINA|FEXOFENADINA|CLORFENAMINA|CLORFENIRAMINA|DIFENHIDRAMINA|FENILEFRINA|PSEUDOEFEDRINA|OXIMETAZOLINA|HEDERA|HIEDRA|SINUS|MULTISINT|MULTISINTOMAS)\b/,
+    excepto: /\bMUSCULAR\b/,
+  },
+  {
+    id: 'dolor',
+    titulo: 'Dolor y fiebre',
+    texto: 'Acetaminofén, ibuprofeno, diclofenaco, Panadol y Doloneurobión.',
+    tono: 'noche',
+    regla:
+      /\b(ACETAMINOFEN|PARACETAMOL|IBUPROFENO|NAPROXENO|DICLOFENACO?|KETOROLACO|KETOPROFENO|DEXKETOPROFENO|METAMIZOL|DIPIRONA|ASPIRINA|CELECOXIB|ETORICOXIB|MELOXICAM|NIMESULIDA|PANADOL|ADVIL|DOLO|DOLOFIN)\b/,
+    /* La aspirina del corazón y la de 100 mg que el sistema llama "Niño" no
+       son para el dolor ni para la fiebre de un niño. */
+    excepto: /\bCARDIO|\bASPIRINA NINO\b/,
+  },
+  {
+    id: 'estomago',
+    titulo: 'Estómago',
+    texto: 'Omeprazol, antiácidos, Peptobismol, sueros orales y fibra.',
+    tono: 'gris',
+    regla:
+      /\b(OMEPRAZOL|ESOMEPRAZOL|PANTOPRAZOL|LANSOPRAZOL|LANZOPRAZOL|RABEPRAZOL|RANITIDINA|FAMOTIDINA|SUCRALFATO|MAGNESIA|ALKA|ANDREWS|TUMS|PEPTO|PEPTOBISMOL|SUBSALICILATO|LOPERAMIDA|METOCLOPRAMIDA|DOMPERIDONA|SIMETICONA|DIMETICONA|HIOSCINA|BUTILHIOSCINA|BUSCAPINA|LACTULOSA|BISACODILO|PSYLLIUM|METAMUCIL|FIBRAFLAT|PEDIALYTE|ORALECTRIL|ELECTROLIT\w*|RACECADOTRILO)\b/,
+    excepto: /\bCHICLE\b/,
   },
 ];
+
+/* Lo que nunca va en la vitrina aunque coincida: los controlados (opioides,
+   benzodiacepinas, ergotamina, misoprostol). Siguen en el catálogo; la
+   portada no los muestra (ver el pendiente 4 de CLAUDE.md). */
+export const NO_EN_VITRINA =
+  /\b(TRAMADOL|TRAMACET|CODEINA|OXICODONA|MORFINA|CLONAZEPAM|RIVOTRIL|ALPRAZOLAM|DIAZEPAM|LORAZEPAM|BROMAZEPAM|CLORDIAZEPOXIDO|ZOLPIDEM|FENTERMINA|TERFAMEX|ERGOTAMINA|AVAMIGRAN|MISOPROSTOL|CYTOTEC|FENOBARBITAL)\b/;
+
+/* El botón de la receta, igual en la vitrina y en el catálogo: un nombre por
+   acción. */
+export const BOTON_RECETA = 'Mandanos la foto de tu receta';
+
+export const VITRINA = {
+  titulo: '¿Qué necesitás hoy?',
+  texto: 'Lo que más se lleva para cada necesidad. Tocá un producto para verlo y preguntanos por WhatsApp.',
+  catalogo: 'Ver todo el catálogo',
+  cuantos: (cuantos) => `${cuantos} productos`,
+  verMas: (cuantos) => `Ver ${cuantos} más`,
+  resto: (cuantos) => `Hay ${cuantos} más en el catálogo.`,
+  verMenos: 'Ver menos',
+  otraCosa: '¿Buscás otra cosa?',
+  aviso: 'Para los medicamentos que la requieren, traé tu receta.',
+};
 
 /* ---------------------------------------------------------------------------
    Catálogo (/catalogo)
@@ -453,6 +490,13 @@ export function mensajeBusquedaSinResultados(texto) {
 
 export function mensajeGeneral() {
   return 'Hola, les escribo desde la página. Quiero hacer una consulta.';
+}
+
+/* El botón de la receta (la vitrina y el catálogo). La foto la manda el
+   cliente después, en el mismo chat, y la lee una persona: el bot, si está
+   prendido, pasa las fotos a la farmacia. */
+export function mensajeReceta() {
+  return 'Hola, les escribo desde la página. Les mando la foto de mi receta para saber si tienen los medicamentos y cuánto cuestan.';
 }
 
 /* wa.me con el mensaje ya escrito. El único lugar donde se arma esa URL. */

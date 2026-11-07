@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boceto: la pizarra</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:Archivo,system-ui,sans-serif;color:#16201B;background:#fff}
+.piso{height:40px;background:
+  repeating-linear-gradient(90deg,transparent 0 36px,#F2F7F3 36px 40px),
+  repeating-linear-gradient(0deg,transparent 0 36px,#F2F7F3 36px 40px),#A9CDB9}
+.pizarra{background:#133629;color:#FEFEFC;height:860px;padding:40px 0 0;box-shadow:inset 0 10px 0 #9A3E22}
+.wrap{width:1200px;margin:0 auto}
+.cabeza{display:flex;justify-content:space-between;align-items:flex-end}
+h2{font-size:58px;font-weight:800;letter-spacing:-.035em;line-height:1}
+h2 span{text-decoration:underline;text-decoration-color:#F5D13D;text-decoration-thickness:6px;text-underline-offset:10px}
+.sub{font-size:19px;color:#BFD6C9;margin-top:12px}
+.btn{height:52px;padding:0 24px;border-radius:8px;display:inline-flex;align-items:center;font-weight:650;font-size:17px;white-space:nowrap}
+.claro{background:#FEFEFC;color:#133629}
+.borde{box-shadow:inset 0 0 0 1.5px #84B89D;color:#FEFEFC}
+.grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 44px;margin-top:34px}
+.bloque b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;padding-bottom:10px;border-bottom:3px solid #F5D13D;margin-bottom:12px}
+.bloque b small{font-size:16px;font-weight:600;color:#84B89D;letter-spacing:0;margin-left:8px}
+.bloque ul{list-style:none;columns:2;column-gap:18px}
+.bloque li{font-size:15px;line-height:1.25;padding:5px 0;color:#E9F1EC;break-inside:avoid;border-bottom:1px solid rgba(132,184,157,.18)}
+.bloque a{display:inline-block;margin-top:10px;font-size:16px;font-weight:650;color:#F5D13D}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.aviso{font-size:15px;color:#BFD6C9}
+.acc{display:flex;gap:12px}
+</style>
+</head>
+<body>
+<div class="piso"></div>
+<section class="pizarra">
+  <div class="wrap">
+    <div class="cabeza">
+      <div>
+        <h2>Lo que más se lleva, <span>por necesidad</span></h2>
+        <p class="sub">Tocá un producto para verlo, o preguntanos por WhatsApp.</p>
+      </div>
+      <a class="btn claro">Ver todo el catálogo</a>
+    </div>
+    <div class="grilla">
+      <div class="bloque"><b>Diabetes <small>14</small></b><ul>
+        <li>Glibenclamida ASOL x 1 Tab. Uni.</li><li>Jeringa Insulina x 1 Nipro</li><li>Metformina ASOL 850mg x 1 Tab. Uni.</li>
+        <li>Metformina Denk 500mg x 30 Tab.</li><li>Insulex N x 1 Frasco</li><li>Glimepirida Calox 4mg x 30 Tab</li>
+        <li>Glucometro True Result</li><li>Tiras Reactivas Optium x 50 Uni.</li></ul><a>Ver los 14 →</a></div>
+      <div class="bloque"><b>Presión y corazón <small>21</small></b><ul>
+        <li>Irbesartan 300mg ASOL x 1 Tab. Uni.</li><li>Enalapril ASOL. 20mg x 1 Tab. Uni.</li><li>Atenolol ASOL. 100mg x 1 Tab. Uni.</li>
+        <li>Amlodipino Calox 5mg x 1 Tab. Uni</li><li>Losartan ASOL. 100mg x 1Tab. Uni.</li><li>CardioAspirina Caja x 30 Tab.</li>
+        <li>Atorvastatina ASOL 40mg x 30 Tab.</li><li>Nifedipina Denk 20mg x 30 Comp.</li></ul><a>Ver los 21 →</a></div>
+      <div class="bloque"><b>Niños y bebés <small>79</small></b><ul>
+        <li>Panadol Niño x 1 Tab. Uni.</li><li>Gripex Niño x 1 Tab. Uni.</li><li>Tabcin Niño x 1 Tab.</li>
+        <li>Nestogeno 1 900 G.</li><li>Gerber Paso 2 Pera</li><li>Enfamil "1" 800G.</li>
+        <li>Pedialyte Coco 500ml</li><li>Neurofortan Infantil 240ml</li></ul><a>Ver los 79 →</a></div>
+      <div class="bloque"><b>Gripe y alergia <small>54</small></b><ul>
+        <li>Loratadina ASOL. x 1 Tab. Uni.</li><li>Viscof x 1 Cap. Uni.</li><li>Tabcin Morada G.T. x 2 Gelcaps</li>
+        <li>Cetirizina Calox x 1Tab. Uni.</li><li>Gripex Adulto x 1 Tab. Uni.</li><li>Vick x 1 Lata</li>
+        <li>Dolofin Antigripal x 1 Sobre</li><li>Delor Antigripal x 1 Sobre</li></ul><a>Ver los 54 →</a></div>
+      <div class="bloque"><b>Dolor y fiebre <small>29</small></b><ul>
+        <li>Acetaminofen ASOL. 500mg x 1 Tab. Uni.</li><li>Ibuprofeno ASOL 600mg x 1 GelCap</li><li>Panadol Ultra x 1 Sobre</li>
+        <li>Panadol Azul x 1 Sobre</li><li>Paracetamol 750mg Calox x 1 Tab. Uni.</li><li>Panadol Multisint. x 1 Sobre</li>
+        <li>Panadol Sinus x 1 Sobre</li><li>Ibuprofeno MK 600mg x 1Tab. Uni</li></ul><a>Ver los 29 →</a></div>
+      <div class="bloque"><b>Estómago <small>21</small></b><ul>
+        <li>Alka "AD" x 1 Tab. Uni.</li><li>Omeprazol ASOL 20mg x 1 Cap. Uni.</li><li>Sal Andrews Orig. x 1 Sobre</li>
+        <li>Esomeprazol ASOL 40mg x 1Tab. Uni.</li><li>Oralectril Manzana 450ml</li><li>Pantoprazol Calox 40mg x 1 Tab Uni</li>
+        <li>Pedialyte Fresa 500ml</li><li>Oralectril Cereza 450ml</li></ul><a>Ver los 21 →</a></div>
+    </div>
+    <div class="pie">
+      <p class="aviso">Para los medicamentos que la requieren, traé tu receta.</p>
+      <div class="acc">
+        <a class="btn borde">Mandanos la foto de tu receta</a>
+        <a class="btn claro">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

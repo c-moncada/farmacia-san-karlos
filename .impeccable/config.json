@@ -65,6 +65,33 @@
         ],
         "createdAt": "2026-10-30T14:41:44.071Z",
         "reason": "Claude: falso positivo. Es el marco del telefono con su pantalla adentro, no tarjetas anidadas."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "redes/reels/cartera/escena.html"
+        ],
+        "createdAt": "2026-11-04T19:15:10.872Z",
+        "reason": "Claude decided: #halo is the literal 'holy light' gag behind the Vaporú jar for ~2 s of the reel, synced to the choir; not a page background wash"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/pastillero.html"
+        ],
+        "createdAt": "2026-11-07T20:37:22.954Z",
+        "reason": "Claude: boceto descartado de la ronda de decisión del 7 nov 2026; nunca se publica"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/pizarra.html"
+        ],
+        "createdAt": "2026-11-07T20:37:23.459Z",
+        "reason": "Claude: boceto descartado de la ronda de decisión del 7 nov 2026; nunca se publica"
       }
     ]
   }

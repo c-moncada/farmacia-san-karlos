@@ -73,8 +73,12 @@ const PAGINAS = [
       ['el botón de WhatsApp', `href="https://wa.me/${WHATSAPP}?`],
       ['las preguntas frecuentes', '"@type": "FAQPage"'],
       ['el enlace al catálogo', enlaceA('/catalogo"')],
-      /* Los rubros del mosaico llevan a su categoría. Que esas páginas
-         existan se controla más abajo, cuando ya están armadas. */
+      /* La vitrina por necesidad (src/catalogo/vitrina-html.js): sus
+         productos llevan a su página y "¿Buscás otra cosa?" a cada
+         categoría. Que esas páginas existan se controla más abajo, cuando
+         ya están armadas. */
+      ['la vitrina', 'id="vitrina"'],
+      ['el enlace a la página de un producto', enlaceA('/producto/')],
       ['el enlace a la página de una categoría', enlaceA('/catalogo/')],
     ],
     sitemap: { changefreq: 'monthly', priority: '1.0' },
@@ -307,8 +311,9 @@ for (const [, destino] of htmlCatalogo.matchAll(ENLACE_INTERNO)) {
   if (!existentes.has(destino)) morir(`el catálogo enlaza a ${destino}, que no existe`);
 }
 
-/* Y los de la portada: los rubros llevan a la página de su categoría, que
-   deja de existir si la categoría se queda sin productos visibles. */
+/* Y los de la portada: la vitrina lleva a la página de cada uno de sus
+   productos y de cada categoría, que dejan de existir si el producto se
+   oculta o la categoría se queda sin productos visibles. */
 const htmlPortada = await readFile(path.join(dist, 'index.html'), 'utf8');
 for (const [, destino] of htmlPortada.matchAll(ENLACE_INTERNO)) {
   if (!existentes.has(destino)) morir(`la portada enlaza a ${destino}, que no existe`);

@@ -20,7 +20,7 @@
  */
 
 import { existe, FOTOS } from '../data/fotos.js';
-import { enlaceWhatsApp, FICHAS, mensajeGeneral } from '../data/negocio.js';
+import { BOTON_RECETA, enlaceWhatsApp, FICHAS, mensajeGeneral, mensajeReceta } from '../data/negocio.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
 
 /* El nombre de un producto sale de la base de datos de la farmacia y lleva
@@ -356,6 +356,11 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
   /* La cantidad de productos abre el párrafo y no va en un rótulo en
      mayúsculas sobre el titular: es un dato, se lee mejor como frase. */
   html += `<p class="lead">Son ${miles(productos.length)} productos. ${escapar(textos.comoPedir)}</p>`;
+  /* Quien viene con una receta de cuatro medicamentos no tiene por qué
+     buscarlos de a uno: manda la foto. */
+  html +=
+    `<a class="btn btn-s cat-receta" href="${escapar(enlaceWhatsApp(mensajeReceta()))}" target="_blank" rel="noopener">` +
+    `${icono('', ICONO_WHATSAPP)}${escapar(BOTON_RECETA)}</a>`;
   html += '</div>';
   html += htmlDeFotoEstantes();
   /* Abajo, el canto de madera del estante: de acá para abajo es el estante.

@@ -22,31 +22,18 @@ export function Hero() {
             <span className="destaca">Barrio Guanacaste</span>.
           </h1>
 
-          {/* Una lista de verdad dentro de un div: un <li> suelto dentro de
-              un <p> hace que el navegador cierre el párrafo. */}
-          <div className="lead">
-            <p>
-              <strong>Todo lo que necesitás, sin dar tantas vueltas.</strong> Te
-              hacemos la vida más fácil integrando salud, belleza y servicios en
-              un solo punto:
-            </p>
-            <ul className="lead-lista">
-              <li>
-                Ofrecemos una<strong> amplia variedad de medicamentos</strong>{" "}
-                para el tratamiento y manejo de diversas condiciones de salud.
-              </li>
-              <li>Cosméticos y productos de cuidado personal.</li>
-              <li>
-                Tus trámites al instante: Servicio de Rapibac, corresponsal de
-                Banco de Occidente, y recargas TIGO y Claro.
-              </li>
-              <li>
-                <strong>Servicio a domicilio:</strong> te llevamos el pedido
-                hasta la puerta.
-              </li>
-            </ul>
-            <p>Tus compras y gestiones en un mismo punto.</p>
-          </div>
+          {/* Una frase desde el 7 de noviembre de 2026 (lo eligió el usuario):
+              los productos se ven en la vitrina de abajo y no hace falta
+              contarlos acá. Se quedan los trámites, que traen gente al
+              mostrador. */}
+          <p className="lead">
+            <strong>
+              Medicamentos de marca y genéricos, cosméticos y servicio a
+              domicilio
+            </strong>
+            , y tus trámites al instante: Rapibac, corresponsal de Banco de
+            Occidente y recargas Tigo y Claro.
+          </p>
 
           {/* WhatsApp es lo que resuelve algo sin salir de casa (precio,
               disponibilidad, domicilio). Cómo llegar ya está en la placa de la

@@ -9,9 +9,8 @@ No hay que tocar el código: la página las detecta sola.
   interior.jpg    LISTA  el interior visto desde la puerta
   estantes.jpg    LISTA  los estantes, que se vea surtido
   cosmeticos.jpg  FALTA  la sección de cosméticos
-  mostrador.jpg   FALTA  atención al cliente / tu papá atendiendo
 
-Faltan 3: rotulo, cosmeticos, mostrador. La que más pesa de las que faltan es
+Faltan 2: rotulo y cosmeticos. La que más pesa de las que faltan es
 rotulo.jpg: la fachada que hay no muestra el letrero de la farmacia, así que
 por ahora nada en la foto del hero dice el nombre del negocio.
 
@@ -25,10 +24,9 @@ en su lugar y se puede ampliar haciendo clic. No hay que editar ningún
 componente: la compilación mira qué fotos hay en esta carpeta.
 
 Dónde va cada una: interior.jpg es la foto grande del hero (arriba de todo);
-estantes.jpg va en la pieza grande de "Qué encontrás" y en la galería;
-estantes, fachada, rotulo y cosmeticos forman la galería de "Conocé el local";
-mostrador.jpg es la foto alta y fija de "Por qué la gente vuelve" (sin ella,
-esa sección va solo con texto).
+estantes, fachada, rotulo y cosmeticos forman la galería de "Conocé el local",
+y estantes.jpg va también arriba del catálogo. (mostrador.jpg iba en "Por qué
+la gente vuelve", que salió de la portada el 7 de noviembre de 2026.)
 
 Después de copiarlas, volvé a publicar:
 
@@ -39,7 +37,6 @@ CÓMO DEBEN SER
 --------------
 - Con luz de día, sin filtros.
 - Horizontales de preferencia (interior.jpg y fachada.jpg van en grande, esas sí horizontales).
-- mostrador.jpg puede ser vertical, va en una columna alta.
 - Bajalas de peso antes de subirlas: que ninguna pase de ~400 KB.
   En el celular, "compartir > redimensionar" o cualquier compresor sirve.
   Si pesan mucho, la página carga lento en datos móviles y eso le importa a Google.

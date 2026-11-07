@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boceto: el recorrido del mostrador</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:Archivo,system-ui,sans-serif;color:#16201B;background:#fff}
+.piso{height:48px;background:
+  repeating-linear-gradient(90deg,transparent 0 44px,#F2F7F3 44px 48px),
+  repeating-linear-gradient(0deg,transparent 0 44px,#F2F7F3 44px 48px),#A9CDB9}
+.wrap{width:1200px;margin:0 auto}
+.cabeza{display:flex;justify-content:space-between;align-items:flex-end;margin-top:32px}
+h2{font-size:52px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.sub{font-size:19px;color:#4A5851;margin-top:10px}
+.btn{height:52px;padding:0 24px;border-radius:8px;display:inline-flex;align-items:center;font-weight:650;font-size:17px;white-space:nowrap}
+.p{background:#22604A;color:#fff;box-shadow:0 2px 0 #133629}
+.s{background:#fff;box-shadow:inset 0 0 0 1px #B2BBB2}
+.pista{display:flex;gap:22px;margin-top:26px;padding-left:120px;width:2600px}
+.parada{width:1090px;flex:none;background:#D6E7DD;border-radius:16px 16px 0 0;padding:26px 28px 0;display:grid;grid-template-columns:330px 1fr;gap:26px;position:relative}
+.parada.prox{width:600px;opacity:.9;background:#F4E1D6}
+.rotulo{display:flex;flex-direction:column;gap:12px;padding-bottom:30px}
+.num{font-size:17px;font-weight:800;color:#22604A}
+.rotulo b{font-size:76px;font-weight:800;letter-spacing:-.045em;line-height:.92;color:#133629}
+.prox .rotulo b{color:#9A3E22}
+.cartulina{align-self:flex-start;background:#F5D13D;color:#16201B;font-weight:800;font-size:17px;padding:8px 12px;border-radius:4px;transform:rotate(-2deg);box-shadow:0 6px 10px -6px rgba(80,32,14,.5)}
+.rotulo p{font-size:17px;color:#2F4A3D;line-height:1.4;max-width:300px}
+.vidrio{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start}
+.prod{border-radius:10px 10px 4px 4px;background:#FEFEFC;box-shadow:0 0 0 1px rgba(19,54,41,.1),0 10px 18px -14px rgba(19,54,41,.45);padding:9px;height:196px;display:flex;flex-direction:column;gap:8px}
+.frente{height:104px;border-radius:7px;background:#DAECEC;display:flex;align-items:flex-end;padding:9px;font-weight:800;font-size:21px;color:#23656A;line-height:1}
+.prod p{font-size:14px;font-weight:600;line-height:1.25}
+.canto{position:absolute;left:0;right:0;bottom:-16px;height:16px;background:#9A3E22;box-shadow:inset 0 3px 0 #B4583A,0 12px 14px -10px rgba(80,32,14,.45)}
+.riel{display:flex;align-items:center;gap:26px;margin-top:46px}
+.marcas{display:flex;gap:8px;flex:1}
+.marca{flex:1;border-top:4px solid #DADFD6;padding-top:10px;font-size:17px;font-weight:650;color:#4A5851}
+.marca.si{border-color:#22604A;color:#133629}
+.flecha{width:52px;height:52px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(19,54,41,.12),0 10px 22px -12px rgba(19,54,41,.5);display:grid;place-items:center;font-size:24px;color:#22604A;font-weight:800}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.aviso{font-size:15px;color:#4A5851}
+.acc{display:flex;gap:12px}
+</style>
+</head>
+<body>
+<div class="piso"></div>
+<div class="wrap">
+  <div class="cabeza">
+    <div>
+      <h2>Recorré el mostrador</h2>
+      <p class="sub">Seis paradas, una por necesidad. Deslizá para pasar a la siguiente.</p>
+    </div>
+    <a class="btn s">Ver todo el catálogo</a>
+  </div>
+</div>
+<div class="pista">
+  <section class="parada">
+    <div class="rotulo">
+      <span class="num">1 de 6</span>
+      <b>Diabetes</b>
+      <span class="cartulina">14 productos</span>
+      <p>Metformina, glibenclamida, insulina, el glucómetro y sus tiras.</p>
+    </div>
+    <div class="vidrio">
+      <div class="prod"><div class="frente">Glibenclamida</div><p>Glibenclamida ASOL x 1 Tab. Uni.</p></div>
+      <div class="prod"><div class="frente">Jeringa Insulina</div><p>Jeringa Insulina x 1 Nipro</p></div>
+      <div class="prod"><div class="frente">Metformina</div><p>Metformina ASOL 850mg x 1 Tab. Uni.</p></div>
+      <div class="prod"><div class="frente">Insulex</div><p>Insulex N x 1 Frasco</p></div>
+      <div class="prod"><div class="frente">Glimepirida</div><p>Glimepirida Calox 4mg x 30 Tab</p></div>
+      <div class="prod"><div class="frente">Glucometro</div><p>Glucometro True Result</p></div>
+      <div class="prod"><div class="frente">Tiras</div><p>Tiras Reactivas Optium x 50 Uni.</p></div>
+      <div class="prod"><div class="frente">Metformina Denk</div><p>Metformina Denk 1000mg x 30 Tab</p></div>
+    </div>
+    <div class="canto"></div>
+  </section>
+  <section class="parada prox">
+    <div class="rotulo">
+      <span class="num">2 de 6</span>
+      <b>Presión y corazón</b>
+      <span class="cartulina">21 productos</span>
+    </div>
+    <div class="vidrio"></div>
+    <div class="canto"></div>
+  </section>
+</div>
+<div class="wrap">
+  <div class="riel">
+    <div class="marcas">
+      <span class="marca si">Diabetes</span><span class="marca">Presión y corazón</span><span class="marca">Niños y bebés</span>
+      <span class="marca">Gripe y alergia</span><span class="marca">Dolor y fiebre</span><span class="marca">Estómago</span>
+    </div>
+    <span class="flecha">›</span>
+  </div>
+  <div class="pie">
+    <p class="aviso">Para los medicamentos que la requieren, traé tu receta.</p>
+    <div class="acc">
+      <a class="btn s">Mandanos la foto de tu receta</a>
+      <a class="btn p">Escribinos por WhatsApp</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
