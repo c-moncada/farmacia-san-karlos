@@ -1834,6 +1834,44 @@ hasta el 1 de noviembre): 16.456 impresiones, 226 clics, CTR 1,4 %, posición
   sale en el resultado de Google: lo más probable es que sean productos
   difíciles de conseguir, que se buscan más.
 
+**Quinta lectura** (leída el 7 de noviembre de 2026 en la consola, con datos
+hasta el 5, y Vercel Analytics del mismo día). La portada nueva (la vitrina)
+salió el 7: no está en estos datos.
+
+- 3 meses: 248 clics, 18,2 mil impresiones, CTR 1,4 %, posición 8,9. Portada:
+  25 clics, 1.317 impresiones, posición 4,1. Productos: 992 páginas, 223
+  clics, 15.762 impresiones, posición 9,0. `/catalogo` y las categorías: 322
+  impresiones y ningún clic.
+- **La última semana bajó.** Del 30 de octubre al 5 de noviembre contra la
+  semana anterior: los productos pasaron de 4.520 a 2.984 impresiones (−34 %)
+  y de 79 a 45 clics, con la posición de 8,4 a 9,8 (en las 705 páginas que
+  salieron las dos semanas, de 8,0 a 8,5). La portada subió: de 284 a 410
+  impresiones y de la posición 4,4 a 3,1. Por día: ~950 impresiones el 12 y
+  13 de octubre, ~650 del 19 al 1 de noviembre y ~430 del 2 al 5. Los que
+  más perdieron: Kemicol shampoo (69→14), Rubadol Forte (46→22), Tusifar
+  (33→11), Exgas Forte (32→11), Derminova-2 (22→3, de la posición 7 a la 36),
+  Fucifarm (20→2), Daflon 1000 (22→5).
+- **No es la indexación**: 2.140 indexadas (2.090 el 16 de octubre), 744
+  "descubierta, sin indexar" y 1 "rastreada, sin indexar".
+- Dos explicaciones posibles, sin forma de separarlas todavía: el fin del
+  empujón que Google les da a las páginas nuevas (el pico fue a mediados de
+  octubre y desde ahí baja), y el estante del 29 de octubre, que dejó a la
+  vista en `/catalogo` solo las repisas y esconde con CSS el resto de los
+  enlaces a productos (Google puede darles menos peso; las páginas de
+  categoría los siguen mostrando todos). Si la baja sigue, es lo primero
+  que hay que mirar. El título nuevo de los productos (4 de noviembre) es
+  demasiado reciente para leerlo.
+- Genéricas: "farmacias en tegucigalpa" en 15,2, "farmacias tegucigalpa" en
+  19,4, "farmacia en tegucigalpa" en 9,7; "farmacia san carlos" en 1. Las que
+  piden precio: 842 impresiones y 3 clics.
+- **Vercel, 30 días**: 538 visitantes, 3.166 páginas vistas, 73 % de rebote.
+  Llegan de Google 264, de Facebook 39 y de Instagram 3. Más vistas: la
+  portada (117) y `/catalogo` (68). El 81 % en el teléfono. Estados Unidos
+  suma el 28 % de los visitantes, pero solo el 5 % de los clics de Google, y
+  hay Países Bajos e Irlanda: casi todo eso son centros de datos, no
+  clientes. Últimos 7 días: 118 visitantes (−39 %), igual que la baja de
+  Search Console.
+
 ## Difusión: material para traer clientes (4 de noviembre de 2026)
 
 Pedido: "hacé el último esfuerzo de atraer más clientes". Imprimir el cartel
