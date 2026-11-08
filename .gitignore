@@ -10,6 +10,13 @@ backend/node_modules
 # Los reportes de a2 y los respaldos de backend/scripts/ventas.js: traen
 # ventas (y a veces costos), que no se publican.
 *.csv
+# La PC de la farmacia (pc-farmacia/): la clave, el registro y lo que se lee
+# de a2 se quedan en esa PC.
+pc-farmacia/config.json
+pc-farmacia/registro.txt
+pc-farmacia/reconocer.txt
+pc-farmacia/ultimo-envio.txt
+pc-farmacia/respaldo-a2-*/
 .vercel
 .DS_Store
 

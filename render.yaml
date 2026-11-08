@@ -30,6 +30,11 @@ services:
       # La clave del panel. La genera Render: se lee en Environment.
       - key: ADMIN_CLAVE
         generateValue: true
+      # La de la PC de la farmacia (pc-farmacia/a2.ps1): solo deja escribir
+      # precios y unidades en /api/a2. Se lee en Environment y se pega en el
+      # config.json de esa PC. Sin ella, /api/a2 da 404.
+      - key: A2_CLAVE
+        generateValue: true
       # Vercel > proyecto > Settings > Git > Deploy Hooks. Es lo que usa el
       # botón "Publicar cambios" del panel para recompilar el sitio.
       - key: VERCEL_DEPLOY_HOOK

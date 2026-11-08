@@ -12,6 +12,7 @@
  *   GET  /api/catalogo          lo público: lo que el sitio escribe en su HTML
  *   GET  /admin                 el panel
  *   *    /api/admin/...         lo que usa el panel, con la clave
+ *   POST /api/a2                precios y unidades desde la PC de la farmacia, con su clave
  *   *    /webhook/whatsapp      el bot (atencion.js), si tiene sus variables
  *
  * Sin framework: son una docena de rutas y la única dependencia es `pg`.
@@ -19,6 +20,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { filasDeA2, guardarDeA2 } from './a2.js';
 import { BOT_ACTIVO, MES_ACTUAL, webhookWhatsApp, whatsappDelSitio } from './atencion.js';
 import { CATEGORIAS, SIN_CATEGORIA, categorizar, normalizar } from './categorias.js';
 import { consulta, pool } from './db.js';
@@ -32,6 +34,10 @@ if (CLAVE.length < 16) {
   console.error('\n  Falta ADMIN_CLAVE (16 caracteres o más). Sin eso el panel no tiene llave.\n');
   process.exit(1);
 }
+
+/* La de la PC de la farmacia (pc-farmacia/a2.ps1): aparte de la del panel, para
+   que esa PC solo pueda escribir precios y unidades. Sin ella, /api/a2 no existe. */
+const CLAVE_A2 = (process.env.A2_CLAVE ?? '').length >= 16 ? process.env.A2_CLAVE : '';
 
 /* De dónde puede venir una foto y bajo qué licencia se publica. Las dos bases
    piden atribución (CC BY-SA), así que el sitio escribe estos créditos al pie
@@ -69,11 +75,11 @@ function json(res, estado, datos, extra = {}) {
   res.end(cuerpo);
 }
 
-async function leerCuerpo(req) {
+async function leerCuerpo(req, limite = 100_000) {
   let texto = '';
   for await (const trozo of req) {
     texto += trozo;
-    if (texto.length > 100_000) throw new Fallo(413, 'El pedido es demasiado grande.');
+    if (texto.length > limite) throw new Fallo(413, 'El pedido es demasiado grande.');
   }
   if (!texto) return {};
   try {
@@ -92,6 +98,7 @@ async function leerCuerpo(req) {
    protege.
 --------------------------------------------------------------------------- */
 const huellaClave = createHash('sha256').update(CLAVE).digest();
+const huellaA2 = createHash('sha256').update(CLAVE_A2).digest();
 const intentos = new Map();
 const VENTANA_MS = 15 * 60_000;
 
@@ -102,7 +109,7 @@ function ipDe(req) {
   return (cadena.at(-1).trim() || req.socket.remoteAddress) ?? '';
 }
 
-function exigirClave(req) {
+function exigirClave(req, esperada = huellaClave) {
   const ip = ipDe(req);
   const ahora = Date.now();
   const registro = intentos.get(ip);
@@ -112,7 +119,7 @@ function exigirClave(req) {
 
   const dada = String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
   const huella = createHash('sha256').update(dada).digest();
-  if (dada && timingSafeEqual(huella, huellaClave)) {
+  if (dada && timingSafeEqual(huella, esperada)) {
     intentos.delete(ip);
     return;
   }
@@ -398,6 +405,25 @@ async function publicar() {
 }
 
 /* ---------------------------------------------------------------------------
+   La PC de la farmacia: precios y unidades leídos de a2 (pc-farmacia/a2.ps1,
+   y lo que hace con ellos, en a2.js)
+--------------------------------------------------------------------------- */
+async function recibirDeA2(cuerpo) {
+  let leido;
+  try {
+    leido = filasDeA2(cuerpo.productos);
+  } catch (error) {
+    throw new Fallo(400, error.message);
+  }
+  return {
+    recibidos: cuerpo.productos.length,
+    productos: leido.filas.length,
+    descartados: leido.descartados,
+    ...(await guardarDeA2(leido.filas, consulta)),
+  };
+}
+
+/* ---------------------------------------------------------------------------
    Rutas
 --------------------------------------------------------------------------- */
 const paginaAdmin = await readFile(new URL('./admin.html', import.meta.url), 'utf8');
@@ -433,6 +459,12 @@ const servidor = createServer(async (req, res) => {
        lado, y no expone nada que no esté ya en el HTML publicado. */
     if (req.method === 'GET' && url.pathname === '/api/catalogo') {
       return json(res, 200, await catalogo(), { 'Access-Control-Allow-Origin': '*' });
+    }
+
+    /* Unas tres mil filas: no entran en los 100 KB del panel. */
+    if (CLAVE_A2 && req.method === 'POST' && url.pathname === '/api/a2') {
+      exigirClave(req, huellaA2);
+      return json(res, 200, await recibirDeA2(await leerCuerpo(req, 2_000_000)));
     }
 
     if (req.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/')) {

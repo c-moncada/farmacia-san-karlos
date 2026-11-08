@@ -56,6 +56,8 @@ tienen sus secciones propias más abajo.
 backend/     la API, el panel y el bot. Render (plan gratis, Ohio). Blueprint: render.yaml
              la base: Neon, proyecto farmacia-san-karlos (fragrant-shape-13966302),
              aws-us-east-2, base "farmacia"
+pc-farmacia/ el proceso de la PC de la farmacia: lee a2 cada hora y manda precios y
+             unidades a la API. PowerShell, se copia a C:\farmacia-a2 (ver su LEEME.md)
 ```
 
 **Los productos viven en la base, no en el repositorio.** El sitio los pide a
@@ -355,6 +357,8 @@ backend/db/notas.js           notas cargadas desde el repositorio (migrar las es
 backend/src/notas.js          las reglas de la nota (500 caracteres, sin precios), para el panel y migrar
 backend/src/ventas.js         lee el reporte de ventas de a2 (para scripts/ventas.js; lo prueba npm test)
 backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes, ventas
+backend/src/a2.js             lo que manda la PC de la farmacia: la clave de cada producto y la sentencia que guarda precios y unidades
+pc-farmacia/a2.ps1            el proceso de la PC de la farmacia: copia y lee las tablas de a2, y lo instala (a2.cmd, LEEME.md)
 render.yaml                   el Blueprint de Render
 ```
 
@@ -811,10 +815,12 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    **Del 1 de noviembre de 2026**: Jeringa Insulina x 1 Hospro, con el nombre
    armado como el de la Nipro. Falta lo mismo, y confirmar que se vende por
    unidad: la foto es de la caja de 100 (1cc 29G).
-8. **Prender el bot y hacer el proceso de la farmacia** (ver "El bot de WhatsApp").
-   El código del bot está en línea y apagado; prenderlo lo hace el usuario
-   (`backend/LEEME-bot.md`). El proceso no se puede escribir sin ver las tablas de
-   a2: faltan una copia de `Sinventario.*` y `Sfixed.*`.
+8. **Instalar el proceso en la PC de la farmacia y prender el bot** (ver "El
+   proceso de la PC de la farmacia" y "El bot de WhatsApp"). El proceso está
+   escrito y probado con tablas inventadas (8 de noviembre de 2026); falta
+   instalarlo allá con `pc-farmacia/LEEME.md`, y ahí `a2 reconocer` y `a2 buscar`
+   dicen en qué campos guarda a2 el precio y las unidades. El bot sigue apagado;
+   prenderlo lo hace el usuario (`backend/LEEME-bot.md`).
 9. **Lo que quedó para el usuario el 4 de noviembre de 2026**: todo
    preparado, nada publicado (ver "Difusión"):
    - Imprimir el cartel y las tarjetas (`redes/local/`), y poner las tarjetas
@@ -864,10 +870,11 @@ e553aea). Ese CSV ya no se usa: los productos se editan en el panel.
 La base guarda nombre, categoría, unidades vendidas (ordenan la cola de fotos
 y las listas del sitio; las cantidades no se publican), visible, la foto
 aprobada y la nota. Cada producto viaja como `[nombre, categoría, miniatura,
-nota]`, en orden de ventas. **No guarda costo, cantidades en existencia ni
-margen**: lo que no está en la base no se puede publicar por descuido. El precio
-de venta y si hay o no están aparte, en `precios`, y solo los lee el bot (ver "El
-bot de WhatsApp"): ni `/api/catalogo` ni el panel tocan esa tabla.
+nota]`, en orden de ventas. **No guarda costo ni margen**: lo que no está en la
+base no se puede publicar por descuido. El precio de venta y las unidades (desde
+el 8 de noviembre de 2026) están aparte, en `precios`, que escribe la PC de la
+farmacia (ver "El proceso de la PC de la farmacia"): ni `/api/catalogo` ni el
+panel tocan esa tabla.
 
 ### Los más vendidos primero, y el resumen (29 de octubre de 2026)
 
@@ -1621,31 +1628,60 @@ Render:             cliente ↔ WhatsApp ↔ bot ← precios
   nuevos (el `alter table productos` de `esquema.sql` bloquearía producción) y `rollback`.
   Y un `VERCEL_DEPLOY_HOOK` falso: el de `backend/.env` compilaría producción de verdad.
 
-### El proceso de la PC de la farmacia (sin hacer)
+### El proceso de la PC de la farmacia (8 de noviembre de 2026: escrito, falta instalarlo allá)
 
-Una tarea programada de Windows, cada hora, solo en el horario de la farmacia: lee a2,
-escribe `precios` y nada más. **No se escribió porque hay que ver las tablas**: sin eso,
-adivinaría qué columna es el precio.
+Pedido: que cada hora lea a2 y actualice los precios y las unidades, trabajando sobre una
+copia para no afectar a2, con un punto de restauración antes. Está en `pc-farmacia/`, en
+PowerShell 5.1, que viene con Windows 10 y 11: allá no se instala nada. Lo que recibe el
+servidor está en `backend/src/a2.js` (`POST /api/a2`). Cómo se instala:
+`pc-farmacia/LEEME.md`. Se escribió desde esta PC, que no tiene a2.
 
-- a2 guarda en DBISAM, sin servidor: un archivo por tabla. Según el blog de a2,
-  `Sinventario.dat` es el inventario y `Sfixed.dat` trae costos y precios. No se pudo
-  comprobar: a2 no está en esta PC.
-- El driver ODBC de DBISAM es pago. **PyDBISAM** (Python, ISC, solo lectura) lee los
-  `.dat` sin driver, pero no lee campos BLOB, no menciona tablas cifradas y su autor dice
-  que "probablemente apenas funciona" en una versión específica, seguramente la 4. Si el
-  precio estuviera en un BLOB, habría que ver otra cosa.
-- **Leer una copia, nunca el original**: acceder a esas tablas por fuera de a2 las puede
-  dejar inutilizables. Copiar los archivos a una carpeta temporal y leer ahí.
-- **Solo `precio` y `hay`.** Ni el costo ni las cantidades salen de esa PC, aunque estén
-  en la misma tabla. Sin la credencial de la base entera: una cuenta que solo pueda
-  escribir `precios`.
-- Que compare Postgres, en una sola sentencia (`insert … on conflict … where precio is
-  distinct from …`), y no un archivo local: no hay estado que se desincronice. Son unos
-  150 KB por hora y Neon despierto unos minutos, dentro del plan gratis.
-- A confirmar al ver las tablas: qué lista de precios se usa (a2 tiene varias), si el
-  precio trae el ISV (la medicina no lo lleva y los cosméticos sí) y cómo cruzar los nombres
-  con la base. La clave sale del nombre: lo renombrado en el panel queda sin precio hasta
-  corregirlo, y el proceso tiene que avisarlo, como `npm run ventas`.
+- **El formato** (DBISAM 4) sale de las notas de PyDBISAM: encabezado de 512 bytes, 768
+  por campo desde 0x200 y fichas de largo fijo con la marca de borrada adelante. PyDBISAM
+  no se usa: se cae entero con un tipo de campo que no conoce (un memo, por ejemplo), su
+  chequeo de vacío no anda (pregunta por una tupla, que siempre es verdadera) y pediría
+  instalar Python. El lector propio decodifica por el byte bajo del tipo y muestra en
+  crudo lo que no conoce. **No está probado contra una tabla real de a2**: la autoprueba
+  usa tablas inventadas con ese formato, cruzado a mano con el código de PyDBISAM (correr
+  PyDBISAM acá no se permitió: es código bajado de internet). Si la versión de a2 guarda
+  distinto o cifra las tablas, `a2 reconocer` lo dice y deja los primeros bytes en
+  `reconocer.txt`.
+- **Cómo no molesta a a2**: abre cada `.dat` solo para leer, con `FileShare` ReadWrite y
+  Delete (a2 sigue leyendo, escribiendo y renombrando), lo lee dos veces seguidas y sigue
+  solo si las dos lecturas dan la misma huella; si no, espera 10 s, y a la tercera saltea
+  la pasada. Lee de la copia, en una carpeta temporal que borra. Lo único que podría
+  chocar es que a2 abra una tabla en exclusiva (reindexar) en ese mismo instante.
+- **Qué campo es cada cosa no se adivina**: `config.json` dice `Tabla.Campo` para el
+  nombre, el precio y la existencia, y el campo del código de cada tabla si están en
+  tablas distintas. Con varias fichas por código (depósitos), las unidades se suman y el
+  precio es el de la primera. Se llena allá con `a2 reconocer` (la estructura de todas las
+  tablas, sin datos) y `a2 buscar` (todos los campos de una ficha), mirando un producto
+  cuyo precio y unidades se conocen. Siguen abiertas las preguntas de siempre: qué lista
+  de precios se usa (a2 tiene varias) y si el precio trae el ISV.
+- **Lo que sale de esa PC**: nombre, precio y unidades. El costo, no. La clave la arma el
+  servidor con `normalizar`, que sigue siendo una sola definición. Lo renombrado en el
+  panel o en a2 queda en `precios` sin producto, y el registro lo avisa con ejemplos.
+- **El servidor** (`guardarDeA2`) escribe en una sola sentencia y solo lo que cambió (`on
+  conflict … where (precio, existencia) is distinct from …`). Dos fichas que dan la misma
+  clave suman unidades y se quedan con el precio más alto. La PC no manda nada si la
+  lectura dio lo mismo que la última vez (`ultimo-envio.txt` guarda una huella), así que
+  sin ventas ni Render ni Neon se despiertan. Probado en Neon dentro de un `begin …
+  rollback`: inserta, la segunda vez no cambia nada y una unidad menos cambia una fila.
+- **La clave** es `A2_CLAVE`, aparte de la del panel. La genera Render; si el servicio no
+  la tomó del Blueprint, se crea a mano. Sin ella, `/api/a2` da 404. Comparte con el panel
+  el bloqueo de 10 intentos por IP.
+- **La tarea**: cada hora de 8:00 a.m. a 8:00 p.m., como SYSTEM (sin ventana encima de a2
+  y sin guardar contraseñas), que corre apenas se puede si la PC estaba apagada, con 15
+  minutos de tope. Si los datos de a2 están en la red, SYSTEM no los ve y `a2 instalar` no
+  instala nada. Antes de todo va `a2 respaldo`: el punto de restauración y una copia de la
+  carpeta de datos, porque el punto de restauración no vuelve atrás los datos de a2. Si la
+  protección del sistema está apagada, abre la ventana para prenderla; prenderla lo hace
+  la persona, no el script.
+- **`precios.existencia`** es nueva (`numeric(12,3)`, puede quedar negativa). El usuario
+  quiere que la página muestre las unidades. Eso no está hecho y cambia una regla ("No
+  publicar precios ni existencias"): falta decidir entre el número exacto con la hora y
+  "Disponible / Pocas unidades / Agotado", y que el dueño esté de acuerdo. Como el sitio es
+  estático, para que el número cambie hay que recompilar.
 
 ## Contexto: el Perfil de Empresa de Google
 
@@ -1965,7 +2001,7 @@ DuckDuckGo.
 - **Nada de `Product` ni `Offer` en el JSON-LD.** Google los exige con precio o reseñas, y sin eso son un error por página en Search Console; con precio, se rompe la regla de no publicar precios.
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
 - **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
-- **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE`, `VERCEL_DEPLOY_HOOK` y las cuatro `WHATSAPP_*` viven en Render (y en `backend/.env` en local, que git ignora).
+- **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE`, `A2_CLAVE`, `VERCEL_DEPLOY_HOOK` y las cuatro `WHATSAPP_*` viven en Render (y en `backend/.env` en local, que git ignora). `A2_CLAVE` está además en el `config.json` de la PC de la farmacia, que git también ignora.
 - **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido. La única excepción es la etiqueta "Posiblemente agotado" (ver su sección), pedida por el usuario el 17 de octubre de 2026: sin cantidades y sin sacar el WhatsApp. El bot dice precios, de a uno y por WhatsApp, que es lo mismo que hacía la farmacia: el sitio y `/api/catalogo` siguen sin ellos.
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
 - **No cambiar el nombre del negocio** ni agregarle palabras clave ("Farmacia San Karlos - los mejores precios..."). Causa suspensión directa.

@@ -4,10 +4,10 @@
 -- todo es "if not exists". Si algún día hay que cambiar una columna, se
 -- agrega una sentencia nueva al final, no se edita una vieja.
 --
--- Lo que NO está acá, a propósito: costo, margen y cantidades en existencia. Lo
--- que no se guarda no se puede publicar por descuido. El precio sí, desde
--- octubre de 2026, y aparte (tabla `precios`, al final): solo lo lee el bot, que
--- lo dice por WhatsApp como lo decía la farmacia. El sitio no publica precios.
+-- Lo que NO está acá, a propósito: costo y margen. Lo que no se guarda no se
+-- puede publicar por descuido. El precio sí, desde octubre de 2026, y las
+-- unidades desde noviembre, aparte (tabla `precios`, al final): las escribe la
+-- PC de la farmacia leyendo a2. El sitio no publica precios.
 
 create table if not exists productos (
   id          serial primary key,
@@ -102,7 +102,7 @@ create table if not exists notas_cargadas (
 -- escribe acá lo que lee de a2 y el bot lo lee para contestarle al cliente. Por
 -- la clave del producto (productos.clave), aparte de `productos` para que
 -- ninguna consulta del sitio o del panel se lo lleve sin querer. De a2 no viene
--- más que esto: ni el costo ni cuántas unidades quedan.
+-- más que esto: el costo no sale de esa PC.
 create table if not exists precios (
   clave       text primary key,
   precio      numeric(10, 2) not null check (precio >= 0),
@@ -123,3 +123,9 @@ create table if not exists mensajes_bot (
   mes      text primary key,
   enviados integer not null default 0
 );
+
+-- Cuántas unidades hay, según a2 (noviembre de 2026: el usuario quiere que la
+-- página las muestre). Con decimales porque a2 los acepta, y puede quedar
+-- negativa si se vendió sin existencia cargada. `hay` es esto mayor que 0.
+-- Null hasta la primera pasada del proceso de la PC de la farmacia.
+alter table precios add column if not exists existencia numeric(12, 3);
