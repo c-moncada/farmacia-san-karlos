@@ -20,10 +20,10 @@
  * main-ficha.jsx, con ?c=… o ?p=… en la dirección).
  *
  * LO QUE NO TIENEN, A PROPÓSITO
- * - Precio: lo da la farmacia por WhatsApp. Las unidades sí van, desde el 8
- *   de noviembre de 2026: las de a2, que la PC de la farmacia manda cada hora
- *   (pc-farmacia/). Sin ese dato, "Posiblemente agotado" en los que el
- *   inventario de agosto daba en 0 (src/data/agotados.txt). Ninguna de las dos
+ * - Cuántas unidades hay. Desde el 8 de noviembre de 2026 sí van el precio y
+ *   "Disponible" o "No disponible": los de a2, que la PC de la farmacia manda
+ *   cada hora (pc-farmacia/). Sin ese dato, "Posiblemente agotado" en los que
+ *   el inventario de agosto daba en 0 (src/data/agotados.txt). Nada de eso
  *   saca el WhatsApp.
  * - Marcado `Product`: Google lo exige con `offers` (precio) o reseñas, y uno
  *   sin eso es un error en Search Console por cada una de las 2.860 páginas.
@@ -39,7 +39,6 @@ import {
   NEGOCIO,
 } from '../data/negocio.js';
 import {
-  cuantas,
   escapar,
   fotoGrande,
   htmlDeAvisos,
@@ -52,6 +51,7 @@ import {
   icono,
   ICONO_WHATSAPP,
   miles,
+  precioEscrito,
   tipoDeCategoria,
 } from './lista-html.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
@@ -200,8 +200,8 @@ function htmlDeFotoGrande(nombre, foto, tipo) {
  */
 export function paginasDeFichas(categorias, productos, creditos = []) {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria, foto, nota, agotado, unidades] of productos) {
-    porCategoria[categoria]?.push([nombre, foto, nota, agotado, unidades]);
+  for (const [nombre, categoria, foto, nota, agotado, hay, precio] of productos) {
+    porCategoria[categoria]?.push([nombre, foto, nota, agotado, hay, precio]);
   }
 
   const paginas = [];
@@ -261,8 +261,8 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
     titulo: escapar(nombre),
     cuantos: grupo.length,
     items: grupo
-      .map(([producto, foto, , agotado, unidades]) =>
-        htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true, unidades }),
+      .map(([producto, foto, , agotado, hay, precio]) =>
+        htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true, hay, precio }),
       )
       .join(''),
   });
@@ -318,7 +318,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
 }
 
 function paginaDeProducto(categoria, grupo, indice, creditos) {
-  const [nombre, foto, nota, agotado, unidades] = grupo[indice];
+  const [nombre, foto, nota, agotado, hay, precio] = grupo[indice];
   const ruta = rutaProducto(nombre);
   const rutaCat = rutaCategoria(categoria.nombre);
   const tipo = tipoDeCategoria(categoria.nombre);
@@ -330,21 +330,22 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   html += htmlDeFotoGrande(nombre, foto, tipo);
   html += '<div class="ficha-texto">';
   html += `<h1>${escapar(nombre)}</h1>`;
-  /* Las unidades que hay según a2, el número tal cual, con la misma etiqueta
-     que en las listas. En 0, además, la invitación a preguntar: el número
-     puede tener hasta una hora. Sin el dato (a2 no tiene un producto con ese
-     nombre), lo de antes: "Posiblemente agotado" si el inventario de agosto
-     lo daba en 0. Los botones de abajo no cambian. */
-  if (unidades != null) {
-    html +=
-      `<p class="ficha-existencia"><span class="${unidades ? 'etiqueta-unidades' : 'etiqueta-agotado'}">` +
-      `${escapar(FICHAS.productoUnidades(cuantas(unidades), unidades))}</span>` +
-      `${unidades ? '' : ` ${escapar(FICHAS.productoAgotadoTexto)}`}</p>`;
-  } else if (agotado) {
-    html +=
-      `<p class="ficha-existencia"><span class="etiqueta-agotado">${escapar(FICHAS.productoAgotado)}</span>` +
-      ` ${escapar(FICHAS.productoAgotadoTexto)}</p>`;
+  /* El precio (el que paga el cliente, con ISV) y si hay según a2, en un solo
+     renglón: con uno más, en el teléfono el botón de WhatsApp se salía de la
+     primera pantalla. La etiqueta es la de las listas. "No disponible" lleva
+     además la invitación a preguntar, porque el dato puede tener hasta una
+     hora. Sin el dato (a2 no tiene un producto con ese nombre), lo de antes:
+     "Posiblemente agotado" si el inventario de agosto lo daba en 0. Los
+     botones de abajo no cambian. */
+  let estado = '';
+  if (hay === true) estado = `<span class="etiqueta-disponible">${escapar(FICHAS.productoDisponible)}</span>`;
+  else if (hay === false || agotado) {
+    estado =
+      `<span class="etiqueta-agotado">${escapar(hay === false ? FICHAS.productoNoDisponible : FICHAS.productoAgotado)}</span>` +
+      ` ${escapar(FICHAS.productoAgotadoTexto)}`;
   }
+  const precioHtml = precio ? `<strong class="ficha-precio">${escapar(precioEscrito(precio))}</strong>` : '';
+  if (precioHtml || estado) html += `<p class="ficha-existencia">${precioHtml}${estado}</p>`;
   /* Los botones van pegados al nombre, antes de la nota y del texto de
      siempre. Con la nota arriba, en el teléfono el de WhatsApp quedaba fuera
      de la primera pantalla en 9 de cada 10 páginas con nota (medido el 27 de
@@ -383,8 +384,8 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       titulo: escapar(FICHAS.masEn(categoria.nombre)),
       cuantos: cerca.length,
       items: cerca
-        .map(([otro, fotoOtro, , agotadoOtro, unidadesOtro]) =>
-          htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro, { conMarca: true, unidades: unidadesOtro }),
+        .map(([otro, fotoOtro, , agotadoOtro, hayOtro, precioOtro]) =>
+          htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro, { conMarca: true, hay: hayOtro, precio: precioOtro }),
         )
         .join(''),
       clase: 'ficha-vecinos',

@@ -13,8 +13,9 @@ espera y lo vuelve a intentar. Trabaja sobre la copia y la borra al terminar.
 **No hay que instalar nada**: es PowerShell, que ya viene con Windows 10 y 11.
 En Windows 7 u 8 no anda.
 
-La página muestra las unidades (el precio, no): en cada producto y en las
-cajas del catálogo, "8 unidades". Cuando cambian, la API le pide a Vercel que
+La página muestra el precio (con ISV) y "Disponible" o "No disponible", en
+cada producto y en las cajas del catálogo; cuántas unidades hay queda en la
+base y no se publica. Cuando algo de eso cambia, la API le pide a Vercel que
 vuelva a publicar el sitio, que tarda unos minutos.
 
 ## Una sola vez

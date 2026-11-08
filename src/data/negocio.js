@@ -323,14 +323,15 @@ export const VITRINA = {
 export const CATALOGO = {
   titulo: 'Todo lo que tenemos',
   tituloDestacado: 'en el estante',
-  /* La promesa de la página en una línea. Dice explícitamente que no hay
-     precios y por qué, para que nadie se vaya buscando algo que no está. */
+  /* La promesa de la página en una línea. Desde el 8 de noviembre de 2026
+     cada producto dice su precio y si hay, que salen de a2 cada hora: lo
+     dice, y que se confirma por WhatsApp, porque puede tener una hora. */
   entrada:
-    'Buscá lo que necesités y escribinos: te decimos al momento si lo tenemos y cuánto cuesta. El precio no lo publicamos porque cambia seguido y preferimos decírtelo bien.',
+    'Buscá lo que necesités: el precio y si hay salen de nuestro sistema y se actualizan cada hora. Escribinos y te lo confirmamos al momento.',
   /* Lo que se lee debajo del titular. `entrada` de arriba va también al
      JSON-LD, donde no tiene sentido decir "tocá": por eso son dos textos. */
   comoPedir:
-    'Agregá los que necesitás a tu lista y mandánosla por WhatsApp: te decimos al momento si los tenemos y cuánto cuestan. El precio no lo publicamos porque cambia seguido.',
+    'Agregá los que necesitás a tu lista y mandánosla por WhatsApp: te confirmamos al momento si los tenemos y cuánto es en total.',
   /* Corto a propósito: en un teléfono de 375px entran unos 30 caracteres y
      el anterior se cortaba a la mitad de un ejemplo. */
   placeholder: 'Buscá: gasa, jarabe, pañales…',
@@ -398,10 +399,9 @@ export const FICHAS = {
   descripcionCategoria: (categoria, cuantos, intro) =>
     `${cuantos} productos de ${categoria.toLowerCase()} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${intro} Consultá precio y disponibilidad por WhatsApp.`,
 
-  /* "Está en el catálogo" y no "lo tenemos": el catálogo sale del sistema de
-     la farmacia y no dice si hoy queda en el estante. Eso lo contesta la
-     farmacia, igual que el precio. */
-  productoLead: `Está en el catálogo de ${NEGOCIO.nombre}, sobre la ${NEGOCIO.direccion.calle.split(',')[0]}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Escribinos y te decimos al momento si lo tenemos y cuánto cuesta: el precio no lo publicamos porque cambia seguido.`,
+  /* El precio y si hay van arriba, junto al nombre, y salen de a2 cada hora:
+     pueden tener una hora, así que la farmacia lo confirma por WhatsApp. */
+  productoLead: `Está en el catálogo de ${NEGOCIO.nombre}, sobre la ${NEGOCIO.direccion.calle.split(',')[0]}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. El precio y si hay salen de nuestro sistema y se actualizan cada hora: escribinos y te lo confirmamos al momento.`,
   /* Sin punto después del domingo: el de "p.m." ya cierra la oración. */
   productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto} Llevamos pedidos a domicilio.`,
   productoPreguntar: 'Preguntar por WhatsApp',
@@ -412,11 +412,12 @@ export const FICHAS = {
      que `productoAgotado`, escrita en el CSS. */
   productoAgotado: 'Posiblemente agotado',
   productoAgotadoTexto: 'Puede que ya haya llegado: preguntanos igual.',
-  /* Las unidades que hay según a2, que la PC de la farmacia manda cada hora:
-     el número tal cual, sin hora ni rangos (lo pidió el usuario el 8 de
-     noviembre de 2026: "si hay 8 unidades, que ponga 8 y ya"). La etiqueta
-     de las listas dice lo mismo, escrita en el CSS ([data-u]). */
-  productoUnidades: (cuantas, n) => `${cuantas} ${n === 1 ? 'unidad' : 'unidades'}`,
+  /* Si hay o no según a2, que la PC de la farmacia manda cada hora. El 8 de
+     noviembre de 2026 el usuario pidió primero el número de unidades y el
+     mismo día lo cambió: "solo disponible o no disponible". Las listas dicen
+     lo mismo, escrito en el CSS ([data-hay], [data-nohay]). */
+  productoDisponible: 'Disponible',
+  productoNoDisponible: 'No disponible',
   /* Los vecinos del producto en orden alfabético (las listas van por
      ventas): otras presentaciones del mismo producto, casi siempre. */
   masEn: (categoria) => `Más en ${categoria}`,
