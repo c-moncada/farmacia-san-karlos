@@ -133,10 +133,14 @@ function exigirClave(req, esperada = huellaClave) {
    Público: el catálogo que el sitio escribe en su HTML
 --------------------------------------------------------------------------- */
 async function catalogo() {
-  /* De `precios`, solo las unidades: la página las muestra desde el 8 de
-     noviembre de 2026 (pedido del usuario). El precio no sale de acá. */
+  /* De `precios`, si hay y el precio: la página muestra "Disponible" o "No
+     disponible" y el precio desde el 8 de noviembre de 2026 (pedido del
+     usuario). Los escribe la PC de la farmacia leyendo a2, cada hora. Cuántas
+     unidades hay no sale de acá: este pedido es público y el usuario no
+     quiere mostrarlas. */
   const { rows } = await consulta(
-    `select p.nombre, p.categoria, p.vendidas, p.imagen_miniatura, p.imagen_fuente, p.nota, pr.existencia
+    `select p.nombre, p.categoria, p.vendidas, p.imagen_miniatura, p.imagen_fuente, p.nota,
+            pr.hay, pr.precio
        from productos p left join precios pr on pr.clave = p.clave
       where p.visible`,
   );
@@ -172,8 +176,9 @@ async function catalogo() {
          sea un enlace que se puede compartir. */
       ancla: `c${i}-${normalizar(nombre).toLowerCase().replace(/ /g, '-')}`,
     })),
-    /* [nombre, índice de categoría, miniatura o null, nota o null, unidades o
-       null], en orden de ventas. Las unidades son las de a2, que manda la PC
+    /* [nombre, índice de categoría, miniatura o null, nota o null, si hay
+       (true o false) o null, precio o null], en orden de ventas. Si hay y el
+       precio (el que paga el cliente, con ISV) son los de a2, que manda la PC
        de la farmacia; null, si a2 no lo tiene con ese nombre. Arreglos y no
        objetos: repetir las claves 2.860 veces no dice nada nuevo. */
     productos: rows.map((r) => [
@@ -181,7 +186,8 @@ async function catalogo() {
       indice.get(r.categoria),
       r.imagen_miniatura ?? null,
       r.nota ?? null,
-      r.existencia === null ? null : Number(r.existencia),
+      r.hay ?? null,
+      r.precio === null ? null : Number(r.precio),
     ]),
     creditos: [...creditos].map(([fuente, n]) => ({ fuente, cuenta: n, ...FUENTES[fuente] })),
   };
@@ -426,11 +432,11 @@ async function recibirDeA2(cuerpo) {
     throw new Fallo(400, error.message);
   }
   const guardado = await guardarDeA2(leido.filas, consulta);
-  /* El sitio es estático: las unidades nuevas se ven cuando Vercel vuelve a
-     compilar. Solo si cambió algo que la página muestra (las unidades de un
-     producto visible), no por un precio. Casi siempre es una vez por hora en
-     el horario de la farmacia, y publica también lo que haya quedado sin
-     publicar en el panel. */
+  /* El sitio es estático: lo nuevo se ve cuando Vercel vuelve a compilar.
+     Solo si cambió algo que la página muestra: que un producto visible pase
+     a haber o a no haber, o su precio. Vender una de cinco no publica nada.
+     Cada compilación publica también lo que haya quedado sin publicar en el
+     panel. */
   let publicado = null;
   if (guardado.enElSitio > 0 && PUEDE_PUBLICAR) publicado = (await pedirCompilacion()).ok;
   return {

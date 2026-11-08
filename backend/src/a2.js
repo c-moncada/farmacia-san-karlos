@@ -55,7 +55,7 @@ export async function guardarDeA2(filas, consulta) {
        select * from unnest($1::text[], $2::numeric[], $3::numeric[])
      ), previos as (
        -- Lo de antes: todas las partes de la sentencia ven la tabla como estaba.
-       select clave, existencia from precios where clave = any($1::text[])
+       select clave, hay, precio from precios where clave = any($1::text[])
      ), cambiados as (
        insert into precios (clave, precio, hay, existencia)
        select clave, precio, existencia > 0, existencia from nuevos
@@ -67,11 +67,12 @@ export async function guardarDeA2(filas, consulta) {
        returning 1
      )
      select (select count(*)::int from cambiados) as cambiados,
-            -- Lo que cambia en la página: las unidades de un producto visible.
+            -- Lo que cambia en la página: que un producto visible pase a haber o
+            -- a no haber, o su precio. Cuántas unidades hay no se muestra.
             (select count(*)::int from nuevos n
                join productos p on p.clave = n.clave and p.visible
                left join previos v on v.clave = n.clave
-              where v.existencia is distinct from n.existencia) as en_el_sitio,
+              where (v.hay, v.precio) is distinct from (n.existencia > 0, n.precio)) as en_el_sitio,
             array(select n.clave from nuevos n
                    where not exists (select 1 from productos p where p.clave = n.clave)
                    order by n.clave) as sin_producto`,
