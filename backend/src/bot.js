@@ -177,10 +177,7 @@ function leerCantidad(texto) {
    (mensajeProducto y mensajeLista en src/data/negocio.js; bot.test.js prueba
    que se sigan entendiendo). */
 function nombresDelSitio(texto) {
-  const renglones = texto.split('\n').filter((linea) => linea.startsWith('- ')).map((linea) => linea.slice(2).trim());
-  if (renglones.length) return renglones;
-  const uno = texto.match(/Quisiera pedir (.+)\.$/);
-  return uno ? [uno[1]] : [];
+  return texto.split('\n').filter((linea) => linea.startsWith('- ')).map((linea) => linea.slice(2).trim());
 }
 
 /* ---------------------------------------------------------------------------
