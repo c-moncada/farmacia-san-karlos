@@ -24,7 +24,7 @@
     a2 autoprueba       prueba el lector con unas tablas inventadas, sin tocar a2
     a2 reconocer        dónde están las tablas y qué campos tiene cada una (reconocer.txt)
     a2 buscar <texto>   todos los campos de las fichas que dicen eso
-    a2 probar           lo que se mandaría, sin mandar nada
+    a2 probar [texto]   lo que se mandaría, sin mandar nada (con texto, solo esos productos)
     a2                  lee y manda: lo que corre cada hora
     a2 instalar         programa la tarea, cada hora de 8:00 a.m. a 8:00 p.m. (pide administrador)
     a2 quitar           la saca
@@ -268,8 +268,10 @@ function Leer-Productos($config) {
 
   # El precio y las unidades salen de la misma ficha si están en la tabla del
   # nombre; si no, se cruzan por el código del producto. Si una tabla tiene
-  # varias fichas por código (una por depósito, por ejemplo), las unidades se
-  # suman y el precio es el de la primera.
+  # varias fichas por código, las unidades se suman (en esta farmacia, SinvDep
+  # tiene una por lote y depósito) y el precio es el de la ficha más nueva (en
+  # Sinvlote hay un lote por compra, y cada uno con su precio: el nuevo trae
+  # el de hoy, que es el que muestra a2).
   $enBase = @{}
   $porCodigo = @{}
   $cCodigo = $null
@@ -289,12 +291,24 @@ function Leer-Productos($config) {
     }
     $cCodigo = Campo $base $codigoBase
     $cc = Campo $t $codigoAca
+    # La ficha más nueva: la de BASE_AUTOINCREMENT más alto (el número que
+    # DBISAM le pone a cada ficha al crearla) o, sin ese campo, la última.
+    $cOrden = @($t.Campos | Where-Object { $_.Nombre -eq 'BASE_AUTOINCREMENT' })[0]
     $mapa = @{}
+    $ordenDe = @{}
     foreach ($i in $t.Activas) {
       $codigo = [string](Valor $t $cc $i)
       $v = [double](Valor $t $c $i)
-      if ($que -eq 'existencia') { $mapa[$codigo] = [double]$mapa[$codigo] + $v }
-      elseif (-not $mapa.ContainsKey($codigo)) { $mapa[$codigo] = $v }
+      if ($que -eq 'existencia') {
+        $mapa[$codigo] = [double]$mapa[$codigo] + $v
+        continue
+      }
+      $orden = [double]$i
+      if ($cOrden) { $orden = [double](Valor $t $cOrden $i) }
+      if (-not $mapa.ContainsKey($codigo) -or $orden -ge $ordenDe[$codigo]) {
+        $mapa[$codigo] = $v
+        $ordenDe[$codigo] = $orden
+      }
     }
     $porCodigo[$que] = $mapa
   }
@@ -309,9 +323,10 @@ function Leer-Productos($config) {
     if ($enBase.precio) { $precio = [double](Valor $base $enBase.precio $i) }
     elseif ($porCodigo.precio.ContainsKey($codigo)) { $precio = $porCodigo.precio[$codigo] }
     else {
-      # Sin ficha de precio: casi siempre, una ficha muerta.
+      # Sin ficha de precio va con 0, que para la base es "sin precio": las
+      # unidades sirven igual.
+      $precio = 0
       $sinPrecio++
-      continue
     }
     # Sin fichas de existencia (una tabla por depósito sin ese código): 0.
     if ($enBase.existencia) { $existencia = [double](Valor $base $enBase.existencia $i) }
@@ -513,15 +528,22 @@ function Buscar([string]$texto, [string[]]$nombres) {
   }
 }
 
-function Probar {
+# Con texto, solo los productos cuyo nombre lo dice: para comparar con a2 los
+# que uno conoce (a2 probar "acetaminofen asol").
+function Probar([string]$texto) {
   $config = Leer-Config
   $r = Leer-Productos $config
+  $ver = New-Object Collections.Generic.List[object]
+  foreach ($fila in $r.Lista) {
+    if (-not $texto -or $fila[0].IndexOf($texto, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $ver.Add($fila) }
+  }
   Write-Host ''
   Write-Host ('{0,-56} {1,10} {2,9}' -f 'Producto, como está en a2', 'Precio', 'Unidades')
-  for ($i = 0; $i -lt [Math]::Min(15, $r.Lista.Count); $i++) {
-    $fila = $r.Lista[$i]
+  for ($i = 0; $i -lt [Math]::Min(15, $ver.Count); $i++) {
+    $fila = $ver[$i]
     Write-Host ('{0,-56} {1,10:N2} {2,9:N0}' -f $fila[0], $fila[1], $fila[2])
   }
+  if ($texto -and $ver.Count -eq 0) { Write-Host ('Ningún producto dice "{0}".' -f $texto) }
   $enCero = 0
   $sinUnidades = 0
   foreach ($fila in $r.Lista) {
@@ -530,7 +552,7 @@ function Probar {
   }
   Write-Host ''
   Write-Host ('{0:N0} productos para mandar: {1:N0} con precio 0 y {2:N0} sin unidades.' -f $r.Lista.Count, $enCero, $sinUnidades)
-  if ($r.SinPrecio) { Write-Host ('Fichas sin precio en {1}, que no se mandan: {0:N0}.' -f $r.SinPrecio, $config.precio) }
+  if ($r.SinPrecio) { Write-Host ('Sin ficha en {1} (van con precio 0, que es "sin precio"): {0:N0}.' -f $r.SinPrecio, $config.precio) }
   foreach ($aviso in $r.Avisos) { Write-Host "Ojo: $aviso" -ForegroundColor Yellow }
   if (-not $config.clave) { Write-Host 'Para mandar, falta "clave" en config.json (LEEME.md, paso 8).' }
   Write-Host 'No se mandó nada: esto es para mirar. Compará unos cuantos con lo que dice a2.'
@@ -576,8 +598,13 @@ function Escribir-TablaDePrueba([string]$ruta, $campos, $fichas) {
   $posicion = 0x1F
   foreach ($c in $campos) {
     $posiciones += $posicion
-    # La marca de vacío y el dato: el texto lleva su largo más el 0 del final; el decimal, 8.
-    if ($c[1] -eq 1) { $posicion += $c[2] + 2 } else { $posicion += 9 }
+    # La marca de vacío y el dato: el texto lleva su largo más el 0 del final;
+    # el entero, 4; el decimal, 8.
+    switch ($c[1] -band 0xFF) {
+      1 { $posicion += $c[2] + 2 }
+      6 { $posicion += 5 }
+      default { $posicion += 9 }
+    }
   }
   $largoFila = $posicion
   $inicio = 0x200 + $campos.Count * 768
@@ -603,8 +630,11 @@ function Escribir-TablaDePrueba([string]$ruta, $campos, $fichas) {
     for ($i = 0; $i -lt $campos.Count; $i++) {
       $p = $base + $posiciones[$i]
       $d[$p] = 1
-      if ($campos[$i][1] -eq 1) { $cp1252.GetBytes([string]$fichas[$f][$i + 1]).CopyTo($d, $p + 1) }
-      else { [BitConverter]::GetBytes([double]$fichas[$f][$i + 1]).CopyTo($d, $p + 1) }
+      switch ($campos[$i][1] -band 0xFF) {
+        1 { $cp1252.GetBytes([string]$fichas[$f][$i + 1]).CopyTo($d, $p + 1) }
+        6 { [BitConverter]::GetBytes([int32]$fichas[$f][$i + 1]).CopyTo($d, $p + 1) }
+        default { [BitConverter]::GetBytes([double]$fichas[$f][$i + 1]).CopyTo($d, $p + 1) }
+      }
     }
   }
   [IO.File]::WriteAllBytes($ruta, $d)
@@ -621,22 +651,29 @@ function Autoprueba {
       @($false, '003', 'Gasa Esteril x 1', 0.5),
       @($false, '004', 'Sin ficha de precio', 3)
     )
-    Escribir-TablaDePrueba (Join-Path $carpeta 'Sfixed.dat') @(@('FT_CODIGO', 1, 10), @('FT_PRECIO', 5383, 0)) @(
-      @($false, '001', 95.5), @($false, '002', 7), @($false, '003', 2.5)
+    # Como en a2: un lote por compra, cada uno con su precio. El más nuevo
+    # (BASE_AUTOINCREMENT más alto) va en el medio del archivo a propósito:
+    # ni "el primero" ni "el último" darían 95.5.
+    Escribir-TablaDePrueba (Join-Path $carpeta 'Sinvlote.dat') @(
+      @('FL_CODIGO', 1, 10), @('FL_PRECIO', 5383, 0), @('BASE_AUTOINCREMENT', 7430, 0)
+    ) @(
+      @($false, '001', 1, 779), @($false, '001', 95.5, 10012), @($false, '001', 80, 900),
+      @($false, '002', 7, 5), @($false, '003', 2.5, 500)
     )
-    Escribir-TablaDePrueba (Join-Path $carpeta 'Sinvdep.dat') @(@('FD_CODIGO', 1, 10), @('FD_EXISTENCIA', 7, 0)) @(
+    # Las unidades, una ficha por lote y depósito: se suman.
+    Escribir-TablaDePrueba (Join-Path $carpeta 'SinvDep.dat') @(@('FT_CODIGOPRODUCTO', 1, 10), @('FT_EXISTENCIA', 5383, 0)) @(
       @($false, '001', 10), @($false, '003', 0), @($false, '001', 2)
     )
     $config = [pscustomobject]@{
       carpeta    = $carpeta
       nombre     = 'Sinventario.FI_DESCRIPCION'
-      precio     = 'Sfixed.FT_PRECIO'
-      existencia = 'Sinvdep.FD_EXISTENCIA'
-      codigo     = [pscustomobject]@{ Sinventario = 'FI_CODIGO'; Sfixed = 'FT_CODIGO'; Sinvdep = 'FD_CODIGO' }
+      precio     = 'Sinvlote.FL_PRECIO'
+      existencia = 'SinvDep.FT_EXISTENCIA'
+      codigo     = [pscustomobject]@{ Sinventario = 'FI_CODIGO'; Sinvlote = 'FL_CODIGO'; SinvDep = 'FT_CODIGOPRODUCTO' }
     }
     $r = Leer-Productos $config
     $salio = @(foreach ($fila in $r.Lista) { '{0} | {1} | {2}' -f $fila[0], $fila[1].ToString([cultureinfo]::InvariantCulture), $fila[2] }) -join "`n"
-    $esperado = "Pañal Niño ""P"" x 14 | 95.5 | 12`nGasa Esteril x 1 | 2.5 | 0"
+    $esperado = "Pañal Niño ""P"" x 14 | 95.5 | 12`nGasa Esteril x 1 | 2.5 | 0`nSin ficha de precio | 0 | 0"
     if ($salio -ne $esperado -or $r.SinPrecio -ne 1 -or $r.Avisos.Count -ne 0) {
       throw "la autoprueba falló. Tenía que salir:`n$esperado`nY salió:`n$salio`n(sin precio: $($r.SinPrecio); avisos: $($r.Avisos -join '; '))"
     }
@@ -657,7 +694,7 @@ try {
     'autoprueba' { Autoprueba }
     'reconocer' { Reconocer }
     'buscar' { Buscar $Texto @($Tablas -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
-    'probar' { Probar }
+    'probar' { Probar $Texto }
     'instalar' { if (Como-Administrador) { Instalar } }
     'quitar' { if (Como-Administrador) { Quitar } }
     default { throw "no conozco ""$Accion"". Se usa: a2 respaldo | autoprueba | reconocer | buscar <texto> | probar | instalar | quitar, o a2 solo, que lee y manda." }

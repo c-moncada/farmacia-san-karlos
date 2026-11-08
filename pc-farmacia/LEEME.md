@@ -54,8 +54,17 @@ carpeta: `cd C:\farmacia-a2`.
      se suman.
    - `carpeta` ya la anotó el paso 2. Si se escribe a mano, cada barra va
      doble: `"C:\\a2\\Empre001\\Data"`.
+
+   En Farmacia San Karlos (a2 Básico, 8 de noviembre de 2026) quedó así: el
+   nombre en `Sinventario.FI_DESCRIPCION`; el precio en `Sinvlote.FL_PRECIO`,
+   un lote por compra con su propio precio (va el del lote más nuevo, con el
+   ISV, que es lo que paga el cliente); las unidades en
+   `SinvDep.FT_EXISTENCIA`, una ficha por lote, que se suman (`SFixed` también
+   tiene `FX_EXISTENCIA`, pero no coincide con lo que muestra a2). Los códigos:
+   `FI_CODIGO`, `FL_CODIGO` y `FT_CODIGOPRODUCTO`.
 7. **`a2 probar`**: los primeros 15 productos como se mandarían, con su
-   precio y sus unidades, sin mandar nada. Comparalos con a2.
+   precio y sus unidades, sin mandar nada. Comparalos con a2. Con un texto,
+   solo esos: `a2 probar "acetaminofen asol"`.
 8. **La clave.** En Render, el servicio `farmacia-san-karlos-api`,
    Environment: la variable `A2_CLAVE`. Va en `"clave"` de `config.json`. Si
    no está, "Add Environment Variable", nombre `A2_CLAVE`, "Generate" y

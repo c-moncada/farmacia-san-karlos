@@ -1650,11 +1650,9 @@ servidor está en `backend/src/a2.js` (`POST /api/a2`). Cómo se instala:
   no se usa: se cae entero con un tipo de campo que no conoce (un memo, por ejemplo), su
   chequeo de vacío no anda (pregunta por una tupla, que siempre es verdadera) y pediría
   instalar Python. El lector propio decodifica por el byte bajo del tipo y muestra en
-  crudo lo que no conoce. **No está probado contra una tabla real de a2**: la autoprueba
-  usa tablas inventadas con ese formato, cruzado a mano con el código de PyDBISAM (correr
-  PyDBISAM acá no se permitió: es código bajado de internet). Si la versión de a2 guarda
-  distinto o cifra las tablas, `a2 reconocer` lo dice y deja los primeros bytes en
-  `reconocer.txt`.
+  crudo lo que no conoce. Se comprobó con las tablas reales el 8 de noviembre de 2026
+  (`a2 reconocer` en la PC de la farmacia): son DBISAM 4 sin cifrar y las lee todas,
+  menos `a2Conversion`, que tiene otro formato y no hace falta.
 - **Cómo no molesta a a2**: abre cada `.dat` solo para leer, con `FileShare` ReadWrite y
   Delete (a2 sigue leyendo, escribiendo y renombrando), lo lee dos veces seguidas y sigue
   solo si las dos lecturas dan la misma huella; si no, espera 10 s, y a la tercera saltea
@@ -1665,8 +1663,31 @@ servidor está en `backend/src/a2.js` (`POST /api/a2`). Cómo se instala:
   tablas distintas. Con varias fichas por código (depósitos), las unidades se suman y el
   precio es el de la primera. Se llena allá con `a2 reconocer` (la estructura de todas las
   tablas, sin datos) y `a2 buscar` (todos los campos de una ficha), mirando un producto
-  cuyo precio y unidades se conocen. Siguen abiertas las preguntas de siempre: qué lista
-  de precios se usa (a2 tiene varias) y si el precio trae el ISV.
+  cuyo precio y unidades se conocen.
+- **Lo que dicen las tablas reales** (8 de noviembre de 2026, con `a2 buscar` sobre el
+  Acetaminofen ASOL 500mg, código 02084, que a2 muestra a 1.50 con 276 unidades, y la
+  Media Spanel, 139.13 con 3):
+  - `Sinventario` (2.871 fichas) tiene el código (`FI_CODIGO`) y el nombre
+    (`FI_DESCRIPCION`, 40 letras). Ni precio ni unidades.
+  - **Las unidades están en `SinvDep`**, una ficha por lote y depósito (`FT_CODIGOPRODUCTO`,
+    `FT_EXISTENCIA`): sumadas dan lo que muestra a2 (276). `SFixed.FX_EXISTENCIA` daba 361
+    para el mismo producto: no es la existencia de hoy y no se usa. `Sinvlote.FL_EXISTENCIA`
+    (BCD) está en 0 en todos los lotes: a2 no la mantiene.
+  - **El precio está en `Sinvlote`, un lote por compra y cada uno con su precio**
+    (`FL_CODIGO`, `FL_PRECIO` con ISV y `FL_PRECIOSINIMPUESTO`). El Acetaminofen tenía
+    un lote viejo a 1.00 y uno nuevo a 1.50: va el de la ficha más nueva
+    (`BASE_AUTOINCREMENT` más alto). El "Precio1" que muestra la lista de a2 es el del
+    lote más nuevo **sin** ISV; se manda `FL_PRECIO`, con ISV, que es lo que paga el
+    cliente (la Media Spanel: 139.13 + 20.87 = 160.00). Las medicinas no llevan ISV y dan
+    lo mismo. Un producto sin lote va con precio 0 ("sin precio"), para que sus unidades
+    lleguen igual.
+  - Un lote de `Sinvlote` y su ficha de `SinvDep` se cruzan por `FL_RANDOM` =
+    `FT_LOTEAUTOINCREMENT` (no hace falta: se suman todas).
+  - Los datos de a2 están en `C:\a2_Basico_Farmacia_SanKarlos\Empre001\Data` (1,5 GB).
+    Hay copias viejas en `C:\Respaldo\a2Basico-PRINCIPAL` (de 2010 a 2024). El respaldo de
+    la instalación quedó en `C:\farmacia-a2\respaldo-a2-<fecha>`, y el punto de
+    restauración, "a2precioscarlos", lo hizo el usuario a mano (5 GB de tope; el disco
+    tenía 44 GB libres).
 - **Lo que sale de esa PC**: nombre, precio y unidades. El costo, no. La clave la arma el
   servidor con `normalizar`, que sigue siendo una sola definición. Lo renombrado en el
   panel o en a2 queda en `precios` sin producto, y el registro lo avisa con ejemplos.
