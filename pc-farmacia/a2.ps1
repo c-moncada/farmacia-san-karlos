@@ -370,7 +370,11 @@ function Sincronizar {
   Set-Content $ultimoEnvio $huella
   $ejemplos = ''
   if ($respuesta.ejemplos) { $ejemplos = ' Por ejemplo: ' + (@($respuesta.ejemplos | Select-Object -First 3) -join '; ') + '.' }
-  Anotar ('leídos de a2: {0:N0}; cambiaron en la base: {1:N0}; no están en el catálogo del sitio: {2:N0}.{3}' -f $r.Lista.Count, $respuesta.cambiados, $respuesta.sinProducto, $ejemplos)
+  # Si cambiaron unidades que la página muestra, el servidor pide publicar el sitio.
+  $sitio = ''
+  if ($respuesta.publicado -eq $true) { $sitio = ' Se pidió publicar el sitio con las unidades nuevas.' }
+  elseif ($respuesta.publicado -eq $false) { $sitio = ' Vercel no aceptó el pedido de publicar el sitio: se intenta con el próximo cambio.' }
+  Anotar ('leídos de a2: {0:N0}; cambiaron en la base: {1:N0}; no están en el catálogo del sitio: {2:N0}.{3}{4}' -f $r.Lista.Count, $respuesta.cambiados, $respuesta.sinProducto, $ejemplos, $sitio)
   foreach ($aviso in $r.Avisos) { Anotar "ojo: $aviso" }
 }
 

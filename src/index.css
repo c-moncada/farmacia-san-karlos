@@ -691,11 +691,14 @@ footer a:hover{color:#fff;text-decoration:underline}
    canto); en el resumen, una repisa de una sola fila. Medido el 29 de
    octubre de 2026: una caja mide 227px en el teléfono (245 con el hueco) y
    menos con más ancho, donde el nombre ocupa menos renglones; una repisa del
-   resumen, 326 (título 62, caja 246, canto 12 y 6 de aire). */
-.cat-grupo{content-visibility:auto;--fila:245px;--resto:80px;
+   resumen, 326 (título 62, caja 246, canto 12 y 6 de aire). Desde el 8 de
+   noviembre, 27px más: la etiqueta de las unidades (8 de margen y la
+   etiqueta), en un renglón y con letra fija, así que es lo mismo en
+   cualquier ancho. */
+.cat-grupo{content-visibility:auto;--fila:272px;--resto:80px;
   contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * var(--fila) + var(--resto))}
-@media(min-width:900px){.cat-grupo{--fila:232px}}
-.cat-resumen .cat-grupo{contain-intrinsic-size:auto 330px}
+@media(min-width:900px){.cat-grupo{--fila:259px}}
+.cat-resumen .cat-grupo{contain-intrinsic-size:auto 357px}
 /* content-visibility recorta lo que se sale de la sección, y en las repisas
    (el resumen y los vecinos de un producto) se salen dos cosas a propósito:
    la fila, que llega de borde a borde (--margen), y las flechas, que van
@@ -783,11 +786,12 @@ footer a:hover{color:#fff;text-decoration:underline}
 /* Al buscar, los resultados van todos en una sola lista (.cat-unidos, la arma
    buscar.js), y una letra sola trae unas 2.600 cajas: dibujadas todas, el
    primer tecleo tardaba el triple que con las categorías, que se salteaban
-   enteras fuera de pantalla. Acá se saltea cada caja; 227px es lo que mide
-   una en el teléfono, y con `auto` la que ya se dibujó recuerda su medida.
-   El recorte de content-visibility tapaba el anillo de foco del enlace, que
-   va 3px afuera: en estas cajas va adentro. */
-.cat-unidos .cat-item{content-visibility:auto;contain-intrinsic-size:auto 227px}
+   enteras fuera de pantalla. Acá se saltea cada caja; 254px es lo que mide
+   una en el teléfono (227 y la etiqueta de las unidades), y con `auto` la
+   que ya se dibujó recuerda su medida. El recorte de content-visibility
+   tapaba el anillo de foco del enlace, que va 3px afuera: en estas cajas va
+   adentro. */
+.cat-unidos .cat-item{content-visibility:auto;contain-intrinsic-size:auto 254px}
 .cat-unidos .cat-item>a:focus-visible{outline-offset:-3px}
 /* El nombre va entero, nunca cortado: "x 1 Tab. Uni." es lo que la farmacia
    reconoce cuando le llega por WhatsApp. Las cajas de una fila se estiran a
@@ -828,15 +832,25 @@ footer a:hover{color:#fff;text-decoration:underline}
    siendo el nombre solo. Sin "/ """: el lector de pantalla sí la lee. El
    botón de la lista no cambia: que pregunten. */
 .cat-lista>li>a[data-agotado]::after{content:"Posiblemente agotado";align-self:flex-start;margin-top:8px}
+/* Las unidades que hay según a2 (data-u, el número ya escrito: la PC de la
+   farmacia las manda cada hora). Mismo lugar y misma etiqueta. */
+.cat-lista>li>a[data-u]::after{content:attr(data-u) " unidades";align-self:flex-start;margin-top:8px}
+.cat-lista>li>a[data-u="1"]::after{content:"1 unidad"}
 /* La etiqueta, igual en la caja y en la página del producto: madera clara
    (el tono de la paleta de tipos) con el taco cuadrado del estado "Cerrado"
    adelante, en lugar de texto suelto en color. Radio de control, no
    píldora. */
-.cat-lista>li>a[data-agotado]::after,.etiqueta-agotado{box-sizing:border-box;display:inline-block;
+.cat-lista>li>a[data-agotado]::after,.cat-lista>li>a[data-u]::after,.etiqueta-agotado,.etiqueta-unidades{
+  box-sizing:border-box;display:inline-block;
   padding:3px 8px 3px 20px;border-radius:6px;font-size:.74rem;font-weight:650;line-height:1.1;
   letter-spacing:.01em;white-space:nowrap;color:var(--madera);
   background:linear-gradient(var(--cerrado),var(--cerrado)) 8px 50%/6px 6px no-repeat,#F4E1D6;
   box-shadow:inset 0 0 0 1px #EBCDBC}
+/* Con unidades, el taco del estado "Abierto" sobre verde claro; en 0 se
+   queda la madera de "Posiblemente agotado". */
+.cat-lista>li>a[data-u]:not([data-u="0"])::after,.etiqueta-unidades{color:var(--verde);
+  background:linear-gradient(var(--abierto),var(--abierto)) 8px 50%/6px 6px no-repeat,#E6F1EA;
+  box-shadow:inset 0 0 0 1px #CFE3D7}
 
 /* "Agregar" lo pone el CSS y no el HTML: repetir la palabra 2.860 veces son
    20 KB para decir siempre lo mismo. El `/ ""` le dice al lector de pantalla
@@ -1067,7 +1081,9 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-nota{max-width:60ch;margin:0 0 12px;font-size:1.06rem;line-height:1.55;color:var(--tinta)}
 /* Etiqueta y frase al lado; si no entran en un renglón, la frase baja entera
    debajo de la etiqueta en vez de partirse a su lado. */
-.ficha-agotado{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:60ch;
+/* En la ficha, la etiqueta un poco más grande que en la caja: ahí es el dato. */
+.ficha-existencia>span{font-size:.84rem;padding:4px 10px 4px 22px}
+.ficha-existencia{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:60ch;
   margin:0 0 14px;color:var(--tinta-2);font-size:.95rem}
 .ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 /* El botón que lo suma a la lista, al lado de WhatsApp. Como el "Agregar" de

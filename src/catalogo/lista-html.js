@@ -151,18 +151,32 @@ export function fotoGrande(foto) {
    2.860 páginas desde la página más fuerte del sitio. Lo que sigue sin ir es
    el enlace de WhatsApp de cada producto: con el mensaje entero codificado,
    el HTML pasaba de 178 KB a 674 KB. Se arma recién al enviar la lista. */
-/* `agotado`: el inventario lo daba en 0 (src/data/agotados.txt). La etiqueta
-   "Posiblemente agotado" la pone el CSS ([data-agotado]), como el "Agregar":
-   así el textContent sigue siendo solo el nombre, que es lo que indexa el
-   buscador y lo que va a WhatsApp. El botón queda igual: que pregunten.
-   `enRepisa` (data-r): está entre los que se ven en la repisa del resumen de
-   /catalogo; los demás los esconde el CSS hasta que se busca. `conMarca`: si
-   no tiene foto, el frente de la caja lleva su marca escrita (data-marca, ver
-   marcaDe). */
-export function htmlDeProducto(nombre, foto, textos, agotado, { enRepisa = false, conMarca = false } = {}) {
+/* Las unidades como se escriben: enteras casi siempre; si a2 tiene
+   fracciones, con dos decimales como mucho. Con la coma de los miles. */
+export function cuantas(unidades) {
+  return miles(Number.isInteger(unidades) ? unidades : Math.round(unidades * 100) / 100);
+}
+
+/* La etiqueta de existencia de una caja, debajo del nombre. Con las unidades
+   de a2 (la PC de la farmacia las manda cada hora), el número tal cual
+   (data-u). Sin ellas, "Posiblemente agotado" si el inventario de agosto lo
+   daba en 0 (data-agotado, de src/data/agotados.txt). Las dos las escribe el
+   CSS, como el "Agregar": así el textContent sigue siendo solo el nombre, que
+   es lo que indexa el buscador y lo que va a WhatsApp. */
+function existencia(agotado, unidades) {
+  if (unidades != null) return ` data-u="${cuantas(unidades)}"`;
+  return agotado ? ' data-agotado' : '';
+}
+
+/* `agotado` y `unidades`: ver existencia(). El botón queda igual: que
+   pregunten. `enRepisa` (data-r): está entre los que se ven en la repisa del
+   resumen de /catalogo; los demás los esconde el CSS hasta que se busca.
+   `conMarca`: si no tiene foto, el frente de la caja lleva su marca escrita
+   (data-marca, ver marcaDe). */
+export function htmlDeProducto(nombre, foto, textos, agotado, { enRepisa = false, conMarca = false, unidades = null } = {}) {
   return (
     `<li class="cat-item"${enRepisa ? ' data-r' : ''}><a href="${rutaProducto(nombre)}"` +
-    `${agotado ? ' data-agotado' : ''}${conMarca && !foto ? ` data-marca="${escapar(marcaDe(nombre))}"` : ''}>` +
+    `${existencia(agotado, unidades)}${conMarca && !foto ? ` data-marca="${escapar(marcaDe(nombre))}"` : ''}>` +
     `${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
     `<button type="button" class="cat-agregar" aria-label="${escapar(textos.listaAgregar)}"></button></li>`
   );
@@ -210,9 +224,9 @@ export function ordenDeVentas(categorias, productos) {
    solo se ve en el resumen. */
 function htmlDeVitrina(categorias, productos, textos) {
   const items = productos.slice(0, POR_REPISA).map(
-    ([nombre, categoria, foto, , agotado], i) =>
+    ([nombre, categoria, foto, , agotado, unidades], i) =>
       `<li class="cat-destacado" data-tipo="${tipoDeCategoria(categorias[categoria].nombre)}" data-puesto="${i + 1}">` +
-      `<a href="${rutaProducto(nombre)}"${agotado ? ' data-agotado' : ''}` +
+      `<a href="${rutaProducto(nombre)}"${existencia(agotado, unidades)}` +
       `${foto ? '' : ` data-marca="${escapar(marcaDe(nombre))}"`}>${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
       `<button type="button" class="cat-agregar" data-nombre="${escapar(nombre)}"` +
       ` aria-label="${escapar(textos.listaAgregar)}"></button></li>`,
@@ -345,7 +359,9 @@ export function htmlDeAvisos(textos, creditos) {
  */
 export function htmlDeLista(categorias, productos, textos, creditos = []) {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria, foto, , agotado] of productos) porCategoria[categoria]?.push([nombre, foto, agotado]);
+  for (const [nombre, categoria, foto, , agotado, unidades] of productos) {
+    porCategoria[categoria]?.push([nombre, foto, agotado, unidades]);
+  }
 
   /* El titular tampoco pasa por React. Es texto fijo —no tiene un solo estado
      ni escuchador— y sacándolo del árbol de React, el contenedor #root queda
@@ -415,12 +431,12 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
     /* En la repisa van los más vendidos de la categoría que no están ya en
        "Lo más vendido": la de tabletas no repite las nueve de arriba. */
     let enRepisa = 0;
-    const items = grupo.map(([producto, foto, agotado]) => {
+    const items = grupo.map(([producto, foto, agotado, unidades]) => {
       const visible = enRepisa < POR_REPISA && !enVitrina.has(producto);
       if (visible) enRepisa++;
       /* La marca solo en los que se ven en la repisa: escrita en los 2.876 son
          ~60 KB más en esta página, y al buscar las cajas van con el icono. */
-      return htmlDeProducto(producto, foto, textos, agotado, { enRepisa: visible, conMarca: visible });
+      return htmlDeProducto(producto, foto, textos, agotado, { enRepisa: visible, conMarca: visible, unidades });
     });
     /* Al final de la repisa, la caja que lleva a la categoría entera. Solo en
        el resumen: al buscar, la lista ya muestra todo lo que coincide. */

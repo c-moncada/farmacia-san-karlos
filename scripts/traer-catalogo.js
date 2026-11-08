@@ -108,11 +108,15 @@ for (const producto of productos) {
 for (const direccion of propias.keys()) sinUsar.push(`${direccion}.200.jpg (ningún producto visible tiene esa dirección)`);
 for (const archivo of sinUsar) console.warn(`  traer-catalogo: AVISO, foto propia sin usar: public/img/productos/${archivo}`);
 
-/* Los posiblemente agotados: los que el último inventario de la farmacia daba
-   con existencia 0 (src/data/agotados.txt, un nombre por renglón). Van como
-   quinto elemento, `true`, y el sitio les pone la etiqueta sin sacarles el
-   WhatsApp ni la lista. Igual que las fotos propias, uno que ya no coincide
-   con ningún producto visible se avisa y no tumba la compilación. */
+/* Las unidades y lo agotado. La API manda como quinto elemento las unidades
+   que hay según a2 (la PC de la farmacia las escribe cada hora), o null si a2
+   no tiene un producto con ese nombre. Quedan en el sexto, sin negativos (a2
+   deja vender sin existencia cargada), y el quinto pasa a ser "agotado": con
+   unidades, que estén en 0; sin ellas, que el inventario de agosto lo diera
+   en 0 (src/data/agotados.txt, un nombre por renglón). El sitio muestra el
+   número o la etiqueta sin sacarles el WhatsApp ni la lista. Igual que las
+   fotos propias, un nombre de agotados.txt que ya no coincide con ningún
+   producto visible se avisa y no tumba la compilación. */
 const agotados = new Set(
   existsSync(AGOTADOS)
     ? readFileSync(AGOTADOS, 'utf8')
@@ -123,10 +127,14 @@ const agotados = new Set(
     : [],
 );
 let conAgotado = 0;
+let conUnidades = 0;
 for (const producto of productos) {
-  if (!agotados.delete(normalizar(producto[0]))) continue;
-  producto[4] = true;
-  conAgotado++;
+  const enAgosto = agotados.delete(normalizar(producto[0]));
+  const unidades = Number.isFinite(producto[4]) ? Math.max(0, producto[4]) : null;
+  producto[4] = unidades === null ? enAgosto : unidades === 0;
+  producto[5] = unidades;
+  if (unidades !== null) conUnidades++;
+  if (producto[4]) conAgotado++;
 }
 if (agotados.size) {
   console.warn(`  traer-catalogo: AVISO, ${agotados.size} de src/data/agotados.txt no coinciden con ningún producto visible`);
@@ -138,10 +146,11 @@ const AVISO = `/* GENERADO POR scripts/traer-catalogo.js AL COMPILAR — NO EDIT
  * Los productos se editan en el panel del backend, no acá: este archivo no se
  * versiona y se vuelve a escribir en cada compilación.
  *
- * Acá no hay precios, existencias ni costos, y no es un olvido: los da la
- * farmacia por WhatsApp. La base ni siquiera los guarda. Lo único del
- * inventario es la marca de "posiblemente agotado" (src/data/agotados.txt),
- * sin cantidades.
+ * Acá no hay precios ni costos, y no es un olvido: el precio lo da la
+ * farmacia por WhatsApp. Las unidades sí, desde el 8 de noviembre de 2026:
+ * las de a2, que la PC de la farmacia manda cada hora, y la página las
+ * muestra. Sin ellas, la marca de "posiblemente agotado" del inventario de
+ * agosto (src/data/agotados.txt).
  */`;
 
 /* Dos archivos, y la división importa: catalogo-categorias.js (los chips, ~2
@@ -170,7 +179,7 @@ export const CREDITOS_FOTOS = ${JSON.stringify(creditos, null, 2)};
 const archivoProductos = `${AVISO}
 
 /* [nombre, índice en CATEGORIAS_CATALOGO, miniatura o null, nota o null,
-   true si está en src/data/agotados.txt]. Los más vendidos primero (el
+   agotado, unidades según a2 o null]. Los más vendidos primero (el
    orden lo da la API; las ventas no viajan) y los empates por nombre. La
    miniatura solo existe si alguien la aprobó en el panel o si es una foto
    propia de public/img/productos/; la nota, si alguien la escribió en el
@@ -189,6 +198,6 @@ writeFileSync(SALIDA_WHATSAPP, whatsapp ?? '');
 const conFoto = productos.filter((p) => p[2]).length;
 console.log(
   `  traer-catalogo: ${total} productos en ${categorias.length} categorías, ${conFoto} con foto` +
-    ` (${conFotoPropia} propias), ${conAgotado} posiblemente agotados (de ${API})`,
+    ` (${conFotoPropia} propias), ${conUnidades} con unidades de a2, ${conAgotado} agotados (de ${API})`,
 );
 console.log(`  traer-catalogo: los botones de WhatsApp van ${whatsapp ? `al bot (${whatsapp})` : 'a la farmacia'}`);

@@ -13,8 +13,9 @@ espera y lo vuelve a intentar. Trabaja sobre la copia y la borra al terminar.
 **No hay que instalar nada**: es PowerShell, que ya viene con Windows 10 y 11.
 En Windows 7 u 8 no anda.
 
-Por ahora el sitio no muestra nada de esto: los precios y las unidades quedan
-en la base. Mostrar las unidades en la página es el paso siguiente.
+La página muestra las unidades (el precio, no): en cada producto y en las
+cajas del catálogo, "8 unidades". Cuando cambian, la API le pide a Vercel que
+vuelva a publicar el sitio, que tarda unos minutos.
 
 ## Una sola vez
 

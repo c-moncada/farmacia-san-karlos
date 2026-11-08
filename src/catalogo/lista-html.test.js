@@ -1,7 +1,19 @@
 /* `npm test`: lo que va escrito en el frente de una caja sin foto. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { marcaDe } from './lista-html.js';
+import { htmlDeProducto, marcaDe } from './lista-html.js';
+
+test('la caja lleva las unidades de a2 si las hay; si no, lo del inventario de agosto', () => {
+  const caja = (agotado, unidades) => htmlDeProducto('Gasa Esteril x 1', null, { listaAgregar: 'Agregar' }, agotado, { unidades });
+  assert.match(caja(false, 8), /<a href="\/producto\/gasa-esteril-x-1" data-u="8">/);
+  assert.match(caja(true, 0), / data-u="0">/);
+  assert.match(caja(false, 1234), / data-u="1,234">/);
+  assert.match(caja(false, 2.5), / data-u="2.5">/);
+  assert.match(caja(true, null), / data-agotado>/);
+  assert.doesNotMatch(caja(false, null), /data-(u|agotado)/);
+  /* El número lo escribe el CSS: el texto del enlace sigue siendo el nombre solo. */
+  assert.doesNotMatch(caja(false, 8), /unidad/);
+});
 
 test('la marca es la primera palabra, y la segunda si la primera es corta', () => {
   for (const [nombre, marca] of [

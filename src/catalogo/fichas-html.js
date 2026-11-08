@@ -20,9 +20,11 @@
  * main-ficha.jsx, con ?c=… o ?p=… en la dirección).
  *
  * LO QUE NO TIENEN, A PROPÓSITO
- * - Precio ni existencia: no están en la base y los da la farmacia. Lo único
- *   del inventario es "Posiblemente agotado" en los que estaban en 0
- *   (src/data/agotados.txt), sin cantidades y sin sacar el WhatsApp.
+ * - Precio: lo da la farmacia por WhatsApp. Las unidades sí van, desde el 8
+ *   de noviembre de 2026: las de a2, que la PC de la farmacia manda cada hora
+ *   (pc-farmacia/). Sin ese dato, "Posiblemente agotado" en los que el
+ *   inventario de agosto daba en 0 (src/data/agotados.txt). Ninguna de las dos
+ *   saca el WhatsApp.
  * - Marcado `Product`: Google lo exige con `offers` (precio) o reseñas, y uno
  *   sin eso es un error en Search Console por cada una de las 2.860 páginas.
  *   Llevan las migas (`BreadcrumbList`), que sí aparecen en el resultado.
@@ -37,6 +39,7 @@ import {
   NEGOCIO,
 } from '../data/negocio.js';
 import {
+  cuantas,
   escapar,
   fotoGrande,
   htmlDeAvisos,
@@ -197,8 +200,8 @@ function htmlDeFotoGrande(nombre, foto, tipo) {
  */
 export function paginasDeFichas(categorias, productos, creditos = []) {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria, foto, nota, agotado] of productos) {
-    porCategoria[categoria]?.push([nombre, foto, nota, agotado]);
+  for (const [nombre, categoria, foto, nota, agotado, unidades] of productos) {
+    porCategoria[categoria]?.push([nombre, foto, nota, agotado, unidades]);
   }
 
   const paginas = [];
@@ -258,7 +261,9 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
     titulo: escapar(nombre),
     cuantos: grupo.length,
     items: grupo
-      .map(([producto, foto, , agotado]) => htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true }))
+      .map(([producto, foto, , agotado, unidades]) =>
+        htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true, unidades }),
+      )
       .join(''),
   });
 
@@ -313,7 +318,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
 }
 
 function paginaDeProducto(categoria, grupo, indice, creditos) {
-  const [nombre, foto, nota, agotado] = grupo[indice];
+  const [nombre, foto, nota, agotado, unidades] = grupo[indice];
   const ruta = rutaProducto(nombre);
   const rutaCat = rutaCategoria(categoria.nombre);
   const tipo = tipoDeCategoria(categoria.nombre);
@@ -325,11 +330,19 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   html += htmlDeFotoGrande(nombre, foto, tipo);
   html += '<div class="ficha-texto">';
   html += `<h1>${escapar(nombre)}</h1>`;
-  /* El inventario lo daba en 0. Va escrito, la misma etiqueta que en las
-     listas, y los botones de abajo no cambian: puede que ya haya llegado. */
-  if (agotado) {
+  /* Las unidades que hay según a2, el número tal cual, con la misma etiqueta
+     que en las listas. En 0, además, la invitación a preguntar: el número
+     puede tener hasta una hora. Sin el dato (a2 no tiene un producto con ese
+     nombre), lo de antes: "Posiblemente agotado" si el inventario de agosto
+     lo daba en 0. Los botones de abajo no cambian. */
+  if (unidades != null) {
     html +=
-      `<p class="ficha-agotado"><span class="etiqueta-agotado">${escapar(FICHAS.productoAgotado)}</span>` +
+      `<p class="ficha-existencia"><span class="${unidades ? 'etiqueta-unidades' : 'etiqueta-agotado'}">` +
+      `${escapar(FICHAS.productoUnidades(cuantas(unidades), unidades))}</span>` +
+      `${unidades ? '' : ` ${escapar(FICHAS.productoAgotadoTexto)}`}</p>`;
+  } else if (agotado) {
+    html +=
+      `<p class="ficha-existencia"><span class="etiqueta-agotado">${escapar(FICHAS.productoAgotado)}</span>` +
       ` ${escapar(FICHAS.productoAgotadoTexto)}</p>`;
   }
   /* Los botones van pegados al nombre, antes de la nota y del texto de
@@ -370,8 +383,8 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       titulo: escapar(FICHAS.masEn(categoria.nombre)),
       cuantos: cerca.length,
       items: cerca
-        .map(([otro, fotoOtro, , agotadoOtro]) =>
-          htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro, { conMarca: true }),
+        .map(([otro, fotoOtro, , agotadoOtro, unidadesOtro]) =>
+          htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro, { conMarca: true, unidades: unidadesOtro }),
         )
         .join(''),
       clase: 'ficha-vecinos',

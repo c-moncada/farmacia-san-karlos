@@ -846,12 +846,13 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 ## El catálogo (`/catalogo`)
 
 Una segunda página con los **2.860 productos** que la farmacia tiene cargados en
-su sistema. No hay precios ni existencias: el "Agregar" de cada producto lo
+su sistema. No hay precios: el "Agregar" de cada producto lo
 suma a una **lista de consulta**, que se manda entera por WhatsApp en un solo
-mensaje, y el precio y la disponibilidad los contesta la farmacia. Tocar el
+mensaje, y el precio lo contesta la farmacia. Tocar el
 nombre o la foto abre la página del producto, como en cualquier tienda. Fue una decisión del dueño, y es la correcta: un precio publicado
-se queda viejo solo, y el corte de inventario del que sale la lista es de un mes
-puntual — decir "hay 3" sería mentir a los pocos días.
+se queda viejo solo. Las unidades no se publicaban por lo mismo (salían de un
+corte de inventario de un mes puntual); desde el 8 de noviembre de 2026 se
+publican porque llegan de a2 cada hora (ver "Las unidades en la página").
 
 ### De dónde salen los productos
 
@@ -1015,9 +1016,12 @@ contrato de la dirección está en `.impeccable/surfaces/catalogo-html.md`.
   la casa (`--curva`); los cambios al pasar el mouse van solo con mouse, y la
   caja elegida queda marcada entera en verde. Sin animaciones de entrada: la
   del piso de la portada sigue siendo la única.
-- `content-visibility`: en grilla, `--fila` de 245px (232 desde 900px) y
-  `--resto` de 80; en el resumen, 330px por repisa (medido: título 62, caja
-  246, canto 12 y 6 de aire). Una captura de página entera no dibuja las
+- `content-visibility`: en grilla, `--fila` de 272px (259 desde 900px) y
+  `--resto` de 80; en el resumen, 357px por repisa (medido: título 62, caja
+  246, canto 12 y 6 de aire, más 27 de la etiqueta de las unidades desde el 8
+  de noviembre de 2026). Antes de que la PC de la farmacia mande las primeras
+  unidades, las cajas no llevan etiqueta y esas cuentas quedan 27px largas:
+  la barra de desplazamiento se acomoda sola al pasar. Una captura de página entera no dibuja las
   repisas fuera de pantalla: para capturar, `.cat-grupo{content-visibility:
   visible!important}` desde la consola.
 - **`content-visibility` recorta lo que se sale de la sección**, y en las
@@ -1121,6 +1125,10 @@ de la derecha cortada en los 2.860. Con eso y `overflow-wrap:anywhere` en el
 botón no se sale ninguno.
 
 ### Posiblemente agotado (17 de octubre de 2026)
+
+**Desde el 8 de noviembre de 2026 es el plan B**: cuando hay unidades de a2
+(ver "Las unidades en la página"), mandan ellas, y esta etiqueta queda solo
+para los productos que a2 no tiene con ese nombre.
 
 Pedido del usuario: "a los productos que tengo y tienen cantidad 0, ponles
 una etiqueta de 'posiblemente agotado' pero que siempre pregunten". Salen de
@@ -1458,8 +1466,9 @@ se hidrate sin saber en qué página está.
   (`.ficha-nota`). Es lo único de la página que no se repite en las otras
   2.859: sin ella, para Google todas dicen lo mismo salvo el nombre, y la
   segunda lectura de Search Console las dejó en la posición 9.
-- "Está en el catálogo", nunca "lo tenemos": la base no dice si hoy queda en
-  el estante.
+- "Está en el catálogo", nunca "lo tenemos": la base no decía si hoy queda en
+  el estante. Ahora la ficha dice cuántas unidades hay según a2, que pueden
+  tener hasta una hora, y el texto de siempre sigue invitando a preguntar.
 - **"Preguntar por WhatsApp" es un enlace de verdad**, con el producto ya
   escrito, que funciona sin JavaScript. En `/catalogo` no se hace porque eran
   2.860 enlaces largos; acá es uno.
@@ -1677,11 +1686,41 @@ servidor está en `backend/src/a2.js` (`POST /api/a2`). Cómo se instala:
   carpeta de datos, porque el punto de restauración no vuelve atrás los datos de a2. Si la
   protección del sistema está apagada, abre la ventana para prenderla; prenderla lo hace
   la persona, no el script.
-- **`precios.existencia`** es nueva (`numeric(12,3)`, puede quedar negativa). El usuario
-  quiere que la página muestre las unidades. Eso no está hecho y cambia una regla ("No
-  publicar precios ni existencias"): falta decidir entre el número exacto con la hora y
-  "Disponible / Pocas unidades / Agotado", y que el dueño esté de acuerdo. Como el sitio es
-  estático, para que el número cambie hay que recompilar.
+- **`precios.existencia`** es nueva (`numeric(12,3)`, puede quedar negativa) y la página la
+  muestra: ver "Las unidades en la página", abajo.
+
+### Las unidades en la página (8 de noviembre de 2026)
+
+Pedido del usuario: "quiero que muestre literalmente las unidades que hay, si hay 8
+unidades que ponga 8 y ya". Sin hora y sin rangos ("Pocas unidades"). Cambia la regla de
+no publicar existencias, que era del dueño: se le avisó al usuario que conviene que su
+papá esté de acuerdo.
+
+- **El camino**: `/api/catalogo` manda como quinto dato las unidades (de `precios`, con un
+  `left join`; nunca el precio), `traer-catalogo.js` las deja en el sexto sin negativos y
+  el quinto, "agotado", sale de ellas: en 0. Sin el dato (a2 no tiene ese nombre), lo de
+  antes: `agotados.txt`. La vitrina de la portada saca los agotados, así que con datos de
+  a2 saca los que están en 0.
+- **Dónde se ve**: en la ficha, entre el nombre y los botones (`.ficha-existencia`, "8
+  unidades", "1 unidad"; en 0, "0 unidades" en madera con "Puede que ya haya llegado:
+  preguntanos igual."), y en las cajas de todas las listas, debajo del nombre (`data-u`,
+  el número ya escrito con la coma de los miles, y el CSS pone " unidades"). Es la
+  etiqueta de "Posiblemente agotado" con el taco verde de "Abierto"; en la ficha, un poco
+  más grande (.84rem), porque ahí es el dato. La vitrina de la portada no la lleva.
+- **Medido con unidades inventadas** (una API local que le suma un número a cada producto
+  de la de producción, y `CATALOGO_API=http://localhost:4600 npm run build`): en 360×660
+  el botón de WhatsApp de la ficha termina en 624px en el peor caso (foto, nombre de
+  cuatro renglones y etiqueta), dentro de la primera pantalla. La etiqueta le suma 27px a
+  cada caja: las cuentas de `content-visibility` se corrigieron (ver "El estante").
+  `/catalogo` pasa de 587 a 618 KB sin comprimir.
+- **El sitio se vuelve a publicar solo**: el sitio es estático, así que cuando la PC manda
+  unidades que cambian lo que se ve (`en_el_sitio` en `guardarDeA2`: las unidades de un
+  producto visible, no un precio), `/api/a2` llama al deploy hook de Vercel, como "Publicar
+  cambios". En el horario de la farmacia es casi una compilación por hora (unas 13 por
+  día, lejos del tope de Vercel), y cada una publica también lo que haya quedado sin
+  publicar en el panel. Si Vercel no acepta el pedido, queda anotado en `publicaciones` y
+  en el registro de la PC, y se vuelve a pedir con el próximo cambio.
+- **Hasta que la PC mande las primeras unidades**, el sitio se ve como antes.
 
 ## Contexto: el Perfil de Empresa de Google
 
@@ -2002,7 +2041,7 @@ DuckDuckGo.
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
 - **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
 - **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE`, `A2_CLAVE`, `VERCEL_DEPLOY_HOOK` y las cuatro `WHATSAPP_*` viven en Render (y en `backend/.env` en local, que git ignora). `A2_CLAVE` está además en el `config.json` de la PC de la farmacia, que git también ignora.
-- **No publicar precios ni existencias en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido. La única excepción es la etiqueta "Posiblemente agotado" (ver su sección), pedida por el usuario el 17 de octubre de 2026: sin cantidades y sin sacar el WhatsApp. El bot dice precios, de a uno y por WhatsApp, que es lo mismo que hacía la farmacia: el sitio y `/api/catalogo` siguen sin ellos.
+- **No publicar precios en el catálogo.** Es decisión del dueño: los da él por WhatsApp. Y el generador no los exporta, así que ni siquiera están del lado del navegador para que alguien los muestre por descuido. El bot dice precios, de a uno y por WhatsApp, que es lo mismo que hacía la farmacia: el sitio y `/api/catalogo` siguen sin ellos. **Las unidades sí se publican** desde el 8 de noviembre de 2026, pedido del usuario: el número que manda a2 cada hora, sin sacar el WhatsApp (ver "Las unidades en la página"). Sin ese dato queda "Posiblemente agotado" (ver su sección).
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
 - **No cambiar el nombre del negocio** ni agregarle palabras clave ("Farmacia San Karlos - los mejores precios..."). Causa suspensión directa.
 - **Google prohíbe en la descripción:** comparaciones con la competencia ("mejores precios que las cadenas"), contenido promocional, precios, ofertas, descuentos y enlaces. Por eso el mensaje de "más barato que las cadenas" se expresa de forma descriptiva: "acá no sos un número de fila", "si volvés, te reconocemos".

@@ -412,6 +412,11 @@ export const FICHAS = {
      que `productoAgotado`, escrita en el CSS. */
   productoAgotado: 'Posiblemente agotado',
   productoAgotadoTexto: 'Puede que ya haya llegado: preguntanos igual.',
+  /* Las unidades que hay según a2, que la PC de la farmacia manda cada hora:
+     el número tal cual, sin hora ni rangos (lo pidió el usuario el 8 de
+     noviembre de 2026: "si hay 8 unidades, que ponga 8 y ya"). La etiqueta
+     de las listas dice lo mismo, escrita en el CSS ([data-u]). */
+  productoUnidades: (cuantas, n) => `${cuantas} ${n === 1 ? 'unidad' : 'unidades'}`,
   /* Los vecinos del producto en orden alfabético (las listas van por
      ventas): otras presentaciones del mismo producto, casi siempre. */
   masEn: (categoria) => `Más en ${categoria}`,
