@@ -179,7 +179,7 @@ function leerCantidad(texto) {
 function nombresDelSitio(texto) {
   const renglones = texto.split('\n').filter((linea) => linea.startsWith('- ')).map((linea) => linea.slice(2).trim());
   if (renglones.length) return renglones;
-  const uno = texto.match(/¿Tienen (.+)\? Quisiera saber/);
+  const uno = texto.match(/Quisiera pedir (.+)\.$/);
   return uno ? [uno[1]] : [];
 }
 

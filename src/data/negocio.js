@@ -479,7 +479,7 @@ export function introCategoria(categoria) {
 /* El texto con el que se abre WhatsApp. Va en primera persona del cliente —es
    él quien escribe— así que no lleva el voseo del sitio. */
 export function mensajeProducto(producto) {
-  return `Hola, les escribo desde el catálogo de la página. ¿Tienen ${producto}? Quisiera saber el precio y si hay disponible.`;
+  return `Hola, les escribo desde el catálogo de la página. Quisiera pedir ${producto}.`;
 }
 
 /* Varios productos en un solo mensaje, uno por renglón. Con uno solo, la
@@ -487,7 +487,7 @@ export function mensajeProducto(producto) {
 export function mensajeLista(productos) {
   if (productos.length === 1) return mensajeProducto(productos[0]);
   const renglones = productos.map((producto) => `- ${producto}`).join('\n');
-  return `Hola, les escribo desde el catálogo de la página. ¿Tienen estos productos? Quisiera saber el precio y si hay disponible:\n${renglones}`;
+  return `Hola, les escribo desde el catálogo de la página. Quisiera pedir estos productos:\n${renglones}`;
 }
 
 export function mensajeBusquedaSinResultados(texto) {
