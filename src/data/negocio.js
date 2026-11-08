@@ -486,7 +486,7 @@ export function mensajeProducto(producto) {
    viñeta y el bot lee esos renglones). */
 export function mensajeLista(productos) {
   const renglones = productos.map((producto) => `- ${producto}`).join('\n');
-  return `Hola 👋, les escribo desde el catálogo de la página.\n\n*Quisiera pedir:*\n${renglones}\n\nGracias 🙏`;
+  return `Hola, les escribo desde el catálogo de la página.\n\n*Quisiera pedir:*\n${renglones}\n\nGracias.`;
 }
 
 export function mensajeBusquedaSinResultados(texto) {
