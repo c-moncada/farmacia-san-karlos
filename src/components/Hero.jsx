@@ -19,7 +19,7 @@ export function Hero() {
               Esta columna termina antes del zócalo: sobre el piso no se lee. */}
           <h1>
             Tu bienestar y el de tu economía, en tu farmacia del{" "}
-            <span className="destaca">Barrio Guanacaste</span>.
+            <span className="destaca">Guanacaste</span>.
           </h1>
 
           {/* Una frase desde el 7 de noviembre de 2026 (lo eligió el usuario):
