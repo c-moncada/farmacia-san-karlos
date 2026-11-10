@@ -388,7 +388,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 - **El logo es el de la farmacia** (3 de octubre de 2026), en lugar del cuadrito verde con una copa redibujada y el nombre en Archivo, que el usuario llamó "logo genérico". La única versión que había era la foto de perfil (una captura de 1054×918 donde el logo mide 588×155 px), así que se vectorizó con potrace (ampliada 8 veces, suavizada y con umbral en 130, que es donde la tinta del trazo iguala la del original) y se corrigió una sola cosa: "an Karlos" estaba 2,5 px más arriba que "Farmacia" y ahora comparten la línea base. **No se compuso con una fuente**: se probaron unas 40 serifas de Google Fonts y las más parecidas (Andada Pro, PT Serif) fallan en alguna letra. Son cuatro archivos en `public/`: `logo.svg` (tinta, el header, 48 px de alto y 182 de ancho, lo mismo que la marca de antes, así que la cuenta del corte de la hamburguesa no cambia), `logo-claro.svg` (el footer, hasta 640 px de ancho, en lugar del nombre grande), `favicon.svg` (la copa sola sobre un círculo blanco, como la foto de perfil) y `apple-touch-icon.png` (180 px, para el iPhone). **Van como `<img>`, no escritos en el HTML**: son 13 KB de trazos y, repetidos en casi tres mil páginas, pesarían tanto como cada página. El `alt` es el nombre del negocio, que queda como texto del enlace. Si algún día aparece el archivo original del logo, se reemplazan esos cuatro archivos y nada más cambia.
 - `favicon.svg` y `robots.txt` en `public/`. **El sitemap lo escribe entero el build** (`scripts/prerender.js`), con las 2.877 direcciones. El `<lastmod>` va solo en la portada y en `/catalogo`, con la fecha del build, como el año del footer: escrita a mano se quedaba vieja sola (decía 2026-08-29 después de varios despliegues). En las páginas generadas no va: la base no dice cuándo cambió cada producto, y estampar la fecha del build en casi tres mil direcciones en cada publicación es lo que hace que Google deje de creerle a la fecha del sitemap entero.
 - Menú hamburguesa en móvil (≤760px): `aria-expanded`, cierra con Escape devolviendo el foco, cierra al tocar un enlace, y con el panel cerrado va en `visibility:hidden` para que los enlaces no queden tabulables.
-- **CTA duplicado a propósito**: "Cómo llegar" está en el header (escritorio) y en el `<li class="solo-movil">` (panel móvil), porque logo + CTA + hamburguesa no caben en 375px. La URL de Maps sale de `negocio.js`, así que se cambia en un solo lugar.
+- **CTA duplicado a propósito**: "Cómo llegar" está en el header y en el `<li class="solo-movil">` (panel móvil), porque el logo, el botón con su texto y la hamburguesa no caben en 375px. Desde el 9 de noviembre de 2026 el del header no se esconde en el teléfono: queda en su icono (ver "Pasada para el teléfono"). La URL de Maps sale de `negocio.js`, así que se cambia en un solo lugar.
 - **Un solo momento animado: el piso en perspectiva del hero** (`Piso.jsx`), 200 baldosas en un plano inclinado que bajan a su lugar al cargar, desde el fondo y el centro, más el trazo amarillo bajo "de verdad". Es una animación de CSS: corre sin JavaScript y con `prefers-reduced-motion` las piezas ya están puestas. Ya no hay `Rev`, `Cortina`, `Split` ni parallax: todo el contenido está visible desde el primer cuadro, y los huecos en blanco que se llenaban tarde al hacer scroll en el teléfono no pueden volver.
 - Lightbox: se activa **solo** para las fotos que existen. Flechas, Escape, foco atrapado, scroll del body bloqueado.
 - Badge "Abierto ahora / Cerrado": se calcula en horario de Tegucigalpa (`America/Tegucigalpa`), no en el del visitante, y se refresca cada minuto.
@@ -418,6 +418,63 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
   **Las visitas propias no cuentan** (13 de octubre de 2026): un navegador que entra una vez con `?no-contar` queda marcado (`localStorage['va-disable']`) y el `beforeSend` descarta sus visitas; `?contar` lo desmarca. El script de Vercel ya descarta solo los navegadores automatizados (`navigator.webdriver`, "Headless"). Hacía falta: en la primera lectura, el 40% de las visitas venía de EE. UU. desde el 2 de octubre, casi todas a `/catalogo/cuidado-del-bebe` y sin referencia de Google, que coincide con las sesiones de Claude en la nube probando producción. **Al probar producción, entrar primero con `?no-contar`.** Los clics en WhatsApp no se miden (los eventos son del plan Pro): la cuenta real son los mensajes que llegan con "les escribo desde la página".
 - **Tipografía Archivo autoalojada** (`public/fonts/archivo.woff2`, 33 KB): la latina del eje de peso 400-850 a ancho normal, recortada con fontTools desde la de Google Fonts. El eje de ancho duplicaba el peso y se sacó. Va con `preload` en los dos HTML y `font-display:swap`. Ya no hay pedido a Google Fonts: lo único de afuera son el mapa embebido y el script de Analytics.
 - Bug de contraste corregido: `.nav a` (0-1-1) le ganaba a `.btn-p` (0-1-0) y el botón del header salía gris sobre verde (1.6:1, ilegible). Ahora `.nav a:not(.btn)`, contraste 9.36:1. Cualquier botón nuevo dentro del `.nav` tiene que llevar la clase `.btn` o vuelve el problema.
+
+### Pasada para el teléfono (9 de noviembre de 2026)
+
+Pedido: "mejora todo el UI/UX y optimizala para móvil". Con Impeccable (adapt
+y polish) y la skill mobile-native. No cambió el mundo visual ni un texto: se
+recorrió cada página en 320, 360 y 375 px y se corrigió lo que el teléfono
+hacía mal. Lo que queda como regla:
+
+- **Ningún `:hover` suelto.** Todos van dentro de
+  `@media(hover:hover) and (pointer:fine)`. En una pantalla táctil el
+  navegador deja el `:hover` puesto después del toque: la foto de la galería
+  quedaba oscurecida al cerrar el visor y el botón, "pasado por encima" hasta
+  tocar otra cosa. Había 16 sueltos. La excepción es `.cat-flecha:hover`: las
+  flechas solo se dibujan con mouse.
+- **Lo que se toca responde solo.** `-webkit-tap-highlight-color:transparent`
+  va en `html` (antes solo en "Agregar") y, a cambio, todo `a`, `button`,
+  `summary` y `[role="button"]` se apaga a .7 mientras está apretado. Algo
+  tocable que no sea uno de esos necesita su propio `:active`.
+- **44px para el dedo**, por tipo de puntero (`@media(pointer:coarse)`, al
+  final de `index.css`) y no por ancho: los chips (eran 38), la cruz del
+  buscador (36), quitar de la lista (40), las categorías de la vitrina (40) y
+  los enlaces del pie y de Visitanos (24). En las migas y en el título de una
+  repisa crece solo el área que responde (relleno con margen negativo), sin
+  mover nada: en 360×660, con foto, el botón de WhatsApp de la ficha sigue
+  terminando en 542 px. "Agregar" se quedó en 42: subirlo movía las cuatro
+  medidas de `content-visibility`.
+- **El botón del header, en el teléfono, es su icono** (44×44, al lado de la
+  hamburguesa): el pin de "Cómo llegar" en la portada y WhatsApp en el
+  catálogo, las categorías y los productos. Antes se escondía, y en el
+  teléfono no había ninguna acción a mano fuera del menú. El `cta` de
+  `Header.jsx` lleva `icono`, y el texto va en un `<span>` que el CSS esconde
+  a la vista y deja para el lector de pantalla. En 320 px el logo baja a 40 de
+  alto para que entren los tres (pedían 286 px de 280).
+- **El título de la categoría no se pega en el teléfono** (560 px o menos, de
+  ancho o de alto): con el header y el buscador eran 207 px fijos, un tercio
+  de una pantalla de 640. Desde que buscar junta todo en una lista hay una
+  sola categoría en pantalla, así que ya no separaba nada.
+- **`theme-color` es el color del header** (`#FFFFFF`, en los tres HTML).
+  Decía `#EFF1EB`, el gris cemento de la primera versión, y Chrome pintaba su
+  barra de un color distinto al del header que tiene pegado.
+- **`viewport-fit=cover`** en los tres HTML: sin eso `env(safe-area-inset-*)`
+  vale 0, y la barra de la lista ya lo usaba. El lateral del `.wrap`, el panel
+  del menú, los botones del visor y el pie usan `max(…, env(…))` para no
+  quedar bajo la muesca con el teléfono acostado.
+- El campo de búsqueda lleva `autocorrect="off"` y `autocapitalize="none"`: el
+  teclado del iPhone cambiaba los nombres de los medicamentos por palabras
+  del diccionario.
+- De paso: el botón de la receta del encabezado de `/catalogo` iba pegado al
+  párrafo, sin un pixel (`.cat-receta` no tenía regla), en todos los tamaños;
+  y las 15 categorías al pie de la vitrina, que en el teléfono caían en nueve
+  renglones desparejos, van en dos columnas parejas.
+- **Sin probar en un teléfono de verdad.** Todo se midió con la emulación del
+  navegador (Chromium), que no reproduce el `:hover` pegado, la muesca ni el
+  teclado. Lo que más conviene mirar en un iPhone, parado y acostado, es lo de
+  `viewport-fit=cover`.
+- Cada página pesa unos 0,5 KB más: el icono del botón del header va escrito
+  en el HTML.
 
 ### El catálogo, al nivel de la portada (1 de octubre de 2026)
 
@@ -1010,7 +1067,7 @@ contrato de la dirección está en `.impeccable/surfaces/catalogo-html.md`.
   otra vez abajo del buscador.
 - **Al elegir una categoría y en la página de cada categoría**, las mismas
   cajas van en grilla (2 columnas, 3 desde 640px, 4 desde 900 y 5 desde
-  1200), con el título pegado arriba y el canto al final. **Al buscar**, en
+  1200), con el título pegado arriba (no en el teléfono) y el canto al final. **Al buscar**, en
   la misma grilla pero todas juntas, sin un título por categoría (ver "Una
   sola lista al buscar", en "El buscador").
 - **Los vecinos de un producto** son una repisa que arranca donde estaría ese
@@ -1092,8 +1149,9 @@ Dos razones, las dos medidas:
    contra el `<body>`; el buscador vive dentro de `#catalogo` y se pega contra
    la lista entera. Verificado: los dos se quedan en `[0,63]` y `[62,150]` a
    cualquier altura de scroll (`[62,144.8]` en el teléfono), y el título de la
-   categoría abajo, en 149 (144 en el teléfono): 1px montado sobre la barra,
-   porque con el borde justo se asomaba una rayita de renglones.
+   categoría abajo, en 149: 1px montado sobre la barra, porque con el borde
+   justo se asomaba una rayita de renglones. En el teléfono el título ya no
+   se pega (9 de noviembre de 2026, ver "Pasada para el teléfono").
 
 **Cada renglón es un enlace a la página del producto más un botón "Agregar"**
 (desde el 29 de octubre de 2026 el CSS lo dibuja como una caja: ver "El
@@ -1400,7 +1458,7 @@ Visitanos y el JSON-LD.
   dinámicos detrás de `import.meta.env.DEV`, que la compilación descarta.
 - **Al pie**, "¿Buscás otra cosa?" con las 15 categorías: son los enlaces de
   la portada a cada una (antes los daba el mosaico) y lo mismo que lista el
-  `hasOfferCatalog` del JSON-LD.
+  `hasOfferCatalog` del JSON-LD. En el teléfono van en dos columnas parejas.
 - **El estilo**, distinto del catálogo como pidió el usuario: sin madera ni
   repisas. Cada bloque es una placa clara con la franja de su tono lleno
   arriba (agua, madera, mostaza, verde, verde noche y gris verde) y el nombre

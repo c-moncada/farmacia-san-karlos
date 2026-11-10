@@ -280,9 +280,11 @@ export function htmlDeBuscador(placeholder, etiqueta) {
     '<svg class="cat-caja-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
     ' stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
     ' focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>';
+  /* autocorrect y autocapitalize: el teclado del iPhone "corregía" los
+     nombres de medicamentos a palabras del diccionario mientras se escribía. */
   html +=
-    `<input id="cat-buscador" type="search" autocomplete="off" spellcheck="false"` +
-    ` enterkeyhint="search" placeholder="${escapar(placeholder)}"` +
+    `<input id="cat-buscador" type="search" autocomplete="off" autocorrect="off" autocapitalize="none"` +
+    ` spellcheck="false" enterkeyhint="search" placeholder="${escapar(placeholder)}"` +
     ` aria-label="${escapar(etiqueta)}">`;
   html +=
     '<button id="cat-limpiar" type="button" aria-label="Borrar la búsqueda" hidden>' +

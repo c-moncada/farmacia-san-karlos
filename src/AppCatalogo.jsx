@@ -46,6 +46,7 @@ export function ParteAlta() {
         cta={{
           href: enlaceWhatsApp(mensajeGeneral()),
           texto: 'Escribinos por WhatsApp',
+          icono: 'whatsapp',
           externo: true,
         }}
       />
@@ -78,6 +79,7 @@ export function ParteAltaFicha() {
         cta={{
           href: enlaceWhatsApp(mensajeGeneral()),
           texto: 'Escribinos por WhatsApp',
+          icono: 'whatsapp',
           externo: true,
         }}
       />

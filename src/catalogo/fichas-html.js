@@ -442,7 +442,7 @@ export function paginaNoEncontrada() {
     ' stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
     ' focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>';
   html +=
-    `<input name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"` +
+    `<input name="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"` +
     ` placeholder="${escapar(CATALOGO.placeholder)}" aria-label="${escapar(CATALOGO.etiquetaBuscador)}">`;
   html += `<button class="btn btn-p" type="submit">${escapar(FICHAS.noEncontradaBoton)}</button>`;
   html += '</form>';

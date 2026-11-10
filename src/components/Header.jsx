@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NAV, NEGOCIO } from '../data/negocio.js';
 import { useHeaderPegado } from '../hooks/useScroll.js';
 import { Boton } from './Boton.jsx';
+import { Icono } from './Iconos.jsx';
 
 /* El ancho a partir del cual el menú pasa a hamburguesa. Tiene que ser el
    mismo que el @media del bloque "menú hamburguesa" en index.css: acá cierra
@@ -19,7 +20,7 @@ export const CORTE_MOVIL = 1040;
    llegar"; en /catalogo el logo tiene que volver a la portada y lo que la
    gente necesita a mano es WhatsApp, no el mapa. */
 export function Header({ nav = NAV, inicio = '#', cta }) {
-  const accion = cta ?? { href: NEGOCIO.mapaBusqueda, texto: 'Cómo llegar', externo: true };
+  const accion = cta ?? { href: NEGOCIO.mapaBusqueda, texto: 'Cómo llegar', icono: 'pin', externo: true };
   const pegado = useHeaderPegado();
   const [abierto, setAbierto] = useState(false);
   const refBurger = useRef(null);
@@ -80,10 +81,11 @@ export function Header({ nav = NAV, inicio = '#', cta }) {
                 </a>
               </li>
             ))}
-            {/* El CTA se repite porque en 375px no entran logo + botón +
-                hamburguesa en la misma barra: en escritorio se ve el de
-                afuera, en móvil este. Los dos leen el mismo `accion`, así que
-                no hay dos copias que mantener sincronizadas. */}
+            {/* El CTA se repite porque en 375px no entran logo + botón con
+                su texto + hamburguesa en la misma barra: en escritorio se ve
+                el de afuera; en móvil, el de afuera en su icono y este con
+                el texto. Los dos leen el mismo `accion`, así que no hay dos
+                copias que mantener sincronizadas. */}
             <li className="solo-movil">
               <Boton href={accion.href} externo={accion.externo} onClick={() => setAbierto(false)}>
                 {accion.texto}
@@ -92,8 +94,12 @@ export function Header({ nav = NAV, inicio = '#', cta }) {
           </ul>
         </nav>
 
+        {/* En el teléfono este botón queda en su icono (44px, ver .nav>.btn en
+            index.css): el texto va en un <span> para poder esconderlo ahí sin
+            sacárselo al lector de pantalla. */}
         <Boton href={accion.href} externo={accion.externo}>
-          {accion.texto}
+          <Icono nombre={accion.icono} />
+          <span>{accion.texto}</span>
         </Boton>
       </div>
     </header>

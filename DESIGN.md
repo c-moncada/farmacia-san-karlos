@@ -294,7 +294,8 @@ misma primera palabra), tres por fila con 12px entre cajas y 16px de relleno; en
 (560px o menos), dos por fila con 10px y 12px de relleno. Los nombres guardan
 el alto de tres renglones (dos en el teléfono), así los bloques vecinos miden
 lo mismo y sus "Ver más" quedan a la misma altura. Al pie, separado por
-`--aire-corto`, el aviso de la receta y una fila de enlaces a las categorías.
+`--aire-corto`, el aviso de la receta y una fila de enlaces a las categorías
+(en el teléfono, en dos columnas parejas).
 
 Recorrido de `/catalogo`: el encabezado con su canto de madera (el titular, el
 párrafo y, debajo, "Mandanos la foto de tu receta"), el buscador pegado bajo el
@@ -311,7 +312,8 @@ en el borde (scroll-snap, sin barra de desplazamiento): 148px por caja en el
 teléfono, 172 desde 640px y, desde 1200px, seis justas en el ancho del
 contenedor. En la grilla son 2, 3, 4 y 5 columnas a partir de 640, 900 y
 1200px, con 12px entre cajas (14 desde 900) y 18px entre filas; el título de la
-categoría queda pegado arriba mientras pasan sus cajas y el canto cierra la
+categoría queda pegado arriba mientras pasan sus cajas (no en el teléfono,
+donde el header y el buscador ya ocupan 145px fijos) y el canto cierra la
 categoría. Las columnas son un número fijo por corte, nunca `auto-fill`: la
 altura estimada de cada categoría fuera de pantalla depende de ellas. Entre
 repisas, clamp 34px a 48px.
@@ -374,7 +376,8 @@ sin caja. El punto de "Abierto ahora" es un taco: cuadrado.
 - **La caja de la vitrina**: blanca, 10px, anillo de 1px y la sombra corta de las cajas. El frente es un cuadrado: la foto propia de la farmacia contenida sobre blanco, con 10px de margen (nunca recortada); o, sin foto, la cara de una caja de verdad: el tono claro del bloque con el icono del tipo de producto (el mismo del catálogo) grande en el centro de la parte de arriba (36% del ancho), en la tinta del bloque, y abajo la marca en blanco, 800, sobre una franja del tono lleno del bloque. Con la marca suelta y un icono chico en la esquina, el cuadrado se leía como una foto que no cargó. Debajo, el nombre entero. Toda la caja es un enlace a la página del producto: no lleva "Agregar". Al apretar baja a .97 con la curva de la casa; solo con mouse se levanta 2px y el nombre se subraya.
 - **"Ver más"**: el pie del bloque, no una caja: una fila de 52px a lo ancho, separada por una línea fina arriba, con "Ver N más" en la tinta del bloque (700) y un chevron que gira al abrir. Abre el bloque en su lugar (un `<details>`, sin JavaScript) y muestra hasta 24 productos de la necesidad en la misma grilla (los demás, "Hay N más en el catálogo" con su enlace, porque abrir 112 desplegaba 13.000px en el teléfono), que entra con un desliz corto de 6px (.24s, la curva de la casa; con "reducir movimiento", de una). Al apretar, .97; con mouse, el fondo pasa al tono claro.
 - **El pie de la vitrina**: el aviso de la receta en tinta secundaria y, debajo, "¿Buscás otra cosa?" seguido de las categorías del catálogo como enlaces de 40px de alto, sobre placa con un borde interior de 1px en la línea de control, 8px de radio; al apretar .97, con mouse #F1F6F2.
-- **Botones**: primario verde con una sombra corta y pegada (no flotante), secundario sobre placa con borde que se oscurece al pasar el mouse, claro para superficies oscuras. 50px de alto; al apretar bajan 1px. "Mandanos la foto de tu receta" es siempre el secundario con el globo de WhatsApp, igual en la vitrina y bajo el párrafo del encabezado del catálogo.
+- **Botones**: primario verde con una sombra corta y pegada (no flotante), secundario sobre placa con borde que se oscurece al pasar el mouse, claro para superficies oscuras. 50px de alto; al apretar bajan 1px. "Mandanos la foto de tu receta" es siempre el secundario con el globo de WhatsApp, igual en la vitrina y bajo el párrafo del encabezado del catálogo. El del header lleva su icono adelante (el pin de "Cómo llegar" en la portada, el globo de WhatsApp en el catálogo y las fichas) y, hasta 1040px, queda solo en el icono: un cuadrado verde de 44px al lado de la hamburguesa.
+- **Al dedo**: con puntero grueso (`pointer:coarse`), lo que se toca mide 44px: chips, la cruz del buscador, quitar de la lista, las categorías de la vitrina y los enlaces sueltos del pie y de Visitanos. Todo lo que se toca se apaga a .7 mientras está apretado; los cambios al pasar el mouse van solo con mouse. La barra del navegador (`theme-color`) toma el color del header, #FFFFFF.
 - **Estado abierto/cerrado**: un taco de 10px verde (con latido, porque es un dato vivo) o ladrillo quemado, y el texto al lado.
 - **Placa**: superficie clara con la sombra de la casa, para la dirección del hero, el panel de Visitanos, las preguntas y el vacío del catálogo.
 - **Encabezado del catálogo**: banda verde muy clara con el titular, el párrafo y el botón de la receta, la foto de los estantes al lado (no en el teléfono), y abajo el canto de madera de 6px con su sombra.
@@ -405,4 +408,5 @@ sin caja. El punto de "Abierto ahora" es un taco: cuadrado.
 - **Do** darle a cada necesidad de la vitrina su tono lleno en la franja y su claro en los frentes. **Don't** volver a un mosaico de rubros con icono ni a una fila de tarjetas iguales que explican en vez de mostrar productos.
 - **Do** escribir el nombre del producto entero. **Don't** cortarlo con puntos suspensivos ni "limpiarlo".
 - **Do** dejar las flechas de la repisa solo para el mouse. **Don't** mostrar una barra de desplazamiento en la repisa.
+- **Do** escribir cada `:hover` dentro de `@media(hover:hover) and (pointer:fine)`. **Don't** dejar uno suelto: en el teléfono queda puesto después del toque.
 - **Don't** usar píldoras (radio completo), halos, texto en degradé ni bordes laterales gruesos.
