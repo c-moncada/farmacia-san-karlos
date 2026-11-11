@@ -1227,8 +1227,8 @@ html.con-lista #pie footer{padding-bottom:88px}
    toma. Con "reducir movimiento" se esconde la capa de la transición. */
 @view-transition{navigation:auto}
 .ficha-foto img{view-transition-name:producto-foto}
-::view-transition-group(producto-foto){animation-duration:.3s;animation-timing-function:var(--curva)}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}
+::view-transition-group(producto-foto){animation-duration:.18s;animation-timing-function:var(--curva)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.1s}
 @media(prefers-reduced-motion:reduce){::view-transition{display:none}}
 
 /* ---- accesibilidad: respeta "reducir movimiento" del sistema ----
