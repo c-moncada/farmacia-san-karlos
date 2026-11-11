@@ -35,5 +35,14 @@ document.addEventListener(
   true,
 );
 
+/* Cuando el navegador cancela una transición (la página nueva llegó antes que
+   la captura, o no tiene el opt-in) rechaza sus promesas y, sin quien las
+   atienda, la consola dice "Uncaught (in promise) InvalidStateError". No
+   cambia nada: la navegación sigue sola. */
+window.addEventListener('pageswap', (e) => {
+  const t = e.viewTransition;
+  if (t) [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p?.catch(() => {}));
+});
+
 /* Volver con "Atrás" puede traer la página de la caché con el nombre puesto. */
 window.addEventListener('pageshow', quitarNombres);
