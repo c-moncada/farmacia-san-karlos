@@ -303,6 +303,41 @@ export const NECESIDADES = [
 export const NO_EN_VITRINA =
   /\b(TRAMADOL|TRAMACET|CODEINA|OXICODONA|MORFINA|CLONAZEPAM|RIVOTRIL|ALPRAZOLAM|DIAZEPAM|LORAZEPAM|BROMAZEPAM|CLORDIAZEPOXIDO|ZOLPIDEM|FENTERMINA|TERFAMEX|ERGOTAMINA|AVAMIGRAN|MISOPROSTOL|CYTOTEC|FENOBARBITAL)\b/;
 
+/* "Lo más buscado", al pie de la vitrina: los productos que Google más mostró
+   (Search Console, 28 días hasta el 9 de noviembre de 2026, por impresiones),
+   por su dirección. Casi todos estaban entre la posición 7 y la 10, el fondo
+   de la primera página: un enlace desde la portada, que es la página más
+   fuerte del sitio, es el empujón más corto. Elegidos a mano: sin los
+   controlados (Rebasin, Traxil, Etizepan, Terfamex, Tramadol). El que se
+   renombre, se oculte o se agote deja de salir solo (vitrina-html.js). Con
+   una lectura nueva de Search Console se rehace la lista. */
+export const MAS_BUSCADOS = [
+  'kemicol-shampoo-120-ml',
+  'rubadol-forte-x-1-tab-uni',
+  'tartarosal-x-1-sobre',
+  'dermicosis-g-c-crema-15-g',
+  'mirticir-x-14-amp',
+  'daflon-1000-x-30-sobres',
+  'enantyum-x-1-bebible-uni',
+  'atorvastatina-asol-40-mg-x-30-tab',
+  'fenoket-m-crema-30-g',
+  'depurol-jbe-240-ml',
+  'microdacyn-spray-120-ml',
+  'tusifar-jbe-120-ml',
+  'dovec-h-crema-20-g',
+  'nucleo-cmp-forte-x-3-amp-im',
+  'pasinerva-natural-x-30-cap',
+  'naftalina-bolsita-x-7',
+  'cyclo-3-forte-x-30-cap',
+  'exgas-forte-x-30-tab',
+  'durofil-fresa-x-1-sobres',
+  'sulfadiazina-de-plata-crema-cori-40-g',
+  'dermizol-shampoo-60-ml',
+  'bencobal-x-30-cap',
+  'torvafar-fb-10-160-x-30-tab',
+  'higastion-x-20-amp',
+];
+
 /* El botón de la receta, igual en la vitrina y en el catálogo: un nombre por
    acción. */
 export const BOTON_RECETA = 'Mandanos la foto de tu receta';
@@ -317,6 +352,7 @@ export const VITRINA = {
   resto: (cuantos) => `Hay ${cuantos} más en el catálogo.`,
   verMenos: 'Ver menos',
   otraCosa: '¿Buscás otra cosa?',
+  masBuscado: 'Lo más buscado',
   aviso: 'Para los medicamentos que la requieren, traé tu receta.',
   /* Después del aviso, con el enlace a /domicilio. */
   domicilioPregunta: '¿No podés venir?',
@@ -413,8 +449,18 @@ export const FICHAS = {
     `${cuantos} productos de ${categoria.toLowerCase()}, con precio y disponibilidad, en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${intro} Pedilos por WhatsApp.`,
 
   /* El precio y si hay van arriba, junto al nombre, y salen de a2 cada hora:
-     pueden tener una hora, así que la farmacia lo confirma por WhatsApp. */
-  productoLead: `Está en el catálogo de ${NEGOCIO.nombre}, sobre la ${NEGOCIO.direccion.calle.split(',')[0]}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. El precio y si hay salen de nuestro sistema y se actualizan cada hora: escribinos y te lo confirmamos al momento.`,
+     pueden tener una hora, así que la farmacia lo confirma por WhatsApp.
+     Abre con el nombre y el precio (11 de noviembre de 2026): era la misma
+     frase en las casi tres mil páginas, y una de cada cuatro búsquedas que
+     Search Console deja ver pide el precio ("tartarosal precio honduras").
+     Ahora la página lo contesta con palabras, y con "Honduras". `precio` es
+     el texto ya armado ("L 160.00"), o nada si a2 no lo tiene. */
+  productoLead: (producto, precio) => {
+    const donde = `${NEGOCIO.nombre}, sobre la ${NEGOCIO.direccion.calle.split(',')[0]}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais}`;
+    return precio
+      ? `${producto} cuesta ${precio} en ${donde}. El precio y si hay salen de nuestro sistema y se actualizan cada hora: escribinos y te lo confirmamos al momento.`
+      : `${producto} está en el catálogo de ${donde}. Escribinos y te decimos al momento el precio y si lo tenemos.`;
+  },
   /* Sin punto después del domingo: el de "p.m." ya cierra la oración. */
   productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto} Llevamos pedidos a domicilio.`,
   productoPreguntar: 'Preguntar por WhatsApp',

@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { CATEGORIAS_CATALOGO } from '../data/catalogo-categorias.js';
 import { PRODUCTOS } from '../data/catalogo-productos.js';
 import { escapar } from './lista-html.js';
-import { htmlDeVitrina, productosPorNecesidad } from './vitrina-html.js';
+import { htmlDeVitrina, masBuscados, productosPorNecesidad } from './vitrina-html.js';
 
 const bloques = Object.fromEntries(
   productosPorNecesidad(CATEGORIAS_CATALOGO, PRODUCTOS).map(({ necesidad, productos }) => [
@@ -71,6 +71,18 @@ test('ningún controlado en la portada', () => {
   for (const nombres of Object.values(bloques)) {
     assert.ok(!nombres.some((nombre) => /Tramadol|Tramacet|Rivotril|Clonazepam|Avamigran|Cytotec/i.test(nombre)));
   }
+});
+
+test('lo más buscado: sin el agotado ni el controlado, y con lo que hay hoy', () => {
+  const inventados = [
+    ['Tartarosal x 1 Sobre', 0, null, null, true],
+    ['Kemicol Shampoo 120ml', 0, null, 'Tabletas de clonazepam.'],
+    ['Rubadol Forte x 1 Tab Uni', 0, null, null],
+  ];
+  assert.deepEqual(masBuscados(inventados), ['Rubadol Forte x 1 Tab Uni']);
+  const hoy = masBuscados(PRODUCTOS);
+  assert.ok(hoy.length >= 12, `quedan ${hoy.length}: hay que rehacer MAS_BUSCADOS`);
+  assert.ok(!hoy.some((nombre) => /Rebasin|Traxil|Etizepan|Terfamex|Tramadol/i.test(nombre)));
 });
 
 test('el HTML enlaza cada producto, cada categoría y la receta', () => {

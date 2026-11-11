@@ -2064,6 +2064,42 @@ salió el 7: no está en estos datos.
   clientes. Últimos 7 días: 118 visitantes (−39 %), igual que la baja de
   Search Console.
 
+**Sexta lectura** (leída el 11 de noviembre de 2026 en la consola, 28 días
+hasta el 9): 249 clics, 16,9 mil impresiones, CTR 1,5 %, posición 9,1.
+
+- **La baja es de posición, no de indexación.** Indexadas, 2.360 (2.140 el 7);
+  494 "descubierta, sin indexar" y 44 "rastreada, sin indexar" (era 1). Por
+  día, las impresiones pasaron de ~780 (26 al 28 de octubre) a ~420 desde el 1
+  de noviembre. Comparando 11 días contra los 11 anteriores (30 oct-9 nov
+  contra 18-28 oct): los productos, de 6.903 a 4.264 impresiones y de la
+  posición 8,9 a la 10,2, con casi las mismas páginas (898 salen en los dos
+  períodos); lo que se perdió estaba entre la 5 y la 11. La portada subió: de
+  440 a 686 impresiones y de la posición 4,1 a la 3,1.
+- De las consultas visibles (3.236 impresiones), piden el precio 797 y dicen
+  "honduras" 718. Las más mostradas son marcas de acá en la posición 7 a 10 y
+  sin clics: tartarosal, rubadol forte, mirticir, dermicosis, tusifar,
+  ulticlox, kemicol.
+- Vercel, 30 días: 578 visitantes, 3.202 páginas vistas, 73 % de rebote;
+  Google 281, Facebook 45, Bing 3.
+- **Lo que se hizo ese día**: la frase de cada producto abre con su nombre y
+  su precio ("Tartarosal x 1 Sobre cuesta L 5.00 en Farmacia San Karlos, …,
+  Honduras", `FICHAS.productoLead`), y "Lo más buscado" al pie de la vitrina
+  de la portada: 24 enlaces a los productos que Google más muestra
+  (`MAS_BUSCADOS` en `negocio.js`, elegidos a mano y sin controlados; el que
+  se oculta o se agota deja de salir solo).
+- **Lo que más movería y sigue sin hacerse, porque lo frenan dos reglas de
+  este archivo**: el marcado `Product` con `Offer` (el precio y "en stock" en
+  el resultado de Google) y el precio en la descripción, que todavía dice
+  "preguntá el precio por WhatsApp". Lo decide el usuario.
+
+**La transición de la foto se cancelaba** (11 de noviembre de 2026): 6 de cada
+8 veces, con "InvalidStateError: Transition was aborted" en la consola. Chrome
+mira si la página nueva acepta la transición al llegar a `<body>`, antes de
+que cargue la hoja de estilos. `@view-transition{navigation:auto}` va ahora en
+un `<style>` del `<head>` de `index.html`, `catalogo.html` y `ficha.html`, no
+en `index.css`: con eso, 8 de 8. Para medirla se pausa en `pagereveal`
+(`e.viewTransition.ready` y `document.getAnimations()`).
+
 ## Difusión: material para traer clientes (4 de noviembre de 2026)
 
 Pedido: "hacé el último esfuerzo de atraer más clientes". Imprimir el cartel

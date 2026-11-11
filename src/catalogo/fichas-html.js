@@ -352,7 +352,8 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       `<span class="etiqueta-agotado">${escapar(hay === false ? FICHAS.productoNoDisponible : FICHAS.productoAgotado)}</span>` +
       ` ${escapar(FICHAS.productoAgotadoTexto)}`;
   }
-  const precioHtml = precio ? `<strong class="ficha-precio">${escapar(precioEscrito(precio))}</strong>` : '';
+  const precioTexto = precio ? precioEscrito(precio) : '';
+  const precioHtml = precio ? `<strong class="ficha-precio">${escapar(precioTexto)}</strong>` : '';
   if (precioHtml || estado) html += `<p class="ficha-existencia">${precioHtml}${estado}</p>`;
   /* Los botones van pegados al nombre, antes de la nota y del texto de
      siempre. Con la nota arriba, en el teléfono el de WhatsApp quedaba fuera
@@ -376,7 +377,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
      es lo único de la página que no se repite en las otras 2.859. Cada
      renglón de la nota es un párrafo. */
   if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
-  html += `<p class="lead">${escapar(FICHAS.productoLead)}</p>`;
+  html += `<p class="lead">${escapar(FICHAS.productoLead(nombre, precioTexto))}</p>`;
   html +=
     `<p class="ficha-horario">${escapar(FICHAS.productoHorario).replace(FRASE_DOMICILIO, `<a href="${DOMICILIO.ruta}">${FRASE_DOMICILIO}</a>`)}` +
     ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a></p>`;

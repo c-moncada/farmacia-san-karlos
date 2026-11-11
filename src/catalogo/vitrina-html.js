@@ -16,7 +16,7 @@
  * En el navegador no necesita JavaScript: cada producto es un enlace a su
  * página, donde está el botón de WhatsApp, y "Ver más" es un <details>.
  */
-import { BOTON_RECETA, CATALOGO, enlaceWhatsApp, mensajeReceta, NECESIDADES, NO_EN_VITRINA, VITRINA } from '../data/negocio.js';
+import { BOTON_RECETA, CATALOGO, enlaceWhatsApp, MAS_BUSCADOS, mensajeReceta, NECESIDADES, NO_EN_VITRINA, VITRINA } from '../data/negocio.js';
 import { escapar, htmlDeFormularioBuscar, htmlDeMiniatura, icono, ICONO_WHATSAPP, marcaDe, tipoDeCategoria } from './lista-html.js';
 import { normalizar } from './normalizar.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
@@ -39,9 +39,24 @@ const MAXIMO = 24;
  * @param {[string, number, string|null, string|null, boolean?][]} productos  [nombre, categoría, miniatura, nota, agotado]
  * @returns {{necesidad: object, productos: [string, string|null, string][], total: number}[]}  [nombre, miniatura, tipo]
  */
+/* El nombre y el primer renglón de la nota, que es la composición: contra eso
+   se prueban las reglas de cada bloque y NO_EN_VITRINA. */
+const claveDe = ([nombre, , , nota]) => normalizar(`${nombre} ${(nota ?? '').split('\n')[0]}`);
+
+/**
+ * "Lo más buscado": los de MAS_BUSCADOS que hoy están en el catálogo, en ese
+ * orden. Uno que se renombró o se ocultó, uno agotado o un controlado que se
+ * haya colado en la lista no sale, y no tumba la compilación.
+ */
+export function masBuscados(productos) {
+  const porRuta = new Map(productos.map((producto) => [rutaProducto(producto[0]), producto]));
+  return MAS_BUSCADOS.map((direccion) => porRuta.get(`/producto/${direccion}`))
+    .filter((producto) => producto && !producto[4] && !NO_EN_VITRINA.test(claveDe(producto)))
+    .map(([nombre]) => nombre);
+}
+
 export function productosPorNecesidad(categorias, productos) {
-  /* El nombre y el primer renglón de la nota, que es la composición. */
-  const claves = productos.map(([nombre, , , nota]) => normalizar(`${nombre} ${(nota ?? '').split('\n')[0]}`));
+  const claves = productos.map(claveDe);
   const tipos = categorias.map((categoria) => tipoDeCategoria(categoria.nombre));
   const arriba = new Set();
   return NECESIDADES.map((necesidad) => {
@@ -145,6 +160,14 @@ export function htmlDeVitrina(categorias, productos) {
   html +=
     `<div class="vit-pie"><p class="vit-aviso">${escapar(VITRINA.aviso)} ${escapar(VITRINA.domicilioPregunta)} ` +
     `<a href="/domicilio">${escapar(VITRINA.domicilio)}</a>.</p>`;
+  /* Los enlaces de la portada a los productos que Google más muestra (ver
+     MAS_BUSCADOS), con el estilo de las categorías de abajo. */
+  const buscados = masBuscados(productos);
+  if (buscados.length) {
+    html += `<nav class="vit-categorias" aria-labelledby="vit-buscado"><p id="vit-buscado">${escapar(VITRINA.masBuscado)}</p>`;
+    html += buscados.map((nombre) => `<a href="${rutaProducto(nombre)}">${escapar(nombre)}</a>`).join('');
+    html += '</nav>';
+  }
   html += `<nav class="vit-categorias" aria-labelledby="vit-otra"><p id="vit-otra">${escapar(VITRINA.otraCosa)}</p>`;
   html += categorias
     .filter((categoria) => categoria.cuenta > 0)

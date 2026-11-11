@@ -1223,9 +1223,13 @@ html.con-lista #pie footer{padding-bottom:88px}
 /* ---- la foto viaja de la lista a la página del producto ----
    Transición nativa entre documentos: cada página sigue cargándose entera
    (Vercel Analytics la cuenta igual). `transicion.js` nombra la foto tocada.
-   `@view-transition` va al nivel superior: dentro de un `@media` Chrome no lo
-   toma. Con "reducir movimiento" se esconde la capa de la transición. */
-@view-transition{navigation:auto}
+   `@view-transition{navigation:auto}` NO va acá: va escrita en un <style> del
+   <head> de index.html, catalogo.html y ficha.html. Chrome mira si la página
+   nueva acepta la transición al llegar a <body>, cuando esta hoja todavía no
+   cargó, y si no ve la regla la cancela ("InvalidStateError: Transition was
+   aborted" en la consola): desde esta hoja fallaba 6 de cada 8 veces (medido
+   el 11 de noviembre de 2026); escrita en el <head>, ninguna. Con "reducir
+   movimiento" se esconde la capa de la transición. */
 .ficha-foto img{view-transition-name:producto-foto}
 ::view-transition-group(producto-foto){animation-duration:.18s;animation-timing-function:var(--curva)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.1s}

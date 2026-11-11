@@ -35,11 +35,11 @@ document.addEventListener(
   true,
 );
 
-/* En la consola puede salir "Uncaught (in promise) InvalidStateError:
-   Transition was aborted…" al cambiar de página: la lanza Chrome por dentro
-   cuando cancela una transición (medido: atenderla desde la página, con
-   `pageswap`, `pagereveal` o `unhandledrejection`, no la quita). No cambia
-   nada de lo que ve ni de lo que mide Vercel. */
+/* Si en la consola sale "Uncaught (in promise) InvalidStateError: Transition
+   was aborted…", la transición NO se vio: Chrome la canceló porque la página
+   nueva no tenía `@view-transition{navigation:auto}` al llegar a <body>. Por
+   eso esa regla va en un <style> del <head> de los tres HTML y no en
+   index.css (ver el comentario de allá). */
 
 /* Volver con "Atrás" puede traer la página de la caché con el nombre puesto. */
 window.addEventListener('pageshow', quitarNombres);
