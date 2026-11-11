@@ -204,6 +204,12 @@ export const PREGUNTAS = [
     q: '¿Qué más puedo encontrar aparte de medicinas?',
     r: 'Cosméticos, cuidado de la piel, vitaminas y suplementos, cuidado personal e higiene, productos para el bebé y todo lo de primeros auxilios para el botiquín de la casa.',
   },
+  /* Los trámites del lead del hero, con las palabras con que se buscan
+     ("rapibac", "corresponsal banco de occidente", "recargas"). */
+  {
+    q: '¿Tienen Rapibac, corresponsal de Banco de Occidente o recargas?',
+    r: 'Sí. Además de la farmacia tenemos Rapibac, corresponsal de Banco de Occidente y recargas Tigo y Claro, todo en el mismo lugar.',
+  },
   {
     q: '¿Puedo preguntar cómo tomar un medicamento?',
     r: 'Para eso estamos. Te explicamos la dosis, los horarios y las precauciones las veces que haga falta, sin apurarte.',
@@ -305,6 +311,7 @@ export const VITRINA = {
   titulo: '¿Qué necesitás hoy?',
   texto: 'Lo que más se lleva para cada necesidad. Tocá un producto para verlo y preguntanos por WhatsApp.',
   catalogo: 'Ver todo el catálogo',
+  buscar: 'Buscar',
   cuantos: (cuantos) => `${cuantos} productos`,
   verMas: (cuantos) => `Ver ${cuantos} más`,
   resto: (cuantos) => `Hay ${cuantos} más en el catálogo.`,
@@ -390,14 +397,17 @@ export const FICHAS = {
      (3 meses hasta el 1 de noviembre de 2026) "honduras" sale en 112
      consultas y "tegucigalpa" en 20. */
   tituloProducto: (producto) => `${producto}: precio en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
-  tituloCategoria: (categoria) => `${categoria} en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
+  /* "precios" desde el 10 de noviembre de 2026: cada caja de la lista dice el
+     suyo desde el 8, y en tres meses estas páginas tuvieron 322 impresiones y
+     ningún clic. */
+  tituloCategoria: (categoria) => `${categoria}: precios en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
   /* Lo que Google muestra debajo del título; en el teléfono corta a ~120
      caracteres. El precio va primero porque es lo que más se busca junto al
      nombre ("nexium 40 mg precio honduras", Search Console, octubre 2026). */
   descripcionProducto: (producto) =>
     `${producto}: preguntá el precio por WhatsApp al ${NEGOCIO.telefono.visible} y te lo decimos al momento. ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Llevamos pedidos a domicilio.`,
   descripcionCategoria: (categoria, cuantos, intro) =>
-    `${cuantos} productos de ${categoria.toLowerCase()} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${intro} Consultá precio y disponibilidad por WhatsApp.`,
+    `${cuantos} productos de ${categoria.toLowerCase()}, con precio y disponibilidad, en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${intro} Pedilos por WhatsApp.`,
 
   /* El precio y si hay van arriba, junto al nombre, y salen de a2 cada hora:
      pueden tener una hora, así que la farmacia lo confirma por WhatsApp. */

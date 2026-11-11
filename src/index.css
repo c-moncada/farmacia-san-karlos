@@ -356,6 +356,13 @@ header.pegado .nav{height:62px}
 .vit-cabeza h2{margin-bottom:10px}
 .vit-cabeza p{margin:0;color:var(--tinta-2);font-size:1.1rem;max-width:52ch}
 .vit-acciones{display:flex;flex-wrap:wrap;gap:12px}
+/* El buscador de la vitrina: un formulario que lleva a /catalogo?q=…, con la
+   caja del catálogo y el botón de la 404. */
+/* min-width:0 en la columna: sin eso un hijo de flex no se achica por debajo
+   de su contenido, y en el teléfono la caja de 560px se salía de la pantalla. */
+.vit-cabeza>div{min-width:0}
+.vit-buscar{width:560px;max-width:100%;margin-top:20px;padding-right:6px}
+.vit-buscar .btn{min-height:44px;padding:0 18px}
 .vit-bloques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,26px);align-items:start}
 .vit-bloque{--fondo:#56635C;--claro:#E8ECE6;padding:0;background:#F6F8F5;border-radius:var(--radio);overflow:hidden;
   box-shadow:var(--sombra)}

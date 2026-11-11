@@ -78,6 +78,7 @@ const PAGINAS = [
          categoría. Que esas páginas existan se controla más abajo, cuando
          ya están armadas. */
       ['la vitrina', 'id="vitrina"'],
+      ['el buscador de la vitrina', 'action="/catalogo"'],
       ['el enlace a la página de un producto', enlaceA('/producto/')],
       ['el enlace a la página de una categoría', enlaceA('/catalogo/')],
     ],
@@ -376,12 +377,19 @@ const urls = [
       `<changefreq>${p.sitemap.changefreq}</changefreq><priority>${p.sitemap.priority}</priority></url>`,
   ),
   ...paginas.filter((p) => p.tipo === 'categoria').map((p) => `  <url><loc>${SITIO}${p.ruta}</loc></url>`),
-  ...paginas.filter((p) => p.tipo === 'producto').map((p) => `  <url><loc>${SITIO}${p.ruta}</loc></url>`),
+  /* Con su foto propia, si la tiene: es como Google Imágenes se entera de que
+     esa foto es de ese producto. */
+  ...paginas
+    .filter((p) => p.tipo === 'producto')
+    .map((p) => {
+      const foto = p.imagen ? `<image:image><image:loc>${p.imagen}</image:loc></image:image>` : '';
+      return `  <url><loc>${SITIO}${p.ruta}</loc>${foto}</url>`;
+    }),
 ];
 const esperadas = PAGINAS.length + paginas.length;
 if (urls.length !== esperadas) morir(`el sitemap tiene ${urls.length} direcciones y el sitio ${esperadas} páginas`);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join('\n')}
 </urlset>
 `;

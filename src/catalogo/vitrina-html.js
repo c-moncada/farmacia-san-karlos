@@ -16,8 +16,8 @@
  * En el navegador no necesita JavaScript: cada producto es un enlace a su
  * página, donde está el botón de WhatsApp, y "Ver más" es un <details>.
  */
-import { BOTON_RECETA, enlaceWhatsApp, mensajeReceta, NECESIDADES, NO_EN_VITRINA, VITRINA } from '../data/negocio.js';
-import { escapar, htmlDeMiniatura, icono, ICONO_WHATSAPP, marcaDe, tipoDeCategoria } from './lista-html.js';
+import { BOTON_RECETA, CATALOGO, enlaceWhatsApp, mensajeReceta, NECESIDADES, NO_EN_VITRINA, VITRINA } from '../data/negocio.js';
+import { escapar, htmlDeFormularioBuscar, htmlDeMiniatura, icono, ICONO_WHATSAPP, marcaDe, tipoDeCategoria } from './lista-html.js';
 import { normalizar } from './normalizar.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
 
@@ -130,7 +130,10 @@ function htmlDeBloque({ necesidad, productos, total }) {
  */
 export function htmlDeVitrina(categorias, productos) {
   let html = '<div class="wrap"><div class="vit-cabeza"><div>';
-  html += `<h2 id="vitrina-titulo">${escapar(VITRINA.titulo)}</h2><p>${escapar(VITRINA.texto)}</p></div>`;
+  html += `<h2 id="vitrina-titulo">${escapar(VITRINA.titulo)}</h2><p>${escapar(VITRINA.texto)}</p>`;
+  /* Quien ya sabe qué busca no tiene que pasar por el catálogo: lo escribe
+     acá y cae en /catalogo con la búsqueda hecha, el precio y si hay. */
+  html += `${htmlDeFormularioBuscar(CATALOGO, VITRINA.buscar, 'vit-buscar')}</div>`;
   html += '<div class="vit-acciones">';
   html +=
     `<a class="btn btn-s" href="${escapar(enlaceWhatsApp(mensajeReceta()))}" target="_blank" rel="noopener">` +

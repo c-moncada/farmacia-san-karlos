@@ -44,6 +44,7 @@ import {
   htmlDeAvisos,
   htmlDeBandeja,
   htmlDeBuscador,
+  htmlDeFormularioBuscar,
   htmlDeFotoEstantes,
   htmlDeGrupo,
   htmlDeProducto,
@@ -411,16 +412,20 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
     '@graph': [FARMACIA, migasJsonld([...MIGAS_BASE, [categoria.nombre, rutaCat], [nombre, ruta]])],
   };
 
+  const propia = foto?.startsWith('/img/productos/') ? { src: SITIO + fotoGrande(foto), alt: nombre } : undefined;
+
   return {
     tipo: 'producto',
     ruta,
     nombre,
+    /* La foto propia va también al sitemap (prerender.js), para Google Imágenes. */
+    imagen: propia?.src,
     cabeza: cabeza({
       titulo: FICHAS.tituloProducto(nombre),
       descripcion: FICHAS.descripcionProducto(nombre),
       ruta,
       jsonld,
-      imagen: foto?.startsWith('/img/productos/') ? { src: SITIO + fotoGrande(foto), alt: nombre } : undefined,
+      imagen: propia,
     }),
     contenido: html,
   };
@@ -436,16 +441,7 @@ export function paginaNoEncontrada() {
   html += `<p class="lead">${escapar(FICHAS.noEncontradaTexto)}</p>`;
   html += '</div></section>';
   html += '<div class="wrap ficha-404">';
-  html += '<form class="cat-caja" action="/catalogo" method="get" role="search">';
-  html +=
-    '<svg class="cat-caja-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
-    ' stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
-    ' focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>';
-  html +=
-    `<input name="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"` +
-    ` placeholder="${escapar(CATALOGO.placeholder)}" aria-label="${escapar(CATALOGO.etiquetaBuscador)}">`;
-  html += `<button class="btn btn-p" type="submit">${escapar(FICHAS.noEncontradaBoton)}</button>`;
-  html += '</form>';
+  html += htmlDeFormularioBuscar(CATALOGO, FICHAS.noEncontradaBoton);
   html +=
     `<p class="ficha-salidas"><a href="/catalogo">Ver todo el catálogo</a>` +
     ` <a href="/">Volver al inicio</a>` +

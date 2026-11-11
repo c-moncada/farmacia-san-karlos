@@ -494,6 +494,21 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
    cartulinas de los laboratorios, como en la portada. Solo si el archivo
    existe (fotos.js, sellado al compilar), y en el teléfono no va: ahí el
    buscador tiene que quedar a la vista sin bajar. */
+/* Un buscador que es un formulario de verdad: manda a /catalogo?q=…, que el
+   buscador lee al cargar, así que funciona sin JavaScript. Lo usan la 404 y
+   la vitrina de la portada. */
+export function htmlDeFormularioBuscar(textos, boton, clase = '') {
+  return (
+    `<form class="cat-caja${clase && ` ${clase}`}" action="/catalogo" method="get" role="search">` +
+    '<svg class="cat-caja-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+    ' stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
+    ' focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.3 16.3 21 21"/></svg>' +
+    '<input name="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"' +
+    ` placeholder="${escapar(textos.placeholder)}" aria-label="${escapar(textos.etiquetaBuscador)}">` +
+    `<button class="btn btn-p" type="submit">${escapar(boton)}</button></form>`
+  );
+}
+
 export function htmlDeFotoEstantes() {
   if (!existe(FOTOS.estantes)) return '';
   const { src, alt, w, h } = FOTOS.estantes;
