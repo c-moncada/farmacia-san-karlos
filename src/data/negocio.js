@@ -443,8 +443,20 @@ export const FICHAS = {
   /* Lo que Google muestra debajo del título; en el teléfono corta a ~120
      caracteres. El precio va primero porque es lo que más se busca junto al
      nombre ("nexium 40 mg precio honduras", Search Console, octubre 2026). */
-  descripcionProducto: (producto) =>
-    `${producto}: preguntá el precio por WhatsApp al ${NEGOCIO.telefono.visible} y te lo decimos al momento. ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Llevamos pedidos a domicilio.`,
+  descripcionProducto: (producto, precio, hay) => {
+    const donde = `${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}`;
+    /* Sin precio (a2 no lo tiene, o es un controlado: fichas-html.js no lo
+       pasa), la de antes. */
+    if (!precio) {
+      return `${producto}: preguntá el precio por WhatsApp al ${NEGOCIO.telefono.visible} y te lo decimos al momento. ${donde}. Llevamos pedidos a domicilio.`;
+    }
+    /* Con precio, lo dice (11 de noviembre de 2026, decisión del usuario): la
+       página lo muestra desde el 8 y esto seguía diciendo "preguntá el
+       precio", con una de cada cuatro búsquedas visibles pidiéndolo. Sale
+       de a2 en cada compilación, igual que el de la página. */
+    const estado = hay === true ? 'Disponible en' : hay === false ? 'Por ahora no disponible en' : 'En';
+    return `Precio de ${producto}: ${precio}. ${estado} ${donde}, ${NEGOCIO.direccion.pais}. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible}; llevamos pedidos a domicilio.`;
+  },
   descripcionCategoria: (categoria, cuantos, intro) =>
     `${cuantos} productos de ${categoria.toLowerCase()}, con precio y disponibilidad, en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${intro} Pedilos por WhatsApp.`,
 

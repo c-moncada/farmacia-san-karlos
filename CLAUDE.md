@@ -846,10 +846,12 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    fórmula. Con un cambio de ventas o de productos, el resumen muestra otros:
    la lista se saca con el mismo cálculo de `htmlDeLista` (12 de la vitrina
    y 12 por categoría que no están en ella).
-   **No tocar el título ni la descripción de las páginas de producto hasta
-   principios de diciembre de 2026**: el título cambió el 4 de noviembre (ver
-   la cuarta lectura de Search Console) y, si cambia otra cosa en el medio, no
-   se va a saber qué movió el CTR.
+   **El título de los productos no se toca hasta principios de diciembre de
+   2026**: cambió el 4 de noviembre (ver la cuarta lectura de Search Console).
+   La descripción y el marcado sí cambiaron el 11 de noviembre, por decisión
+   del usuario (ver "El precio en el resultado de Google"): lo que se mida en
+   diciembre es el efecto de todo junto, y se compara contra los 28 días
+   hasta el 9 de noviembre (la sexta lectura).
 7. **Revisar con la farmacia los productos de los estados de WhatsApp** (13
    de octubre de 2026). Se dieron de alta once desde `backend/db/altas.js`,
    con nombres escritos a partir de la caja: CeraVe Hydrating Cleanser 236ml,
@@ -1533,8 +1535,10 @@ se hidrate sin saber en qué página está.
 **Cada página de producto** lleva:
 
 - Título "Pedialyte Coco 500ml: precio en Tegucigalpa, Honduras — Farmacia San Karlos" (con "precio" y "Honduras" desde el 4 de noviembre de 2026; antes "… en Tegucigalpa — …". Se mide contra la cuarta lectura de Search Console) y una
-  descripción que abre con el nombre y "preguntá el precio por WhatsApp", y
-  después el barrio y el domicilio (todo en `FICHAS`, `negocio.js`). El
+  descripción que, desde el 11 de noviembre de 2026, abre con "Precio de …: L
+  …" y si está disponible, y después el barrio, la ciudad y WhatsApp; sin
+  precio de a2 sigue la de antes, "preguntá el precio por WhatsApp" (todo en
+  `FICHAS`, `negocio.js`). El
   precio va primero desde la segunda lectura de Search Console: es lo que más
   se busca junto al nombre, y el teléfono corta a ~120 caracteres. La portada
   lleva un `WebSite` en el JSON-LD para que Google escriba "Farmacia San
@@ -1616,7 +1620,7 @@ nombre ya escrito (lo saca de la dirección). Por eso el producto va en
 `/producto/…` y no dentro de su categoría: cambiarlo de categoría no le mueve
 la dirección.
 
-**Lo que no llevan**: cuántas unidades hay y marcado `Product` (ver las reglas).
+**Lo que no llevan**: cuántas unidades hay. El marcado `Product`, solo las que tienen precio de a2 (ver las reglas).
 
 **La miniatura al compartir** (`og:image`, la escribe `cabeza()` en
 `fichas-html.js`): desde el 7 de noviembre de 2026, la foto propia del
@@ -1827,7 +1831,7 @@ se le avisó al usuario que conviene que su papá esté de acuerdo.
   también al JSON-LD del catálogo, `CATALOGO.comoPedir` y `FICHAS.productoLead`) dicen
   ahora que el precio y si hay salen del sistema, se actualizan cada hora y se confirman
   por WhatsApp. La descripción de las fichas en Google ("preguntá el precio por
-  WhatsApp") no se tocó: sigue siendo cierta y no se cambia hasta diciembre (pendiente 6).
+  WhatsApp") no se tocó ese día; desde el 11 de noviembre dice el precio (ver "El precio en el resultado de Google").
   Los mensajes de WhatsApp siguen preguntando el precio: el bot los lee por su forma.
 - **El sitio se vuelve a publicar solo**: el sitio es estático, así que cuando la PC manda
   algo que cambia lo que se ve (`en_el_sitio` en `guardarDeA2`: que un producto visible
@@ -1837,7 +1841,7 @@ se le avisó al usuario que conviene que su papá esté de acuerdo.
   queda anotado en `publicaciones` y en el registro de la PC (que todavía dice "las
   unidades nuevas": cambiarlo pide pasar el script otra vez), y se vuelve a pedir con el
   próximo cambio.
-- **Sin `Product` ni `Offer` en el JSON-LD** (ver las reglas), aunque ahora haya precio.
+- **`Product` y `Offer` en el JSON-LD desde el 11 de noviembre de 2026** (ver las reglas y "El precio en el resultado de Google").
 
 ## Contexto: el Perfil de Empresa de Google
 
@@ -2087,10 +2091,32 @@ hasta el 9): 249 clics, 16,9 mil impresiones, CTR 1,5 %, posición 9,1.
   de la portada: 24 enlaces a los productos que Google más muestra
   (`MAS_BUSCADOS` en `negocio.js`, elegidos a mano y sin controlados; el que
   se oculta o se agota deja de salir solo).
-- **Lo que más movería y sigue sin hacerse, porque lo frenan dos reglas de
-  este archivo**: el marcado `Product` con `Offer` (el precio y "en stock" en
-  el resultado de Google) y el precio en la descripción, que todavía dice
-  "preguntá el precio por WhatsApp". Lo decide el usuario.
+- Lo que más movería lo frenaban dos reglas de este archivo: el marcado
+  `Product` con `Offer` y el precio en la descripción. El usuario lo decidió
+  el mismo día ("Sí, sumalo"): ver "El precio en el resultado de Google".
+
+**El precio en el resultado de Google** (11 de noviembre de 2026). Cada
+producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
+(`paginaDeProducto`, `fichas-html.js`), y su descripción dice "Precio de
+Tartarosal x 1 Sobre: L 5.00. Disponible en Farmacia San Karlos, Barrio
+Guanacaste, Tegucigalpa, Honduras. Escribinos por WhatsApp…"
+(`FICHAS.descripcionProducto`). Con eso Google puede escribir el precio y "En
+stock" debajo del resultado; cuándo lo hace lo decide Google.
+
+- De 2.885 páginas, 2.643 lo llevan (2.370 `InStock`, 273 `OutOfStock`) y 239
+  con imagen. Las 242 que no, o no tienen precio de a2 o son controlados
+  (`NO_EN_VITRINA`): esas siguen con "preguntá el precio por WhatsApp".
+- El precio del marcado es el que se ve en la página (comprobado en las 2.643)
+  y cambia con cada compilación, como el de la página.
+- **En Search Console van a aparecer dos informes nuevos**, "Fragmentos de
+  productos" y "Fichas de comerciante". En el segundo, los productos sin foto
+  propia van a salir como no válidos por faltarles `image`, y todos con avisos
+  de envío y devoluciones. Es lo esperado: una imagen que no es del producto o
+  una política de devolución inventada serían peores. Lo que importa es que
+  "Fragmentos de productos" los dé por válidos.
+- `npm test` lo prueba con productos inventados
+  (`src/catalogo/fichas-html.test.js`): con precio, sin precio y controlado.
+- Si un día hace falta sacarlo: borrar el `grafo.push` de `paginaDeProducto`.
 
 **La transición de la foto se cancelaba** (11 de noviembre de 2026): 6 de cada
 8 veces, con "InvalidStateError: Transition was aborted" en la consola. Chrome
@@ -2193,7 +2219,7 @@ DuckDuckGo.
 - **El HTML tiene que salir pre-renderizado.** Si el build deja de escribir las páginas dentro de sus contenedores, el sitio pierde su razón de existir.
 - **La lista del catálogo no vuelve a React**, ni el buscador tampoco. Los motivos —peso y `position:sticky`— están medidos y anotados en "El catálogo". Lo mismo vale para el contenido de las páginas de categoría y de producto.
 - **La dirección de un producto sale de su nombre** (`rutas.js`), con la misma cuenta que la clave única de la base. No inventar direcciones a mano ni guardarlas aparte: dejarían de coincidir con la base.
-- **Nada de `Product` ni `Offer` en el JSON-LD.** Google los exige con precio o reseñas, y sin eso son un error por página en Search Console. Desde el 8 de noviembre de 2026 hay precio, pero `Offer` pide además más datos (envío, devolución) y el título y la descripción de los productos se están midiendo hasta diciembre (pendiente 6): sumarlo cambiaría cómo sale el resultado en medio de la medición. Se decide después.
+- **`Product` y `Offer` en el JSON-LD, solo con precio de a2 y nunca en un controlado** (11 de noviembre de 2026, decisión del usuario: "Sí, sumalo"; hasta ese día la regla era no ponerlos). Google los exige con precio o reseñas, y sin eso son un error por página en Search Console: por eso el producto sin precio no lleva el marcado. El de un controlado (`NO_EN_VITRINA`) tampoco, ni su precio en la descripción: la página lo dice, pero no se anuncia en el resultado. **Solo lo que se sabe**: nombre, categoría, la nota como descripción, el precio (el mismo que se ve), `HNL`, `InStock` u `OutOfStock` y la farmacia como vendedor. Sin marca, envío, devoluciones ni `priceValidUntil` inventados (Search Console los va a pedir como "recomendados": son avisos, no errores), y la imagen, solo la foto propia del producto. Ver "El precio en el resultado de Google".
 - **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
 - **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
 - **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE`, `A2_CLAVE`, `VERCEL_DEPLOY_HOOK` y las cuatro `WHATSAPP_*` viven en Render (y en `backend/.env` en local, que git ignora). `A2_CLAVE` está además en el `config.json` de la PC de la farmacia, que git también ignora.

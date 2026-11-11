@@ -41,7 +41,7 @@ const MAXIMO = 24;
  */
 /* El nombre y el primer renglón de la nota, que es la composición: contra eso
    se prueban las reglas de cada bloque y NO_EN_VITRINA. */
-const claveDe = ([nombre, , , nota]) => normalizar(`${nombre} ${(nota ?? '').split('\n')[0]}`);
+export const claveDe = (nombre, nota) => normalizar(`${nombre} ${(nota ?? '').split('\n')[0]}`);
 
 /**
  * "Lo más buscado": los de MAS_BUSCADOS que hoy están en el catálogo, en ese
@@ -51,12 +51,12 @@ const claveDe = ([nombre, , , nota]) => normalizar(`${nombre} ${(nota ?? '').spl
 export function masBuscados(productos) {
   const porRuta = new Map(productos.map((producto) => [rutaProducto(producto[0]), producto]));
   return MAS_BUSCADOS.map((direccion) => porRuta.get(`/producto/${direccion}`))
-    .filter((producto) => producto && !producto[4] && !NO_EN_VITRINA.test(claveDe(producto)))
+    .filter((producto) => producto && !producto[4] && !NO_EN_VITRINA.test(claveDe(producto[0], producto[3])))
     .map(([nombre]) => nombre);
 }
 
 export function productosPorNecesidad(categorias, productos) {
-  const claves = productos.map(claveDe);
+  const claves = productos.map(([nombre, , , nota]) => claveDe(nombre, nota));
   const tipos = categorias.map((categoria) => tipoDeCategoria(categoria.nombre));
   const arriba = new Set();
   return NECESIDADES.map((necesidad) => {

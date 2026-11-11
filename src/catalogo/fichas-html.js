@@ -25,9 +25,11 @@
  *   cada hora (pc-farmacia/). Sin ese dato, "Posiblemente agotado" en los que
  *   el inventario de agosto daba en 0 (src/data/agotados.txt). Nada de eso
  *   saca el WhatsApp.
- * - Marcado `Product`: Google lo exige con `offers` (precio) o reseñas, y uno
- *   sin eso es un error en Search Console por cada una de las 2.860 páginas.
- *   Llevan las migas (`BreadcrumbList`), que sí aparecen en el resultado.
+ * - Marcado `Product` sin precio: Google lo exige con `offers` (precio) o
+ *   reseñas, y uno sin eso es un error en Search Console por página. Desde el
+ *   11 de noviembre de 2026 lo llevan, con su `Offer`, los que tienen precio
+ *   de a2 y no son controlados (ver paginaDeProducto). Todas llevan las migas
+ *   (`BreadcrumbList`), que también aparecen en el resultado.
  */
 import {
   CATALOGO,
@@ -39,6 +41,7 @@ import {
   mensajeGeneral,
   mensajeProducto,
   NEGOCIO,
+  NO_EN_VITRINA,
 } from '../data/negocio.js';
 import {
   escapar,
@@ -58,6 +61,7 @@ import {
   tipoDeCategoria,
 } from './lista-html.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
+import { claveDe } from './vitrina-html.js';
 import { FOTOS } from '../data/fotos.js';
 
 /* Sin la barra del final: NEGOCIO.url termina en "/" y las rutas empiezan con
@@ -415,12 +419,39 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
   html += htmlDeBandeja(CATALOGO);
 
-  const jsonld = {
-    '@context': 'https://schema.org',
-    '@graph': [FARMACIA, migasJsonld([...MIGAS_BASE, [categoria.nombre, rutaCat], [nombre, ruta]])],
-  };
-
   const propia = foto?.startsWith('/img/productos/') ? { src: SITIO + fotoGrande(foto), alt: nombre } : undefined;
+
+  /* El precio que va a Google (el marcado y la descripción): el de a2, el
+     mismo que se ve en la página. El de un controlado no va: su página lo
+     dice, pero no se lo anuncia en el resultado (NO_EN_VITRINA, la misma
+     lista que los deja fuera de la portada). */
+  const precioGoogle = NO_EN_VITRINA.test(claveDe(nombre, nota)) ? '' : precioTexto;
+  const url = `${SITIO}${ruta}`;
+  const grafo = [FARMACIA, migasJsonld([...MIGAS_BASE, [categoria.nombre, rutaCat], [nombre, ruta]])];
+  if (precioGoogle) {
+    /* Con esto Google puede escribir el precio y "En stock" en el resultado.
+       Solo lo que se sabe: sin marca, envío ni devoluciones inventados, y la
+       imagen, solo si es la foto propia de este producto. */
+    grafo.push({
+      '@type': 'Product',
+      '@id': `${url}#producto`,
+      name: nombre,
+      url,
+      category: categoria.nombre,
+      ...(propia && { image: propia.src }),
+      ...(nota && { description: nota.replace(/\n/g, ' ') }),
+      offers: {
+        '@type': 'Offer',
+        url,
+        price: Number(precio).toFixed(2),
+        priceCurrency: 'HNL',
+        ...(hay != null && { availability: `https://schema.org/${hay ? 'InStock' : 'OutOfStock'}` }),
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: { '@id': FARMACIA['@id'] },
+      },
+    });
+  }
+  const jsonld = { '@context': 'https://schema.org', '@graph': grafo };
 
   return {
     tipo: 'producto',
@@ -430,7 +461,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
     imagen: propia?.src,
     cabeza: cabeza({
       titulo: FICHAS.tituloProducto(nombre),
-      descripcion: FICHAS.descripcionProducto(nombre),
+      descripcion: FICHAS.descripcionProducto(nombre, precioGoogle, hay),
       ruta,
       jsonld,
       imagen: propia,
