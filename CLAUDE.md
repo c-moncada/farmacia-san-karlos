@@ -2114,6 +2114,11 @@ stock" debajo del resultado; cuándo lo hace lo decide Google.
   de envío y devoluciones. Es lo esperado: una imagen que no es del producto o
   una política de devolución inventada serían peores. Lo que importa es que
   "Fragmentos de productos" los dé por válidos.
+- Comprobado en producción con la Prueba de resultados enriquecidos de Google
+  (`search.google.com/test/rich-results?url=…`, sin iniciar sesión) el mismo
+  día: la Gasa Estéril (con foto) salió válida en los dos; Tartarosal (sin
+  foto), válida en "Fragmentos de productos" y no válida en "Fichas de
+  comerciantes".
 - `npm test` lo prueba con productos inventados
   (`src/catalogo/fichas-html.test.js`): con precio, sin precio y controlado.
 - Si un día hace falta sacarlo: borrar el `grafo.push` de `paginaDeProducto`.
