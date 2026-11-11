@@ -1220,6 +1220,17 @@ html.con-lista #pie footer{padding-bottom:88px}
   .migas a,.cat-titulo a{padding-block:10px;margin-block:-10px}
 }
 
+/* ---- la foto viaja de la lista a la página del producto ----
+   Transición nativa entre documentos: cada página sigue cargándose entera
+   (Vercel Analytics la cuenta igual). `transicion.js` nombra la foto tocada.
+   `@view-transition` va al nivel superior: dentro de un `@media` Chrome no lo
+   toma. Con "reducir movimiento" se esconde la capa de la transición. */
+@view-transition{navigation:auto}
+.ficha-foto img{view-transition-name:producto-foto}
+::view-transition-group(producto-foto){animation-duration:.5s;animation-timing-function:var(--curva)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){::view-transition{display:none}}
+
 /* ---- accesibilidad: respeta "reducir movimiento" del sistema ----
    El piso ya está colocado y el resaltado ya está puesto: nada se mueve. */
 @media(prefers-reduced-motion:reduce){

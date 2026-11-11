@@ -6,6 +6,7 @@ import { iniciarEstantes } from './catalogo/estantes.js';
 import { iniciarListaConsulta } from './catalogo/lista-consulta.js';
 import { Footer } from './components/Footer.jsx';
 import './index.css';
+import './transicion.js';
 
 /* Las páginas de cada categoría (/catalogo/…), de cada producto (/producto/…)
    y la 404. Las tres salen de ficha.html; ver catalogo/fichas-html.js.
