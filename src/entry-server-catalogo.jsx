@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { ParteAlta, ParteAltaFicha } from './AppCatalogo.jsx';
-import { paginaNoEncontrada, paginasDeFichas } from './catalogo/fichas-html.js';
+import { paginaDomicilio, paginaNoEncontrada, paginasDeFichas } from './catalogo/fichas-html.js';
 import { htmlDeLista } from './catalogo/lista-html.js';
 import { Footer } from './components/Footer.jsx';
 import { CATEGORIAS_CATALOGO, CREDITOS_FOTOS } from './data/catalogo-categorias.js';
@@ -38,5 +38,7 @@ export function renderFichas() {
     pie: renderToString(<Footer />),
     paginas: paginasDeFichas(CATEGORIAS_CATALOGO, PRODUCTOS, CREDITOS_FOTOS),
     noEncontrada: paginaNoEncontrada(),
+    /* Las páginas de texto con la misma plantilla: hoy, /domicilio. */
+    otras: [paginaDomicilio(CATEGORIAS_CATALOGO)],
   };
 }

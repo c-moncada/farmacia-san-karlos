@@ -29,6 +29,10 @@ export function Footer({ cenefa = true }) {
         <div className="f-grid">
           <div>
             <p className="f-desc">{NEGOCIO.descripcionCorta}</p>
+            {/* En todas las páginas: el camino de Google (y de la gente) a la
+                página del servicio a domicilio. La dirección va escrita y no
+                sale de DOMICILIO, que así no viaja al navegador. */}
+            <a href="/domicilio">Servicio a domicilio</a>
           </div>
 
           <div>

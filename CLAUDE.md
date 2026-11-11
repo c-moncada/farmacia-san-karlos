@@ -1497,6 +1497,19 @@ Visitanos y el JSON-LD.
 - **Falta**: que el dueño mire la lista de cada bloque. Sale de reglas, no de
   una persona.
 
+## Para traer más clientes: buscador en la portada, sitemap con fotos y `/domicilio` (10 de noviembre de 2026)
+
+Pedido: "con los tokens que me quedan, todo lo que atraiga más clientes", solo con código (sin publicaciones para redes). Quedaba 7 % del límite semanal: se hizo en dos tandas chicas, cada una publicada apenas pasó las pruebas.
+
+- **Buscador en la vitrina de la portada**: debajo de "¿Qué necesitás hoy?", un formulario de verdad (`htmlDeFormularioBuscar`, en `lista-html.js`, el mismo de la 404) que manda a `/catalogo?q=…`. Funciona sin JavaScript. La columna lleva `min-width:0` (`.vit-cabeza>div`): sin eso, en el teléfono la caja de 560 px se salía de la pantalla.
+- **Las fotos propias van en el sitemap** (`<image:image>`, 265 ese día), para Google Imágenes: `paginaDeProducto` devuelve `imagen` y `prerender.js` la escribe. `indexnow.js` busca `<loc>` y no lee `<image:loc>`.
+- **"precios" en el título** de cada categoría ("Vitaminas y suplementos: precios en Tegucigalpa, Honduras — …") y de `/catalogo` ("Catálogo y precios de medicamentos en Tegucigalpa, Honduras — …"); sus descripciones dicen "con precio y disponibilidad". En tres meses esas páginas tuvieron 322 impresiones y ningún clic. La descripción de `/catalogo` dice "Más de 2,800 productos": el número exacto, escrito a mano, se quedaba viejo. **El título y la descripción de los productos no se tocaron** (pendiente 6).
+- **Novena pregunta** en "Preguntas" y en el `FAQPage`: "¿Tienen Rapibac, corresponsal de Banco de Occidente o recargas?".
+- **`/domicilio`**, la página del servicio a domicilio, para la búsqueda "farmacia a domicilio en Tegucigalpa", que la portada solo contestaba en una pregunta. Es texto fijo con la plantilla de las fichas: la arma `paginaDomicilio` (`fichas-html.js`) con los textos de `DOMICILIO` (`negocio.js`), y `renderFichas()` la devuelve en `otras`, que `prerender.js` arma, controla (header, footer, titular, migas, canónica y WhatsApp), escribe y suma al sitemap. Lleva el encabezado de las categorías, los tres pasos en una sola placa con divisiones (el número en el cuadrito de cartulina), las 15 categorías, cuatro preguntas (dos son las de la portada: la receta y los pedidos desde afuera) y la barra de la lista. Sin `FAQPage`. La enlazan el pie de todas las páginas (`Footer.jsx`, con la dirección escrita para que `DOMICILIO` no viaje al navegador), la frase "Llevamos pedidos a domicilio" de cada producto (con su control en `prerender.js`) y el pie de la vitrina. No se ve en `npm run dev`: solo compilada, con `npm run preview`.
+  **Solo dice lo ya confirmado**: no nombra zonas, costo de envío, tiempos ni formas de pago, porque la farmacia no los pasó. Cuando el usuario los pase, van en `DOMICILIO`: es lo que más le falta a la página.
+- Para sumar otra página de texto: una función como `paginaDomicilio` y su entrada en `otras`.
+- **Lo que más pesa para traer clientes y no es código**: las opiniones de Google, el Perfil de Empresa al día y un dominio propio.
+
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
 Pedido: "que el catálogo se pueda indexar por producto". Con los 2.860 en una

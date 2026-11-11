@@ -318,6 +318,9 @@ export const VITRINA = {
   verMenos: 'Ver menos',
   otraCosa: '¿Buscás otra cosa?',
   aviso: 'Para los medicamentos que la requieren, traé tu receta.',
+  /* Después del aviso, con el enlace a /domicilio. */
+  domicilioPregunta: '¿No podés venir?',
+  domicilio: 'Te lo llevamos a domicilio',
 };
 
 /* ---------------------------------------------------------------------------
@@ -484,6 +487,59 @@ export const INTRO_CATEGORIAS = {
 
 export function introCategoria(categoria) {
   return INTRO_CATEGORIAS[categoria] ?? `Todo lo de ${categoria.toLowerCase()} que tenemos en el catálogo.`;
+}
+
+/* ---------------------------------------------------------------------------
+   /domicilio: la página del servicio a domicilio (10 de noviembre de 2026)
+
+   Existe para la búsqueda "farmacia a domicilio en Tegucigalpa", que la
+   portada solo contestaba en una pregunta. La arma catalogo/fichas-html.js
+   como texto, con la plantilla de las fichas. Todo lo que dice sale de lo ya
+   confirmado (PREGUNTAS, el horario): no nombra zonas, costo de envío,
+   tiempos ni formas de pago porque la farmacia todavía no los pasó. Cuando
+   los pase, van acá. Ningún código del navegador lee este objeto.
+--------------------------------------------------------------------------- */
+export const DOMICILIO = {
+  ruta: '/domicilio',
+  miga: 'Servicio a domicilio',
+  titulo: `Farmacia a domicilio en ${NEGOCIO.direccion.ciudad}: pedí por WhatsApp — ${NEGOCIO.nombre}`,
+  descripcion: `${NEGOCIO.nombre} lleva tu pedido a domicilio en ${NEGOCIO.direccion.ciudad}. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con lo que necesitás o la foto de tu receta y te confirmamos precio, disponibilidad y entrega.`,
+  h1: 'Farmacia a domicilio',
+  h1Destacado: `en ${NEGOCIO.direccion.ciudad}`,
+  lead: 'Pedí por WhatsApp tus medicamentos, lo del bebé o lo que necesités, y te lo llevamos hasta tu puerta. Decinos tu colonia y te confirmamos si llegamos a tu zona.',
+  boton: 'Escribinos por WhatsApp',
+  catalogo: 'Ver el catálogo',
+  pasosTitulo: 'Cómo pedir',
+  pasos: [
+    [
+      'Escribinos',
+      `Mandanos por WhatsApp al ${NEGOCIO.telefono.visible} lo que necesitás: los nombres, tu lista del catálogo o la foto de tu receta.`,
+    ],
+    ['Te confirmamos', 'Te decimos al momento qué tenemos, cuánto es en total y si llegamos a tu zona.'],
+    ['Te lo llevamos', 'Coordinamos con vos el lugar de entrega y te lo llevamos hasta tu puerta.'],
+  ],
+  pedirTitulo: 'Qué podés pedir',
+  pedirTexto:
+    'Todo lo del catálogo: medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal y primeros auxilios. Ahí está el precio de cada producto y si hay, actualizados cada hora.',
+  categorias: 'Mirá por categoría',
+  preguntasTitulo: 'Preguntas sobre el servicio a domicilio',
+  /* Las dos últimas son las de la portada (la receta y los pedidos desde
+     afuera), para no escribirlas dos veces. */
+  preguntas: [
+    {
+      q: '¿Hasta dónde llegan?',
+      r: `Llevamos pedidos en ${NEGOCIO.direccion.ciudad}. La cobertura depende de la zona: decinos tu colonia por WhatsApp y te confirmamos si llegamos.`,
+    },
+    {
+      q: '¿A qué hora puedo pedir?',
+      r: `En el horario de la farmacia: de lunes a sábado de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.domingo.cierraTexto}`,
+    },
+    ...PREGUNTAS.filter((pregunta) => /receta|Estados Unidos/.test(pregunta.q)),
+  ],
+};
+
+export function mensajeDomicilio() {
+  return 'Hola, les escribo desde la página. Quiero hacer un pedido a domicilio.';
 }
 
 /* El texto con el que se abre WhatsApp. Va en primera persona del cliente —es

@@ -31,9 +31,11 @@
  */
 import {
   CATALOGO,
+  DOMICILIO,
   enlaceWhatsApp,
   FICHAS,
   introCategoria,
+  mensajeDomicilio,
   mensajeGeneral,
   mensajeProducto,
   NEGOCIO,
@@ -70,6 +72,11 @@ const FACHADA = { src: `${SITIO}${FOTOS.fachada.src}`, alt: FOTOS.fachada.alt };
 
 /* Cuántos vecinos se muestran en la página de un producto. */
 const VECINOS = 12;
+
+/* La parte de FICHAS.productoHorario que, en cada producto, es el enlace a
+   /domicilio. scripts/prerender.js controla que el enlace esté, por si un
+   día cambia la frase. */
+const FRASE_DOMICILIO = 'Llevamos pedidos a domicilio';
 
 /* JSON dentro de un <script>: un nombre de producto con "</script>" adentro
    cerraría la etiqueta antes de tiempo. Con < escrito como < el JSON
@@ -371,7 +378,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
   html += `<p class="lead">${escapar(FICHAS.productoLead)}</p>`;
   html +=
-    `<p class="ficha-horario">${escapar(FICHAS.productoHorario)}` +
+    `<p class="ficha-horario">${escapar(FICHAS.productoHorario).replace(FRASE_DOMICILIO, `<a href="${DOMICILIO.ruta}">${FRASE_DOMICILIO}</a>`)}` +
     ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a></p>`;
   html += '</div></div></div></section>';
 
@@ -427,6 +434,60 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
       jsonld,
       imagen: propia,
     }),
+    contenido: html,
+  };
+}
+
+/* /domicilio: la página del servicio a domicilio. Texto fijo con la plantilla
+   de las fichas (el header, el footer y la barra de la lista son los
+   mismos); los textos y el porqué están en DOMICILIO (negocio.js). Sin
+   FAQPage: dos de sus preguntas ya van marcadas en la portada. */
+export function paginaDomicilio(categorias) {
+  const { ruta } = DOMICILIO;
+  const migas = [['Inicio', '/']];
+  const whatsapp =
+    `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensajeDomicilio()))}" target="_blank" rel="noopener">` +
+    `${icono('', ICONO_WHATSAPP)}${escapar(DOMICILIO.boton)}</a>`;
+
+  let html = '<section class="cat-hero"><div class="wrap cat-hero-grid"><div>';
+  html += migasHtml(migas);
+  html += `<h1>${escapar(DOMICILIO.h1)} <span class="destaca">${escapar(DOMICILIO.h1Destacado)}</span></h1>`;
+  html += `<p class="lead">${escapar(DOMICILIO.lead)}</p>`;
+  html += `<div class="cta dom-cta">${whatsapp}<a class="btn btn-s" href="/catalogo">${escapar(DOMICILIO.catalogo)}</a></div>`;
+  html += '</div>';
+  html += htmlDeFotoEstantes();
+  html += '</div></section>';
+
+  html += '<div class="wrap dom-cuerpo">';
+  html += `<h2>${escapar(DOMICILIO.pasosTitulo)}</h2><ol class="dom-pasos">`;
+  html += DOMICILIO.pasos
+    .map(([paso, texto]) => `<li><strong>${escapar(paso)}</strong><span>${escapar(texto)}</span></li>`)
+    .join('');
+  html += '</ol>';
+  html += `<h2>${escapar(DOMICILIO.pedirTitulo)}</h2><p>${escapar(DOMICILIO.pedirTexto)}</p>`;
+  html += `<nav class="vit-categorias" aria-labelledby="dom-cat"><p id="dom-cat">${escapar(DOMICILIO.categorias)}</p>`;
+  html += categorias
+    .filter((categoria) => categoria.cuenta > 0)
+    .map((categoria) => `<a href="${rutaCategoria(categoria.nombre)}">${escapar(categoria.nombre)}</a>`)
+    .join('');
+  html += '</nav>';
+  html += `<h2>${escapar(DOMICILIO.preguntasTitulo)}</h2><dl class="faq">`;
+  html += DOMICILIO.preguntas
+    .map(({ q, r }) => `<div class="faq-par"><dt>${escapar(q)}</dt><dd>${escapar(r)}</dd></div>`)
+    .join('');
+  html += '</dl>';
+  html += `<div class="cta dom-cta">${whatsapp}</div>`;
+  html += '</div>';
+  html += htmlDeBandeja(CATALOGO);
+
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [FARMACIA, migasJsonld([...migas, [DOMICILIO.miga, ruta]])],
+  };
+
+  return {
+    ruta,
+    cabeza: cabeza({ titulo: DOMICILIO.titulo, descripcion: DOMICILIO.descripcion, ruta, jsonld }),
     contenido: html,
   };
 }

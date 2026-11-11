@@ -141,7 +141,10 @@ export function htmlDeVitrina(categorias, productos) {
   html += `<a class="btn btn-p" href="/catalogo">${escapar(VITRINA.catalogo)}</a></div></div>`;
   const bloques = productosPorNecesidad(categorias, productos).filter((bloque) => bloque.productos.length);
   html += `<div class="vit-bloques">${bloques.map(htmlDeBloque).join('')}</div>`;
-  html += `<div class="vit-pie"><p class="vit-aviso">${escapar(VITRINA.aviso)}</p>`;
+  /* Con el enlace de la portada a la página del servicio a domicilio. */
+  html +=
+    `<div class="vit-pie"><p class="vit-aviso">${escapar(VITRINA.aviso)} ${escapar(VITRINA.domicilioPregunta)} ` +
+    `<a href="/domicilio">${escapar(VITRINA.domicilio)}</a>.</p>`;
   html += `<nav class="vit-categorias" aria-labelledby="vit-otra"><p id="vit-otra">${escapar(VITRINA.otraCosa)}</p>`;
   html += categorias
     .filter((categoria) => categoria.cuenta > 0)

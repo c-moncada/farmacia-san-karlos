@@ -79,6 +79,7 @@ const PAGINAS = [
          ya están armadas. */
       ['la vitrina', 'id="vitrina"'],
       ['el buscador de la vitrina', 'action="/catalogo"'],
+      ['el enlace a la página del servicio a domicilio', enlaceA('/domicilio"')],
       ['el enlace a la página de un producto', enlaceA('/producto/')],
       ['el enlace a la página de una categoría', enlaceA('/catalogo/')],
     ],
@@ -249,7 +250,10 @@ const CONTROLES_FICHA = [
   ['la barra de la lista de consulta', 'id="cat-bandeja"'],
 ];
 
-const { paginas } = fichas;
+/* `otras` son las páginas de texto escritas a mano que usan la misma
+   plantilla: hoy, /domicilio. Se arman más abajo, después de la 404. */
+const { paginas, otras } = fichas;
+if (!otras?.length) morir('el render de las fichas no devolvió la página del servicio a domicilio');
 const rutas = new Set(paginas.map((p) => p.ruta));
 if (rutas.size !== paginas.length) {
   /* No puede pasar: la dirección sale de la misma cuenta que la clave única
@@ -263,7 +267,7 @@ const malFormada = paginas.find((p) => !/^\/(catalogo|producto)\/[a-z0-9]+(-[a-z
 if (malFormada) morir(`"${malFormada.nombre}" da una dirección que no sirve: "${malFormada.ruta}"`);
 
 /* Toda dirección a la que apunta una página tiene que existir. */
-const existentes = new Set(['/', '/catalogo', ...rutas]);
+const existentes = new Set(['/', '/catalogo', ...rutas, ...otras.map((p) => p.ruta)]);
 const ENLACE_INTERNO = /href="(\/(?:catalogo|producto)\/[^"#?]*)"/g;
 
 let bytes = 0;
@@ -284,6 +288,7 @@ for (const pagina of paginas) {
       [
         ['el nombre del producto como titular', `<h1>${escapar(pagina.nombre)}</h1>`],
         ['el enlace a WhatsApp', `href="https://wa.me/${WHATSAPP}?`],
+        ['el enlace a la página del servicio a domicilio', '<a href="/domicilio">Llevamos pedidos a domicilio</a>'],
       ],
       quien,
     );
@@ -347,6 +352,26 @@ revisar(
 );
 await writeFile(path.join(dist, '404.html'), html404);
 
+/* Las páginas de texto (/domicilio): lo mismo que se le pide a cualquier
+   ficha, menos lo que es de las listas de productos. */
+for (const pagina of otras) {
+  const html = armarFicha(pagina);
+  const quien = `la página ${pagina.ruta}`;
+  revisar(
+    html,
+    [
+      ...CONTROLES_FICHA.slice(0, 4),
+      ['la dirección canónica', `<link rel="canonical" href="${SITIO}${pagina.ruta}">`],
+      ['el enlace a WhatsApp', `href="https://wa.me/${WHATSAPP}?`],
+    ],
+    quien,
+  );
+  for (const [, destino] of html.matchAll(ENLACE_INTERNO)) {
+    if (!existentes.has(destino)) morir(`${quien} enlaza a ${destino}, que no existe`);
+  }
+  await writeFile(path.join(dist, `${pagina.ruta}.html`), html);
+}
+
 /* La plantilla no es una página: publicada, se vería en /ficha con el título
    vacío. */
 await rm(archivoPlantilla);
@@ -376,6 +401,7 @@ const urls = [
       `  <url><loc>${SITIO}${p.ruta}</loc><lastmod>${hoy}</lastmod>` +
       `<changefreq>${p.sitemap.changefreq}</changefreq><priority>${p.sitemap.priority}</priority></url>`,
   ),
+  ...otras.map((p) => `  <url><loc>${SITIO}${p.ruta}</loc></url>`),
   ...paginas.filter((p) => p.tipo === 'categoria').map((p) => `  <url><loc>${SITIO}${p.ruta}</loc></url>`),
   /* Con su foto propia, si la tiene: es como Google Imágenes se entera de que
      esa foto es de ese producto. */
@@ -386,7 +412,7 @@ const urls = [
       return `  <url><loc>${SITIO}${p.ruta}</loc>${foto}</url>`;
     }),
 ];
-const esperadas = PAGINAS.length + paginas.length;
+const esperadas = PAGINAS.length + otras.length + paginas.length;
 if (urls.length !== esperadas) morir(`el sitemap tiene ${urls.length} direcciones y el sitio ${esperadas} páginas`);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
