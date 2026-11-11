@@ -35,14 +35,11 @@ document.addEventListener(
   true,
 );
 
-/* Cuando el navegador cancela una transición (la página nueva llegó antes que
-   la captura, o no tiene el opt-in) rechaza sus promesas y, sin quien las
-   atienda, la consola dice "Uncaught (in promise) InvalidStateError". No
-   cambia nada: la navegación sigue sola. */
-window.addEventListener('pageswap', (e) => {
-  const t = e.viewTransition;
-  if (t) [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p?.catch(() => {}));
-});
+/* En la consola puede salir "Uncaught (in promise) InvalidStateError:
+   Transition was aborted…" al cambiar de página: la lanza Chrome por dentro
+   cuando cancela una transición (medido: atenderla desde la página, con
+   `pageswap`, `pagereveal` o `unhandledrejection`, no la quita). No cambia
+   nada de lo que ve ni de lo que mide Vercel. */
 
 /* Volver con "Atrás" puede traer la página de la caché con el nombre puesto. */
 window.addEventListener('pageshow', quitarNombres);
