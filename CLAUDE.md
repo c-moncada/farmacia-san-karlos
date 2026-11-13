@@ -2095,6 +2095,23 @@ hasta el 9): 249 clics, 16,9 mil impresiones, CTR 1,5 %, posición 9,1.
   `Product` con `Offer` y el precio en la descripción. El usuario lo decidió
   el mismo día ("Sí, sumalo"): ver "El precio en el resultado de Google".
 
+**Séptima lectura** (13 de noviembre de 2026, Search Console con datos hasta
+el 10 y Vercel). Los cambios del 11 (precio en la descripción, `Product`) no
+están todavía en los datos.
+
+- 28 días: 245 clics, 16,4 mil impresiones, CTR 1,5 %, posición 9,2. Por
+  semana (martes a lunes): 14-20 oct, 4.977 impresiones, 57 clics, posición
+  9,3; 21-27 oct, 4.798, 85, 8,8; 28 oct-3 nov, 3.795, 61, 8,8; 4-10 nov,
+  2.821, 42, 10,2. La baja de los productos sigue y es de posición.
+- **La portada, en su mejor momento**: 1.380 impresiones, 27 clics y posición
+  3,7 en 28 días (en la quinta lectura eran 1.317 en tres meses).
+- Indexadas 2,47 mil (2.360 el 11), sin indexar 428.
+- Vercel, 30 días: 548 visitantes y 3.099 páginas vistas, pero **unas 2.300
+  son un pico del 15 y 16 de octubre** que no es de clientes (las páginas más
+  vistas del mes no lo reflejan): las reales rondan 25 por día. Google trajo
+  272, Facebook 43, Bing 3 e Instagram 3; 82 % en el teléfono. Últimos 7
+  días: 108 visitantes (−16 %), 53 desde Google.
+
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
 (`paginaDeProducto`, `fichas-html.js`), y su descripción dice "Precio de
