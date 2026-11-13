@@ -60,11 +60,15 @@ export function SchemaOrg() {
     /* Hasta dónde llegamos y en qué idioma atendemos: son los datos con los
        que Google decide si mostrarnos ante un "farmacia cerca de mí" hecho
        desde Tegucigalpa. */
-    areaServed: {
-      '@type': 'City',
-      name: direccion.ciudad,
-      containedInPlace: { '@type': 'AdministrativeArea', name: direccion.departamento },
-    },
+    areaServed: [
+      {
+        '@type': 'City',
+        name: direccion.ciudad,
+        containedInPlace: { '@type': 'AdministrativeArea', name: direccion.departamento },
+      },
+      /* Envíos a San Pedro Sula, desde el 13 de noviembre de 2026. */
+      { '@type': 'City', name: 'San Pedro Sula', containedInPlace: { '@type': 'AdministrativeArea', name: 'Cortés' } },
+    ],
     knowsLanguage: 'es-HN',
     currenciesAccepted: 'HNL',
     /* El catálogo sale de las mismas categorías que la portada enlaza al pie

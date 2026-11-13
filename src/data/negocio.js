@@ -179,7 +179,7 @@ export const PREGUNTAS = [
   },
   {
     q: '¿Hacen entregas a domicilio?',
-    r: `Sí, llevamos el pedido hasta tu puerta. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} o pasá a preguntar por la cobertura en tu zona.`,
+    r: `Sí, a toda Tegucigalpa, hasta tu puerta, y también hacemos envíos a San Pedro Sula. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con tu colonia o tu ciudad y te confirmamos el costo del envío.`,
   },
   /* La del botón "Mandanos la foto de tu receta" de la vitrina y del
      catálogo (7 de noviembre de 2026). */
@@ -553,18 +553,19 @@ export function introCategoria(categoria) {
    Existe para la búsqueda "farmacia a domicilio en Tegucigalpa", que la
    portada solo contestaba en una pregunta. La arma catalogo/fichas-html.js
    como texto, con la plantilla de las fichas. Todo lo que dice sale de lo ya
-   confirmado (PREGUNTAS, el horario): no nombra zonas, costo de envío,
-   tiempos ni formas de pago porque la farmacia todavía no los pasó. Cuando
-   los pase, van acá. Ningún código del navegador lee este objeto.
+   confirmado (PREGUNTAS, el horario): toda Tegucigalpa y envíos a San Pedro
+   Sula (13 de noviembre de 2026); no nombra costo de envío, tiempos ni
+   formas de pago porque la farmacia todavía no los pasó. Cuando los pase,
+   van acá. Ningún código del navegador lee este objeto.
 --------------------------------------------------------------------------- */
 export const DOMICILIO = {
   ruta: '/domicilio',
   miga: 'Servicio a domicilio',
   titulo: `Farmacia a domicilio en ${NEGOCIO.direccion.ciudad}: pedí por WhatsApp — ${NEGOCIO.nombre}`,
-  descripcion: `${NEGOCIO.nombre} lleva tu pedido a domicilio en ${NEGOCIO.direccion.ciudad}. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con lo que necesitás o la foto de tu receta y te confirmamos precio, disponibilidad y entrega.`,
+  descripcion: `${NEGOCIO.nombre} lleva tu pedido a domicilio a toda ${NEGOCIO.direccion.ciudad} y hace envíos a San Pedro Sula. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con lo que necesitás o la foto de tu receta y te confirmamos precio, disponibilidad y entrega.`,
   h1: 'Farmacia a domicilio',
   h1Destacado: `en ${NEGOCIO.direccion.ciudad}`,
-  lead: 'Pedí por WhatsApp tus medicamentos, lo del bebé o lo que necesités, y te lo llevamos hasta tu puerta. Decinos tu colonia y te confirmamos si llegamos a tu zona.',
+  lead: 'Pedí por WhatsApp tus medicamentos, lo del bebé o lo que necesités, y te lo llevamos hasta tu puerta en cualquier colonia de Tegucigalpa. También hacemos envíos a San Pedro Sula.',
   boton: 'Escribinos por WhatsApp',
   catalogo: 'Ver el catálogo',
   pasosTitulo: 'Cómo pedir',
@@ -573,7 +574,7 @@ export const DOMICILIO = {
       'Escribinos',
       `Mandanos por WhatsApp al ${NEGOCIO.telefono.visible} lo que necesitás: los nombres, tu lista del catálogo o la foto de tu receta.`,
     ],
-    ['Te confirmamos', 'Te decimos al momento qué tenemos, cuánto es en total y si llegamos a tu zona.'],
+    ['Te confirmamos', 'Te decimos al momento qué tenemos, cuánto es en total y el costo del envío.'],
     ['Te lo llevamos', 'Coordinamos con vos el lugar de entrega y te lo llevamos hasta tu puerta.'],
   ],
   pedirTitulo: 'Qué podés pedir',
@@ -586,7 +587,7 @@ export const DOMICILIO = {
   preguntas: [
     {
       q: '¿Hasta dónde llegan?',
-      r: `Llevamos pedidos en ${NEGOCIO.direccion.ciudad}. La cobertura depende de la zona: decinos tu colonia por WhatsApp y te confirmamos si llegamos.`,
+      r: `A toda ${NEGOCIO.direccion.ciudad}, a cualquier colonia, y también hacemos envíos a San Pedro Sula. Decinos por WhatsApp tu colonia o tu ciudad y te confirmamos el costo del envío.`,
     },
     {
       q: '¿A qué hora puedo pedir?',
