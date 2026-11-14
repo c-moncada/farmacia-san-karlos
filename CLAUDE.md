@@ -887,8 +887,10 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    con dato); falta confirmar que se corrió `a2 instalar`. 60 nombres de a2 no
    coinciden con el sitio (renombrados en el panel o en las altas, los "Algodon
    Bolsa" con el precio en el nombre), y esos 75 productos del sitio no muestran
-   precio ni si hay: se arregla haciendo coincidir los nombres. El bot sigue
-   apagado; prenderlo lo hace el usuario (`backend/LEEME-bot.md`).
+   precio ni si hay: se arregla haciendo coincidir los nombres. El bot está
+   prendido en Render desde el 14 de noviembre de 2026, **con el número de
+   prueba de Meta** (ver "La prueba piloto", en "El bot"): falta el número
+   propio del bot, el paso 8 de `backend/LEEME-bot.md`.
 9. **Lo que quedó para el usuario el 4 de noviembre de 2026**: todo
    preparado, nada publicado (ver "Difusión"):
    - Imprimir el cartel y las tarjetas (`redes/local/`), y poner las tarjetas
