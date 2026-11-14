@@ -1651,7 +1651,29 @@ Render:             cliente ↔ WhatsApp ↔ bot ← precios
                     al terminar: botón con el pedido escrito → el 3282-8249
 ```
 
-### El bot (hecho, falta prenderlo: `backend/LEEME-bot.md`)
+### El bot (prendido con el número de prueba: `backend/LEEME-bot.md`)
+
+**La prueba piloto** (14 de noviembre de 2026): el bot corre en Render con el
+número de prueba de Meta (+1 555 166 9610), y solo le puede escribir quien esté
+verificado como destinatario en la app (hoy, el 9239-4205 del usuario). Un pedido
+de punta a punta funcionó primero en local (cloudflared) y después en Render.
+`WHATSAPP_NUMERO` sigue vacío a propósito: el sitio manda a la farmacia. Lo que se
+aprendió, que no estaba en el LEEME:
+
+- La app de Meta es "Asistente Farmacia San Karlos" (id 1455521343359001), en el
+  portfolio comercial "Farmacia San Karlos", que se creó ese día (sin verificar).
+- **Con la app sin publicar, Meta no entrega al webhook ni los mensajes del
+  administrador**: hubo que publicarla (privacidad y borrado de datos en
+  `/privacidad`, categoría "Bots de Messenger para empresas", icono de 1024 con
+  fondo transparente: con fondo blanco lo rechaza).
+- El token de Render es de un usuario del sistema ("Carlos", admin) y no vence.
+  Sin asignarle la app y la cuenta de WhatsApp en "Asignar activos", el token no
+  sirve. El temporal de la página de pruebas vence a las 24 horas.
+- El webhook se configura en Webhooks › Whatsapp Business Account (no en "User"),
+  con el campo `messages` suscripto. Cambiar la URL pide escribir otra vez el
+  token de verificación.
+- En la PC del usuario Windows reserva el puerto 3000: para probar en local,
+  `PORT=8787 npm start`.
 
 - **WhatsApp oficial (Cloud API) en un número aparte.** Compartir el 3282-8249
   entre la app y el bot ("coexistencia") solo se puede por una empresa intermediaria
