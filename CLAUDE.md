@@ -2140,6 +2140,37 @@ están todavía en los datos.
   272, Facebook 43, Bing 3 e Instagram 3; 82 % en el teléfono. Últimos 7
   días: 108 visitantes (−16 %), 53 desde Google.
 
+**Octava lectura** (15 de noviembre de 2026, Search Console con datos hasta
+el 13 y Vercel, leídos en Chrome).
+
+- Por día, después de dos semanas entre 350 y 470 impresiones, el 12 y el 13
+  dieron 461 y 555, con 8 y 11 clics. Del 7 al 13 de noviembre, 3.108
+  impresiones y 51 clics; los 7 días anteriores, 3.034 y 44. La baja se
+  frenó; con dos días no se sabe si fue el precio en la descripción (11 de
+  noviembre).
+- Los 7 días, por páginas: portada 522 impresiones, 10 clics, posición 3,0;
+  productos 2.838 impresiones, 42 clics, posición 11,1 (sigue bajando: era
+  10,2 la semana anterior); `/catalogo` y categorías, 73 y 1 clic.
+- **El marcado `Product` ya se lee**: "Fragmentos de productos", 129 válidos y
+  ninguno no válido (Google va procesando de a poco las 2.643). "Fichas de
+  comerciantes", 14 válidas y 115 no válidas por faltar `image`, más los
+  avisos de envío, devoluciones, GTIN y, en 99, `description` (los sin nota):
+  todo lo esperado. "Aparición en búsquedas" todavía no muestra fragmentos.
+- Indexadas 2,47 mil, sin indexar 428 (421 descubiertas, 5 rastreadas, 2 404).
+- Consultas nuevas de la semana: cardiodelor, eliproxen, liposan plus, y dos
+  con precio cerca del primer lugar: "nucleo cmp forte precio honduras"
+  (4,4) e "higastion precio honduras" (4,9).
+- **Vercel, 7 días: 178 visitantes (+51 %)**, 324 páginas vistas, 61 % de
+  rebote. Hasta el 12 eran 10 a 12 por día; el 13 y el 14, unos 40. Facebook
+  trajo 68 esta semana (101 en 30 días): es el Marketplace del 14 y lo
+  programado. Más vistas: `/catalogo` 30, la portada 16, Durofil Fresa 11 y
+  tres de diabetes con 5 cada una (Adiaplex, Glisulin XR, Metformina Denk).
+  Estados Unidos es el 41 % de la semana, sin saber de dónde: no lo
+  explican los clics de Google.
+- Vercel, 30 días: 598 visitantes, 3.246 páginas vistas (sigue adentro el
+  pico del 15 y 16 de octubre), 70 % de rebote; Google 271, Facebook 101,
+  Bing 3, Instagram 3.
+
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
 (`paginaDeProducto`, `fichas-html.js`), y su descripción dice "Precio de
