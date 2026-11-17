@@ -15,6 +15,10 @@
      fichas-html.js: la foto propia del producto, o la fachada. -->
 <meta name="theme-color" content="#FFFFFF">
 <style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>/* La foto vuelve del producto a su caja de la lista, con "Atrás" o por las migas (ver transicion.js). Va acá y no en el módulo: el módulo corre después del pagereveal. El link "expect" frena el primer cuadro hasta que la lista esté escrita, solo al volver de un producto. */
+(()=>{const desde=()=>{const u=window.navigation?.activation?.from?.url,p=u&&new URL(u).pathname;return p?.startsWith('/producto/')&&p!==location.pathname&&!matchMedia('(prefers-reduced-motion:reduce)').matches?p:''};
+if(desde()){const l=document.createElement('link');l.rel='expect';l.href='#catalogo';l.setAttribute('blocking','render');document.head.append(l)}
+addEventListener('pagereveal',(e)=>{const p=e.viewTransition&&desde();if(!p)return;const v=[...document.querySelectorAll(`a[href="${p}"] img`)].filter((i)=>i.getClientRects().length),f=v.find((i)=>{const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})||v[0];if(!f)return;document.querySelectorAll('.ficha-foto img').forEach((i)=>(i.style.viewTransitionName='none'));f.style.viewTransitionName='producto-foto'})})()</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>

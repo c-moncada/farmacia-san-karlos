@@ -43,3 +43,8 @@ document.addEventListener(
 
 /* Volver con "Atrás" puede traer la página de la caché con el nombre puesto. */
 window.addEventListener('pageshow', quitarNombres);
+
+/* El viaje de vuelta (de un producto a la lista, con "Atrás" o por las migas)
+   NO va acá: un módulo corre tarde, después del `pagereveal` de una página
+   que se carga de nuevo. Va en un <script> del <head> de los tres HTML, al
+   lado del <style> de `@view-transition`. */
