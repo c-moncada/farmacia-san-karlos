@@ -28,8 +28,8 @@
 </style></noscript>
 <!-- Vercel Web Analytics, igual que en index.html y catalogo.html. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-/* Las visitas de la familia y de las pruebas no cuentan: un navegador entra una vez con ?no-contar y queda fuera; con ?contar vuelve. */
-try{if(/[?&]no-contar\b/.test(location.search))localStorage.setItem('va-disable','1');else if(/[?&]contar\b/.test(location.search))localStorage.removeItem('va-disable');if(localStorage.getItem('va-disable'))va('beforeSend',function(){return null})}catch(e){}</script>
+/* Las visitas de la familia y de las pruebas no cuentan: un navegador entra una vez con ?no-contar (o ?nocontar) y queda fuera; con ?contar vuelve. */
+try{if(/[?&]no-?contar\b/.test(location.search))localStorage.setItem('va-disable','1');else if(/[?&]contar\b/.test(location.search))localStorage.removeItem('va-disable');if(localStorage.getItem('va-disable'))va('beforeSend',function(){return null})}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
