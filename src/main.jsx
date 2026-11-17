@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App.jsx';
 import './index.css';
-import './transicion.js';
 
 const raiz = document.getElementById('root');
 

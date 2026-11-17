@@ -7,7 +7,6 @@ import { iniciarListaConsulta } from './catalogo/lista-consulta.js';
 import { Footer } from './components/Footer.jsx';
 import { CATALOGO } from './data/negocio.js';
 import './index.css';
-import './transicion.js';
 
 /* Igual que main.jsx: en producción el HTML ya viene escrito y se hidrata; con
    `npm run dev` el contenedor está vacío y hay que montar de cero. */
