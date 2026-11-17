@@ -197,7 +197,7 @@ function htmlDeFotoGrande(nombre, foto, tipo) {
   const grande = fotoGrande(foto);
   return (
     `<div class="ficha-foto" data-tipo="${tipo}"><img src="${escapar(grande)}"` +
-    ` alt="${escapar(nombre)}" width="400" height="400" decoding="async"></div>`
+    ` alt="${escapar(nombre)}" width="400" height="400" fetchpriority="high" decoding="async"></div>`
   );
 }
 

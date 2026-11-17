@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ContextoFotos } from './contextoFotos.js';
 import { Lightbox } from './Lightbox.jsx';
 
@@ -10,7 +10,6 @@ import { Lightbox } from './Lightbox.jsx';
 export function ProveedorFotos({ children }) {
   const [cargadas, setCargadas] = useState([]);
   const [indice, setIndice] = useState(null);
-  const disparador = useRef(null);
 
   const registrar = useCallback((datos) => {
     setCargadas((antes) => {
@@ -22,21 +21,16 @@ export function ProveedorFotos({ children }) {
   }, []);
 
   const abrir = useCallback(
-    (orden, nodo) => {
+    (orden) => {
       const posicion = cargadas.findIndex((f) => f.orden === orden);
       if (posicion < 0) return;
-      disparador.current = nodo ?? null;
       setIndice(posicion);
     },
     [cargadas]
   );
 
-  const cerrar = useCallback(() => {
-    setIndice(null);
-    const nodo = disparador.current;
-    disparador.current = null;
-    nodo?.focus(); // el foco vuelve a la foto desde la que se abrió
-  }, []);
+  // El foco vuelve solo a la foto desde la que se abrió: lo hace el <dialog>.
+  const cerrar = useCallback(() => setIndice(null), []);
 
   const valor = useMemo(() => ({ registrar, abrir }), [registrar, abrir]);
 

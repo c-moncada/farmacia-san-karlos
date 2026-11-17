@@ -200,6 +200,13 @@ header.pegado .nav{height:62px}
     box-shadow:0 22px 30px -22px rgba(19,54,41,.35);max-height:0;visibility:hidden;overflow:hidden;
     transition:max-height .3s var(--curva),visibility .3s var(--curva)}
   #menu.abierto{max-height:460px;visibility:visible}
+  /* Donde se puede animar hasta `auto` (Chrome), el panel crece a su alto de
+     verdad y no queda topado en 460px con la letra agrandada. */
+  @supports (interpolate-size:allow-keywords){
+    #menu{interpolate-size:allow-keywords;height:0;transition:height .3s var(--curva),visibility .3s var(--curva)}
+    #menu,#menu.abierto{max-height:none}
+    #menu.abierto{height:auto}
+  }
   .nav ul{display:flex;flex-direction:column;gap:0;
     padding:4px max(28px,env(safe-area-inset-right,0px)) 20px max(28px,env(safe-area-inset-left,0px))}
   .nav ul li+li{border-top:1px solid var(--linea)}
@@ -522,15 +529,20 @@ header.pegado .nav{height:62px}
 .mapa{display:block;border:0;width:100%;height:100%;min-height:520px}
 
 /* ---- lightbox ----
-   Siempre montado. Cerrado queda en visibility:hidden, fuera del árbol de
-   accesibilidad y sin recibir clics; abrirlo solo agrega .abierto. */
-.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:28px;
-  background:rgba(12,32,24,.95);opacity:0;visibility:hidden;
-  transition:opacity .3s var(--curva),visibility .3s var(--curva)}
-.lightbox.abierto{opacity:1;visibility:visible}
-.lightbox img{max-width:min(1150px,94vw);max-height:80vh;width:auto;border-radius:var(--radio);
+   Un <dialog> modal (Lightbox.jsx). El display va solo en [open]: puesto
+   siempre, le ganaría al cerrado. El fundido de entrada sale de
+   @starting-style y el de salida de `display … allow-discrete`; donde no los
+   hay, abre y cierra sin fundido. */
+.lightbox{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;
+  place-items:center;padding:28px;color:inherit;background:rgba(12,32,24,.95);opacity:0;
+  overscroll-behavior:contain;
+  transition:opacity .3s var(--curva),display .3s allow-discrete,overlay .3s allow-discrete}
+.lightbox[open]{display:grid;opacity:1}
+.lightbox::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain}
+.lightbox img{max-width:min(1150px,100%);max-height:80vh;width:auto;border-radius:var(--radio);
   transform:scale(.96);opacity:0;transition:transform .4s var(--curva),opacity .3s ease}
-.lightbox.abierto img{transform:none;opacity:1}
+.lightbox[open] img{transform:none;opacity:1}
+@starting-style{.lightbox[open],.lightbox[open] img{opacity:0}.lightbox[open] img{transform:scale(.96)}}
 .lb-pie{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#DCE6E0;
   font-size:.92rem;padding:0 24px}
 .lb-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:0;cursor:pointer;
@@ -1229,11 +1241,10 @@ html.con-lista #pie footer{padding-bottom:88px}
    cargó, y si no ve la regla la cancela ("InvalidStateError: Transition was
    aborted" en la consola): desde esta hoja fallaba 6 de cada 8 veces (medido
    el 11 de noviembre de 2026); escrita en el <head>, ninguna. Con "reducir
-   movimiento" se esconde la capa de la transición. */
+   movimiento" la apaga ahí mismo (`navigation:none`). */
 .ficha-foto img{view-transition-name:producto-foto}
 ::view-transition-group(producto-foto){animation-duration:.18s;animation-timing-function:var(--curva)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.1s}
-@media(prefers-reduced-motion:reduce){::view-transition{display:none}}
 
 /* ---- accesibilidad: respeta "reducir movimiento" del sistema ----
    El piso ya está colocado y el resaltado ya está puesto: nada se mueve. */

@@ -318,7 +318,8 @@ export function iniciarBuscador(contenedor) {
     /* En el teléfono, "Buscar" en el teclado no tiene nada que enviar: lo
        único útil que puede hacer es cerrar el teclado, que tapa la mitad de
        los resultados. */
-    if (evento.key === 'Enter') entrada.blur();
+    // Mientras el teclado está componiendo (IME), Enter elige la palabra.
+    if (evento.key === 'Enter' && !evento.isComposing) entrada.blur();
   }
 
   function alLimpiar() {
