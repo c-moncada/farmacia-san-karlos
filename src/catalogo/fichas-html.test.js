@@ -3,7 +3,8 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { paginasDeFichas } from './fichas-html.js';
+import { paginasDeFichas, paginasDeNecesidades } from './fichas-html.js';
+import { rutaProducto } from './rutas.js';
 
 /* Lo sella vite.config.js al compilar; acá no hay compilación. */
 globalThis.__FOTOS_DISPONIBLES__ = [];
@@ -46,4 +47,29 @@ test('sin precio, o controlado: ni Product ni el precio en la descripción', () 
     assert.match(cabezas[nombre], /name="description" content="[^"]*preguntá el precio/, nombre);
     assert.doesNotMatch(cabezas[nombre], /content="[^"]*L 300/, nombre);
   }
+});
+
+test('la página de cada necesidad: sus productos, sin agotados ni controlados', () => {
+  const lista = [
+    ['Metformina Denk 850mg x 30 Tab.', 0, null, null, false, true, 120],
+    ['Glucometro Accu-Chek Instant', 0, null, null, true, false, 900],
+    ['Losartan Calox 50mg x 30 Tab.', 0, null, null, false, null, null],
+    ['Calmante x 30 Tab.', 0, null, 'Tabletas de clonazepam y losartán.', false, true, 300],
+    ['Tartarosal x 1 Sobre', 0, null, null, false, true, 5],
+  ];
+  const paginas = paginasDeNecesidades([{ nombre: 'Otros productos', cuenta: lista.length }], lista);
+  assert.deepEqual(
+    paginas.map((pagina) => [pagina.ruta, pagina.cuantos]),
+    [
+      ['/para/diabetes', 1],
+      ['/para/presion-y-corazon', 1],
+    ],
+    'una necesidad sin productos no tiene página, y el agotado y el controlado no cuentan',
+  );
+  const [diabetes, corazon] = paginas;
+  assert.ok(diabetes.contenido.includes(`<a href="${rutaProducto('Metformina Denk 850mg x 30 Tab.')}"`));
+  assert.ok(!diabetes.contenido.includes('Glucometro'), 'el agotado no va');
+  assert.ok(!corazon.contenido.includes('Calmante'), 'el controlado no va aunque nombre losartán');
+  assert.ok(diabetes.contenido.includes('href="/para/presion-y-corazon"'), 'enlaza a las otras necesidades');
+  assert.match(diabetes.cabeza, /<title>Medicamentos para la diabetes: precios en Tegucigalpa, Honduras — /);
 });

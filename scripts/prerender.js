@@ -250,8 +250,9 @@ const CONTROLES_FICHA = [
   ['la barra de la lista de consulta', 'id="cat-bandeja"'],
 ];
 
-/* `otras` son las páginas de texto escritas a mano que usan la misma
-   plantilla: hoy, /domicilio. Se arman más abajo, después de la 404. */
+/* `otras` son las páginas que usan la misma plantilla sin ser de una
+   categoría ni de un producto: /domicilio, /desde-afuera y las de cada
+   necesidad (/para/…). Se arman más abajo, después de la 404. */
 const { paginas, otras } = fichas;
 if (!otras?.length) morir('el render de las fichas no devolvió la página del servicio a domicilio');
 const rutas = new Set(paginas.map((p) => p.ruta));
@@ -268,7 +269,7 @@ if (malFormada) morir(`"${malFormada.nombre}" da una dirección que no sirve: "$
 
 /* Toda dirección a la que apunta una página tiene que existir. */
 const existentes = new Set(['/', '/catalogo', ...rutas, ...otras.map((p) => p.ruta)]);
-const ENLACE_INTERNO = /href="(\/(?:catalogo|producto)\/[^"#?]*)"/g;
+const ENLACE_INTERNO = /href="(\/(?:catalogo|producto|para)\/[^"#?]*)"/g;
 
 let bytes = 0;
 const cuenta = { categoria: 0, producto: 0 };
@@ -369,7 +370,17 @@ for (const pagina of otras) {
   for (const [, destino] of html.matchAll(ENLACE_INTERNO)) {
     if (!existentes.has(destino)) morir(`${quien} enlaza a ${destino}, que no existe`);
   }
-  await writeFile(path.join(dist, `${pagina.ruta}.html`), html);
+  /* Las de cada necesidad traen productos: enteros, y cada uno un enlace a
+     su página, como en las de categoría. */
+  if (pagina.cuantos != null) {
+    const escritos = (html.match(/class="cat-item"/g) ?? []).length;
+    if (escritos !== pagina.cuantos) morir(`${quien} trae ${escritos} productos y esperaba ${pagina.cuantos}`);
+    const sinEnlace = renglonesSinEnlace(html);
+    if (sinEnlace) morir(`${quien} trae ${sinEnlace} productos que no son un enlace a su página`);
+  }
+  const archivo = path.join(dist, `${pagina.ruta}.html`);
+  await mkdir(path.dirname(archivo), { recursive: true });
+  await writeFile(archivo, html);
 }
 
 /* La plantilla no es una página: publicada, se vería en /ficha con el título

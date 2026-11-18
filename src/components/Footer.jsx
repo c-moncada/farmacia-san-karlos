@@ -33,6 +33,8 @@ export function Footer({ cenefa = true }) {
                 página del servicio a domicilio. La dirección va escrita y no
                 sale de DOMICILIO, que así no viaja al navegador. */}
             <a href="/domicilio">Servicio a domicilio</a>
+            {/* Y a la de los pedidos desde Estados Unidos o España. */}
+            <a href="/desde-afuera">Pedidos desde afuera</a>
           </div>
 
           <div>

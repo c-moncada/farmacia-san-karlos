@@ -33,3 +33,8 @@ export function rutaCategoria(nombre) {
 export function rutaProducto(nombre) {
   return `/producto/${slug(nombre)}`;
 }
+
+/* La página de cada necesidad de la vitrina (NECESIDADES en negocio.js). */
+export function rutaNecesidad(necesidad) {
+  return `/para/${slug(necesidad.titulo)}`;
+}

@@ -32,16 +32,22 @@
  *   (`BreadcrumbList`), que también aparecen en el resultado.
  */
 import {
+  BOTON_RECETA,
   CATALOGO,
+  DESDE_AFUERA,
   DOMICILIO,
   enlaceWhatsApp,
   FICHAS,
   introCategoria,
+  mensajeDesdeAfuera,
   mensajeDomicilio,
   mensajeGeneral,
   mensajeProducto,
+  mensajeReceta,
+  NECESIDAD_PAGINA,
   NEGOCIO,
   NO_EN_VITRINA,
+  VITRINA,
 } from '../data/negocio.js';
 import {
   escapar,
@@ -60,8 +66,8 @@ import {
   precioEscrito,
   tipoDeCategoria,
 } from './lista-html.js';
-import { rutaCategoria, rutaProducto } from './rutas.js';
-import { claveDe } from './vitrina-html.js';
+import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
+import { claveDe, productosPorNecesidad } from './vitrina-html.js';
 import { FOTOS } from '../data/fotos.js';
 
 /* Sin la barra del final: NEGOCIO.url termina en "/" y las rutas empiezan con
@@ -384,7 +390,8 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   html += `<p class="lead">${escapar(FICHAS.productoLead(nombre, precioTexto))}</p>`;
   html +=
     `<p class="ficha-horario">${escapar(FICHAS.productoHorario).replace(FRASE_DOMICILIO, `<a href="${DOMICILIO.ruta}">${FRASE_DOMICILIO}</a>`)}` +
-    ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a></p>`;
+    ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a>` +
+    ` <a href="tel:${NEGOCIO.telefono.tel}">${escapar(FICHAS.productoLlamar)}</a></p>`;
   html += '</div></div></div></section>';
 
   html += '<div class="wrap">';
@@ -470,41 +477,41 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
   };
 }
 
-/* /domicilio: la página del servicio a domicilio. Texto fijo con la plantilla
-   de las fichas (el header, el footer y la barra de la lista son los
-   mismos); los textos y el porqué están en DOMICILIO (negocio.js). Sin
-   FAQPage: dos de sus preguntas ya van marcadas en la portada. */
-export function paginaDomicilio(categorias) {
-  const { ruta } = DOMICILIO;
+/* /domicilio y /desde-afuera: texto fijo con la plantilla de las fichas (el
+   header, el footer y la barra de la lista son los mismos); los textos y el
+   porqué están en DOMICILIO y DESDE_AFUERA (negocio.js), que tienen la misma
+   forma. Sin FAQPage: varias de sus preguntas ya van marcadas en la portada. */
+function paginaDeServicio(categorias, textos, mensaje) {
+  const { ruta } = textos;
   const migas = [['Inicio', '/']];
   const whatsapp =
-    `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensajeDomicilio()))}" target="_blank" rel="noopener">` +
-    `${icono('', ICONO_WHATSAPP)}${escapar(DOMICILIO.boton)}</a>`;
+    `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensaje))}" target="_blank" rel="noopener">` +
+    `${icono('', ICONO_WHATSAPP)}${escapar(textos.boton)}</a>`;
 
   let html = '<section class="cat-hero"><div class="wrap cat-hero-grid"><div>';
   html += migasHtml(migas);
-  html += `<h1>${escapar(DOMICILIO.h1)} <span class="destaca">${escapar(DOMICILIO.h1Destacado)}</span></h1>`;
-  html += `<p class="lead">${escapar(DOMICILIO.lead)}</p>`;
-  html += `<div class="cta dom-cta">${whatsapp}<a class="btn btn-s" href="/catalogo">${escapar(DOMICILIO.catalogo)}</a></div>`;
+  html += `<h1>${escapar(textos.h1)} <span class="destaca">${escapar(textos.h1Destacado)}</span></h1>`;
+  html += `<p class="lead">${escapar(textos.lead)}</p>`;
+  html += `<div class="cta dom-cta">${whatsapp}<a class="btn btn-s" href="/catalogo">${escapar(textos.catalogo)}</a></div>`;
   html += '</div>';
   html += htmlDeFotoEstantes();
   html += '</div></section>';
 
   html += '<div class="wrap dom-cuerpo">';
-  html += `<h2>${escapar(DOMICILIO.pasosTitulo)}</h2><ol class="dom-pasos">`;
-  html += DOMICILIO.pasos
+  html += `<h2>${escapar(textos.pasosTitulo)}</h2><ol class="dom-pasos">`;
+  html += textos.pasos
     .map(([paso, texto]) => `<li><strong>${escapar(paso)}</strong><span>${escapar(texto)}</span></li>`)
     .join('');
   html += '</ol>';
-  html += `<h2>${escapar(DOMICILIO.pedirTitulo)}</h2><p>${escapar(DOMICILIO.pedirTexto)}</p>`;
-  html += `<nav class="vit-categorias" aria-labelledby="dom-cat"><p id="dom-cat">${escapar(DOMICILIO.categorias)}</p>`;
+  html += `<h2>${escapar(textos.pedirTitulo)}</h2><p>${escapar(textos.pedirTexto)}</p>`;
+  html += `<nav class="vit-categorias" aria-labelledby="dom-cat"><p id="dom-cat">${escapar(textos.categorias)}</p>`;
   html += categorias
     .filter((categoria) => categoria.cuenta > 0)
     .map((categoria) => `<a href="${rutaCategoria(categoria.nombre)}">${escapar(categoria.nombre)}</a>`)
     .join('');
   html += '</nav>';
-  html += `<h2>${escapar(DOMICILIO.preguntasTitulo)}</h2><dl class="faq">`;
-  html += DOMICILIO.preguntas
+  html += `<h2>${escapar(textos.preguntasTitulo)}</h2><dl class="faq">`;
+  html += textos.preguntas
     .map(({ q, r }) => `<div class="faq-par"><dt>${escapar(q)}</dt><dd>${escapar(r)}</dd></div>`)
     .join('');
   html += '</dl>';
@@ -514,14 +521,105 @@ export function paginaDomicilio(categorias) {
 
   const jsonld = {
     '@context': 'https://schema.org',
-    '@graph': [FARMACIA, migasJsonld([...migas, [DOMICILIO.miga, ruta]])],
+    '@graph': [FARMACIA, migasJsonld([...migas, [textos.miga, ruta]])],
   };
 
   return {
     ruta,
-    cabeza: cabeza({ titulo: DOMICILIO.titulo, descripcion: DOMICILIO.descripcion, ruta, jsonld }),
+    cabeza: cabeza({ titulo: textos.titulo, descripcion: textos.descripcion, ruta, jsonld }),
     contenido: html,
   };
+}
+
+export const paginaDomicilio = (categorias) => paginaDeServicio(categorias, DOMICILIO, mensajeDomicilio());
+export const paginaDesdeAfuera = (categorias) => paginaDeServicio(categorias, DESDE_AFUERA, mensajeDesdeAfuera());
+
+/* /para/diabetes, /para/presion-y-corazon…: una página por bloque de la
+   vitrina de la portada, con todos sus productos (la vitrina muestra 24 como
+   mucho) en la grilla de las categorías, con precio, si hay y "Agregar". Son
+   los de productosPorNecesidad: la misma regla, sin agotados ni controlados,
+   por ventas. Cada caja lleva el color de su categoría (data-tipo). Para
+   "medicamentos para la diabetes en Tegucigalpa" no había una página, y así
+   cada uno de esos productos queda a dos clics de la portada. */
+export function paginasDeNecesidades(categorias, productos) {
+  const porNombre = new Map(productos.map((producto) => [producto[0], producto]));
+  const bloques = productosPorNecesidad(categorias, productos).filter((bloque) => bloque.todos.length);
+  const receta =
+    `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensajeReceta()))}" target="_blank" rel="noopener">` +
+    `${icono('', ICONO_WHATSAPP)}${escapar(BOTON_RECETA)}</a>`;
+  const conCategorias =
+    `<nav class="vit-categorias" aria-labelledby="nec-cat"><p id="nec-cat">${escapar(NECESIDAD_PAGINA.categorias)}</p>` +
+    categorias
+      .filter((categoria) => categoria.cuenta > 0)
+      .map((categoria) => `<a href="${rutaCategoria(categoria.nombre)}">${escapar(categoria.nombre)}</a>`)
+      .join('') +
+    '</nav>';
+
+  return bloques.map(({ necesidad, todos }) => {
+    const ruta = rutaNecesidad(necesidad);
+    const migas = [['Inicio', '/']];
+
+    let html = '<section class="cat-hero"><div class="wrap cat-hero-grid"><div>';
+    html += migasHtml(migas);
+    html += `<h1>${escapar(necesidad.frase)} <span class="destaca">en ${escapar(NEGOCIO.direccion.ciudad)}</span></h1>`;
+    html += `<p class="lead">${escapar(necesidad.texto)} ${escapar(NECESIDAD_PAGINA.lead)}</p>`;
+    html += `<div class="cta dom-cta">${receta}<a class="btn btn-s" href="/catalogo">${escapar(VITRINA.catalogo)}</a></div>`;
+    html += '</div>';
+    html += htmlDeFotoEstantes();
+    html += '</div></section>';
+
+    html += '<div class="wrap cat-con-marca">';
+    html += htmlDeGrupo({
+      nombre: necesidad.titulo,
+      titulo: escapar(necesidad.titulo),
+      cuantos: todos.length,
+      clase: 'nec-lista',
+      items: todos
+        .map(([nombre, foto, tipo]) => {
+          const [, , , , agotado, hay, precio] = porNombre.get(nombre);
+          return htmlDeProducto(nombre, foto, CATALOGO, agotado, { conMarca: true, hay, precio, tipo });
+        })
+        .join(''),
+    });
+    html += `<div class="nec-pie"><nav class="vit-categorias" aria-labelledby="nec-otras"><p id="nec-otras">${escapar(NECESIDAD_PAGINA.otras)}</p>`;
+    html += bloques
+      .filter((otro) => otro.necesidad !== necesidad)
+      .map((otro) => `<a href="${rutaNecesidad(otro.necesidad)}">${escapar(otro.necesidad.titulo)}</a>`)
+      .join('');
+    html += `</nav>${conCategorias}</div>`;
+    html += '</div>';
+    html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
+    html += htmlDeBandeja(CATALOGO);
+
+    const jsonld = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        FARMACIA,
+        {
+          '@type': 'OfferCatalog',
+          '@id': `${SITIO}${ruta}#catalogo`,
+          name: `${necesidad.frase} en ${NEGOCIO.nombre}`,
+          description: necesidad.texto,
+          url: `${SITIO}${ruta}`,
+          numberOfItems: todos.length,
+          provider: { '@id': FARMACIA['@id'] },
+        },
+        migasJsonld([...migas, [necesidad.titulo, ruta]]),
+      ],
+    };
+
+    return {
+      ruta,
+      cuantos: todos.length,
+      cabeza: cabeza({
+        titulo: NECESIDAD_PAGINA.titulo(necesidad.frase),
+        descripcion: NECESIDAD_PAGINA.descripcion(necesidad.texto, miles(todos.length)),
+        ruta,
+        jsonld,
+      }),
+      contenido: html,
+    };
+  });
 }
 
 /* La 404 (dist/404.html, que Vercel sirve para cualquier dirección que no

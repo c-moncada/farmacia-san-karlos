@@ -329,7 +329,7 @@ src/data/catalogo-*.js        GENERADOS al compilar desde la API, no versionados
 src/data/whatsapp-sitio.txt   GENERADO al compilar: el número del bot, o vacío si los botones van a la farmacia
 src/data/agotados.txt         los que el inventario daba en 0: "Posiblemente agotado"
 src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React (y sus piezas)
-src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto
+src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto; también /domicilio, /desde-afuera y /para/…
 src/catalogo/vitrina-html.js  la vitrina de la portada: los productos por necesidad, como texto, al compilar
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM (lo que entiende, en backend/src/busqueda.js)
@@ -1522,6 +1522,19 @@ Pedido: "con los tokens que me quedan, todo lo que atraiga más clientes", solo 
 - Para sumar otra página de texto: una función como `paginaDomicilio` y su entrada en `otras`.
 - **Lo que más pesa para traer clientes y no es código**: las opiniones de Google, el Perfil de Empresa al día y un dominio propio.
 
+## Páginas por necesidad, pedidos desde afuera y "Llamar" (17 de noviembre de 2026)
+
+Pedido: "en términos de código, todo lo que puedas para conseguir más clientes", con el 17 % del límite semanal que quedaba. Se leyó Search Console y Vercel (la novena lectura, en su sección) y se hicieron cuatro cosas, ninguna con un dato inventado:
+
+- **Una página por necesidad de la vitrina**: `/para/diabetes`, `/para/presion-y-corazon`, `/para/ninos-y-bebes`, `/para/gripe-y-alergia`, `/para/dolor-y-fiebre` y `/para/estomago`, con todos los productos del bloque (la vitrina muestra 24 como mucho): 20, 48, 118, 91, 97 y 59 ese día, 433 en total. Las arma `paginasDeNecesidades` (`fichas-html.js`) con `productosPorNecesidad(...).todos`, la misma regla de la vitrina (sin agotados ni controlados, por ventas), en la grilla de las categorías con precio, si hay y "Agregar". Cada caja lleva el `data-tipo` de su categoría (la opción `tipo` de `htmlDeProducto`), y el título no se pega (`.nec-lista`): no hay buscador debajo del cual pegarse. El titular es la `frase` de cada necesidad en `NECESIDADES` ("Medicamentos para la diabetes en Tegucigalpa"); título, descripción y aviso, en `NECESIDAD_PAGINA` (dice que la lista no reemplaza la indicación del médico, y "traé tu receta"). Llevan `OfferCatalog` y migas, el botón de la receta, las otras necesidades y las 15 categorías. Las enlazan el título de cada bloque de la portada y el "Hay N más. Ver los N de …" (antes iba a `/catalogo`). La dirección sale del título (`rutaNecesidad`, `rutas.js`). Para buscar "medicamentos para la presión en Tegucigalpa" no había una página, y así 433 productos quedan a dos clics de la portada, la página más fuerte (posición 3).
+- **`/desde-afuera`**, para quien vive en Estados Unidos, España u otro país y pide lo de su familia en Tegucigalpa (de esos dos países sale el 9 % de los clics de Google). Es la misma página que `/domicilio`: las dos las arma `paginaDeServicio` (`fichas-html.js`) con sus textos (`DOMICILIO` y `DESDE_AFUERA`, de la misma forma), y `paginaDomicilio` y `paginaDesdeAfuera` son una línea cada una. **Solo dice lo confirmado**: WhatsApp al +504, la entrega coordinada en Tegucigalpa y solo lempiras. No dice cómo se paga desde afuera ni el costo del envío: cuando el usuario lo pase, va en `DESDE_AFUERA`. La enlaza el pie de todas las páginas ("Pedidos desde afuera", debajo de "Servicio a domicilio").
+- **"Llamar al 3282-8249"** (`tel:`) en cada producto, al lado de "Cómo llegar" (`FICHAS.productoLlamar`): en el Perfil de Google las llamadas (65) le ganan a los chats (38). Es lo único que cambió en el cuerpo de los productos; el título y la descripción siguen como el 11 de noviembre (ver el pendiente 6).
+- **"Lo más buscado"** suma Mentis, Tibonella y Bolaria, los que subieron esa semana.
+- `prerender.js`: `ENLACE_INTERNO` revisa también los enlaces a `/para/…` (la portada no puede enlazar a una necesidad sin página), y en las `otras` que traen productos (`cuantos`) cuenta los renglones y que cada uno sea un enlace, como en las categorías. Las escribe con `mkdir`, porque `/para/` es una carpeta. `npm test` prueba las páginas de necesidad con productos inventados (`fichas-html.test.js`).
+- `buscar.test.js` esperaba Similac al buscar "leche para bebe" y una crema de afeitar: se ocultaron el 15 de noviembre con los 130 que nunca salieron en Google, y la prueba fallaba por los datos. Ahora espera Nestógeno, y la de afeitar salió.
+- El sitemap pasó a 2.780 direcciones (2.755 productos visibles ese día).
+- Para sumar una necesidad, alcanza con su entrada en `NECESIDADES` con su `frase`: la página sale sola.
+
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
 Pedido: "que el catálogo se pueda indexar por producto". Con los 2.860 en una
@@ -2183,6 +2196,12 @@ el 13 y Vercel, leídos en Chrome).
 - Vercel, 30 días: 598 visitantes, 3.246 páginas vistas (sigue adentro el
   pico del 15 y 16 de octubre), 70 % de rebote; Google 271, Facebook 101,
   Bing 3, Instagram 3.
+
+**Novena lectura** (17 de noviembre de 2026: Search Console con datos hasta el 15 y Vercel de 7 días, leídos en Chrome).
+
+- 28 días: 246 clics, 15,2 mil impresiones, CTR 1,6 %, posición 9,2. Estadísticas (Insights) da +232 % de clics y +105 % de impresiones contra los 28 días anteriores. La portada sigue arriba (29 clics, +190 %); entre los productos, Cyclo 3 Forte (6), Mentis (5), Fenoket "M" (4) y Tibonella (4, antes 0). Honduras pone el 89 % de los clics, Estados Unidos el 5 y España el 4. Ya hay clics de la Búsqueda de imágenes y de "Multimodal".
+- Consultas con clic: "farmacia san carlos" (en 1), exgas forte, traxil honduras, metrozan, pasinerva precio en honduras, piedra de alumbre en farmacias honduras, microdacyn, dermosupril precio.
+- Vercel, 7 días: 184 visitantes (+44 %), 329 páginas vistas (+68 %), 61 % de rebote. **Facebook ya trae más que Google**: 72 (facebook.com 43, m.facebook.com 27 y dos más) contra 60. Más vistas: `/catalogo` 22, la portada 16, Durofil Fresa 11, Bolaria 10, la categoría de cremas 6, Adiaplex y Glisulin XR 5. Estados Unidos es el 42 % de los visitantes y solo el 5 % de los clics de Google: no llegan por la búsqueda.
 
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`

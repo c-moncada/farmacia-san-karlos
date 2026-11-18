@@ -240,6 +240,7 @@ export const NECESIDADES = [
   {
     id: 'diabetes',
     titulo: 'Diabetes',
+    frase: 'Medicamentos para la diabetes',
     texto: 'Metformina, glibenclamida, insulina, jeringas, el glucómetro y sus tiras.',
     tono: 'agua',
     regla:
@@ -248,6 +249,7 @@ export const NECESIDADES = [
   {
     id: 'corazon',
     titulo: 'Presión y corazón',
+    frase: 'Medicamentos para la presión y el corazón',
     texto: 'Losartán, irbesartán, enalapril, amlodipino, atorvastatina y la cardioaspirina.',
     tono: 'madera',
     regla:
@@ -256,6 +258,7 @@ export const NECESIDADES = [
   {
     id: 'ninos',
     titulo: 'Niños y bebés',
+    frase: 'Productos para niños y bebés',
     texto: 'Leches, Pedialyte, Gerber, pañales, mamaderas y medicina para niños.',
     tono: 'mostaza',
     categoria: 'Cuidado del bebé',
@@ -269,6 +272,7 @@ export const NECESIDADES = [
   {
     id: 'gripe',
     titulo: 'Gripe y alergia',
+    frase: 'Medicamentos para la gripe y la alergia',
     texto: 'Antigripales, jarabes para la tos, Vick y antialérgicos como loratadina y cetirizina.',
     tono: 'verde',
     regla:
@@ -278,6 +282,7 @@ export const NECESIDADES = [
   {
     id: 'dolor',
     titulo: 'Dolor y fiebre',
+    frase: 'Medicamentos para el dolor y la fiebre',
     texto: 'Acetaminofén, ibuprofeno, diclofenaco, Panadol y Doloneurobión.',
     tono: 'noche',
     regla:
@@ -289,6 +294,7 @@ export const NECESIDADES = [
   {
     id: 'estomago',
     titulo: 'Estómago',
+    frase: 'Medicamentos para el estómago',
     texto: 'Omeprazol, antiácidos, Peptobismol, sueros orales y fibra.',
     tono: 'gris',
     regla:
@@ -336,6 +342,11 @@ export const MAS_BUSCADOS = [
   'bencobal-x-30-cap',
   'torvafar-fb-10-160-x-30-tab',
   'higastion-x-20-amp',
+  /* Los que subieron en Search Console y en Vercel la semana del 17 de
+     noviembre de 2026. */
+  'mentis-x-24-cap',
+  'tibonella-x-28-tab',
+  'bolaria-16-mg-x-20-comp',
 ];
 
 /* El botón de la receta, igual en la vitrina y en el catálogo: un nombre por
@@ -349,7 +360,9 @@ export const VITRINA = {
   buscar: 'Buscar',
   cuantos: (cuantos) => `${cuantos} productos`,
   verMas: (cuantos) => `Ver ${cuantos} más`,
-  resto: (cuantos) => `Hay ${cuantos} más en el catálogo.`,
+  resto: (cuantos) => `Hay ${cuantos} más.`,
+  /* El enlace de "Hay N más" a la página de la necesidad (/para/…). */
+  todos: (cuantos, titulo) => `Ver los ${cuantos} de ${titulo.toLowerCase()}`,
   verMenos: 'Ver menos',
   otraCosa: '¿Buscás otra cosa?',
   masBuscado: 'Lo más buscado',
@@ -357,6 +370,19 @@ export const VITRINA = {
   /* Después del aviso, con el enlace a /domicilio. */
   domicilioPregunta: '¿No podés venir?',
   domicilio: 'Te lo llevamos a domicilio',
+};
+
+/* La página de cada necesidad (/para/diabetes…, paginasDeNecesidades en
+   fichas-html.js, desde el 17 de noviembre de 2026): todos los productos del
+   bloque de la vitrina, que muestra 24, con precio y si hay. Las enlaza el
+   título de cada bloque. `frase` (en NECESIDADES) es su titular. */
+export const NECESIDAD_PAGINA = {
+  titulo: (frase) => `${frase}: precios en ${NEGOCIO.direccion.ciudad}, Honduras — ${NEGOCIO.nombre}`,
+  descripcion: (texto, cuantos) =>
+    `${texto} Son ${cuantos} productos con precio y disponibilidad en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Pedí por WhatsApp o mandanos la foto de tu receta.`,
+  lead: 'El precio y si hay salen del sistema de la farmacia y se actualizan cada hora: confirmalo por WhatsApp. Esta lista no reemplaza la indicación de tu médico, y para los medicamentos que la requieren, traé tu receta.',
+  otras: 'Otras necesidades',
+  categorias: 'Mirá por categoría',
 };
 
 /* ---------------------------------------------------------------------------
@@ -476,6 +502,9 @@ export const FICHAS = {
   /* Sin punto después del domingo: el de "p.m." ya cierra la oración. */
   productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto} Llevamos pedidos a domicilio.`,
   productoPreguntar: 'Preguntar por WhatsApp',
+  /* Al lado de "Cómo llegar": en el Perfil de Google las llamadas (65) le
+     ganan a los chats (38), y en el teléfono es un toque. */
+  productoLlamar: `Llamar al ${NEGOCIO.telefono.visible}`,
   /* Los que el último inventario daba en 0 (src/data/agotados.txt). Ese
      corte es de un mes puntual, así que "posiblemente", y la invitación a
      preguntar igual. Sin "si no lo tenemos, lo conseguimos": el usuario
@@ -597,8 +626,55 @@ export const DOMICILIO = {
   ],
 };
 
+/* /desde-afuera (17 de noviembre de 2026): para quien vive en Estados Unidos,
+   España u otro país y pide lo que necesita su familia en Tegucigalpa
+   (confirmado por el usuario el 4 de noviembre de 2026, solo en lempiras).
+   Misma forma que DOMICILIO y la misma página (paginaDeServicio en
+   fichas-html.js). Solo dice lo confirmado: ni cómo se paga desde afuera ni
+   el costo del envío, que se coordinan por WhatsApp. */
+export const DESDE_AFUERA = {
+  ruta: '/desde-afuera',
+  miga: 'Pedidos desde afuera',
+  titulo: `Pedí desde Estados Unidos o España para tu familia en ${NEGOCIO.direccion.ciudad} — ${NEGOCIO.nombre}`,
+  descripcion: `¿Vivís afuera? Escribinos por WhatsApp al +504 ${NEGOCIO.telefono.visible} con lo que necesita tu familia y coordinamos la entrega en ${NEGOCIO.direccion.ciudad}. Los precios están en lempiras y solo aceptamos pagos en lempiras.`,
+  h1: 'Pedí desde afuera',
+  h1Destacado: `para tu familia en ${NEGOCIO.direccion.ciudad}`,
+  lead: `¿Vivís en Estados Unidos, España u otro país? Escribinos por WhatsApp al +504 ${NEGOCIO.telefono.visible}, decinos qué necesita tu familia y coordinamos con vos la entrega en ${NEGOCIO.direccion.ciudad}.`,
+  boton: 'Escribinos por WhatsApp',
+  catalogo: 'Ver el catálogo',
+  pasosTitulo: 'Cómo pedir desde afuera',
+  pasos: [
+    [
+      'Escribinos',
+      `Mandanos por WhatsApp al +504 ${NEGOCIO.telefono.visible} lo que necesita tu familia: los nombres, la lista del catálogo o la foto de la receta.`,
+    ],
+    ['Te confirmamos', 'Te decimos al momento qué tenemos y cuánto es en total, en lempiras.'],
+    ['Lo entregamos', `Coordinamos con vos el lugar de entrega en ${NEGOCIO.direccion.ciudad}.`],
+  ],
+  pedirTitulo: 'Qué podés pedir',
+  pedirTexto: DOMICILIO.pedirTexto,
+  categorias: 'Mirá por categoría',
+  preguntasTitulo: 'Preguntas sobre los pedidos desde afuera',
+  preguntas: [
+    ...PREGUNTAS.filter((pregunta) => /Estados Unidos/.test(pregunta.q)),
+    {
+      q: '¿Puedo pagar en dólares o en euros?',
+      r: 'No. Solo aceptamos pagos en lempiras: no recibimos dólares ni euros. Los precios del catálogo están en lempiras.',
+    },
+    {
+      q: '¿A qué hora puedo pedir?',
+      r: `En el horario de la farmacia, en hora de Honduras: de lunes a sábado de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.domingo.cierraTexto}`,
+    },
+    ...PREGUNTAS.filter((pregunta) => /receta/.test(pregunta.q)),
+  ],
+};
+
 export function mensajeDomicilio() {
   return 'Hola, les escribo desde la página. Quiero hacer un pedido a domicilio.';
+}
+
+export function mensajeDesdeAfuera() {
+  return 'Hola, les escribo desde la página. Vivo fuera de Honduras y quiero hacer un pedido para mi familia en Tegucigalpa.';
 }
 
 /* El texto con el que se abre WhatsApp. Va en primera persona del cliente —es

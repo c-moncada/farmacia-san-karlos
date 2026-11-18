@@ -19,7 +19,7 @@
 import { BOTON_RECETA, CATALOGO, enlaceWhatsApp, MAS_BUSCADOS, mensajeReceta, NECESIDADES, NO_EN_VITRINA, VITRINA } from '../data/negocio.js';
 import { escapar, htmlDeFormularioBuscar, htmlDeMiniatura, icono, ICONO_WHATSAPP, marcaDe, tipoDeCategoria } from './lista-html.js';
 import { normalizar } from './normalizar.js';
-import { rutaCategoria, rutaProducto } from './rutas.js';
+import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
 
 /* Los que se ven en cada bloque sin tocar nada (dos filas de tres; en el
    teléfono, tres de dos) y cuántos tiene el bloque como mucho, con los que
@@ -37,7 +37,7 @@ const MAXIMO = 24;
  *
  * @param {{nombre: string}[]} categorias
  * @param {[string, number, string|null, string|null, boolean?][]} productos  [nombre, categoría, miniatura, nota, agotado]
- * @returns {{necesidad: object, productos: [string, string|null, string][], total: number}[]}  [nombre, miniatura, tipo]
+ * @returns {{necesidad: object, productos: [string, string|null, string][], total: number, todos: [string, string|null, string][]}[]}  [nombre, miniatura, tipo]; `todos`, por ventas, para la página de la necesidad
  */
 /* El nombre y el primer renglón de la nota, que es la composición: contra eso
    se prueban las reglas de cada bloque y NO_EN_VITRINA. */
@@ -74,7 +74,7 @@ export function productosPorNecesidad(categorias, productos) {
     const primeros = elegirArriba(ordenados, arriba);
     for (const [nombre] of primeros) arriba.add(nombre);
     const lista = [...primeros, ...ordenados.filter((producto) => !primeros.includes(producto))];
-    return { necesidad, productos: lista.slice(0, MAXIMO), total: lista.length };
+    return { necesidad, productos: lista.slice(0, MAXIMO), total: lista.length, todos: elegidos };
   });
 }
 
@@ -119,7 +119,7 @@ function htmlDeBloque({ necesidad, productos, total }) {
   const resto = productos.slice(VISIBLES);
   let html = `<section class="vit-bloque" data-tono="${tono}" aria-labelledby="vit-${id}">`;
   html +=
-    `<div class="vit-rotulo"><h3 id="vit-${id}">${escapar(titulo)}</h3>` +
+    `<div class="vit-rotulo"><h3 id="vit-${id}"><a href="${rutaNecesidad(necesidad)}">${escapar(titulo)}</a></h3>` +
     `<p class="vit-cuenta">${escapar(VITRINA.cuantos(total))}</p><p>${escapar(texto)}</p></div>`;
   html += `<ul class="vit-grilla">${productos.slice(0, VISIBLES).map(htmlDeCaja).join('')}</ul>`;
   if (resto.length) {
@@ -127,11 +127,11 @@ function htmlDeBloque({ necesidad, productos, total }) {
       `<details class="vit-mas"><summary><span class="vit-abrir">${escapar(VITRINA.verMas(resto.length))}</span>` +
       `<span class="vit-cerrar">${escapar(VITRINA.verMenos)}</span></summary>` +
       `<ul class="vit-grilla">${resto.map(htmlDeCaja).join('')}</ul>`;
-    /* Lo que no entra en la vitrina está en el catálogo. */
+    /* Lo que no entra en la vitrina está en la página de la necesidad. */
     if (total > productos.length) {
       html +=
         `<p class="vit-resto">${escapar(VITRINA.resto(total - productos.length))} ` +
-        `<a href="/catalogo">${escapar(VITRINA.catalogo)}</a></p>`;
+        `<a href="${rutaNecesidad(necesidad)}">${escapar(VITRINA.todos(total, titulo))}</a></p>`;
     }
     html += '</details>';
   }

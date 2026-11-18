@@ -187,10 +187,12 @@ export function htmlDeProducto(
   foto,
   textos,
   agotado,
-  { enRepisa = false, conMarca = false, hay = null, precio = null } = {},
+  { enRepisa = false, conMarca = false, hay = null, precio = null, tipo = null } = {},
 ) {
+  /* `tipo` (data-tipo): el color y el icono de su categoría, para una lista
+     que junta productos de varias, como la de cada necesidad. */
   return (
-    `<li class="cat-item"${enRepisa ? ' data-r' : ''}${precioDe(precio)}><a href="${rutaProducto(nombre)}"` +
+    `<li class="cat-item"${enRepisa ? ' data-r' : ''}${tipo ? ` data-tipo="${tipo}"` : ''}${precioDe(precio)}><a href="${rutaProducto(nombre)}"` +
     `${existencia(agotado, hay)}${conMarca && !foto ? ` data-marca="${escapar(marcaDe(nombre))}"` : ''}>` +
     `${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
     `<button type="button" class="cat-agregar" aria-label="${escapar(textos.listaAgregar)}"></button></li>`
