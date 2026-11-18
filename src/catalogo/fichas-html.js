@@ -526,7 +526,11 @@ function paginaDeServicio(categorias, textos, mensaje) {
   html += '</nav>';
   html += `<h2>${escapar(textos.preguntasTitulo)}</h2><dl class="faq">`;
   html += textos.preguntas
-    .map(({ q, r }) => `<div class="faq-par"><dt>${escapar(q)}</dt><dd>${escapar(r)}</dd></div>`)
+    .map(({ q, r, enlace }) => {
+      /* El enlace de la pregunta (PREGUNTAS), salvo el que lleva a esta misma página. */
+      const mas = enlace && enlace[0] !== ruta ? ` <a href="${enlace[0]}">${escapar(enlace[1])}</a>` : '';
+      return `<div class="faq-par"><dt>${escapar(q)}</dt><dd>${escapar(r)}${mas}</dd></div>`;
+    })
     .join('');
   html += '</dl>';
   html += `<div class="cta dom-cta">${whatsapp}</div>`;

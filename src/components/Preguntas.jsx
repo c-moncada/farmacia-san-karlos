@@ -31,7 +31,15 @@ export function Preguntas() {
           {PREGUNTAS.map((pregunta) => (
             <div key={pregunta.q} className="faq-par">
               <dt>{pregunta.q}</dt>
-              <dd>{pregunta.r}</dd>
+              <dd>
+                {pregunta.r}
+                {pregunta.enlace && (
+                  <>
+                    {' '}
+                    <a href={pregunta.enlace[0]}>{pregunta.enlace[1]}</a>
+                  </>
+                )}
+              </dd>
             </div>
           ))}
         </dl>

@@ -195,6 +195,8 @@ export const PREGUNTAS = [
   {
     q: '¿Puedo hacer un pedido desde Estados Unidos o España para mi familia en Tegucigalpa?',
     r: `Sí. Escribinos por WhatsApp al +504 ${NEGOCIO.telefono.visible} desde donde estés, decinos qué necesitás y coordinamos con vos el lugar de entrega en Tegucigalpa. Solo aceptamos pagos en lempiras: no recibimos dólares ni euros.`,
+    /* Después de la respuesta, en la portada y en /domicilio; no va al FAQPage. */
+    enlace: ['/desde-afuera', 'Cómo pedir desde afuera'],
   },
   {
     q: '¿Tienen medicamentos genéricos?',
