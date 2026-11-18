@@ -1532,7 +1532,7 @@ Pedido: "en términos de código, todo lo que puedas para conseguir más cliente
 - **"Lo más buscado"** suma Mentis, Tibonella y Bolaria, los que subieron esa semana.
 - `prerender.js`: `ENLACE_INTERNO` revisa también los enlaces a `/para/…` (la portada no puede enlazar a una necesidad sin página), y en las `otras` que traen productos (`cuantos`) cuenta los renglones y que cada uno sea un enlace, como en las categorías. Las escribe con `mkdir`, porque `/para/` es una carpeta. `npm test` prueba las páginas de necesidad con productos inventados (`fichas-html.test.js`).
 - `buscar.test.js` esperaba Similac al buscar "leche para bebe" y una crema de afeitar: se ocultaron el 15 de noviembre con los 130 que nunca salieron en Google, y la prueba fallaba por los datos. Ahora espera Nestógeno, y la de afeitar salió.
-- El sitemap pasó a 2.780 direcciones (2.755 productos visibles ese día).
+- El sitemap pasó a 2.780 direcciones (2.755 productos visibles ese día). Publicado el mismo día y revisado en producción con Chrome (`/para/presion-y-corazon` y `/desde-afuera`); `npm run indexnow` respondió 200 con las 2.780.
 - Para sumar una necesidad, alcanza con su entrada en `NECESIDADES` con su `frase`: la página sale sola.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
