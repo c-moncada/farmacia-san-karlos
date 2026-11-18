@@ -55,20 +55,37 @@ export function masBuscados(productos) {
     .map(([nombre]) => nombre);
 }
 
+/* Si un producto entra en una necesidad, sin mirar si hay: su nombre o su
+   composición nombran algo de la regla, o es de la categoría del bloque, y no
+   es un controlado ni uno de los parecidos que saca `excepto`. */
+function entra(necesidad, categorias, [nombre, cat, , nota]) {
+  const clave = claveDe(nombre, nota);
+  const categoria = necesidad.categoria ? categorias.findIndex((c) => c.nombre === necesidad.categoria) : -1;
+  return (
+    !NO_EN_VITRINA.test(clave) &&
+    !necesidad.excepto?.test(normalizar(nombre)) &&
+    (necesidad.regla.test(clave) || cat === categoria)
+  );
+}
+
+/* Las necesidades de cada producto, entre las que tienen página (`conPagina`),
+   también de los agotados: la página de un producto que no hay enlaza a las
+   otras opciones de su necesidad. */
+export function necesidadesPorProducto(categorias, productos, conPagina) {
+  const mapa = new Map();
+  for (const producto of productos) {
+    const suyas = conPagina.filter((necesidad) => entra(necesidad, categorias, producto));
+    if (suyas.length) mapa.set(producto[0], suyas);
+  }
+  return mapa;
+}
+
 export function productosPorNecesidad(categorias, productos) {
-  const claves = productos.map(([nombre, , , nota]) => claveDe(nombre, nota));
   const tipos = categorias.map((categoria) => tipoDeCategoria(categoria.nombre));
   const arriba = new Set();
   return NECESIDADES.map((necesidad) => {
-    const categoria = necesidad.categoria ? categorias.findIndex((c) => c.nombre === necesidad.categoria) : -1;
     const elegidos = productos
-      .filter(
-        ([nombre, cat, , , agotado], i) =>
-          !agotado &&
-          !NO_EN_VITRINA.test(claves[i]) &&
-          !necesidad.excepto?.test(normalizar(nombre)) &&
-          (necesidad.regla.test(claves[i]) || cat === categoria),
-      )
+      .filter((producto) => !producto[4] && entra(necesidad, categorias, producto))
       .map(([nombre, cat, foto]) => [nombre, foto, tipos[cat] ?? 'otros']);
     const ordenados = [...elegidos.filter(([, foto]) => foto), ...elegidos.filter(([, foto]) => !foto)];
     const primeros = elegirArriba(ordenados, arriba);

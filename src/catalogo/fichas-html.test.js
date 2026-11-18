@@ -73,3 +73,21 @@ test('la página de cada necesidad: sus productos, sin agotados ni controlados',
   assert.ok(diabetes.contenido.includes('href="/para/presion-y-corazon"'), 'enlaza a las otras necesidades');
   assert.match(diabetes.cabeza, /<title>Medicamentos para la diabetes: precios en Tegucigalpa, Honduras — /);
 });
+
+test('cada producto enlaza a la página de su necesidad, también si no hay', () => {
+  const lista = [
+    ['Metformina Denk 850mg x 30 Tab.', 0, null, null, false, true, 120],
+    ['Glucometro Accu-Chek Instant', 0, null, null, true, false, 900],
+    ['Losartan Calox 50mg x 30 Tab.', 0, null, null, false, null, null],
+    ['Calmante x 30 Tab.', 0, null, 'Tabletas de clonazepam y losartán.', false, true, 300],
+    ['Tartarosal x 1 Sobre', 0, null, null, false, true, 5],
+  ];
+  const paginas = paginasDeFichas([{ nombre: 'Otros productos', cuenta: lista.length }], lista);
+  const de = (nombre) => paginas.find((pagina) => pagina.nombre === nombre && pagina.tipo === 'producto').contenido;
+  assert.ok(de('Metformina Denk 850mg x 30 Tab.').includes('<a href="/para/diabetes">'));
+  assert.ok(de('Glucometro Accu-Chek Instant').includes('<a href="/para/diabetes">'), 'el que no hay, más que nunca');
+  assert.ok(!de('Calmante x 30 Tab.').includes('class="ficha-para"'), 'el controlado no');
+  assert.ok(!de('Tartarosal x 1 Sobre').includes('class="ficha-para"'));
+  const categoria = paginas.find((pagina) => pagina.tipo === 'categoria').contenido;
+  assert.ok(categoria.includes('href="/para/presion-y-corazon"'), 'la categoría enlaza a las necesidades');
+});

@@ -67,7 +67,7 @@ import {
   tipoDeCategoria,
 } from './lista-html.js';
 import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
-import { claveDe, productosPorNecesidad } from './vitrina-html.js';
+import { claveDe, necesidadesPorProducto, productosPorNecesidad } from './vitrina-html.js';
 import { FOTOS } from '../data/fotos.js';
 
 /* Sin la barra del final: NEGOCIO.url termina en "/" y las rutas empiezan con
@@ -221,21 +221,27 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
   for (const [nombre, categoria, foto, nota, agotado, hay, precio] of productos) {
     porCategoria[categoria]?.push([nombre, foto, nota, agotado, hay, precio]);
   }
+  /* Las necesidades con página (/para/…): las enlaza cada categoría, y cada
+     producto las suyas. */
+  const necesidades = productosPorNecesidad(categorias, productos)
+    .filter((bloque) => bloque.todos.length)
+    .map((bloque) => bloque.necesidad);
+  const necesidadesDe = necesidadesPorProducto(categorias, productos, necesidades);
 
   const paginas = [];
   categorias.forEach((categoria, i) => {
     const grupo = porCategoria[i];
     if (!grupo.length) return;
-    paginas.push(paginaDeCategoria(categorias, i, grupo, creditos));
+    paginas.push(paginaDeCategoria(categorias, i, grupo, creditos, necesidades));
     /* La categoría va por ventas; los vecinos de cada producto, por nombre
        (ver vecinos()). */
     const porNombre = grupo.toSorted((a, b) => alfabetico.compare(a[0], b[0]));
-    porNombre.forEach((_, j) => paginas.push(paginaDeProducto(categoria, porNombre, j, creditos)));
+    porNombre.forEach((_, j) => paginas.push(paginaDeProducto(categoria, porNombre, j, creditos, necesidadesDe)));
   });
   return paginas;
 }
 
-function paginaDeCategoria(categorias, indice, grupo, creditos) {
+function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
   const { nombre } = categorias[indice];
   const ruta = rutaCategoria(nombre);
   const intro = introCategoria(nombre);
@@ -288,6 +294,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
   /* Si no está acá, puede estar en otra categoría: el buscador escribe la
      dirección del catálogo con lo que se buscó y prende el enlace. */
   html += htmlDeVacio(CATALOGO, '<a class="cat-vacio-todo" href="/catalogo" hidden></a>');
+  html += `<div class="nec-enlaces">${navDeNecesidades(necesidades, 'cat-nec', NECESIDAD_PAGINA.porNecesidad)}</div>`;
   html += htmlDeAvisos(
     CATALOGO,
     creditosDe(
@@ -335,7 +342,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos) {
   };
 }
 
-function paginaDeProducto(categoria, grupo, indice, creditos) {
+function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe) {
   const [nombre, foto, nota, agotado, hay, precio] = grupo[indice];
   const ruta = rutaProducto(nombre);
   const rutaCat = rutaCategoria(categoria.nombre);
@@ -392,6 +399,15 @@ function paginaDeProducto(categoria, grupo, indice, creditos) {
     `<p class="ficha-horario">${escapar(FICHAS.productoHorario).replace(FRASE_DOMICILIO, `<a href="${DOMICILIO.ruta}">${FRASE_DOMICILIO}</a>`)}` +
     ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a>` +
     ` <a href="tel:${NEGOCIO.telefono.tel}">${escapar(FICHAS.productoLlamar)}</a></p>`;
+  /* La página de su necesidad (/para/…), con las otras opciones: debajo de
+     los botones, así no los baja. */
+  const suyas = necesidadesDe.get(nombre);
+  if (suyas) {
+    html +=
+      `<p class="ficha-para">${escapar(FICHAS.productoPara)} ` +
+      suyas.map((necesidad) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.frase)}</a>`).join(' · ') +
+      '</p>';
+  }
   html += '</div></div></div></section>';
 
   html += '<div class="wrap">';
@@ -534,6 +550,17 @@ function paginaDeServicio(categorias, textos, mensaje) {
 export const paginaDomicilio = (categorias) => paginaDeServicio(categorias, DOMICILIO, mensajeDomicilio());
 export const paginaDesdeAfuera = (categorias) => paginaDeServicio(categorias, DESDE_AFUERA, mensajeDesdeAfuera());
 
+/* Los enlaces a las páginas de cada necesidad, con el estilo de las
+   categorías al pie de la vitrina. */
+function navDeNecesidades(necesidades, id, titulo) {
+  if (!necesidades.length) return '';
+  return (
+    `<nav class="vit-categorias" aria-labelledby="${id}"><p id="${id}">${escapar(titulo)}</p>` +
+    necesidades.map((necesidad) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.titulo)}</a>`).join('') +
+    '</nav>'
+  );
+}
+
 /* /para/diabetes, /para/presion-y-corazon…: una página por bloque de la
    vitrina de la portada, con todos sus productos (la vitrina muestra 24 como
    mucho) en la grilla de las categorías, con precio, si hay y "Agregar". Son
@@ -581,12 +608,8 @@ export function paginasDeNecesidades(categorias, productos) {
         })
         .join(''),
     });
-    html += `<div class="nec-pie"><nav class="vit-categorias" aria-labelledby="nec-otras"><p id="nec-otras">${escapar(NECESIDAD_PAGINA.otras)}</p>`;
-    html += bloques
-      .filter((otro) => otro.necesidad !== necesidad)
-      .map((otro) => `<a href="${rutaNecesidad(otro.necesidad)}">${escapar(otro.necesidad.titulo)}</a>`)
-      .join('');
-    html += `</nav>${conCategorias}</div>`;
+    const otras = bloques.map((bloque) => bloque.necesidad).filter((otra) => otra !== necesidad);
+    html += `<div class="nec-pie">${navDeNecesidades(otras, 'nec-otras', NECESIDAD_PAGINA.otras)}${conCategorias}</div>`;
     html += '</div>';
     html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
     html += htmlDeBandeja(CATALOGO);

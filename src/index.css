@@ -1172,6 +1172,9 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-agregar[aria-pressed="true"]::after{content:"Agregado a tu lista";content:"Agregado a tu lista" / ""}
 .ficha-horario{margin:18px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
 .ficha-horario a{font-weight:650;white-space:nowrap}
+.ficha-para{margin:10px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
+.ficha-para a{font-weight:650}
+.nec-enlaces{margin-top:var(--aire-corto)}
 
 /* Los vecinos en la lista de su categoría: la misma placa, pero con el
    título quieto (acá no hay buscador debajo del cual pegarse) y un enlace

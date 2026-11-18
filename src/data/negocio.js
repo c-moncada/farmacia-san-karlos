@@ -382,6 +382,8 @@ export const NECESIDAD_PAGINA = {
     `${texto} Son ${cuantos} productos con precio y disponibilidad en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Pedí por WhatsApp o mandanos la foto de tu receta.`,
   lead: 'El precio y si hay salen del sistema de la farmacia y se actualizan cada hora: confirmalo por WhatsApp. Esta lista no reemplaza la indicación de tu médico, y para los medicamentos que la requieren, traé tu receta.',
   otras: 'Otras necesidades',
+  /* Al pie de cada categoría. */
+  porNecesidad: 'Por necesidad',
   categorias: 'Mirá por categoría',
 };
 
@@ -505,6 +507,8 @@ export const FICHAS = {
   /* Al lado de "Cómo llegar": en el Perfil de Google las llamadas (65) le
      ganan a los chats (38), y en el teléfono es un toque. */
   productoLlamar: `Llamar al ${NEGOCIO.telefono.visible}`,
+  /* Antes del enlace a la página de su necesidad (/para/…), si tiene. */
+  productoPara: 'Mirá también:',
   /* Los que el último inventario daba en 0 (src/data/agotados.txt). Ese
      corte es de un mes puntual, así que "posiblemente", y la invitación a
      preguntar igual. Sin "si no lo tenemos, lo conseguimos": el usuario
