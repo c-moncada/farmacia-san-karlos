@@ -152,10 +152,16 @@ p{text-wrap:pretty}
   transition:background-size .9s var(--curva) .25s}
 .cargado .destaca{background-size:100% .42em}
 
-/* ---- header ---- */
+/* ---- header ----
+   Lo que el .nav pierde al compactarse (72 → 62) lo devuelve el margen de
+   abajo, con la misma transición: lo que sigue no se mueve ni un pixel. Si se
+   movía, Chrome corregía el scroll para dejar quieto lo que se leía (scroll
+   anchoring), el centinela de useHeaderPegado volvía a la pantalla, el header
+   se agrandaba y así sin parar: con el scroll entre 8 y 18px la página
+   temblaba, unas 35 veces por segundo (18 de noviembre de 2026). */
 header{position:sticky;top:0;z-index:50;background:var(--suelo);border-bottom:1px solid transparent;
-  transition:border-color .25s ease,box-shadow .25s ease}
-header.pegado{border-bottom-color:var(--linea);box-shadow:0 8px 24px -18px rgba(19,54,41,.4)}
+  transition:border-color .25s ease,box-shadow .25s ease,margin-bottom .25s var(--curva)}
+header.pegado{border-bottom-color:var(--linea);box-shadow:0 8px 24px -18px rgba(19,54,41,.4);margin-bottom:10px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;
   transition:height .25s var(--curva)}
 header.pegado .nav{height:62px}
@@ -277,8 +283,13 @@ header.pegado .nav{height:62px}
    trozo y la dirección salía picada. */
 .hero-datos{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;
   background:var(--placa);border-radius:var(--radio);padding:14px 20px;box-shadow:var(--sombra);
-  text-decoration:none;color:var(--tinta);transition:box-shadow .25s ease,transform .25s var(--curva)}
-@media(hover:hover) and (pointer:fine){ .hero-datos:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(19,54,41,.07),0 24px 44px -18px rgba(19,54,41,.42)} }
+  text-decoration:none;color:var(--tinta);transition:box-shadow .25s ease,transform .25s var(--curva);position:relative}
+/* Al subir 2px, su borde de abajo dejaba de estar bajo el mouse y la placa
+   temblaba: el ::after cubre esa franja mientras está levantada. */
+@media(hover:hover) and (pointer:fine){
+  .hero-datos:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(19,54,41,.07),0 24px 44px -18px rgba(19,54,41,.42)}
+  .hero-datos:hover::after{content:"";position:absolute;inset:100% 0 auto;height:2px}
+}
 .hero-dato{display:grid;grid-template-columns:18px 1fr;gap:11px;align-items:start;grid-column:1;padding:3px 0}
 .hero-dato svg{width:18px;height:18px;color:var(--verde);margin-top:2px}
 .hero-dato>span{font-size:.9rem;color:var(--tinta-2);line-height:1.45}
@@ -419,9 +430,12 @@ header.pegado .nav{height:62px}
   overflow-wrap:anywhere}
 .vit-p:active{transform:scale(.97)}
 .vit-p:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+/* El :hover es del <li>, que no se mueve. Con el de la caja, el mouse en sus
+   2px de abajo la dejaba afuera al subir: bajaba, volvía a entrar y temblaba
+   con cada movimiento. */
 @media(hover:hover) and (pointer:fine){
-  .vit-p:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(19,54,41,.12),0 16px 26px -16px rgba(19,54,41,.5)}
-  .vit-p:hover .vit-n{text-decoration:underline;text-decoration-color:var(--linea-fuerte);text-underline-offset:3px}
+  .vit-grilla>li:hover>.vit-p{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(19,54,41,.12),0 16px 26px -16px rgba(19,54,41,.5)}
+  .vit-grilla>li:hover .vit-n{text-decoration:underline;text-decoration-color:var(--linea-fuerte);text-underline-offset:3px}
 }
 /* "Ver más" es un <details>: abre el bloque en su lugar, sin JavaScript. Es
    el pie del bloque, separado por una línea y sin caja propia (una caja
