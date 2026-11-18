@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { ParteAlta, ParteAltaFicha } from './AppCatalogo.jsx';
 import {
+  htmlDeNecesidades,
   paginaDesdeAfuera,
   paginaDomicilio,
   paginaNoEncontrada,
@@ -27,7 +28,13 @@ import { CATALOGO } from './data/negocio.js';
 export function render() {
   return {
     arriba: renderToString(<ParteAlta />),
-    lista: htmlDeLista(CATEGORIAS_CATALOGO, PRODUCTOS, CATALOGO, CREDITOS_FOTOS),
+    lista: htmlDeLista(
+      CATEGORIAS_CATALOGO,
+      PRODUCTOS,
+      CATALOGO,
+      CREDITOS_FOTOS,
+      htmlDeNecesidades(CATEGORIAS_CATALOGO, PRODUCTOS),
+    ),
     pie: renderToString(<Footer />),
   };
 }

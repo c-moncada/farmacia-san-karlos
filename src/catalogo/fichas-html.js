@@ -223,9 +223,7 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
   }
   /* Las necesidades con página (/para/…): las enlaza cada categoría, y cada
      producto las suyas. */
-  const necesidades = productosPorNecesidad(categorias, productos)
-    .filter((bloque) => bloque.todos.length)
-    .map((bloque) => bloque.necesidad);
+  const necesidades = necesidadesConPagina(categorias, productos);
   const necesidadesDe = necesidadesPorProducto(categorias, productos, necesidades);
 
   const paginas = [];
@@ -549,6 +547,21 @@ function paginaDeServicio(categorias, textos, mensaje) {
 
 export const paginaDomicilio = (categorias) => paginaDeServicio(categorias, DOMICILIO, mensajeDomicilio());
 export const paginaDesdeAfuera = (categorias) => paginaDeServicio(categorias, DESDE_AFUERA, mensajeDesdeAfuera());
+
+/* Las necesidades que tienen página (/para/…): las que tienen algún producto
+   que hay. */
+function necesidadesConPagina(categorias, productos) {
+  return productosPorNecesidad(categorias, productos)
+    .filter((bloque) => bloque.todos.length)
+    .map((bloque) => bloque.necesidad);
+}
+
+/* "Por necesidad" al pie de /catalogo (entry-server-catalogo.jsx), como al
+   pie de cada categoría. */
+export function htmlDeNecesidades(categorias, productos) {
+  const necesidades = necesidadesConPagina(categorias, productos);
+  return `<div class="nec-enlaces">${navDeNecesidades(necesidades, 'cat-nec', NECESIDAD_PAGINA.porNecesidad)}</div>`;
+}
 
 /* Los enlaces a las páginas de cada necesidad, con el estilo de las
    categorías al pie de la vitrina. */

@@ -376,7 +376,9 @@ export function htmlDeAvisos(textos, creditos) {
  * @param {object} textos  los de CATALOGO en data/negocio.js
  * @param {{fuente: string, licencia: string, url: string}[]} creditos  de dónde son las fotos
  */
-export function htmlDeLista(categorias, productos, textos, creditos = []) {
+/* `pie`: lo que va después de la lista y antes de los avisos (en /catalogo,
+   los enlaces a las páginas por necesidad: entry-server-catalogo.jsx). */
+export function htmlDeLista(categorias, productos, textos, creditos = [], pie = '') {
   const porCategoria = categorias.map(() => []);
   for (const [nombre, categoria, foto, , agotado, hay, precio] of productos) {
     porCategoria[categoria]?.push([nombre, foto, agotado, hay, precio]);
@@ -480,6 +482,7 @@ export function htmlDeLista(categorias, productos, textos, creditos = []) {
      cápsulas" y buscó "crema" leía "no lo tenemos" siendo que sí lo hay, tres
      categorías más abajo. Lo prende y lo escribe el buscador. */
   html += htmlDeVacio(textos, '<button class="cat-vacio-todo" type="button" hidden></button>');
+  html += pie;
   html += htmlDeAvisos(textos, creditos);
   html += '</div>';
 
