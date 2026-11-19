@@ -201,6 +201,36 @@ la foto de la base**: son el producto que está en el estante, no uno parecido.
   copiando el tramo que quedó a la vista, y la "U" de Umbrella Gel se
   redibujó como la de Umbrella Crema (es el mismo logo).
 
+**Por qué no van en un bucket de Neon** (19 de noviembre de 2026, lo
+preguntó el usuario). Neon tiene Object Storage (compatible con S3, listo
+para producción desde el 17 de septiembre de 2026, 5 GB gratis para
+guardar), y para las fotos que muestra el sitio se descartó:
+
+- **Comparte el cupo con la base.** En el plan gratis, los 5 GB de
+  transferencia al mes de cada proyecto son uno solo para Postgres, Object
+  Storage y Functions, y si se acaban Neon suspende la base hasta el mes
+  siguiente (lo dice su página de precios). Cada foto bajada de un bucket
+  público gastaría de ahí: un pico de visitas pararía la base, y con ella las
+  compilaciones (el sitio queda congelado en la última versión), el panel, el
+  bot y los precios que manda la PC.
+- **Más lento en el teléfono.** La dirección pública es otro dominio
+  (`<rama>.storage.c-<N>.us-east-2.aws.neon.tech/<bucket>/<archivo>`), sale
+  de Ohio y la documentación no menciona CDN. Hoy salen de la CDN de Vercel,
+  del mismo dominio que la página.
+- **Se pierde lo que hoy viene solo**: la foto y el HTML se publican y se
+  deshacen juntos, `traer-catalogo.js` las controla leyendo la carpeta, y sus
+  direcciones (sitemap, `og:image`, `Product`) no dependen del id de una rama.
+
+El peso no es motivo: las 752 fotos son menos de 10 MB (lo pesado del
+repositorio son los mp4 de `redes/reels/` y las capturas de `.impeccable/`).
+Un bucket **privado** sí serviría para los originales con precios a mano
+(una carpeta de Drive hace lo mismo sin código) o si un día el panel deja
+subir fotos, porque Render no conserva los archivos que se le suben. Aun así,
+la compilación las copiaría a `public/img/productos/` para que ningún
+visitante las baje de Neon, y esa copia también gasta del cupo en cada
+compilación. Se vuelve a mirar si el proyecto pasa a un plan pago o si Neon
+deja de compartir el cupo.
+
 Las primeras 18 salieron de los estados del 13 de octubre de 2026. Siete
 eran de productos que ya estaban: Griin Skin, Depilex Avena, Nivea Sun 50+,
 Nivea Crema Bote 400 ml, Vitamina E bote x 50 (Procaps), Omega 3 bote x 100
