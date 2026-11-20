@@ -2237,6 +2237,14 @@ el 13 y Vercel, leídos en Chrome).
 - Consultas con clic: "farmacia san carlos" (en 1), exgas forte, traxil honduras, metrozan, pasinerva precio en honduras, piedra de alumbre en farmacias honduras, microdacyn, dermosupril precio.
 - Vercel, 7 días: 184 visitantes (+44 %), 329 páginas vistas (+68 %), 61 % de rebote. **Facebook ya trae más que Google**: 72 (facebook.com 43, m.facebook.com 27 y dos más) contra 60. Más vistas: `/catalogo` 22, la portada 16, Durofil Fresa 11, Bolaria 10, la categoría de cremas 6, Adiaplex y Glisulin XR 5. Estados Unidos es el 42 % de los visitantes y solo el 5 % de los clics de Google: no llegan por la búsqueda.
 
+**Décima lectura** (19 de noviembre de 2026: Search Console con datos hasta el 17 y Vercel de 7 días, leídos en Chrome).
+
+- 28 días: 241 clics, 15 mil impresiones, CTR 1,6 %, posición 9,1. Del 11 al 17 de noviembre, 53 clics y 3.620 impresiones (los 7 días hasta el 13 eran 51 y 3.108). Por día: 473, 461, 555, 543, 393, 617 y 573 impresiones, con 4, 8, 11, 13, 5, 4 y 8 clics. Antes del 11 eran 350 a 435: **la baja de los productos se terminó** y desde el precio en la descripción (11 de noviembre) las impresiones subieron un 20 a 30 %. La posición sigue en 9,1.
+- 7 días por página: portada 543 impresiones y 8 clics; después, con 2 clics cada uno, Naftalina, Fenoket "M", Budena 64 spray, Marcia crema, la leche dermatológica Vett y Topimax. Consultas con clic: "farmacia san carlos" (3), exgas forte, traxil honduras, pasinerva precio en honduras, enantyum bebible precio en honduras, metrozan, microdacyn.
+- Las páginas `/para/…` (17 de noviembre) no tienen impresiones todavía: es lo esperado a dos días, con la indexación sin pedir por la cuota.
+- Indexación: 2,5 mil indexadas, 394 "descubierta, sin indexar" (eran 421), 7 rastreadas sin indexar y 3 404.
+- Vercel, 7 días (12 al 18): 201 visitantes (+78 %), 349 páginas vistas (+88 %), 65 % de rebote. Google 68, Facebook 72 (43 + 27 + 2). Más vistas: `/catalogo` 22, la portada 17, Durofil Fresa 11, Bolaria 10, cremas, higiene y Adiaplex 5. Honduras 46 %, Estados Unidos 40 %, Irlanda y Suecia 4 % (centros de datos). 77 % en el teléfono.
+
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
 (`paginaDeProducto`, `fichas-html.js`), y su descripción dice "Precio de
