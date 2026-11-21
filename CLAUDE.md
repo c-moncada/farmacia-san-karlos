@@ -1975,6 +1975,7 @@ Instagram, la entrega a domicilio y las compras en la tienda.
   la sección "Servicios" de "Más" es otra cosa y está vacía. Cinco de las
   opiniones son de la familia Moncada: no se contestan ni se piden más
   (Google borra las que detecta del mismo entorno).
+- **Horario de entrega** (20 de noviembre de 2026, a pedido del usuario, que lo dio igual al de la tienda): cargado en Horario › Agregar otro horario › Entrega, lunes a sábado 8:00 a.m. a 7:00 p.m. y domingo 8:00 a.m. a 2:00 p.m. Quedó pendiente de revisión de Google. El editor se abre desde `business.google.com/u/0/locations` (el lápiz); `business.google.com/edit/l/…` lleva a un selector de cuentas que no termina.
 - La visión general de IA también daba un segundo teléfono, 9464-6077, que no
   está en el perfil ni en el sitio.
 
