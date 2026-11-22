@@ -366,6 +366,7 @@ src/catalogo/buscar.js        el buscador, trabajando sobre el DOM (lo que entie
 src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
 src/catalogo/dictado.js       el micrófono del buscador: buscar con la voz, donde el navegador sabe escuchar
 src/catalogo/recordatorio.js  "Recordármelo en un mes" en cada producto: .ics en el iPhone, Google Calendar en los demás
+src/catalogo/equivalentes.js  "Mismo componente": mismo principio activo, dosis y forma, para la página de cada medicamento
 src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador. La definición está en backend/src/normalizar.js
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
@@ -1599,6 +1600,32 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   familia de afuera. Un controlado va sin el precio, como en Google.
 - Los dos van en `.ficha-mas`, debajo de todo: no mueven el botón de WhatsApp de la primera
   pantalla.
+- **"Mismo componente: metformina 850 mg"** (`equivalentes.js`): en la página de un
+  medicamento, una repisa con las otras marcas, genéricos y presentaciones del catálogo con
+  el mismo principio activo, la misma dosis y la misma forma, de la más barata a la más
+  cara, antes de "Más en …". Es lo que promete la descripción del Perfil ("siempre te
+  mostramos la opción genérica equivalente"). El 22 de noviembre de 2026 salió en **120
+  páginas** (49 grupos): metformina 850 (L 3 la tableta suelta contra L 248-262 la caja),
+  Anuar-T contra Flucand-T (L 592 y L 172, la misma combinación), sildenafil, fluconazol…
+  - **La regla es estricta, a propósito** (información de salud): el mismo conjunto de
+    principios activos (`ACTIVOS`, ~200, con sinónimos: acetaminofén y paracetamol), la
+    misma dosis (del nombre, o del primer renglón de la nota; "por ml" es concentración;
+    el peso del envase, de 5 g para arriba, no cuenta), la misma categoría (la forma) y
+    liberación prolongada solo con prolongada. No entran: "Otros productos", "Vitaminas y
+    suplementos", los controlados, los que no tienen dosis y los que tienen un solo
+    principio activo reconocido pero señas de llevar algo más (`MEZCLA`: "+", "/", "con",
+    "plus", vitaminas, cafeína…). En las combinaciones el título dice "en la misma dosis",
+    sin números: el orden de las dosis no se sabe.
+  - Lo que se cayó al revisarlo con el catálogo real, y por eso está la regla: la
+    simeticona sola junto a Muvett S (trimebutina y simeticona), el ácido fólico junto a dos
+    con hierro, el Panadol Niño de 80 mg junto al acetaminofén de 500, los tubos de 30 g
+    leídos como "30000 mg", y la Gentamicina A-160 ("80 mg por ml") junto a un vial de 80 mg.
+  - El aviso al pie: "Antes de cambiar de marca, preguntanos o consultá con tu médico."
+  - Usa los estilos de la repisa de vecinos (`ficha-vecinos ficha-equivalentes`); por eso
+    `mostrarVecinosCercanos` (`main-ficha.jsx`) busca `.ficha-vecinos:not(.ficha-equivalentes)`.
+  - `equivalentes.test.js` prueba, con productos inventados, lo que junta y todo lo que no.
+    Para sumar un principio activo, un renglón en `ACTIVOS`; conviene volver a mirar los
+    grupos con el catálogo real antes de publicar.
 - Probado el mismo día en el build local (375 px): la lista con cantidad 2 da "L 220.00" y
   el mensaje correcto, el foco se queda en el "+", la barra no desborda, la lista pasa de una
   página a otra con su total y el micrófono aparece. **No se probó** el dictado de verdad ni
