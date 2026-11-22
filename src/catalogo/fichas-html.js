@@ -360,6 +360,10 @@ const FORMAS = [
   [/^parches?$/, 'parche'],
 ];
 export function unidadesDe(nombre) {
+  /* "Kfenac 100mg x 10 Cap. Uni.": el "Uni." dice que se vende por unidad, y
+     no se sabe si el precio es el de una cápsula o el de la caja. No se divide
+     (la lista para preguntarle a la farmacia: precio-por-unidad-para-revisar.xlsx). */
+  if (/\bUni(d|dad)?\b/i.test(nombre)) return null;
   const caja = nombre.match(/\bx\s*(\d{1,3})\s*([A-Za-zÁÉÍÓÚáéíóú]+)/);
   if (!caja || Number(caja[1]) < 2) return null;
   const forma = caja[2].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
