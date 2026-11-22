@@ -171,7 +171,10 @@ export function htmlDeVitrina(categorias, productos) {
     `<a class="btn btn-s" href="${escapar(enlaceWhatsApp(mensajeReceta()))}" target="_blank" rel="noopener">` +
     `${icono('', ICONO_WHATSAPP)}${escapar(BOTON_RECETA)}</a>`;
   html += `<a class="btn btn-p" href="/catalogo">${escapar(VITRINA.catalogo)}</a></div></div>`;
-  const bloques = productosPorNecesidad(categorias, productos).filter((bloque) => bloque.productos.length);
+  /* Las de `soloPagina` tienen su página (/para/…) pero no bloque acá. */
+  const bloques = productosPorNecesidad(categorias, productos).filter(
+    (bloque) => bloque.productos.length && !bloque.necesidad.soloPagina,
+  );
   html += `<div class="vit-bloques">${bloques.map(htmlDeBloque).join('')}</div>`;
   /* Con el enlace de la portada a la página del servicio a domicilio. */
   html +=

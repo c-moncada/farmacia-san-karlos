@@ -303,6 +303,70 @@ export const NECESIDADES = [
       /\b(OMEPRAZOL|ESOMEPRAZOL|PANTOPRAZOL|LANSOPRAZOL|LANZOPRAZOL|RABEPRAZOL|RANITIDINA|FAMOTIDINA|SUCRALFATO|MAGNESIA|ALKA|ANDREWS|TUMS|PEPTO|PEPTOBISMOL|SUBSALICILATO|LOPERAMIDA|METOCLOPRAMIDA|DOMPERIDONA|SIMETICONA|DIMETICONA|HIOSCINA|BUTILHIOSCINA|BUSCAPINA|LACTULOSA|BISACODILO|PSYLLIUM|METAMUCIL|FIBRAFLAT|PEDIALYTE|ORALECTRIL|ELECTROLIT\w*|RACECADOTRILO)\b/,
     excepto: /\bCHICLE\b/,
   },
+  /* Desde el 22 de noviembre de 2026, necesidades con su página (/para/…) y
+     sin bloque en la portada (`soloPagina`): lo que la gente busca en Google
+     y no tenía una página que lo juntara. Van al final para no mover las seis
+     de la vitrina (elegirArriba recorre en este orden). Salen solas en el
+     sitemap, en "Por necesidad" de cada categoría y en "Mirá también" de
+     cada producto. `texto` nombra solo lo que había adentro ese día. */
+  {
+    id: 'planificacion',
+    titulo: 'Planificación familiar',
+    frase: 'Anticonceptivos y planificación familiar',
+    texto: 'Pastillas e inyecciones anticonceptivas, condones y pruebas de embarazo.',
+    tono: 'madera',
+    soloPagina: true,
+    regla:
+      /\b(ANTICONCEPTIV\w*|LEVONORGESTREL|ETINILESTRADIOL|DESOGESTREL|DROSPIRENONA|GESTODENO|NORETISTERONA|NORETINDRONA|NORGESTIMATO|MEDROXIPROGESTERONA|DIENOGEST|CIPROTERONA|CLORMADINONA|MESIGYNA|CYCLOFEMINA|DEPO PROVERA|MICROGYNON|YASMIN|DIANE|CONDON|CONDONES|PRESERVATIVOS?|DUREX|PRUEBA DE EMBARAZO|PRUEBA EMBARAZO)\b/,
+    excepto: /\bLUBRICANTE\b/,
+  },
+  {
+    id: 'colesterol',
+    titulo: 'Colesterol',
+    frase: 'Medicamentos para el colesterol',
+    texto: 'Atorvastatina, ezetimiba, fenofibrato y ciprofibrato.',
+    tono: 'agua',
+    soloPagina: true,
+    regla: /\b(ATORVASTATINA|ROSUVASTATINA|SIMVASTATINA|PRAVASTATINA|LOVASTATINA|PITAVASTATINA|EZETIMIBA|FENOFIBRATO|GEMFIBROZILO|BEZAFIBRATO|CIPROFIBRATO)\b/,
+  },
+  {
+    id: 'tiroides',
+    titulo: 'Tiroides',
+    frase: 'Medicamentos para la tiroides',
+    texto: 'Levotiroxina (Eutirox) en todas sus dosis y metimazol.',
+    tono: 'verde',
+    soloPagina: true,
+    regla: /\b(LEVOTIROXINA|EUTIROX|SYNTHROID|METIMAZOL|TIAMAZOL|TAPAZOL|PROPILTIOURACILO)\b/,
+  },
+  {
+    id: 'desparasitantes',
+    titulo: 'Desparasitantes',
+    frase: 'Desparasitantes',
+    texto: 'Albendazol, mebendazol, ivermectina y piperazina, en tabletas, sobres y suspensión.',
+    tono: 'mostaza',
+    soloPagina: true,
+    regla: /\b(ALBENDAZOL|MEBENDAZOL|NITAZOXANIDA|IVERMECTINA|PRAZICUANTEL|PIRANTEL|PIPERAZINA|ZENTEL|VERMOX|DESPARASITANTE)\b/,
+  },
+  {
+    id: 'hongos',
+    titulo: 'Hongos',
+    frase: 'Medicamentos para los hongos',
+    texto: 'Clotrimazol, ketoconazol, fluconazol y terbinafina: cremas, óvulos, cápsulas y champú.',
+    tono: 'gris',
+    soloPagina: true,
+    regla:
+      /\b(CLOTRIMAZOL|KETOCONAZOL|MICONAZOL|TERBINAFINA|FLUCONAZOL|ITRACONAZOL|NISTATINA|TOLNAFTATO|GRISEOFULVINA|ECONAZOL|SERTACONAZOL|BIFONAZOL|TIOCONAZOL|ISOCONAZOL|AMOROLFINA|CICLOPIROX|ANTIMICOTICO|ANTIFUNGICO)\b/,
+  },
+  {
+    id: 'acne',
+    titulo: 'Acné',
+    frase: 'Productos para el acné',
+    texto: 'Jabones, geles y cremas para el acné.',
+    tono: 'noche',
+    soloPagina: true,
+    regla: /\b(ACNE|ANTIACNE|ASEPXIA|ADAPALENO|PEROXIDO DE BENZOILO|BENZOILO|METROACNE|TEPEZ)\b/,
+    excepto: /\bISOTRETINOINA\b/,
+  },
 ];
 
 /* Lo que nunca va en la vitrina aunque coincida: los controlados (opioides,
