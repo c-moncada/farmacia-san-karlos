@@ -1600,6 +1600,12 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   familia de afuera. Un controlado va sin el precio, como en Google.
 - Los dos van en `.ficha-mas`, debajo de todo: no mueven el botón de WhatsApp de la primera
   pantalla.
+- **"Ahora estamos cerrados…"**: en la página de un producto, si la farmacia está cerrada
+  en ese momento (hora de Tegucigalpa), un renglón debajo de los botones dice cuándo
+  contestan ("te contestamos mañana desde las 8:00 a.m."). Lo pone `avisarSiCerrado`
+  (`main-ficha.jsx`) con `estadoTienda()`, la misma cuenta del "Abierto ahora", que se
+  exportó de `useEstadoTienda.js` para usarla fuera de React. No está en el HTML (depende
+  de la hora de quien mira). **No sabe de feriados**, como el resto del sitio (pendiente 9).
 - **"Mismo componente: metformina 850 mg"** (`equivalentes.js`): en la página de un
   medicamento, una repisa con las otras marcas, genéricos y presentaciones del catálogo con
   el mismo principio activo, la misma dosis y la misma forma, de la más barata a la más
