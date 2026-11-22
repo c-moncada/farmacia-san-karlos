@@ -1637,6 +1637,15 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   desde Compartir › Agregar a inicio. **Sin service worker** todavía: Chrome ya no lo exige
   para instalar, y uno que guarde páginas podría mostrar precios viejos. **No se probó en
   un teléfono**: el visor de la app no ofrece instalar.
+- **Pedido el mismo día y pendiente** (el límite de uso cortó antes): "lo buscan y no lo
+  tenés" (Search Console contra lo que a2 da en 0; la forma barata es bajar el export de
+  Search Console y leerlo acá, y bajar un archivo pide el permiso del usuario), Google
+  Merchant Center (crear la cuenta y aceptar sus condiciones pide su permiso; conviene un
+  feed solo con lo de venta libre y con foto propia: Google restringe los de receta) y
+  "Avisame cuando llegue" (notificaciones del navegador: service worker, suscripciones en
+  la base y el aviso cuando `guardarDeA2` ve que algo vuelve a haber). **Waze**: el 22 de
+  noviembre la farmacia no figuraba (buscarla deja un pin suelto en la Av. Gutemberg); se
+  agrega desde la app, en el lugar, y lo aprueba un editor de Waze.
 - **"Ahora estamos cerrados…"**: en la página de un producto, si la farmacia está cerrada
   en ese momento (hora de Tegucigalpa), un renglón debajo de los botones dice cuándo
   contestan ("te contestamos mañana desde las 8:00 a.m."). Lo pone `avisarSiCerrado`
