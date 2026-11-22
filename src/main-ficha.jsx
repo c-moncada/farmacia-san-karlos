@@ -70,7 +70,7 @@ function mostrarChipActual() {
    Fresa"…). Empezando por la punta, en la de Pedialyte Coco se veían pañales.
    Mismo orden que fichas-html.js; se corre la repisa, no la página. */
 function mostrarVecinosCercanos(contenedor) {
-  const lista = contenedor.querySelector('.ficha-vecinos .cat-lista');
+  const lista = contenedor.querySelector('.ficha-vecinos:not(.ficha-equivalentes) .cat-lista');
   const nombre = contenedor.querySelector('.ficha-texto h1')?.textContent.trim();
   if (!lista || !nombre) return;
   const orden = new Intl.Collator('es', { sensitivity: 'base' });

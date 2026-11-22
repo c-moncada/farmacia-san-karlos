@@ -9,7 +9,7 @@
     "build": "node scripts/traer-catalogo.js && vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && vite build --ssr src/entry-server-catalogo.jsx --outDir .ssr-catalogo && node scripts/prerender.js",
     "catalogo": "node scripts/traer-catalogo.js",
     "indexnow": "node scripts/indexnow.js",
-    "test": "node scripts/traer-catalogo.js --si-falta && node --test src/catalogo/buscar.test.js src/catalogo/lista-html.test.js src/catalogo/vitrina-html.test.js src/catalogo/fichas-html.test.js src/catalogo/recordatorio.test.js",
+    "test": "node scripts/traer-catalogo.js --si-falta && node --test src/catalogo/buscar.test.js src/catalogo/lista-html.test.js src/catalogo/vitrina-html.test.js src/catalogo/fichas-html.test.js src/catalogo/recordatorio.test.js src/catalogo/equivalentes.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

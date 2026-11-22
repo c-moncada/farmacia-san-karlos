@@ -528,6 +528,12 @@ export const FICHAS = {
   productoCompartirTexto: (producto, precio, url) =>
     `${producto}${precio ? `: ${precio}` : ''} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${url}`,
   productoRecordar: 'Recordármelo en un mes',
+  /* La repisa "Mismo componente" (catalogo/equivalentes.js): el principio
+     activo y la dosis van en el título, y el aviso, al pie. Lo que promete la
+     descripción del Perfil de Google: mostrar la opción genérica equivalente. */
+  equivalentesTitulo: (componente) => `Mismo componente: ${componente}`,
+  equivalentesAviso:
+    'Otras marcas y presentaciones con el mismo componente, la misma dosis y la misma forma, de la más barata a la más cara. Antes de cambiar de marca, preguntanos o consultá con tu médico.',
   recordatorioTitulo: (producto) => `Comprar ${producto}`,
   recordatorioDetalle: (whatsapp, url) =>
     `Pedilo a ${NEGOCIO.nombre} por WhatsApp: ${whatsapp}\n\nPrecio y si hay: ${url}`,

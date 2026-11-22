@@ -69,6 +69,7 @@ import {
 } from './lista-html.js';
 import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
 import { claveDe, necesidadesPorProducto, productosPorNecesidad } from './vitrina-html.js';
+import { equivalentesPorProducto } from './equivalentes.js';
 import { FOTOS } from '../data/fotos.js';
 
 /* Sin la barra del final: NEGOCIO.url termina en "/" y las rutas empiezan con
@@ -226,6 +227,8 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
      producto las suyas. */
   const necesidades = necesidadesConPagina(categorias, productos);
   const necesidadesDe = necesidadesPorProducto(categorias, productos, necesidades);
+  /* Mismo principio activo, dosis y forma (equivalentes.js). */
+  const equivalentesDe = equivalentesPorProducto(categorias, productos);
 
   const paginas = [];
   categorias.forEach((categoria, i) => {
@@ -235,7 +238,7 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
     /* La categoría va por ventas; los vecinos de cada producto, por nombre
        (ver vecinos()). */
     const porNombre = grupo.toSorted((a, b) => alfabetico.compare(a[0], b[0]));
-    porNombre.forEach((_, j) => paginas.push(paginaDeProducto(categoria, porNombre, j, creditos, necesidadesDe)));
+    porNombre.forEach((_, j) => paginas.push(paginaDeProducto(categoria, porNombre, j, creditos, necesidadesDe, equivalentesDe)));
   });
   return paginas;
 }
@@ -341,7 +344,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
   };
 }
 
-function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe) {
+function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equivalentesDe = new Map()) {
   const [nombre, foto, nota, agotado, hay, precio] = grupo[indice];
   const ruta = rutaProducto(nombre);
   const rutaCat = rutaCategoria(categoria.nombre);
@@ -420,6 +423,25 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe) {
   html += '</div></div></div></section>';
 
   html += '<div class="wrap">';
+  /* Las otras marcas y presentaciones con el mismo componente, la misma dosis
+     y la misma forma, de la más barata a la más cara (equivalentes.js): la
+     misma repisa que los vecinos, antes que ellos. */
+  const iguales = equivalentesDe.get(nombre);
+  if (iguales) {
+    html += htmlDeGrupo({
+      nombre: categoria.nombre,
+      titulo: escapar(FICHAS.equivalentesTitulo(iguales.titulo)),
+      cuantos: iguales.otros.length,
+      items: iguales.otros
+        .map(([otro, , fotoOtro, , agotadoOtro, hayOtro, precioOtro]) =>
+          htmlDeProducto(otro, fotoOtro, CATALOGO, agotadoOtro, { conMarca: true, hay: hayOtro, precio: precioOtro }),
+        )
+        .join(''),
+      clase: 'ficha-vecinos ficha-equivalentes',
+      contar: false,
+      pie: `<p class="ficha-todos">${escapar(FICHAS.equivalentesAviso)}</p>`,
+    });
+  }
   if (cerca.length) {
     /* Una repisa como las de /catalogo, con el color y el icono de la
        categoría: una fila que se desliza, con el título quieto (acá no hay
