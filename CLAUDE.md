@@ -1640,8 +1640,11 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   separado por tabuladores, así que se lee celda por celda (`td`), y el cruce con los
   agotados se hizo en la misma página para no traer las 1.000 filas.
 - **Pedido el mismo día y pendiente** (el límite de uso cortó antes): Google
-  Merchant Center (crear la cuenta y aceptar sus condiciones pide su permiso; conviene un
-  feed solo con lo de venta libre y con foto propia: Google restringe los de receta) y
+  Merchant Center (el 22 de noviembre de 2026 el usuario dio permiso para crear la cuenta
+  con su Google desde Chrome y aceptar sus condiciones: "Sí, creala". Plan: un feed propio
+  solo con lo que no es medicamento y tiene foto propia (cosméticos, higiene, bebé,
+  primeros auxilios), no la lectura automática del sitio, que metería los de receta y
+  Google los restringe; confirmar al crearla que Honduras esté habilitado) y
   "Avisame cuando llegue" (notificaciones del navegador: service worker, suscripciones en
   la base y el aviso cuando `guardarDeA2` ve que algo vuelve a haber). **Waze**: el 22 de
   noviembre la farmacia no figuraba (buscarla deja un pin suelto en la Av. Gutemberg); se
