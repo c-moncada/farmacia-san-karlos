@@ -1600,6 +1600,34 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   familia de afuera. Un controlado va sin el precio, como en Google.
 - Los dos van en `.ficha-mas`, debajo de todo: no mueven el botón de WhatsApp de la primera
   pantalla.
+- **Seis páginas por necesidad más** (la segunda tanda del mismo día, pedido del usuario:
+  "cosas que traigan clientes y que sean gratis"): `/para/planificacion-familiar` (25 ese
+  día: pastillas e inyecciones anticonceptivas, condones y pruebas de embarazo),
+  `/para/colesterol` (10), `/para/tiroides` (9), `/para/desparasitantes` (12),
+  `/para/hongos` (44) y `/para/acne` (5). Son entradas de `NECESIDADES` con `soloPagina:
+  true`: tienen su página y salen en "Por necesidad" de cada categoría y en "Mirá también"
+  de cada producto, pero **no son bloques de la portada** (`htmlDeVitrina` las salta; la
+  portada siguió pesando lo mismo). Van al final de la lista para no mover las seis de la
+  vitrina. Se revisó a mano lo que cae en cada una; un lubricante no entra en
+  planificación (`excepto`) y la isotretinoína no entra en acné. El sitemap pasó a 2.786.
+  `vitrina-html.test.js` las prueba aparte de los seis bloques.
+- **Precio por unidad**: en la página de una caja de varias ("x 30 Comp.", "x 6 Ovul."),
+  al lado del precio, "L 8.27 cada comprimido", y lo mismo en la frase de abajo ("cuesta L
+  248.00, L 8.27 cada comprimido en…"), que es texto que Google lee. `unidadesDe`
+  (`fichas-html.js`) solo cuenta formas que van por pieza (tableta, comprimido, cápsula,
+  gragea, óvulo, sobre, ampolla, vial, supositorio, parche); "x 1" y "x 80" sin forma no
+  llevan. Va en un `<small>`: los `<span>` de ese renglón tienen estilo de etiqueta.
+  Medido en 360×660: con foto, el botón de WhatsApp sigue terminando en 601 px.
+- **Se puede instalar como app**: `public/manifest.webmanifest` (nombre, ícono, inicio en
+  la portada, atajos al catálogo y al domicilio) e `icono-192.png` / `icono-512.png` (la
+  copa del favicon al 62 % sobre blanco, para que entre en la zona segura de un ícono
+  "maskable"; se generaron con el Chrome de `redes/reels/`). Enlazado en `index.html`,
+  `catalogo.html` y `ficha.html`. En la página de un producto, cuando Chrome ofrece
+  instalarla (`beforeinstallprompt`, en Android), aparece "Instalar la app" en la fila de
+  "Mandáselo a alguien" (`ofrecerInstalar`, `main-ficha.jsx`). En el iPhone se instala
+  desde Compartir › Agregar a inicio. **Sin service worker** todavía: Chrome ya no lo exige
+  para instalar, y uno que guarde páginas podría mostrar precios viejos. **No se probó en
+  un teléfono**: el visor de la app no ofrece instalar.
 - **"Ahora estamos cerrados…"**: en la página de un producto, si la farmacia está cerrada
   en ese momento (hora de Tegucigalpa), un renglón debajo de los botones dice cuándo
   contestan ("te contestamos mañana desde las 8:00 a.m."). Lo pone `avisarSiCerrado`
