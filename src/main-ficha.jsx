@@ -7,6 +7,8 @@ import { iniciarEstantes } from './catalogo/estantes.js';
 import { iniciarListaConsulta } from './catalogo/lista-consulta.js';
 import { iniciarRecordatorio } from './catalogo/recordatorio.js';
 import { Footer } from './components/Footer.jsx';
+import { FICHAS } from './data/negocio.js';
+import { estadoTienda } from './hooks/useEstadoTienda.js';
 import './index.css';
 
 /* Las páginas de cada categoría (/catalogo/…), de cada producto (/producto/…)
@@ -80,6 +82,19 @@ function mostrarVecinosCercanos(contenedor) {
   lista.scrollLeft = desde.offsetLeft - lista.firstElementChild.offsetLeft;
 }
 
+/* En la página de un producto, si la farmacia está cerrada ahora (en hora de
+   Tegucigalpa), un renglón debajo de los botones: cuándo contestan. Debajo y
+   no arriba, para no correr el de WhatsApp de la primera pantalla. */
+function avisarSiCerrado(contenedor) {
+  const acciones = contenedor?.querySelector('.ficha-acciones');
+  const estado = acciones && estadoTienda();
+  if (!estado || estado.abierta) return;
+  const aviso = document.createElement('p');
+  aviso.className = 'ficha-cerrado';
+  aviso.textContent = FICHAS.cerradoAhora(estado.cuando);
+  acciones.after(aviso);
+}
+
 async function arrancar() {
   const contenedor = document.getElementById('catalogo');
 
@@ -103,6 +118,7 @@ async function arrancar() {
   const detenerDictado = iniciarDictado(contenedor);
   const detenerRecordatorio = iniciarRecordatorio(contenedor);
   completarBusqueda404(contenedor);
+  avisarSiCerrado(contenedor);
   mostrarChipActual();
   mostrarVecinosCercanos(contenedor);
 

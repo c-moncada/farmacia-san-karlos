@@ -1219,6 +1219,9 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-agregar[aria-pressed="true"]::after{content:"Agregado a tu lista";content:"Agregado a tu lista" / ""}
 .ficha-horario{margin:18px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
 .ficha-horario a{font-weight:650;white-space:nowrap}
+/* "Ahora estamos cerrados…", con el taco madera del estado "Cerrado". */
+.ficha-cerrado{margin:12px 0 0;padding-left:18px;max-width:60ch;color:var(--tinta-2);font-size:.92rem;font-weight:550;
+  background:linear-gradient(var(--cerrado),var(--cerrado)) 0 .45em/9px 9px no-repeat}
 .ficha-para{margin:10px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
 .ficha-para a{font-weight:650}
 /* Mandárselo a alguien y el recordatorio: dos pastillas chicas, del verde

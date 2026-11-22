@@ -528,6 +528,11 @@ export const FICHAS = {
   productoCompartirTexto: (producto, precio, url) =>
     `${producto}${precio ? `: ${precio}` : ''} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${url}`,
   productoRecordar: 'Recordármelo en un mes',
+  /* Debajo de los botones, solo si la farmacia está cerrada en ese momento
+     (lo calcula el navegador, en hora de Tegucigalpa): que quien escribe de
+     noche sepa cuándo le contestan. */
+  cerradoAhora: (cuando) =>
+    `Ahora estamos cerrados. Escribinos igual: te contestamos ${cuando} desde las ${NEGOCIO.horario.abreTexto}`,
   /* La repisa "Mismo componente" (catalogo/equivalentes.js): el principio
      activo y la dosis van en el título, y el aviso, al pie. Lo que promete la
      descripción del Perfil de Google: mostrar la opción genérica equivalente. */

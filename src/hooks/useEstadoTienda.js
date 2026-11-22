@@ -4,8 +4,10 @@ import { NEGOCIO } from '../data/negocio.js';
 /* Abierto / cerrado ahora mismo, en hora de Tegucigalpa y NO en la del
    visitante: si alguien abre la página desde Madrid tiene que ver el horario
    real de la farmacia. Abre todos los días a las 8:00; cierra a las 19:00 de
-   lunes a sábado y a las 14:00 el domingo. */
-function calcular() {
+   lunes a sábado y a las 14:00 el domingo. La usa también la página de cada
+   producto (main-ficha.jsx), que no es React, para avisar que se contesta al
+   abrir. */
+export function estadoTienda() {
   const { horario } = NEGOCIO;
   let formato;
   try {
@@ -35,7 +37,7 @@ function calcular() {
   }
 
   const cuando = min < horario.abreMin ? 'hoy' : 'mañana';
-  return { abierta: false, texto: `Cerrado · abre ${cuando} a las ${horario.abreTexto}` };
+  return { abierta: false, cuando, texto: `Cerrado · abre ${cuando} a las ${horario.abreTexto}` };
 }
 
 /* null hasta que corre en el navegador. El componente Estado no dibuja nada
@@ -45,7 +47,7 @@ export function useEstadoTienda() {
   const [estado, setEstado] = useState(null);
 
   useEffect(() => {
-    const pintar = () => setEstado(calcular());
+    const pintar = () => setEstado(estadoTienda());
     pintar();
     const reloj = setInterval(pintar, 60000);
     return () => clearInterval(reloj);
