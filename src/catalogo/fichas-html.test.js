@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { paginasDeFichas, paginasDeNecesidades, unidadesDe } from './fichas-html.js';
+import { paginasDeFichas, paginasDeNecesidades } from './fichas-html.js';
 import { rutaProducto } from './rutas.js';
 
 /* Lo sella vite.config.js al compilar; acá no hay compilación. */
@@ -26,20 +26,6 @@ const marcado = (nombre) =>
   JSON.parse(cabezas[nombre].match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(
     (nodo) => nodo['@type'] === 'Product',
   );
-
-test('el precio por unidad: cajas de varias, no la suelta ni lo que no se cuenta por pieza', () => {
-  assert.deepEqual(unidadesDe('Metformina Denk 850mg x 30 Comp.'), { n: 30, palabra: 'comprimido' });
-  assert.deepEqual(unidadesDe('Andivagil "C" 100mg x 6 Ovul.'), { n: 6, palabra: 'óvulo' });
-  assert.deepEqual(unidadesDe('Eutirox 25mg x 50 Tab'), { n: 50, palabra: 'tableta' });
-  assert.equal(unidadesDe('Acetaminofen ASOL. 500mg x 1 Tab. Uni.'), null);
-  assert.equal(unidadesDe('Gasa Esteril 4"x 4" x 1 Unid.'), null);
-  assert.equal(unidadesDe('Toallitas Huggies x 80'), null);
-  assert.equal(unidadesDe('Kfenac 100mg x 10 Cap. Uni.'), null, '"Uni.": no se sabe si el precio es de una o de la caja');
-  const [pagina] = paginasDeFichas([{ nombre: 'Tabletas y cápsulas', cuenta: 1 }], [['Metformina Prueba 850mg x 30 Comp.', 0, null, null, false, true, 248]])
-    .filter((p) => p.tipo === 'producto');
-  assert.match(pagina.contenido, /<small class="ficha-unidad">L 8\.27 cada comprimido<\/small>/);
-  assert.match(pagina.contenido, /cuesta L 248\.00, L 8\.27 cada comprimido en/);
-});
 
 test('con precio de a2: Product con su Offer, y el precio en la descripción', () => {
   const { offers, image } = marcado('Tartarosal x 1 Sobre');

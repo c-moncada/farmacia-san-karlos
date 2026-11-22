@@ -1201,8 +1201,6 @@ html.con-lista #pie footer{padding-bottom:88px}
 /* En la ficha, la etiqueta un poco más grande que en la caja: ahí es el
    dato. El precio va adelante, grande, en el mismo renglón. */
 .ficha-existencia>span{font-size:.84rem;padding:4px 10px 4px 22px}
-/* "L 8.27 cada comprimido", al lado del precio de la caja. */
-.ficha-unidad{font-size:.92rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 .ficha-precio{font-size:1.55rem;font-weight:800;line-height:1.1;letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;color:var(--tinta)}
 .ficha-existencia{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:60ch;

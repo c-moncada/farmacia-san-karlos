@@ -1611,22 +1611,14 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   vitrina. Se revisó a mano lo que cae en cada una; un lubricante no entra en
   planificación (`excepto`) y la isotretinoína no entra en acné. El sitemap pasó a 2.786.
   `vitrina-html.test.js` las prueba aparte de los seis bloques.
-- **Precio por unidad**: en la página de una caja de varias ("x 30 Comp.", "x 6 Ovul."),
-  al lado del precio, "L 8.27 cada comprimido", y lo mismo en la frase de abajo ("cuesta L
-  248.00, L 8.27 cada comprimido en…"), que es texto que Google lee. `unidadesDe`
-  (`fichas-html.js`) solo cuenta formas que van por pieza (tableta, comprimido, cápsula,
-  gragea, óvulo, sobre, ampolla, vial, supositorio, parche); "x 1" y "x 80" sin forma no
-  llevan. Va en un `<small>`: los `<span>` de ese renglón tienen estilo de etiqueta.
-  Medido en 360×660: con foto, el botón de WhatsApp sigue terminando en 601 px.
-  **Supone que el precio de a2 es el de la caja entera**, y el usuario no sabe si en todas
-  es así ("no sé si hay cajas que vendan por unidad"). Para preguntarle a la farmacia:
-  `precio-por-unidad-para-revisar.xlsx` (en la raíz, sin versionar), con los 551 productos
-  que muestran precio por unidad y una columna para "Sí, es la caja" o "No, es de una
-  unidad"; la hoja "Revisar primero" trae 10 (los que dicen "Uni." y los que salen a
-  menos de L 2 por unidad). Ninguno salía a menos de L 1, que sería la señal de un precio
-  de una sola tableta cargado como si fuera la caja. Los dos con "Uni." en el nombre
-  (Kfenac x 10 Cap. Uni., Hiperlipen x 10 Tab. Uni.) ya no muestran precio por unidad. Con
-  las respuestas: un "No" se arregla en a2 (el precio) o en el nombre, no acá.
+- **El precio por unidad se probó y se sacó el mismo día.** Las cajas de varias ("x 30
+  Comp.") llegaron a mostrar "L 8.27 cada comprimido" al lado del precio, dividiendo el
+  precio de a2 por la cantidad del nombre. El usuario no sabía si en todas el precio de a2
+  es el de la caja entera ("no sé si hay cajas que vendan por unidad") y pidió dejarlas
+  como estaban: cada producto muestra solo su precio. La planilla que se armó para
+  preguntarlo (`precio-por-unidad-para-revisar.xlsx`, en la raíz, sin versionar: 551
+  productos) quedó sin uso. **No volver a ponerlo** sin que la farmacia confirme, caja por
+  caja, que el precio de a2 es el de la caja.
 - **Se puede instalar como app**: `public/manifest.webmanifest` (nombre, ícono, inicio en
   la portada, atajos al catálogo y al domicilio) e `icono-192.png` / `icono-512.png` (la
   copa del favicon al 62 % sobre blanco, para que entre en la zona segura de un ícono

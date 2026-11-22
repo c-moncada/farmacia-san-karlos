@@ -344,33 +344,6 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
   };
 }
 
-/* Cuántas unidades que se cuentan trae una caja: "x 30 Comp." → 30
-   comprimidos. "x 1" no (no hay nada que dividir), y lo que no se cuenta por
-   pieza (toallitas, pañales, ml) tampoco. */
-const FORMAS = [
-  [/^(tab|tabs|tableta|tabletas)$/, 'tableta'],
-  [/^(comp|comps|comprimidos?)$/, 'comprimido'],
-  [/^(cap|caps|capsulas?|gelcaps?)$/, 'cápsula'],
-  [/^(grag|grageas?)$/, 'gragea'],
-  [/^(ovul|ovulos?)$/, 'óvulo'],
-  [/^sobres?$/, 'sobre'],
-  [/^(amp|ampollas?)$/, 'ampolla'],
-  [/^(vial|viales)$/, 'vial'],
-  [/^(sup|supositorios?)$/, 'supositorio'],
-  [/^parches?$/, 'parche'],
-];
-export function unidadesDe(nombre) {
-  /* "Kfenac 100mg x 10 Cap. Uni.": el "Uni." dice que se vende por unidad, y
-     no se sabe si el precio es el de una cápsula o el de la caja. No se divide
-     (la lista para preguntarle a la farmacia: precio-por-unidad-para-revisar.xlsx). */
-  if (/\bUni(d|dad)?\b/i.test(nombre)) return null;
-  const caja = nombre.match(/\bx\s*(\d{1,3})\s*([A-Za-zÁÉÍÓÚáéíóú]+)/);
-  if (!caja || Number(caja[1]) < 2) return null;
-  const forma = caja[2].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const palabra = FORMAS.find(([regla]) => regla.test(forma))?.[1];
-  return palabra ? { n: Number(caja[1]), palabra } : null;
-}
-
 function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equivalentesDe = new Map()) {
   const [nombre, foto, nota, agotado, hay, precio] = grupo[indice];
   const ruta = rutaProducto(nombre);
@@ -399,14 +372,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
       ` ${escapar(FICHAS.productoAgotadoTexto)}`;
   }
   const precioTexto = precio ? precioEscrito(precio) : '';
-  /* Lo que sale cada tableta en una caja de 30 (22 de noviembre de 2026):
-     para comparar con la suelta y con las otras presentaciones. Un <small> y
-     no un <span>, que en este renglón tienen estilo de etiqueta. */
-  const unidades = precio ? unidadesDe(nombre) : null;
-  const porUnidad = unidades ? FICHAS.precioPorUnidad(precioEscrito(Math.round((precio / unidades.n) * 100) / 100), unidades.palabra) : '';
-  const precioHtml = precio
-    ? `<strong class="ficha-precio">${escapar(precioTexto)}</strong>${porUnidad ? `<small class="ficha-unidad">${escapar(porUnidad)}</small>` : ''}`
-    : '';
+  const precioHtml = precio ? `<strong class="ficha-precio">${escapar(precioTexto)}</strong>` : '';
   if (precioHtml || estado) html += `<p class="ficha-existencia">${precioHtml}${estado}</p>`;
   /* Los botones van pegados al nombre, antes de la nota y del texto de
      siempre. Con la nota arriba, en el teléfono el de WhatsApp quedaba fuera
@@ -431,7 +397,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
      es lo único de la página que no se repite en las otras 2.859. Cada
      renglón de la nota es un párrafo. */
   if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
-  html += `<p class="lead">${escapar(FICHAS.productoLead(nombre, porUnidad ? `${precioTexto}, ${porUnidad}` : precioTexto))}</p>`;
+  html += `<p class="lead">${escapar(FICHAS.productoLead(nombre, precioTexto))}</p>`;
   html +=
     `<p class="ficha-horario">${escapar(FICHAS.productoHorario).replace(FRASE_DOMICILIO, `<a href="${DOMICILIO.ruta}">${FRASE_DOMICILIO}</a>`)}` +
     ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a>` +
