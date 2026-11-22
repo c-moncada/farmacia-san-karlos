@@ -1629,9 +1629,17 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   desde Compartir › Agregar a inicio. **Sin service worker** todavía: Chrome ya no lo exige
   para instalar, y uno que guarde páginas podría mostrar precios viejos. **No se probó en
   un teléfono**: el visor de la app no ofrece instalar.
-- **Pedido el mismo día y pendiente** (el límite de uso cortó antes): "lo buscan y no lo
-  tenés" (Search Console contra lo que a2 da en 0; la forma barata es bajar el export de
-  Search Console y leerlo acá, y bajar un archivo pide el permiso del usuario), Google
+- **"Lo buscan y no lo tienen"** (hecho el mismo día): `lo-buscan-y-no-lo-tienen.xlsx` (en
+  la raíz, sin versionar), los 72 productos agotados que más salieron en Google (13 veces
+  o más en 90 días hasta el 20 de noviembre; 153 salieron al menos una vez), con una
+  columna para que el dueño marque si los vuelve a pedir. Arriba: Kemicol Shampoo (174),
+  Ulticlox suspensión (114), Traxil (103), Calcigenol Doble (75) y Mentis (71, con 8 clics
+  en la posición 3). Se leyó con Claude in Chrome, sin bajar archivos (lo pidió el
+  usuario): la tabla de páginas de Search Console filtrada por `*/producto/` y ordenada
+  por impresiones trae las 1.000 filas en el DOM; el texto de cada fila no siempre viene
+  separado por tabuladores, así que se lee celda por celda (`td`), y el cruce con los
+  agotados se hizo en la misma página para no traer las 1.000 filas.
+- **Pedido el mismo día y pendiente** (el límite de uso cortó antes): Google
   Merchant Center (crear la cuenta y aceptar sus condiciones pide su permiso; conviene un
   feed solo con lo de venta libre y con foto propia: Google restringe los de receta) y
   "Avisame cuando llegue" (notificaciones del navegador: service worker, suscripciones en
