@@ -1618,6 +1618,15 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   gragea, óvulo, sobre, ampolla, vial, supositorio, parche); "x 1" y "x 80" sin forma no
   llevan. Va en un `<small>`: los `<span>` de ese renglón tienen estilo de etiqueta.
   Medido en 360×660: con foto, el botón de WhatsApp sigue terminando en 601 px.
+  **Supone que el precio de a2 es el de la caja entera**, y el usuario no sabe si en todas
+  es así ("no sé si hay cajas que vendan por unidad"). Para preguntarle a la farmacia:
+  `precio-por-unidad-para-revisar.xlsx` (en la raíz, sin versionar), con los 551 productos
+  que muestran precio por unidad y una columna para "Sí, es la caja" o "No, es de una
+  unidad"; la hoja "Revisar primero" trae 10 (los que dicen "Uni." y los que salen a
+  menos de L 2 por unidad). Ninguno salía a menos de L 1, que sería la señal de un precio
+  de una sola tableta cargado como si fuera la caja. Los dos con "Uni." en el nombre
+  (Kfenac x 10 Cap. Uni., Hiperlipen x 10 Tab. Uni.) ya no muestran precio por unidad. Con
+  las respuestas: un "No" se arregla en a2 (el precio) o en el nombre, no acá.
 - **Se puede instalar como app**: `public/manifest.webmanifest` (nombre, ícono, inicio en
   la portada, atajos al catálogo y al domicilio) e `icono-192.png` / `icono-512.png` (la
   copa del favicon al 62 % sobre blanco, para que entre en la zona segura de un ícono
