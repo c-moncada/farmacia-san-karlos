@@ -592,6 +592,8 @@ export const FICHAS = {
   productoCompartirTexto: (producto, precio, url) =>
     `${producto}${precio ? `: ${precio}` : ''} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${url}`,
   productoRecordar: 'Recordármelo en un mes',
+  /* Solo aparece cuando el navegador ofrece instalar la página (main-ficha.jsx). */
+  instalarApp: 'Instalar la app',
   /* Al lado del precio de una caja de varias: "L 8.27 cada comprimido". */
   precioPorUnidad: (precio, unidad) => `${precio} cada ${unidad}`,
   /* Debajo de los botones, solo si la farmacia está cerrada en ese momento

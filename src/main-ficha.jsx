@@ -95,6 +95,35 @@ function avisarSiCerrado(contenedor) {
   acciones.after(aviso);
 }
 
+/* "Instalar la app" (public/manifest.webmanifest): cuando el navegador ofrece
+   instalar la página (Chrome en Android), un botón más en la fila de
+   "Mandáselo a alguien", en vez del aviso del navegador. En el iPhone no hay
+   aviso: se instala desde Compartir › Agregar a inicio. */
+const ICONO_INSTALAR =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"' +
+  ' stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>';
+function ofrecerInstalar(contenedor) {
+  const fila = contenedor?.querySelector('.ficha-mas');
+  if (!fila) return () => {};
+  const alOfrecer = (evento) => {
+    evento.preventDefault();
+    if (fila.querySelector('.ficha-instalar')) return;
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'ficha-instalar';
+    boton.innerHTML = ICONO_INSTALAR;
+    boton.append(FICHAS.instalarApp);
+    boton.addEventListener('click', async () => {
+      evento.prompt();
+      await evento.userChoice.catch(() => null);
+      boton.remove();
+    });
+    fila.append(boton);
+  };
+  window.addEventListener('beforeinstallprompt', alOfrecer);
+  return () => window.removeEventListener('beforeinstallprompt', alOfrecer);
+}
+
 async function arrancar() {
   const contenedor = document.getElementById('catalogo');
 
@@ -117,6 +146,7 @@ async function arrancar() {
      página de un producto: cada uno no hace nada donde no está lo suyo. */
   const detenerDictado = iniciarDictado(contenedor);
   const detenerRecordatorio = iniciarRecordatorio(contenedor);
+  const detenerInstalar = ofrecerInstalar(contenedor);
   completarBusqueda404(contenedor);
   avisarSiCerrado(contenedor);
   mostrarChipActual();
@@ -128,6 +158,7 @@ async function arrancar() {
     detenerEstantes();
     detenerDictado();
     detenerRecordatorio();
+    detenerInstalar();
   });
 }
 
