@@ -80,6 +80,9 @@ export const ICONO_WHATSAPP =
   '<path d="M20.5 12a8.5 8.5 0 0 1-12.8 7.3L3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 12Z"/>' +
   '<path d="M9.4 8.9c.6-.2 1 0 1.2.5l.4 1.2c.1.3 0 .5-.2.7l-.4.4c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2 2 .2.2.4.2.6 0l.4-.4c.2-.2.4-.3.7-.2l1.2.5c.5.2.7.5.5 1-.2.7-.9 1.2-1.7 1.1a7.7 7.7 0 0 1-6.3-6.3c-.1-.7.3-1.5 1-1.7Z"/>';
 const ICONO_SUBIR = '<path d="m6 15 6-6 6 6"/>';
+/* El recordatorio de la página de un producto: una hoja de calendario. */
+export const ICONO_CALENDARIO =
+  '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5h2M13 14.5h2M9 17.5h2"/>';
 
 /* La barra de la lista de consulta. Arranca vacía y fuera de la vista; la
    llena y la muestra catalogo/lista-consulta.js cuando alguien elige el

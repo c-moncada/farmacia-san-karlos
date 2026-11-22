@@ -175,9 +175,20 @@ function leerCantidad(texto) {
 
 /* Lo que manda el catálogo del sitio ya trae los nombres exactos
    (mensajeProducto y mensajeLista en src/data/negocio.js; bot.test.js prueba
-   que se sigan entendiendo). */
+   que se sigan entendiendo). Desde el 22 de noviembre de 2026 la lista del
+   sitio lleva cantidades: "- 2 x Nombre" (ningún nombre del catálogo empieza
+   así; uno solo va sin el "1 x"). */
 function nombresDelSitio(texto) {
-  return texto.split('\n').filter((linea) => linea.startsWith('- ')).map((linea) => linea.slice(2).trim());
+  return texto
+    .split('\n')
+    .filter((linea) => linea.startsWith('- '))
+    .map((linea) => {
+      const renglon = linea.slice(2).trim();
+      const con = renglon.match(/^(\d{1,2}) x (.+)$/);
+      return con
+        ? { nombre: con[2].trim(), cantidad: Math.min(Math.max(Number(con[1]), 1), MAX_CANTIDAD) }
+        : { nombre: renglon, cantidad: 1 };
+    });
 }
 
 /* ---------------------------------------------------------------------------
@@ -363,15 +374,19 @@ export function responder(guardado, { texto: crudo, ubicacion }, catalogo) {
   }
 
   const delSitio = nombresDelSitio(texto);
-  if (delSitio.length === 1) {
-    return preguntarCantidad(estado, catalogo.porNombre(delSitio[0]) ?? { nombre: delSitio[0], centavos: null });
+  /* Uno solo y sin cantidad (el botón de la página de un producto): se pregunta cuántos. */
+  if (delSitio.length === 1 && delSitio[0].cantidad === 1) {
+    return preguntarCantidad(estado, catalogo.porNombre(delSitio[0].nombre) ?? { nombre: delSitio[0].nombre, centavos: null });
   }
   if (delSitio.length) {
     if (carrito.length + delSitio.length > MAX_PRODUCTOS) {
       return aPersona(estado, 'Esa lista es larga para mí. Mandásela a la farmacia:', 'Quiero hacer un pedido con varios productos.');
     }
-    const nuevo = delSitio.reduce((lleva, nombre) => sumar(lleva, catalogo.porNombre(nombre) ?? { nombre, centavos: null }, 1), carrito);
-    return mostrarCarrito(estado, nuevo, 'Te anoté uno de cada uno.');
+    const nuevo = delSitio.reduce(
+      (lleva, { nombre, cantidad }) => sumar(lleva, catalogo.porNombre(nombre) ?? { nombre, centavos: null }, cantidad),
+      carrito,
+    );
+    return mostrarCarrito(estado, nuevo, delSitio.every(({ cantidad }) => cantidad === 1) ? 'Te anoté uno de cada uno.' : 'Te anoté tu lista.');
   }
 
   if (PIDE_HUMANO.test(clave)) return aPersona(estado, 'Con gusto. Te atienden por acá:', 'Quiero hablar con una persona.');

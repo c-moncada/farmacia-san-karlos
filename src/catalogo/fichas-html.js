@@ -61,6 +61,7 @@ import {
   htmlDeProducto,
   htmlDeVacio,
   icono,
+  ICONO_CALENDARIO,
   ICONO_WHATSAPP,
   miles,
   precioEscrito,
@@ -386,6 +387,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe) {
      lista-consulta.js, en el mismo lugar del navegador. */
   html +=
     `<button type="button" class="btn btn-s ficha-agregar" data-nombre="${escapar(nombre)}"` +
+    `${precioTexto ? ` data-p="${escapar(precioTexto)}"` : ''}` +
     ` aria-label="${escapar(CATALOGO.listaAgregar)}"></button>`;
   html += '</div>';
   /* Lo que la farmacia escribió sobre este producto en el panel, si lo hizo:
@@ -406,6 +408,15 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe) {
       suyas.map((necesidad) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.frase)}</a>`).join(' · ') +
       '</p>';
   }
+  /* Mandárselo a alguien (wa.me sin número abre la lista de contactos), con
+     el precio si es de los que se anuncian, y el recordatorio para volver a
+     pedirlo, que necesita JavaScript (catalogo/recordatorio.js) y por eso
+     viene escondido. */
+  const compartir = FICHAS.productoCompartirTexto(nombre, NO_EN_VITRINA.test(claveDe(nombre, nota)) ? '' : precioTexto, `${SITIO}${ruta}`);
+  html +=
+    `<p class="ficha-mas"><a href="https://wa.me/?text=${escapar(encodeURIComponent(compartir))}" target="_blank" rel="noopener">` +
+    `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoCompartir)}</a>` +
+    `<button type="button" class="ficha-recordar" hidden>${icono('', ICONO_CALENDARIO)}${escapar(FICHAS.productoRecordar)}</button></p>`;
   html += '</div></div></div></section>';
 
   html += '<div class="wrap">';

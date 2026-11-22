@@ -2,8 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ParteAltaFicha } from './AppCatalogo.jsx';
 import { iniciarBuscador } from './catalogo/buscar.js';
+import { iniciarDictado } from './catalogo/dictado.js';
 import { iniciarEstantes } from './catalogo/estantes.js';
 import { iniciarListaConsulta } from './catalogo/lista-consulta.js';
+import { iniciarRecordatorio } from './catalogo/recordatorio.js';
 import { Footer } from './components/Footer.jsx';
 import './index.css';
 
@@ -96,6 +98,10 @@ async function arrancar() {
   const detenerLista = iniciarListaConsulta(contenedor, { descartar: false });
   /* Las flechas de la repisa de vecinos, en la página de un producto. */
   const detenerEstantes = iniciarEstantes(contenedor);
+  /* El micrófono del buscador (categorías y 404) y el recordatorio de la
+     página de un producto: cada uno no hace nada donde no está lo suyo. */
+  const detenerDictado = iniciarDictado(contenedor);
+  const detenerRecordatorio = iniciarRecordatorio(contenedor);
   completarBusqueda404(contenedor);
   mostrarChipActual();
   mostrarVecinosCercanos(contenedor);
@@ -104,6 +110,8 @@ async function arrancar() {
     detenerBuscador();
     detenerLista();
     detenerEstantes();
+    detenerDictado();
+    detenerRecordatorio();
   });
 }
 

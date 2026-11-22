@@ -430,6 +430,16 @@ export const CATALOGO = {
   listaAgregar: 'Agregar a tu lista',
   listaVaciar: 'Vaciar la lista',
   listaEnviar: 'Enviar por WhatsApp',
+  /* El total de la lista (22 de noviembre de 2026), con los precios que ya
+     muestra la página: el de a2 al compilar, que la farmacia confirma. */
+  listaSinPrecio: 'Precio por confirmar',
+  listaTotal: 'Total',
+  listaTotalParcial: 'Total de lo que tiene precio',
+  listaTotalAviso: (sinPrecio) =>
+    `Con los precios de la página. ${sinPrecio ? `${sinPrecio === 1 ? 'El que falta te lo dicen' : 'Los que faltan te los dicen'} por WhatsApp, junto con` : 'Te confirmamos por WhatsApp'} si hay y el costo del envío.`,
+  /* El renglón del total en el mensaje: lo escribe el cliente. */
+  listaTotalMensaje: (total, sinPrecio) =>
+    sinPrecio ? `Total según la página, sin lo que no tiene precio: ${total}` : `Total según la página: ${total}`,
   /* Lo que se ve cuando la búsqueda no encuentra nada. No es un callejón sin
      salida: puede estar con otro nombre, y la farmacia contesta por WhatsApp.
      Sin "si no lo tenemos, lo conseguimos": el usuario aclaró que no es así
@@ -509,6 +519,18 @@ export const FICHAS = {
   /* Al lado de "Cómo llegar": en el Perfil de Google las llamadas (65) le
      ganan a los chats (38), y en el teléfono es un toque. */
   productoLlamar: `Llamar al ${NEGOCIO.telefono.visible}`,
+  /* Debajo de todo, dos cosas chicas (22 de noviembre de 2026). Mandárselo a
+     alguien por WhatsApp: el que lo paga, o la familia de afuera (un tercio
+     de las visitas de la semana es de Estados Unidos). Y un recordatorio en
+     el calendario del teléfono para volver a pedirlo: lo arma
+     catalogo/recordatorio.js, sin servidor. */
+  productoCompartir: 'Mandáselo a alguien',
+  productoCompartirTexto: (producto, precio, url) =>
+    `${producto}${precio ? `: ${precio}` : ''} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${url}`,
+  productoRecordar: 'Recordármelo en un mes',
+  recordatorioTitulo: (producto) => `Comprar ${producto}`,
+  recordatorioDetalle: (whatsapp, url) =>
+    `Pedilo a ${NEGOCIO.nombre} por WhatsApp: ${whatsapp}\n\nPrecio y si hay: ${url}`,
   /* Antes del enlace a la página de su necesidad (/para/…), si tiene. */
   productoPara: 'Mirá también:',
   /* Los que el último inventario daba en 0 (src/data/agotados.txt). Ese
@@ -690,10 +712,16 @@ export function mensajeProducto(producto) {
 }
 
 /* Uno o varios productos, uno por renglón con "- " (WhatsApp lo dibuja como
-   viñeta y el bot lee esos renglones). */
-export function mensajeLista(productos) {
-  const renglones = productos.map((producto) => `- ${producto}`).join('\n');
-  return `Hola, les escribo desde el catálogo de la página.\n\n*Quisiera pedir:*\n${renglones}\n\nGracias.`;
+   viñeta y el bot lee esos renglones). Cada uno es el nombre, o
+   { nombre, cantidad }: con más de uno, "2 x " adelante, como escribe el bot
+   su resumen (y como lo lee: nombresDelSitio en backend/src/bot.js). `total`
+   es el renglón del total, si la lista lo sabe. */
+export function mensajeLista(productos, total = '') {
+  const renglones = productos
+    .map((producto) => (typeof producto === 'string' ? { nombre: producto, cantidad: 1 } : producto))
+    .map(({ nombre, cantidad }) => `- ${cantidad > 1 ? `${cantidad} x ` : ''}${nombre}`)
+    .join('\n');
+  return `Hola, les escribo desde el catálogo de la página.\n\n*Quisiera pedir:*\n${renglones}${total ? `\n\n${total}` : ''}\n\nGracias.`;
 }
 
 export function mensajeBusquedaSinResultados(texto) {

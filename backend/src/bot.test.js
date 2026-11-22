@@ -182,6 +182,21 @@ test('entiende lo que manda el catálogo del sitio', () => {
     { nombre: 'Omeprazol 20 mg x 1 Cap.', centavos: 1999, cantidad: 1 },
     { nombre: 'Producto Renombrado 10ml', centavos: null, cantidad: 1 },
   ]);
+
+  // La lista con cantidades y el renglón del total (desde el 22 de noviembre de 2026).
+  const conCantidades = conversar(
+    mensajeLista([{ nombre: 'Omeprazol 20 mg x 1 Cap.', cantidad: 3 }, 'Producto Renombrado 10ml'], 'Total según la página: L 59.97'),
+  );
+  assert.deepEqual(conCantidades.estado.carrito, [
+    { nombre: 'Omeprazol 20 mg x 1 Cap.', centavos: 1999, cantidad: 3 },
+    { nombre: 'Producto Renombrado 10ml', centavos: null, cantidad: 1 },
+  ]);
+  assert.match(texto(conCantidades), /Te anoté tu lista/);
+
+  // Uno solo con cantidad: va directo al pedido, sin preguntar cuántos.
+  const unoConCantidad = conversar(mensajeLista([{ nombre: 'Omeprazol 20 mg x 1 Cap.', cantidad: 2 }]));
+  assert.equal(unoConCantidad.estado.paso, 'buscar');
+  assert.deepEqual(unoConCantidad.estado.carrito, [{ nombre: 'Omeprazol 20 mg x 1 Cap.', centavos: 1999, cantidad: 2 }]);
 });
 
 test('una lista demasiado larga va a una persona, y el enlace no crece sin fin', () => {

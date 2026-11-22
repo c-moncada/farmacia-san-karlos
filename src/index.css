@@ -691,6 +691,17 @@ footer p,footer a{color:#C9D8CF;font-size:.96rem;margin:0 0 7px;text-decoration:
 #cat-limpiar svg{width:17px;height:17px}
 @media(hover:hover) and (pointer:fine){ #cat-limpiar:hover{background:#CBE0D4} }
 #cat-limpiar[hidden]{display:none}
+/* El micrófono (catalogo/dictado.js): lo agrega el JavaScript solo donde el
+   navegador sabe escuchar. Mientras escucha, verde lleno y el anillo de
+   "Abierto ahora" latiendo alrededor. */
+.cat-microfono{position:relative;flex:none;width:36px;height:36px;border:0;border-radius:var(--radio-ctl);
+  background:none;color:var(--verde);cursor:pointer;display:grid;place-items:center;transition:background-color .2s ease,color .2s ease}
+.cat-microfono svg{width:20px;height:20px}
+.cat-microfono[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){ .cat-microfono:hover{background:var(--verde-tenue)} }
+.cat-microfono.escuchando{background:var(--verde);color:#fff}
+.cat-microfono.escuchando::after{content:"";position:absolute;inset:-3px;border:2px solid var(--verde);border-radius:inherit;
+  animation:latido 1.6s var(--curva) infinite}
 
 /* ---- chips de categoría ----
    En el teléfono, una sola fila que se desliza en horizontal (apilados
@@ -1061,6 +1072,26 @@ html.con-lista #pie footer{padding-bottom:88px}
   background:none;color:var(--tinta-2);cursor:pointer;transition:background-color .2s ease,color .2s ease}
 @media(hover:hover) and (pointer:fine){ .cat-bandeja-quitar:hover{background:var(--verde-tenue);color:var(--verde)} }
 .cat-bandeja-quitar svg{width:16px;height:16px}
+/* Cada renglón (22 de noviembre de 2026): el nombre con su precio debajo,
+   cuántos (− 2 +) y quitar. */
+.cat-bandeja-items .cat-bandeja-dato{display:flex;flex-direction:column;gap:2px}
+.cat-bandeja-dato small{font-size:.84rem;font-weight:650;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.cat-bandeja-items .cat-bandeja-cant{flex:none;display:flex;align-items:center;border-radius:var(--radio-ctl);background:var(--verde-tenue)}
+.cat-bandeja-cant button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:var(--radio-ctl);
+  background:none;color:var(--verde);font:inherit;font-size:1.25rem;font-weight:700;line-height:1;cursor:pointer}
+.cat-bandeja-cant button:disabled{color:var(--tinta-2);opacity:.4;cursor:default}
+@media(hover:hover) and (pointer:fine){ .cat-bandeja-cant button:not(:disabled):hover{background:#CFE3D7} }
+.cat-bandeja-cant output{min-width:2ch;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}
+/* El total, pegado al pie del detalle aunque la lista sea larga. */
+.cat-bandeja-total{position:sticky;bottom:-6px;margin:4px -12px 0 -18px;padding:10px 12px 12px 18px;
+  background:var(--placa);border-top:1px solid var(--linea)}
+.cat-bandeja-total:empty{display:none}
+.cat-bandeja-total p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-weight:750}
+.cat-bandeja-total strong{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.cat-bandeja-total small{display:block;margin-top:3px;font-size:.82rem;line-height:1.4;color:var(--tinta-2)}
+/* En la barra, el total al lado de la cuenta. */
+.cat-bandeja-suma{margin-left:8px;padding-left:9px;border-left:1px solid rgba(255,255,255,.35);
+  font-weight:750;font-variant-numeric:tabular-nums}
 
 /* ---- búsqueda sin resultados ----
    No es un callejón sin salida: la farmacia consigue lo que no tiene, así que
@@ -1113,6 +1144,8 @@ html.con-lista #pie footer{padding-bottom:88px}
      WhatsApp": se esconde "productos" y se aprieta todo un poco. En 380px o
      menos la flechita se va (el botón sigue abriendo el detalle). */
   .cat-bandeja-largo{display:none}
+  /* Con el total en la barra, "en tu lista" también se va: "3 | L 345.50". */
+  .cat-bandeja-en:has(+ .cat-bandeja-suma){display:none}
   .cat-bandeja-barra{gap:8px;padding-left:12px}
   .cat-bandeja-ver{gap:8px;font-size:.92rem;white-space:nowrap}
   .cat-bandeja-enviar{padding:0 12px;gap:8px;font-size:.88rem}
@@ -1188,6 +1221,15 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-horario a{font-weight:650;white-space:nowrap}
 .ficha-para{margin:10px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
 .ficha-para a{font-weight:650}
+/* Mandárselo a alguien y el recordatorio: dos pastillas chicas, del verde
+   claro de "Agregar", debajo de todo. */
+.ficha-mas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.ficha-mas a,.ficha-mas button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;
+  border:0;border-radius:var(--radio-ctl);background:var(--verde-tenue);color:var(--verde);
+  font:inherit;font-size:.92rem;font-weight:650;text-decoration:none;cursor:pointer;transition:background-color .2s ease}
+.ficha-mas svg{width:18px;height:18px;flex:none}
+.ficha-mas [hidden]{display:none}
+@media(hover:hover) and (pointer:fine){ .ficha-mas a:hover,.ficha-mas button:hover{background:#CFE3D7} }
 .nec-enlaces{margin-top:var(--aire-corto)}
 
 /* Los vecinos en la lista de su categoría: la misma placa, pero con el
@@ -1249,7 +1291,8 @@ html.con-lista #pie footer{padding-bottom:88px}
    el título de una repisa) crece solo el área que responde, sin mover nada. */
 @media(pointer:coarse){
   .cat-chips button,.cat-chips a,.vit-categorias a,.cat-bandeja-vaciar{min-height:44px}
-  #cat-limpiar,.cat-bandeja-quitar{width:44px;height:44px}
+  #cat-limpiar,.cat-bandeja-quitar,.cat-microfono,.cat-bandeja-cant button{width:44px;height:44px}
+  .ficha-mas a,.ficha-mas button{min-height:44px}
   footer a{padding-block:10px;margin:0}
   .ig,.tel{display:inline-flex;align-items:center;min-height:44px}
   .migas a,.cat-titulo a{padding-block:10px;margin-block:-10px}
