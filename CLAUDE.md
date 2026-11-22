@@ -364,6 +364,8 @@ src/catalogo/vitrina-html.js  la vitrina de la portada: los productos por necesi
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM (lo que entiende, en backend/src/busqueda.js)
 src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
+src/catalogo/dictado.js       el micrófono del buscador: buscar con la voz, donde el navegador sabe escuchar
+src/catalogo/recordatorio.js  "Recordármelo en un mes" en cada producto: .ics en el iPhone, Google Calendar en los demás
 src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador. La definición está en backend/src/normalizar.js
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
@@ -1303,7 +1305,7 @@ con un producto por renglón (`mensajeLista` en `negocio.js`).
 - Con la barra a la vista, `html.con-lista` agranda el relleno del footer para
   que la barra no tape lo último de la página.
 - En la caja, "Agregar" va a lo ancho, abajo, también en el teléfono.
-- Solo nombres. Ni precios ni existencias, igual que el resto del catálogo.
+- **Cantidades y total** (22 de noviembre de 2026): cada producto de la lista lleva cuántos (− 2 +, hasta 99, como el bot) y su precio, y el detalle suma el total ("Total de lo que tiene precio" si a alguno le falta). La barra dice "3 productos en tu lista │ L 345.50" (en el teléfono, "3 │ L 345.50"). El precio sale del `data-p` que la página ya trae (el del `<li>`, o el del botón grande de la ficha): la lista no consulta nada. Se guarda `{ nombre, cantidad, precio }` y una lista vieja (solo nombres) vale uno de cada uno; al leerla, el precio se pone al día donde la página tiene el producto. Cuántas unidades hay en la farmacia sigue sin saberse. Ver "Para pedir más fácil".
 
 ### El buscador
 
@@ -1568,6 +1570,39 @@ Pedido: "en términos de código, todo lo que puedas para conseguir más cliente
 - **Las enlazan los productos y las categorías** (la segunda tanda del mismo día): cada producto que entra en una necesidad lleva, debajo de "Llamar", "Mirá también:" con el enlace a su página (`FICHAS.productoPara`, `.ficha-para`), también los que no hay, que es cuando más sirven las otras opciones; y cada una de las 15 categorías, "Por necesidad" al pie de la lista (`navDeNecesidades`, `.nec-enlaces`), y `/catalogo`, después de las repisas y antes de los avisos (`htmlDeNecesidades`, el parámetro `pie` de `htmlDeLista`). Para saber las de cada producto con agotados incluidos, la regla de la vitrina pasó a `entra()` (`vitrina-html.js`), que usan `productosPorNecesidad` y `necesidadesPorProducto`. Un controlado no lleva el enlace. Lo prueba `fichas-html.test.js`.
 - Para sumar una necesidad, alcanza con su entrada en `NECESIDADES` con su `frase`: la página sale sola.
 - **Falta pedir la indexación** de las siete páginas nuevas y de la portada (que las enlaza) en Search Console (Inspección de URLs › Solicitar indexación). El mismo 17 de noviembre, con el permiso del usuario, Search Console contestó "Cuota superada": la cuota diaria ya se había usado. Mientras tanto Google las encuentra por el sitemap y por los enlaces de la portada. El sitemap se volvió a enviar ese mismo día (Sitemaps › `sitemap.xml`, con el permiso del usuario): la fecha de envío pasó al 17 de noviembre, y la última lectura seguía en el 12, con 2.903 páginas descubiertas (la cuenta vieja; la nueva da 2.780).
+
+## Para pedir más fácil: total, cantidades, voz, recordatorio y compartir (22 de noviembre de 2026)
+
+Pedido: "todo lo que puedas en código para atraer clientes", y que también se le propongan
+tecnologías o herramientas nuevas para el catálogo (las propuestas van en el chat de ese
+día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traiga a otro:
+
+- **La lista suma** (ver "La lista de consulta"): cantidades, precio por renglón y total, y
+  el mensaje de WhatsApp lleva `- 2 x Nombre` y el renglón "Total según la página: L …".
+  El bot lo entiende (`nombresDelSitio` en `backend/src/bot.js` lee el `N x`; un producto
+  solo con cantidad entra directo al pedido, sin preguntar cuántos). Ningún nombre del
+  catálogo empieza con "N x " (comprobado ese día); si alguno llegara a empezar así, el bot
+  lo leería como cantidad. `bot.test.js` prueba el formato con las funciones de verdad.
+- **Buscar con la voz** (`dictado.js`): un micrófono en el buscador de `/catalogo`, de cada
+  categoría y de la 404, con el reconocimiento de voz del navegador en `es-HN` (Chrome en
+  Android, Safari desde iOS 14.5). Lo agrega el JavaScript y solo donde existe (en Firefox
+  no aparece); escribe lo dicho en el campo y el buscador hace lo de siempre. El audio lo
+  procesa el navegador (en Chrome, los servidores de Google), no la farmacia.
+- **"Recordármelo en un mes"** en cada producto (`recordatorio.js`): un evento a las 9:00
+  a.m. de Tegucigalpa dentro de 30 días, con el enlace de WhatsApp del producto adentro. En
+  iPhone y Mac baja un `.ics` (renglones partidos antes de los 75 bytes); en los demás abre
+  Google Calendar con el evento escrito. Sin servidor y sin guardar nada. Viene `hidden` en
+  el HTML: sin JavaScript no aparece. `recordatorio.test.js` prueba la fecha, el `.ics` y
+  el enlace.
+- **"Mandáselo a alguien"** en cada producto: `wa.me/?text=` sin número (WhatsApp abre los
+  contactos) con el nombre, el precio y la dirección de la página. Para el que lo paga o la
+  familia de afuera. Un controlado va sin el precio, como en Google.
+- Los dos van en `.ficha-mas`, debajo de todo: no mueven el botón de WhatsApp de la primera
+  pantalla.
+- Probado el mismo día en el build local (375 px): la lista con cantidad 2 da "L 220.00" y
+  el mensaje correcto, el foco se queda en el "+", la barra no desborda, la lista pasa de una
+  página a otra con su total y el micrófono aparece. **No se probó** el dictado de verdad ni
+  el `.ics` en un iPhone.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
