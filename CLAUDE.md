@@ -396,6 +396,7 @@ backend/LEEME-bot.md          cómo se prende el bot: Meta, las variables, el cu
 backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, altas, notas_cargadas, precios, conversaciones, mensajes_bot, avisos
 backend/db/altas.js           productos dados de alta desde el repositorio (los inserta migrar, una vez)
 backend/db/notas.js           notas cargadas desde el repositorio (migrar las escribe una vez, si no hay otra)
+backend/db/alias-a2.js        los productos que en a2 se llaman distinto que en el sitio: nombre de a2 → producto del sitio
 backend/src/notas.js          las reglas de la nota (500 caracteres, sin precios), para el panel y migrar
 backend/src/ventas.js         lee el reporte de ventas de a2 (para scripts/ventas.js; lo prueba npm test)
 backend/scripts/              migrar, sembrar (carga inicial), buscar-imagenes, ventas
@@ -924,10 +925,23 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
 8. **El proceso de la PC de la farmacia y el bot** (ver "El proceso de la PC de
    la farmacia" y "El bot de WhatsApp"). El proceso corre allá desde el 8 de
    noviembre de 2026 (primera pasada: 2,871 leídos, 2,810 productos del sitio
-   con dato); falta confirmar que se corrió `a2 instalar`. 60 nombres de a2 no
-   coinciden con el sitio (renombrados en el panel o en las altas, los "Algodon
-   Bolsa" con el precio en el nombre), y esos 75 productos del sitio no muestran
-   precio ni si hay: se arregla haciendo coincidir los nombres. El bot está
+   con dato); falta confirmar que se corrió `a2 instalar`. **Los nombres que no
+   coincidían** (22 de noviembre de 2026, leído en la base): 59 productos
+   visibles sin dato de a2 y 74 renglones de a2 sin producto. Ese día se
+   cruzaron 22 pares seguros en `backend/db/alias-a2.js` (ver "El proceso de
+   la PC de la farmacia") y se dieron de alta 33 productos que a2 tiene con
+   unidades y el sitio no (`backend/db/altas.js`). **Falta que la farmacia
+   diga** qué son los dudosos: Alcohol Clinico Solf contra el de Midence,
+   Atorvastatina Calox contra Atorvasterol MC, Carbotussin D contra Carbotussin,
+   Centrum contra Centrum Men, Tonimer de 125 contra 120 ml, y si son el mismo
+   producto que uno del sitio "ASEPTOSAN BOTE 120 ML", "GENTA BETA CLOTRI ASOL
+   CREMA 30 G", "MENTOLINA LATA 12 G G" y "GYNOTREN HOSPI X 1 VIAL". Mentolina
+   Sueño dice "x 1 Cap" a L 132 en a2: no se dio de alta. Y cuatro de los 130
+   ocultados el 15 de noviembre "sin existencia en a2" sí tenían unidades con
+   otro nombre: Acetaminofen MK Gotas (a2: "…GOTAS 30 ML"), Colgate Pasta Orig.
+   Max. Pro. 75ml ("…ORIG MAX PRO Y TRI 75 ML"), Nafazol "A" Colirio 10ml
+   ("NAFAZOL COLIRIO 10 ML") y Lidocaina 2% Vial 50ml ("PISACAINA 2 VIAL 50
+   ML"); mostrarlos otra vez lo decide el usuario. El bot está
    prendido en Render desde el 14 de noviembre de 2026, **con el número de
    prueba de Meta** (ver "La prueba piloto", en "El bot"): falta el número
    propio del bot, el paso 8 de `backend/LEEME-bot.md`.
@@ -2020,6 +2034,17 @@ servidor está en `backend/src/a2.js` (`POST /api/a2`). Cómo se instala:
 - **Lo que sale de esa PC**: nombre, precio y unidades. El costo, no. La clave la arma el
   servidor con `normalizar`, que sigue siendo una sola definición. Lo renombrado en el
   panel o en a2 queda en `precios` sin producto, y el registro lo avisa con ejemplos.
+- **Cuando a2 y el sitio llaman distinto al mismo producto** (22 de noviembre de 2026):
+  `backend/db/alias-a2.js` tiene cada nombre de a2, escrito como clave, con el producto
+  del sitio que es, y `filasDeA2` le pone esa clave antes de guardar. No se renombra nada
+  y ninguna dirección cambia. Entra al guardar la siguiente lectura que mande la PC (si
+  a2 no cambió, la PC no manda: en la práctica, con la primera venta del día). Solo
+  pares que son el mismo producto sin duda: un cruce equivocado publica el precio de
+  otro. Para ver los que faltan, en la base: los visibles sin renglón en `precios`, y
+  los renglones de `precios` sin producto (`precios left join productos … where
+  productos.clave is null`), en una transacción `read only`. Lo nuevo de a2 que el
+  sitio no tiene se da de alta en `db/altas.js` con un nombre que dé la misma clave: así
+  el precio ya está en la base y sale en la primera compilación.
 - **El servidor** (`guardarDeA2`) escribe en una sola sentencia y solo lo que cambió (`on
   conflict … where (precio, existencia) is distinct from …`). Dos fichas que dan la misma
   clave suman unidades y se quedan con el precio más alto. La PC no manda nada si la

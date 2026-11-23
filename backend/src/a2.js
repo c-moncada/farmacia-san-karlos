@@ -2,9 +2,13 @@
    el precio y las unidades de cada producto, leídos de una copia de las tablas
    de a2. La clave se arma acá, con la misma cuenta que la base (normalizar):
    la PC no sabe de claves y así sigue habiendo una sola definición. */
+import { ALIAS_A2 } from '../db/alias-a2.js';
 import { normalizar } from './normalizar.js';
 
 const MAXIMO = 20_000;
+/* Los productos que en a2 se llaman distinto que en el sitio: la clave de a2,
+   con la del producto del sitio que es (db/alias-a2.js). */
+const ALIAS = new Map(ALIAS_A2.map(([deA2, delSitio]) => [deA2, normalizar(delSitio)]));
 
 const redondear = (valor, decimales) => Math.round(valor * 10 ** decimales) / 10 ** decimales;
 
@@ -19,7 +23,8 @@ export function filasDeA2(productos) {
   let descartados = 0;
   for (const item of productos) {
     const [nombre, precio, existencia] = Array.isArray(item) ? item : [];
-    const clave = typeof nombre === 'string' && nombre.length <= 300 ? normalizar(nombre) : '';
+    const propia = typeof nombre === 'string' && nombre.length <= 300 ? normalizar(nombre) : '';
+    const clave = ALIAS.get(propia) ?? propia;
     const valido =
       clave &&
       Number.isFinite(precio) && precio >= 0 && precio < 1e8 &&

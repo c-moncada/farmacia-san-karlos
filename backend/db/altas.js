@@ -60,4 +60,54 @@ export const ALTAS = [
   { nombre: 'Tetinas Latex First Essentials x 3', categoria: 'Cuidado del bebé' },
   { nombre: 'Alfileres Pañal First Essentials x 4', categoria: 'Cuidado del bebé' },
   { nombre: 'Extractor Manual Leche Noor x 1', categoria: 'Cuidado del bebé' },
+
+  /* Lo que la farmacia tiene en a2, con unidades, y el sitio no (22 de
+     noviembre de 2026): productos que entraron al sistema después de la
+     carga de agosto. El nombre da la misma clave que el de a2, así el precio
+     y si hay que manda la PC entran solos desde la primera compilación; los
+     dos que en a2 tienen un error de tipeo ("EUTIROX 100 MGX", "PAPEL
+     SCOOT") van bien escritos y con su par en db/alias-a2.js. Quedaron
+     afuera los que pueden ser un segundo renglón de un producto que ya está
+     (Aseptosan "Bote", Genta+Beta+Clotri 30 g, Mentolina lata 12 g, Gynotren
+     "Hospi"), los dudosos (Carbotussin, Centrum Men, Tonimer 120 ml), Neobes
+     (anorexígeno controlado) y Mentolina Sueño, que dice "x 1 Cap" a L 132. */
+  { nombre: 'Agua Oxigenada 480ml', categoria: 'Primeros auxilios y material médico' },
+  { nombre: 'Alcohol Clinico Midence Frasco 240ml', categoria: 'Primeros auxilios y material médico' },
+  { nombre: 'Alcohol Isopropilico 240ml', categoria: 'Primeros auxilios y material médico' },
+  { nombre: 'Jeringa 5/21 x 1', categoria: 'Primeros auxilios y material médico' },
+  { nombre: 'Aliviol Flex x 1 Tab Uni.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Atorvasterol MC 20mg x 30 Tab.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Bodiflex x 1 Cap. Uni.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Eutebrol 10mg x 30 Tab.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Eutirox 100mg x 1 Tab. Uni.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Hicet x 10 Tab.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Memantina MK 10mg x 30 Tab.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Nixol 500mg x 6 Tab.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Pregabalina 150mg x 1 Cap. Uni.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Tamsulon Relax x 30 Tab.', categoria: 'Tabletas y cápsulas' },
+  { nombre: 'Cikalma Fiebre Jbe 120ml', categoria: 'Jarabes y suspensiones' },
+  { nombre: 'Finadol Jarabe 100ml', categoria: 'Jarabes y suspensiones' },
+  // Sucralfato en suspensión, para tomar: las reglas lo dejaban en "Otros".
+  { nombre: 'Sucrassyl Solucion 200ml', categoria: 'Jarabes y suspensiones' },
+  { nombre: 'Somazina 1000 x 6 Sobres', categoria: 'Sobres y polvos' },
+  { nombre: 'Balsamo Andifar Tarro 120G.', categoria: 'Cremas, ungüentos y geles' },
+  { nombre: 'Ginna Crema Vag. 40G.', categoria: 'Cremas, ungüentos y geles' },
+  { nombre: 'Inhalador Vapo x 1', categoria: 'Sprays e inhaladores' },
+  { nombre: 'Complejo "B" Dimed x 1 Vial', categoria: 'Vitaminas y suplementos' },
+  // Para adultos y niños: con las vitaminas, no con lo del bebé.
+  { nombre: 'Vitadek Adulto e Infantil x 2 Ampollas', categoria: 'Vitaminas y suplementos' },
+  // Leche para quien tiene los riñones enfermos: un suplemento, no "Otros".
+  { nombre: 'Renalcare Novalife Leche 360G.', categoria: 'Vitaminas y suplementos' },
+  { nombre: 'Colgate Pasta Luminus White 75ml', categoria: 'Higiene y cuidado personal' },
+  { nombre: 'Sensodyne Pasta "Repara y Whitening"', categoria: 'Higiene y cuidado personal' },
+  { nombre: 'Koleston # 50 Castaño Claro', categoria: 'Higiene y cuidado personal' },
+  // Con el papel higiénico que ya estaba.
+  { nombre: 'Papel Scott 1000 Hojas x 1', categoria: 'Higiene y cuidado personal' },
+  { nombre: 'Nutrine Vaselina 92G. Sol', categoria: 'Cosméticos y cuidado de la piel' },
+  { nombre: 'Johnsons Jabon Verde 75G.', categoria: 'Cuidado del bebé' },
+  // El de 1,1 kg; el 1 es la etapa, como en los de 400 y 900 g.
+  { nombre: 'Nestogeno 1 1,100G.', categoria: 'Cuidado del bebé' },
+  // Va con el pañal de adulto que ya estaba, en la misma categoría.
+  { nombre: 'Pañal Adulto L Pega x 10 Unid.', categoria: 'Cuidado del bebé' },
+  { nombre: 'Tozz Control x 1 Blister', categoria: 'Otros productos' },
 ];
