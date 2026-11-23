@@ -63,7 +63,14 @@ const datos = await traer();
 
 /* Lo mínimo para no escribir un catálogo roto. El conteo final contra el
    HTML lo hace scripts/prerender.js. */
-const { categorias, productos, total, creditos = [], whatsapp = null } = datos;
+const { categorias, productos, total, creditos = [], whatsapp = null, renombres = [] } = datos;
+/* Los nombres viejos de los productos renombrados en el panel: la compilación
+   deja en cada dirección vieja una página que lleva a la nueva
+   (src/catalogo/renombres.js). Si vienen mal, no hay redirecciones: un
+   renglón raro no tiene que tumbar la compilación de casi tres mil páginas. */
+const renombresBien = Array.isArray(renombres)
+  ? renombres.filter((r) => Array.isArray(r) && r.length === 2 && r.every((x) => typeof x === 'string' && x))
+  : [];
 if (!Array.isArray(categorias) || !categorias.length) morir('la API no devolvió categorías');
 if (!Array.isArray(productos) || !productos.length) morir('la API no devolvió productos');
 if (productos.length !== total) morir(`la API dice ${total} productos y mandó ${productos.length}`);
@@ -194,6 +201,10 @@ const archivoProductos = `${AVISO}
 export const PRODUCTOS = [
 ${productos.map((p) => JSON.stringify(p)).join(',\n')},
 ];
+
+/* [nombre viejo, nombre de hoy] de los productos renombrados en el panel: sus
+   direcciones viejas llevan a la nueva (src/catalogo/renombres.js). */
+export const RENOMBRES = ${JSON.stringify(renombresBien)};
 `;
 
 writeFileSync(SALIDA_CATEGORIAS, archivoCategorias);

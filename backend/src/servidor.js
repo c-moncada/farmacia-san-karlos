@@ -20,7 +20,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { filasDeA2, guardarDeA2 } from './a2.js';
+import { CLAVES_CON_ALIAS, filasDeA2, guardarDeA2 } from './a2.js';
 import { VAPID, avisarLlegadas, esperanAviso, guardarAviso, validarAviso } from './avisos.js';
 import { BOT_ACTIVO, MES_ACTUAL, webhookWhatsApp, whatsappDelSitio } from './atencion.js';
 import { CATEGORIAS, SIN_CATEGORIA, categorizar, normalizar } from './categorias.js';
@@ -165,6 +165,12 @@ async function catalogo() {
     if (r.imagen_miniatura) creditos.set(r.imagen_fuente, (creditos.get(r.imagen_fuente) ?? 0) + 1);
   }
 
+  /* Los nombres viejos de los visibles: sus direcciones viejas llevan a la nueva. */
+  const { rows: renombres } = await consulta(
+    `select r.viejo, p.nombre from renombres r join productos p on p.id = r.producto_id
+      where p.visible and r.viejo <> p.clave order by r.viejo`,
+  );
+
   return {
     generado: new Date().toISOString(),
     /* A qué número van los botones de WhatsApp del sitio. null: al de la farmacia. */
@@ -191,6 +197,8 @@ async function catalogo() {
       r.precio === null ? null : Number(r.precio),
     ]),
     creditos: [...creditos].map(([fuente, n]) => ({ fuente, cuenta: n, ...FUENTES[fuente] })),
+    /* [clave vieja, nombre de hoy] (src/catalogo/renombres.js del sitio). */
+    renombres: renombres.map((r) => [r.viejo, r.nombre]),
   };
 }
 
@@ -296,6 +304,10 @@ async function editarProducto(id, datos) {
   if ('visible' in datos) poner('visible', Boolean(datos.visible));
   if ('nota' in datos) poner('nota', validarNota(datos.nota));
   if (!cambios.length) throw new Fallo(400, 'No hay nada que cambiar.');
+  /* La clave de antes, para que la dirección vieja lleve a la nueva. */
+  const previo = 'nombre' in datos
+    ? (await consulta('select clave from productos where id = $1', [id])).rows[0]
+    : null;
 
   valores.push(id);
   const { rows } = await consulta(
@@ -305,6 +317,17 @@ async function editarProducto(id, datos) {
     valores,
   ).catch(repetido);
   if (!rows.length) throw new Fallo(404, 'Ese producto no existe.');
+  const nueva = normalizar(rows[0].nombre);
+  if (previo && previo.clave !== nueva) {
+    /* Si el nombre nuevo es uno que tuvo antes, esa redirección sobra: sería la
+       de su propia página. */
+    await consulta(
+      `with sobra as (delete from renombres where viejo = $2)
+       insert into renombres (viejo, producto_id) values ($1, $3)
+       on conflict (viejo) do update set producto_id = excluded.producto_id, creado = now()`,
+      [previo.clave, nueva, id],
+    );
+  }
   return rows[0];
 }
 
@@ -427,9 +450,15 @@ async function publicar() {
    y lo que hace con ellos, en a2.js)
 --------------------------------------------------------------------------- */
 async function recibirDeA2(cuerpo) {
+  /* Los nombres de a2 de alias-a2.js que ya coinciden con un producto (lo
+     renombraron en el panel como está en a2): esos van a su propio nombre. */
+  const { rows: conProducto } = await consulta(
+    'select clave from productos where clave = any($1::text[])',
+    [CLAVES_CON_ALIAS],
+  );
   let leido;
   try {
-    leido = filasDeA2(cuerpo.productos);
+    leido = filasDeA2(cuerpo.productos, new Set(conProducto.map((fila) => fila.clave)));
   } catch (error) {
     throw new Fallo(400, error.message);
   }

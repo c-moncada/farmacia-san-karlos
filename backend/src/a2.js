@@ -9,13 +9,19 @@ const MAXIMO = 20_000;
 /* Los productos que en a2 se llaman distinto que en el sitio: la clave de a2,
    con la del producto del sitio que es (db/alias-a2.js). */
 const ALIAS = new Map(ALIAS_A2.map(([deA2, delSitio]) => [deA2, normalizar(delSitio)]));
+export const CLAVES_CON_ALIAS = [...ALIAS.keys()];
 
 const redondear = (valor, decimales) => Math.round(valor * 10 ** decimales) / 10 ** decimales;
 
 /* Lo que no tiene forma de dato (sin nombre, precio negativo, números que no
    caben en la columna) se descarta y se cuenta: una ficha rara de a2 no tiene
-   que frenar la actualización de las otras tres mil. */
-export function filasDeA2(productos) {
+   que frenar la actualización de las otras tres mil.
+
+   `conProducto`: las claves de a2 de alias-a2.js que ya tienen un producto con
+   ese mismo nombre en la base. Para esas el par no se usa: si el dueño
+   renombra el producto del sitio como está en a2, el precio tiene que ir a ese
+   nombre y no al de antes, que ya no existe. */
+export function filasDeA2(productos, conProducto = new Set()) {
   if (!Array.isArray(productos) || productos.length === 0 || productos.length > MAXIMO) {
     throw new Error(`Se esperaba la lista de productos (entre 1 y ${MAXIMO}).`);
   }
@@ -24,7 +30,7 @@ export function filasDeA2(productos) {
   for (const item of productos) {
     const [nombre, precio, existencia] = Array.isArray(item) ? item : [];
     const propia = typeof nombre === 'string' && nombre.length <= 300 ? normalizar(nombre) : '';
-    const clave = ALIAS.get(propia) ?? propia;
+    const clave = (!conProducto.has(propia) && ALIAS.get(propia)) || propia;
     const valido =
       clave &&
       Number.isFinite(precio) && precio >= 0 && precio < 1e8 &&

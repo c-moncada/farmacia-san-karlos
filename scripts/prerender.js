@@ -434,7 +434,15 @@ await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
 /* La lista para Google Merchant Center (src/catalogo/merchant.js): solo lo que
    no es medicamento, con foto propia y con el precio de a2. */
-const { PRODUCTOS } = await import(pathToFileURL(path.join(raiz, 'src/data/catalogo-productos.js')).href);
+const { PRODUCTOS, RENOMBRES = [] } = await import(pathToFileURL(path.join(raiz, 'src/data/catalogo-productos.js')).href);
+
+/* Las direcciones viejas de los productos renombrados en el panel: una página
+   que lleva a la nueva (src/catalogo/renombres.js). Solo donde hoy no hay otra
+   página y la nueva existe; no van al sitemap. */
+const { redirecciones } = await import(pathToFileURL(path.join(raiz, 'src/catalogo/renombres.js')).href);
+const viejas = redirecciones(RENOMBRES, existentes, SITIO);
+for (const r of viejas) await writeFile(path.join(dist, `${r.desde}.html`), r.html);
+console.log(`  prerender: ${viejas.length} direcciones viejas de productos renombrados, que llevan a la nueva`);
 const { feedMerchant } = await import(pathToFileURL(path.join(raiz, 'src/catalogo/merchant.js')).href);
 const merchant = feedMerchant(CATEGORIAS_CATALOGO, PRODUCTOS, SITIO);
 await mkdir(path.join(dist, 'merchant'), { recursive: true });

@@ -142,3 +142,24 @@ create table if not exists avisos (
   primary key (endpoint, clave)
 );
 create index if not exists avisos_clave on avisos (clave);
+
+-- Los nombres viejos de los productos renombrados en el panel (22 de noviembre de 2026):
+-- la compilación deja en cada dirección vieja una página que lleva a la nueva
+-- (src/catalogo/renombres.js del sitio), para no perder lo que Google conocía de ella.
+-- `viejo` es la clave del nombre de antes; la anota editarProducto (src/servidor.js).
+create table if not exists renombres (
+  viejo text primary key,
+  producto_id integer not null references productos (id) on delete cascade,
+  creado timestamptz not null default now()
+);
+-- Los cinco algodones, que el 13 de octubre de 2026 perdieron el precio viejo pegado
+-- al nombre: sus direcciones de antes tuvieron impresiones en Google.
+insert into renombres (viejo, producto_id)
+select v.viejo, p.id
+  from (values ('ALGODON BOLSA 2 50 G SOLF 5 00', 'ALGODON BOLSA 2 50 G SOLF'),
+               ('ALGODON BOLSA 5 0 G 10 00', 'ALGODON BOLSA 5 0 G'),
+               ('ALGODON BOLSA 20 G SOLF 22 00', 'ALGODON BOLSA 20 G SOLF'),
+               ('ALGODON BOLSA 50 G 36 00', 'ALGODON BOLSA 50 G'),
+               ('ALGODON BOLSA 100 G 60 00', 'ALGODON BOLSA 100 G')) as v (viejo, nuevo)
+  join productos p on p.clave = v.nuevo
+on conflict (viejo) do nothing;

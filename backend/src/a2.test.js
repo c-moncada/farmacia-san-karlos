@@ -34,6 +34,11 @@ test('lo que en a2 se llama distinto llega al producto del sitio (db/alias-a2.js
   );
 });
 
+test('si el producto ya se llama como en a2, el par no se usa', () => {
+  const { filas } = filasDeA2([['Saca Leche Noor x 1', 180, 6]], new Set(['SACA LECHE NOOR X 1']));
+  assert.equal(filas[0].clave, 'SACA LECHE NOOR X 1');
+});
+
 test('cada par de alias-a2.js: la de a2 escrita como clave, sin repetir, y otro producto', () => {
   for (const [deA2, delSitio] of ALIAS_A2) {
     assert.equal(normalizar(deA2), deA2, `«${deA2}» no está escrita como clave`);
