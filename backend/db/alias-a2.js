@@ -57,4 +57,13 @@ export const ALIAS_A2 = [
   // Altas del 22 de noviembre (db/altas.js) que en a2 tienen un error de tipeo.
   ['EUTIROX 100 MGX 1 TAB UNI', 'Eutirox 100mg x 1 Tab. Uni.'],
   ['PAPEL SCOOT 1000 HOJAS X 1', 'Papel Scott 1000 Hojas x 1'],
+  // Se ocultaron el 15 de noviembre como "sin existencia en a2" porque en a2 se
+  // llamaban distinto, y se volvieron a mostrar el 22 a pedido del usuario. En
+  // a2, un solo renglón para la pasta original y la triple acción de 75 ml, y la
+  // lidocaína al 2 % con su marca (Pisacaína, de PiSA). El cuarto, Nafazol "A"
+  // Colirio 10ml, quedó sin par: a2 dice "NAFAZOL COLIRIO 10 ML", sin la "A",
+  // que puede ser otra fórmula (como Carbotussin D).
+  ['ACETAMINOFEN MK GOTAS 30 ML', 'Acetaminofen MK Gotas'],
+  ['COLGATE PASTA ORIG MAX PRO Y TRI 75 ML', 'Colgate Pasta Orig. Max. Pro. 75ml'],
+  ['PISACAINA 2 VIAL 50 ML', 'Lidocaina 2% Vial 50ml'],
 ];
