@@ -27,6 +27,17 @@ const marcado = (nombre) =>
     (nodo) => nodo['@type'] === 'Product',
   );
 
+test('"Avisame cuando llegue" solo en los que no hay', () => {
+  const contenido = Object.fromEntries(
+    paginasDeFichas([{ nombre: 'Otros productos', cuenta: productos.length }], productos)
+      .filter((pagina) => pagina.tipo === 'producto')
+      .map((pagina) => [pagina.nombre, pagina.contenido]),
+  );
+  assert.match(contenido['Kemicol Shampoo 120ml'], /Avisame cuando llegue/);
+  assert.match(contenido['Kemicol Shampoo 120ml'], /Me%20avisan%20cuando%20les%20llegue%20Kemicol%20Shampoo%20120ml/);
+  assert.doesNotMatch(contenido['Tartarosal x 1 Sobre'], /Avisame cuando llegue/);
+});
+
 test('con precio de a2: Product con su Offer, y el precio en la descripción', () => {
   const { offers, image } = marcado('Tartarosal x 1 Sobre');
   assert.deepEqual([offers.price, offers.priceCurrency], ['5.00', 'HNL']);

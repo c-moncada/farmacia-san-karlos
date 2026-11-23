@@ -41,6 +41,7 @@ import {
   introCategoria,
   mensajeDesdeAfuera,
   mensajeDomicilio,
+  mensajeAvisame,
   mensajeGeneral,
   mensajeProducto,
   mensajeReceta,
@@ -417,7 +418,14 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
      viene escondido. */
   const compartir = FICHAS.productoCompartirTexto(nombre, NO_EN_VITRINA.test(claveDe(nombre, nota)) ? '' : precioTexto, `${SITIO}${ruta}`);
   html +=
-    `<p class="ficha-mas"><a href="https://wa.me/?text=${escapar(encodeURIComponent(compartir))}" target="_blank" rel="noopener">` +
+    /* Si no hay: "Avisame cuando llegue" va primero. Es un mensaje a la farmacia
+       y quien avisa es una persona: sin servidor ni permisos, en todo teléfono. */
+    '<p class="ficha-mas">' +
+    (hay === false || agotado
+      ? `<a href="${escapar(enlaceWhatsApp(mensajeAvisame(nombre)))}" target="_blank" rel="noopener">` +
+        `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoAvisame)}</a>`
+      : '') +
+    `<a href="https://wa.me/?text=${escapar(encodeURIComponent(compartir))}" target="_blank" rel="noopener">` +
     `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoCompartir)}</a>` +
     `<button type="button" class="ficha-recordar" hidden>${icono('', ICONO_CALENDARIO)}${escapar(FICHAS.productoRecordar)}</button></p>`;
   html += '</div></div></div></section>';

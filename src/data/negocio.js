@@ -589,6 +589,8 @@ export const FICHAS = {
      el calendario del teléfono para volver a pedirlo: lo arma
      catalogo/recordatorio.js, sin servidor. */
   productoCompartir: 'Mandáselo a alguien',
+  /* Solo en los que no hay: el cliente le pide a la farmacia que le avise. */
+  productoAvisame: 'Avisame cuando llegue',
   productoCompartirTexto: (producto, precio, url) =>
     `${producto}${precio ? `: ${precio}` : ''} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${url}`,
   productoRecordar: 'Recordármelo en un mes',
@@ -786,6 +788,12 @@ export function mensajeDesdeAfuera() {
    él quien escribe— así que no lleva el voseo del sitio. */
 export function mensajeProducto(producto) {
   return mensajeLista([producto]);
+}
+
+/* "Avisame cuando llegue" (22 de noviembre de 2026), en la página de un
+   producto que no hay: la farmacia le escribe cuando llega. */
+export function mensajeAvisame(producto) {
+  return `Hola, les escribo desde la página. ¿Me avisan cuando les llegue ${producto}?`;
 }
 
 /* Uno o varios productos, uno por renglón con "- " (WhatsApp lo dibuja como
