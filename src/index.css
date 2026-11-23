@@ -1227,11 +1227,12 @@ html.con-lista #pie footer{padding-bottom:88px}
 /* Mandárselo a alguien y el recordatorio: dos pastillas chicas, del verde
    claro de "Agregar", debajo de todo. */
 .ficha-mas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.ficha-mas a,.ficha-mas button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;
+.ficha-mas a,.ficha-mas button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;text-align:left;
   border:0;border-radius:var(--radio-ctl);background:var(--verde-tenue);color:var(--verde);
   font:inherit;font-size:.92rem;font-weight:650;text-decoration:none;cursor:pointer;transition:background-color .2s ease}
 .ficha-mas svg{width:18px;height:18px;flex:none}
 .ficha-mas [hidden]{display:none}
+.ficha-mas button:disabled{cursor:default}
 @media(hover:hover) and (pointer:fine){ .ficha-mas a:hover,.ficha-mas button:hover{background:#CFE3D7} }
 .nec-enlaces{margin-top:var(--aire-corto)}
 

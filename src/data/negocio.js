@@ -589,8 +589,13 @@ export const FICHAS = {
      el calendario del teléfono para volver a pedirlo: lo arma
      catalogo/recordatorio.js, sin servidor. */
   productoCompartir: 'Mandáselo a alguien',
-  /* Solo en los que no hay: el cliente le pide a la farmacia que le avise. */
+  /* Solo en los que no hay: el cliente le pide a la farmacia que le avise. Donde
+     el navegador recibe notificaciones, el aviso es automático
+     (catalogo/avisos.js) y el botón pasa por estos tres textos. */
   productoAvisame: 'Avisame cuando llegue',
+  avisoGuardando: 'Guardando el aviso…',
+  avisoListo: 'Listo: te avisamos en este teléfono cuando llegue',
+  avisoFallo: 'Pedí el aviso por WhatsApp',
   productoCompartirTexto: (producto, precio, url) =>
     `${producto}${precio ? `: ${precio}` : ''} en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. ${url}`,
   productoRecordar: 'Recordármelo en un mes',

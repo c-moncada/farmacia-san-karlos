@@ -366,6 +366,7 @@ src/catalogo/buscar.js        el buscador, trabajando sobre el DOM (lo que entie
 src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
 src/catalogo/dictado.js       el micrófono del buscador: buscar con la voz, donde el navegador sabe escuchar
 src/catalogo/recordatorio.js  "Recordármelo en un mes" en cada producto: .ics en el iPhone, Google Calendar en los demás
+src/catalogo/avisos.js        "Avisame cuando llegue" automático: suscribe el navegador (public/sw.js) y lo manda a la API
 src/catalogo/equivalentes.js  "Mismo componente": mismo principio activo, dosis y forma, para la página de cada medicamento
 src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador. La definición está en backend/src/normalizar.js
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
@@ -375,7 +376,7 @@ src/index.css                 todo el CSS, en un archivo
 scripts/traer-catalogo.js     el primer paso del build: la API → src/data/catalogo-*.js
 scripts/prerender.js          el último paso del build: todas las páginas y el sitemap
 scripts/indexnow.js           le avisa a Bing de las direcciones del sitemap en línea (a mano, después de publicar)
-public/                       logo.svg, logo-claro.svg, favicon.svg, apple-touch-icon.png, robots.txt, privacidad.html, img/, fonts/
+public/                       logo.svg, logo-claro.svg, favicon.svg, apple-touch-icon.png, robots.txt, privacidad.html, sw.js, manifest.webmanifest, img/, fonts/
 public/img/productos/         las fotos propias de producto, con la dirección del producto como nombre
 DESIGN.md                     el sistema visual: el piso del local (tokens, reglas)
 PRODUCT.md                    la verdad del producto, resumida para trabajo de diseño
@@ -389,8 +390,10 @@ backend/src/bot.js            el bot: la conversación con el cliente, sin base 
 backend/src/whatsapp.js       el idioma de Meta: la firma, los mensajes de un aviso, cómo se escribe uno
 backend/src/atencion.js       el bot en marcha: el webhook, la base y los envíos
 backend/src/publicar.js       pedirle a Vercel una compilación (el deploy hook): lo usan el panel y el bot
+backend/src/avisos.js         "Avisame cuando llegue": guarda las suscripciones y avisa cuando vuelve a haber
+backend/src/push.js           Web Push sin dependencias: el cifrado (RFC 8291) y la firma VAPID (RFC 8292)
 backend/LEEME-bot.md          cómo se prende el bot: Meta, las variables, el cupo
-backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, altas, notas_cargadas, precios, conversaciones, mensajes_bot
+backend/db/esquema.sql        productos, candidatos (fotos), publicaciones, altas, notas_cargadas, precios, conversaciones, mensajes_bot, avisos
 backend/db/altas.js           productos dados de alta desde el repositorio (los inserta migrar, una vez)
 backend/db/notas.js           notas cargadas desde el repositorio (migrar las escribe una vez, si no hay otra)
 backend/src/notas.js          las reglas de la nota (500 caracteres, sin precios), para el panel y migrar
@@ -1626,9 +1629,10 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   `catalogo.html` y `ficha.html`. En la página de un producto, cuando Chrome ofrece
   instalarla (`beforeinstallprompt`, en Android), aparece "Instalar la app" en la fila de
   "Mandáselo a alguien" (`ofrecerInstalar`, `main-ficha.jsx`). En el iPhone se instala
-  desde Compartir › Agregar a inicio. **Sin service worker** todavía: Chrome ya no lo exige
-  para instalar, y uno que guarde páginas podría mostrar precios viejos. **No se probó en
-  un teléfono**: el visor de la app no ofrece instalar.
+  desde Compartir › Agregar a inicio. El único service worker es el del aviso automático
+  ("Avisame cuando llegue", abajo), que no guarda páginas: uno que las guarde podría
+  mostrar precios viejos, y Chrome ya no lo exige para instalar. **No se probó en un
+  teléfono**: el visor de la app no ofrece instalar.
 - **"Lo buscan y no lo tienen"** (hecho el mismo día): `lo-buscan-y-no-lo-tienen.xlsx` (en
   la raíz, sin versionar), los 72 productos agotados que más salieron en Google (13 veces
   o más en 90 días hasta el 20 de noviembre; 153 salieron al menos una vez), con una
@@ -1651,11 +1655,48 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
 - **"Avisame cuando llegue"**: en las 323 páginas de producto que no hay (a2 en 0 o
   "posiblemente agotado"), una pastilla más en `.ficha-mas`, primera, que abre WhatsApp a la
   farmacia con "¿Me avisan cuando les llegue …?" (`mensajeAvisame`). Avisa una persona: es
-  la versión que funciona hoy en todo teléfono y sin configurar nada. La automática
-  (notificaciones del navegador cuando `guardarDeA2` ve que vuelve a haber) pide una clave
-  VAPID como secreto en Render (permiso del usuario), un service worker, una tabla de
-  suscripciones y el cifrado de Web Push sin dependencias; en el iPhone solo con la página
-  instalada. No se hizo.
+  la versión que funciona en todo teléfono y la que queda escrita en el HTML.
+  **El aviso automático** (el mismo día, a pedido del usuario: "Sí, hacela"): donde el
+  navegador recibe notificaciones (Chrome y Samsung en Android, Chrome, Edge y Firefox en la
+  computadora; en el iPhone solo con la página instalada), `src/catalogo/avisos.js` cambia
+  ese enlace por un botón con una campana. Al tocarlo: pide el permiso, pide la clave
+  pública a `GET /api/avisos`, registra `public/sw.js`, suscribe el navegador y manda la
+  suscripción con el nombre del producto a `POST /api/avisos`; el botón dice "Listo: te
+  avisamos en este teléfono cuando llegue". Si algo falla (sin permiso, sin red, Render
+  dormido más de 90 s), vuelve el enlace de WhatsApp con "Pedí el aviso por WhatsApp"; con
+  el permiso ya negado, el enlace ni se cambia. **Solo en los que a2 da en 0** (`hay ===
+  false`, la clase `ficha-avisame`): un "posiblemente agotado" sin dato de a2 nunca va a
+  llegar por a2, así que ahí queda el enlace de WhatsApp.
+  - **El servidor** (`backend/src/avisos.js`, tabla `avisos`): guarda la suscripción solo
+    para un producto visible, hasta 30 por teléfono, y borra las de más de 90 días. Cuando
+    la PC de la farmacia manda que un producto visible pasó a haber (`llegaron`, en
+    `guardarDeA2`), `/api/a2` borra sus avisos y manda cada uno una vez: "Ya llegó", "<el
+    producto> ya está en Farmacia San Karlos. Tocá para ver el precio y pedirlo.", y al
+    tocarla se abre la página del producto. La respuesta de `/api/a2` dice cuántos
+    (`avisados`).
+  - **Web Push sin dependencias** (`backend/src/push.js`, `node:crypto`): el cifrado
+    aes128gcm (RFC 8291) y la firma VAPID (RFC 8292). Solo se le manda a los servicios de
+    los navegadores (`fcm.googleapis.com`, `push.services.mozilla.com`, `push.apple.com`,
+    `notify.windows.com`): el servidor hace un POST a la dirección que trae la
+    suscripción, y no puede ser una cualquiera.
+  - **La clave no la escribió nadie**: Render genera `VAPID_PRIVADA` (`generateValue` en
+    `render.yaml`) y de ahí salen la privada (su SHA-256) y la pública. Si se borra o se
+    cambia, las suscripciones guardadas dejan de servir (hay que volver a pedir el aviso).
+    Sin ella, `/api/avisos` da 404 y el botón vuelve al enlace.
+  - **CORS**: `/api/avisos` solo acepta pedidos de `https://farmacia-san-karlos.vercel.app`.
+    En `npm run preview` el botón aparece, pero al tocarlo vuelve al enlace de WhatsApp. Si
+    un día hay dominio propio, se suma ahí.
+  - **El service worker** solo muestra la notificación y abre la página al tocarla: no
+    tiene `fetch`, así que no se mete en ninguna carga del sitio, y no guarda páginas (un
+    caché mostraría precios viejos). Se registra recién al tocar el botón.
+  - **Probado** con Chrome sin ventana y puppeteer: una suscripción de verdad en FCM, el
+    aviso cifrado por `push.js` con una clave de prueba (FCM contestó 201 y el service
+    worker lo mostró con las tildes bien), y el botón sobre la página compilada con la API
+    reemplazada por respuestas falsas: con permiso, con el servidor fallando y con el
+    permiso negado. **No se probó en un teléfono de verdad** ni contra la base: el primer
+    aviso real va a ser el de un producto que vuelva a haber.
+  - `public/privacidad.html` dice qué se guarda (la dirección que da el navegador, no el
+    número ni el nombre), cuándo se borra y cómo cancelarlo.
 - **Waze**: el 22 de noviembre la farmacia no figuraba (buscarla deja un pin suelto en la
   Av. Gutemberg); se agrega desde la app, en el lugar, y lo aprueba un editor de Waze.
 - **"Ahora estamos cerrados…"**: en la página de un producto, si la farmacia está cerrada
@@ -2502,9 +2543,9 @@ DuckDuckGo.
 - **La lista del catálogo no vuelve a React**, ni el buscador tampoco. Los motivos —peso y `position:sticky`— están medidos y anotados en "El catálogo". Lo mismo vale para el contenido de las páginas de categoría y de producto.
 - **La dirección de un producto sale de su nombre** (`rutas.js`), con la misma cuenta que la clave única de la base. No inventar direcciones a mano ni guardarlas aparte: dejarían de coincidir con la base.
 - **`Product` y `Offer` en el JSON-LD, solo con precio de a2 y nunca en un controlado** (11 de noviembre de 2026, decisión del usuario: "Sí, sumalo"; hasta ese día la regla era no ponerlos). Google los exige con precio o reseñas, y sin eso son un error por página en Search Console: por eso el producto sin precio no lleva el marcado. El de un controlado (`NO_EN_VITRINA`) tampoco, ni su precio en la descripción: la página lo dice, pero no se anuncia en el resultado. **Solo lo que se sabe**: nombre, categoría, la nota como descripción, el precio (el mismo que se ve), `HNL`, `InStock` u `OutOfStock` y la farmacia como vendedor. Sin marca, envío, devoluciones ni `priceValidUntil` inventados (Search Console los va a pedir como "recomendados": son avisos, no errores), y la imagen, solo la foto propia del producto. Ver "El precio en el resultado de Google".
-- **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer.
+- **El sitio no llama a la API desde el navegador.** Solo al compilar. Si un día hace falta algo en vivo, que no sea lo que Google tiene que leer. La única excepción es "Avisame cuando llegue" (`src/catalogo/avisos.js`), y solo cuando alguien toca el botón.
 - **Ninguna foto de producto se publica sin que alguien la apruebe en el panel**, y solo de fuentes con licencia libre (hoy Open Beauty Facts y Open Food Facts, con su crédito al pie). La excepción son las fotos propias de `public/img/productos/`: las sacó la farmacia, y entran porque el usuario las pasó para ese producto, sin precios a la vista.
-- **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE`, `A2_CLAVE`, `VERCEL_DEPLOY_HOOK` y las cuatro `WHATSAPP_*` viven en Render (y en `backend/.env` en local, que git ignora). `A2_CLAVE` está además en el `config.json` de la PC de la farmacia, que git también ignora.
+- **Secretos fuera del repositorio**: `DATABASE_URL`, `ADMIN_CLAVE`, `A2_CLAVE`, `VAPID_PRIVADA`, `VERCEL_DEPLOY_HOOK` y las cuatro `WHATSAPP_*` viven en Render (y en `backend/.env` en local, que git ignora). `A2_CLAVE` está además en el `config.json` de la PC de la farmacia, que git también ignora.
 - **El precio y si hay, sí; cuántas unidades hay, no.** Hasta el 8 de noviembre de 2026 no se publicaban precios ni existencias (decisión del dueño). Ese día el usuario pidió mostrar el precio y "Disponible" o "No disponible", que llegan de a2 cada hora, sin sacar el WhatsApp (ver "El precio y si hay, en la página"). El número de unidades queda en la base: ni el sitio ni `/api/catalogo`, que es público, lo muestran. Sin dato de a2 queda "Posiblemente agotado" (ver su sección). El bot dice precios por WhatsApp, como antes.
 - **No crear otro Perfil de Empresa.** Ya existe uno verificado. Los duplicados son la causa número uno de suspensión.
 - **No cambiar el nombre del negocio** ni agregarle palabras clave ("Farmacia San Karlos - los mejores precios..."). Causa suspensión directa.

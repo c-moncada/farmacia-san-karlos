@@ -418,11 +418,15 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
      viene escondido. */
   const compartir = FICHAS.productoCompartirTexto(nombre, NO_EN_VITRINA.test(claveDe(nombre, nota)) ? '' : precioTexto, `${SITIO}${ruta}`);
   html +=
-    /* Si no hay: "Avisame cuando llegue" va primero. Es un mensaje a la farmacia
-       y quien avisa es una persona: sin servidor ni permisos, en todo teléfono. */
+    /* Si no hay: "Avisame cuando llegue" va primero. Escrito, es un mensaje a
+       la farmacia y avisa una persona; donde el navegador recibe
+       notificaciones, catalogo/avisos.js lo cambia por el aviso automático.
+       Solo si el dato es de a2 (`hay === false`): el aviso sale cuando a2 dice
+       que volvió a haber, y un "posiblemente agotado" sin dato de a2 no lo
+       diría nunca. */
     '<p class="ficha-mas">' +
     (hay === false || agotado
-      ? `<a href="${escapar(enlaceWhatsApp(mensajeAvisame(nombre)))}" target="_blank" rel="noopener">` +
+      ? `<a${hay === false ? ' class="ficha-avisame"' : ''} href="${escapar(enlaceWhatsApp(mensajeAvisame(nombre)))}" target="_blank" rel="noopener">` +
         `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoAvisame)}</a>`
       : '') +
     `<a href="https://wa.me/?text=${escapar(encodeURIComponent(compartir))}" target="_blank" rel="noopener">` +

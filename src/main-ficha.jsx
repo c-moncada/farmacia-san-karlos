@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ParteAltaFicha } from './AppCatalogo.jsx';
+import { iniciarAvisos } from './catalogo/avisos.js';
 import { iniciarBuscador } from './catalogo/buscar.js';
 import { iniciarDictado } from './catalogo/dictado.js';
 import { iniciarEstantes } from './catalogo/estantes.js';
@@ -147,6 +148,8 @@ async function arrancar() {
   const detenerDictado = iniciarDictado(contenedor);
   const detenerRecordatorio = iniciarRecordatorio(contenedor);
   const detenerInstalar = ofrecerInstalar(contenedor);
+  /* "Avisame cuando llegue" automático, en los productos que no hay. */
+  const detenerAvisos = iniciarAvisos(contenedor);
   completarBusqueda404(contenedor);
   avisarSiCerrado(contenedor);
   mostrarChipActual();
@@ -159,6 +162,7 @@ async function arrancar() {
     detenerDictado();
     detenerRecordatorio();
     detenerInstalar();
+    detenerAvisos();
   });
 }
 
