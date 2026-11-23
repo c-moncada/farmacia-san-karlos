@@ -75,7 +75,12 @@ export async function guardarDeA2(filas, consulta) {
               where (v.hay, v.precio) is distinct from (n.existencia > 0, n.precio)) as en_el_sitio,
             array(select n.clave from nuevos n
                    where not exists (select 1 from productos p where p.clave = n.clave)
-                   order by n.clave) as sin_producto`,
+                   order by n.clave) as sin_producto,
+            -- Los que vuelven a haber: para "Avisame cuando llegue" (avisos.js).
+            array(select n.clave from nuevos n
+                    join productos p on p.clave = n.clave and p.visible
+                    left join previos v on v.clave = n.clave
+                   where n.existencia > 0 and v.hay is not true) as llegaron`,
     [filas.map((f) => f.clave), filas.map((f) => f.precio), filas.map((f) => f.existencia)],
   );
   const nombreDe = new Map(filas.map((f) => [f.clave, f.nombre]));
@@ -84,5 +89,6 @@ export async function guardarDeA2(filas, consulta) {
     enElSitio: resultado.en_el_sitio,
     sinProducto: resultado.sin_producto.length,
     ejemplos: resultado.sin_producto.slice(0, 20).map((clave) => nombreDe.get(clave)),
+    llegaron: resultado.llegaron,
   };
 }

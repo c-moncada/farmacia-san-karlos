@@ -129,3 +129,16 @@ create table if not exists mensajes_bot (
 -- negativa si se vendió sin existencia cargada. `hay` es esto mayor que 0.
 -- Null hasta la primera pasada del proceso de la PC de la farmacia.
 alter table precios add column if not exists existencia numeric(12, 3);
+
+-- "Avisame cuando llegue" (22 de noviembre de 2026, src/avisos.js): la suscripción de
+-- notificaciones de un teléfono y el producto que espera. Se borra al avisar, o a los
+-- 90 días.
+create table if not exists avisos (
+  endpoint text not null,
+  p256dh text not null,
+  auth text not null,
+  clave text not null,
+  creado timestamptz not null default now(),
+  primary key (endpoint, clave)
+);
+create index if not exists avisos_clave on avisos (clave);

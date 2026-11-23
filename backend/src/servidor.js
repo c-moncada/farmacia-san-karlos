@@ -21,6 +21,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { filasDeA2, guardarDeA2 } from './a2.js';
+import { VAPID, avisarLlegadas, guardarAviso, validarAviso } from './avisos.js';
 import { BOT_ACTIVO, MES_ACTUAL, webhookWhatsApp, whatsappDelSitio } from './atencion.js';
 import { CATEGORIAS, SIN_CATEGORIA, categorizar, normalizar } from './categorias.js';
 import { consulta, pool } from './db.js';
@@ -431,7 +432,12 @@ async function recibirDeA2(cuerpo) {
   } catch (error) {
     throw new Fallo(400, error.message);
   }
-  const guardado = await guardarDeA2(leido.filas, consulta);
+  const { llegaron, ...guardado } = await guardarDeA2(leido.filas, consulta);
+  /* "Avisame cuando llegue": a quien esperaba uno de los que volvieron a haber. */
+  const avisados = await avisarLlegadas(llegaron, consulta).catch((error) => {
+    console.error('avisos:', error.message);
+    return 0;
+  });
   /* El sitio es estático: lo nuevo se ve cuando Vercel vuelve a compilar.
      Solo si cambió algo que la página muestra: que un producto visible pase
      a haber o a no haber, o su precio. Vender una de cinco no publica nada.
@@ -444,6 +450,7 @@ async function recibirDeA2(cuerpo) {
     productos: leido.filas.length,
     descartados: leido.descartados,
     ...guardado,
+    avisados,
     publicado,
   };
 }
@@ -484,6 +491,29 @@ const servidor = createServer(async (req, res) => {
        lado, y no expone nada que no esté ya en el HTML publicado. */
     if (req.method === 'GET' && url.pathname === '/api/catalogo') {
       return json(res, 200, await catalogo(), { 'Access-Control-Allow-Origin': '*' });
+    }
+
+    /* "Avisame cuando llegue" (avisos.js): la página de un producto pide la
+       clave pública y después guarda la suscripción del teléfono. Desde el
+       navegador, y solo desde el sitio. */
+    if (VAPID && url.pathname === '/api/avisos') {
+      const cors = {
+        'Access-Control-Allow-Origin': 'https://farmacia-san-karlos.vercel.app',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Max-Age': '86400',
+        Vary: 'Origin',
+      };
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, cors);
+        return res.end();
+      }
+      if (req.method === 'GET') return json(res, 200, { clavePublica: VAPID.publica }, cors);
+      if (req.method === 'POST') {
+        const aviso = validarAviso(await leerCuerpo(req, 4000));
+        if (!aviso) return json(res, 400, { error: 'Aviso inválido.' }, cors);
+        return json(res, 200, await guardarAviso(aviso, consulta), cors);
+      }
     }
 
     /* Unas tres mil filas: no entran en los 100 KB del panel. */

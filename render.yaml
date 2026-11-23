@@ -53,3 +53,7 @@ services:
       # van al bot mientras le queden mensajes del mes; sin esto, a la farmacia.
       - key: WHATSAPP_NUMERO
         sync: false
+      # "Avisame cuando llegue" (src/avisos.js): la semilla de la clave VAPID de las
+      # notificaciones. La genera Render; nadie la escribe ni la copia.
+      - key: VAPID_PRIVADA
+        generateValue: true
