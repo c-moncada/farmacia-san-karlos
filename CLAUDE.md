@@ -1639,16 +1639,25 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   por impresiones trae las 1.000 filas en el DOM; el texto de cada fila no siempre viene
   separado por tabuladores, así que se lee celda por celda (`td`), y el cruce con los
   agotados se hizo en la misma página para no traer las 1.000 filas.
-- **Pedido el mismo día y pendiente** (el límite de uso cortó antes): Google
-  Merchant Center (el 22 de noviembre de 2026 el usuario dio permiso para crear la cuenta
-  con su Google desde Chrome y aceptar sus condiciones: "Sí, creala". Plan: un feed propio
-  solo con lo que no es medicamento y tiene foto propia (cosméticos, higiene, bebé,
-  primeros auxilios), no la lectura automática del sitio, que metería los de receta y
-  Google los restringe; confirmar al crearla que Honduras esté habilitado) y
-  "Avisame cuando llegue" (notificaciones del navegador: service worker, suscripciones en
-  la base y el aviso cuando `guardarDeA2` ve que algo vuelve a haber). **Waze**: el 22 de
-  noviembre la farmacia no figuraba (buscarla deja un pin suelto en la Av. Gutemberg); se
-  agrega desde la app, en el lugar, y lo aprueba un editor de Waze.
+- **Google Merchant Center: Honduras no está habilitado.** Con el permiso del usuario ("Sí,
+  creala") se empezó a crear la cuenta desde su Chrome, y con "Honduras" como país Google
+  avisó "Es posible que no esté permitido agregar productos a Google en tu región". No se
+  terminó de crear (una cuenta sin productos no sirve, y poner otro país sería mentir).
+  Quedó lista la lista de productos que pediría (`src/catalogo/merchant.js`, que
+  `prerender.js` escribe en `dist/merchant/productos.tsv`: lo que no es medicamento, con
+  foto propia y con precio y dato de a2; 46 ese día; `merchant.test.js`), sin uso hasta
+  que Google habilite Honduras. Los productos igual salen con su precio en la Búsqueda por
+  el marcado `Product` de cada página.
+- **"Avisame cuando llegue"**: en las 323 páginas de producto que no hay (a2 en 0 o
+  "posiblemente agotado"), una pastilla más en `.ficha-mas`, primera, que abre WhatsApp a la
+  farmacia con "¿Me avisan cuando les llegue …?" (`mensajeAvisame`). Avisa una persona: es
+  la versión que funciona hoy en todo teléfono y sin configurar nada. La automática
+  (notificaciones del navegador cuando `guardarDeA2` ve que vuelve a haber) pide una clave
+  VAPID como secreto en Render (permiso del usuario), un service worker, una tabla de
+  suscripciones y el cifrado de Web Push sin dependencias; en el iPhone solo con la página
+  instalada. No se hizo.
+- **Waze**: el 22 de noviembre la farmacia no figuraba (buscarla deja un pin suelto en la
+  Av. Gutemberg); se agrega desde la app, en el lugar, y lo aprueba un editor de Waze.
 - **"Ahora estamos cerrados…"**: en la página de un producto, si la farmacia está cerrada
   en ese momento (hora de Tegucigalpa), un renglón debajo de los botones dice cuándo
   contestan ("te contestamos mañana desde las 8:00 a.m."). Lo pone `avisarSiCerrado`
