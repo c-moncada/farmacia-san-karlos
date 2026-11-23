@@ -11,9 +11,9 @@
  * corregir una tilde o escribir "500 ml" en vez de "500ml" no cambia la
  * dirección: las dos dan la misma clave.
  *
- * Lo que sí la cambia es renombrar el producto de verdad. La dirección vieja
- * pasa a dar 404 (la página 404 ofrece buscarlo por nombre) y Google cambia
- * una por otra en unos días. Por eso el producto va en /producto/… y no
+ * Lo que sí la cambia es renombrar el producto de verdad. Si se renombra en
+ * el panel, la dirección vieja lleva a la nueva (renombres.js); si no, da 404
+ * (la página 404 ofrece buscarlo por nombre). Por eso el producto va en /producto/… y no
  * dentro de su categoría: cambiarlo de categoría en el panel no le mueve la
  * dirección.
  *

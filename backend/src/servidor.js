@@ -320,13 +320,14 @@ async function editarProducto(id, datos) {
   const nueva = normalizar(rows[0].nombre);
   if (previo && previo.clave !== nueva) {
     /* Si el nombre nuevo es uno que tuvo antes, esa redirección sobra: sería la
-       de su propia página. */
+       de su propia página. Si esto falla, el renombre ya está hecho: se avisa
+       en el registro y el panel no muestra un error que no es. */
     await consulta(
       `with sobra as (delete from renombres where viejo = $2)
        insert into renombres (viejo, producto_id) values ($1, $3)
        on conflict (viejo) do update set producto_id = excluded.producto_id, creado = now()`,
       [previo.clave, nueva, id],
-    );
+    ).catch((error) => console.error(`renombres: no se anotó "${previo.clave}": ${error.message}`));
   }
   return rows[0];
 }

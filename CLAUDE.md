@@ -368,6 +368,7 @@ src/catalogo/dictado.js       el micrófono del buscador: buscar con la voz, don
 src/catalogo/recordatorio.js  "Recordármelo en un mes" en cada producto: .ics en el iPhone, Google Calendar en los demás
 src/catalogo/avisos.js        "Avisame cuando llegue" automático: suscribe el navegador (public/sw.js) y lo manda a la API
 src/catalogo/equivalentes.js  "Mismo componente": mismo principio activo, dosis y forma, para la página de cada medicamento
+src/catalogo/renombres.js     la página que lleva de la dirección vieja de un producto renombrado a la nueva
 src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador. La definición está en backend/src/normalizar.js
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
 src/components/catalogo/      el JSON-LD del catálogo
@@ -1857,10 +1858,34 @@ abre el producto, el "Agregar" lo suma). Una diferencia, a propósito:
 **La dirección sale del nombre** (`rutas.js`): la misma cuenta que arma la
 `clave` única de cada producto en la base, así que dos productos no pueden dar
 la misma dirección. Corregir una tilde o "500ml" → "500 ml" no la cambia;
-renombrar de verdad, sí: la vieja pasa a la 404, que trae el buscador con el
-nombre ya escrito (lo saca de la dirección). Por eso el producto va en
-`/producto/…` y no dentro de su categoría: cambiarlo de categoría no le mueve
-la dirección.
+renombrar de verdad, sí. Por eso el producto va en `/producto/…` y no dentro
+de su categoría: cambiarlo de categoría no le mueve la dirección.
+
+**La dirección vieja de un producto renombrado lleva a la nueva** (22 de
+noviembre de 2026). Hasta ese día pasaba a la 404 (que trae el buscador con el
+nombre ya escrito) y se perdía lo que Google conocía de la página, y el dueño
+tiene pendiente renombrar las altas como están en su sistema. Ahora:
+
+- `editarProducto` (`backend/src/servidor.js`) anota la clave vieja en la tabla
+  `renombres` cuando el nombre cambia de clave; si el nombre nuevo es uno que
+  el producto tuvo antes, borra esa redirección, que sería la de su propia
+  página.
+- `/api/catalogo` manda `renombres` (`[clave vieja, nombre de hoy]`, solo de
+  los visibles), `traer-catalogo.js` lo escribe como `RENOMBRES` en
+  `catalogo-productos.js`, y `prerender.js` escribe en cada dirección vieja una
+  página con `<meta http-equiv="refresh" content="0; url=…">` y la canónica de
+  la nueva (`src/catalogo/renombres.js`): Google y Bing toman un refresh
+  inmediato como redirección permanente. Vercel no deja escribir redirecciones
+  de verdad desde la compilación sin cambiar cómo se publica el sitio.
+- No se escribe si la dirección vieja es hoy la de otro producto, si la nueva
+  no tiene página (el producto está oculto) o si son la misma. No van al
+  sitemap. Un renglón mal formado de la API se descarta sin tumbar la
+  compilación.
+- `esquema.sql` siembra los cinco "Algodon Bolsa" del 13 de octubre (el de 50 g
+  tuvo 10 impresiones con la dirección del precio viejo).
+- Se probó contra la base, en una transacción que se deshizo: la siembra dos
+  veces, un renombre y la vuelta al nombre de antes; y la compilación contra
+  una copia local de la API con renombres de mentira.
 
 **Lo que no llevan**: cuántas unidades hay. El marcado `Product`, solo las que tienen precio de a2 (ver las reglas).
 
@@ -2049,7 +2074,11 @@ servidor está en `backend/src/a2.js` (`POST /api/a2`). Cómo se instala:
   los renglones de `precios` sin producto (`precios left join productos … where
   productos.clave is null`), en una transacción `read only`. Lo nuevo de a2 que el
   sitio no tiene se da de alta en `db/altas.js` con un nombre que dé la misma clave: así
-  el precio ya está en la base y sale en la primera compilación.
+  el precio ya está en la base y sale en la primera compilación. Si el dueño renombra en
+  el panel un producto del sitio como está en a2, su par deja de usarse solo:
+  `recibirDeA2` le pasa a `filasDeA2` los nombres de a2 de la lista que ya tienen
+  producto propio, y esos van a su nombre (sin eso, el precio iría al nombre viejo,
+  que ya no existe).
 - **El servidor** (`guardarDeA2`) escribe en una sola sentencia y solo lo que cambió (`on
   conflict … where (precio, existencia) is distinct from …`). Dos fichas que dan la misma
   clave suman unidades y se quedan con el precio más alto. La PC no manda nada si la
@@ -2303,9 +2332,10 @@ hasta el 1 de noviembre): 16.456 impresiones, 226 clics, CTR 1,4 %, posición
   tercera lectura era de 28 días: no se comparan del todo). "farmacia san
   carlos" sigue en 1.
 - Una sola dirección muerta con impresiones: `/producto/algodon-bolsa-50-g-36-00`
-  (10, el nombre que traía el precio viejo). No lleva redirección: escrita a
-  mano en `vercel.json` dejaría de coincidir con la base al próximo cambio de
-  nombre.
+  (10, el nombre que traía el precio viejo). Desde el 22 de noviembre de 2026
+  lleva a la nueva (tabla `renombres`, ver "Las páginas de cada categoría y de
+  cada producto"); escrita a mano en `vercel.json` habría dejado de coincidir
+  con la base al próximo cambio de nombre.
 - Fuera de Honduras, Estados Unidos (1.019 impresiones, 11 clics) y España
   (561, 14). El usuario confirmó que la farmacia toma pedidos desde afuera
   para entregar en Tegucigalpa, solo en lempiras, y el mismo 4 de
