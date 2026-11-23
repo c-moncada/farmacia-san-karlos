@@ -432,6 +432,15 @@ ${urls.join('\n')}
 `;
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
+/* La lista para Google Merchant Center (src/catalogo/merchant.js): solo lo que
+   no es medicamento, con foto propia y con el precio de a2. */
+const { PRODUCTOS } = await import(pathToFileURL(path.join(raiz, 'src/data/catalogo-productos.js')).href);
+const { feedMerchant } = await import(pathToFileURL(path.join(raiz, 'src/catalogo/merchant.js')).href);
+const merchant = feedMerchant(CATEGORIAS_CATALOGO, PRODUCTOS, SITIO);
+await mkdir(path.join(dist, 'merchant'), { recursive: true });
+await writeFile(path.join(dist, 'merchant', 'productos.tsv'), merchant.tsv);
+console.log(`  prerender: dist/merchant/productos.tsv con ${merchant.cuantos} productos para Google Merchant Center`);
+
 await rm(path.join(raiz, '.ssr'), { recursive: true, force: true });
 await rm(path.join(raiz, '.ssr-catalogo'), { recursive: true, force: true });
 
