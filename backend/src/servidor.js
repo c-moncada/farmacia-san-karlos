@@ -21,7 +21,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { filasDeA2, guardarDeA2 } from './a2.js';
-import { VAPID, avisarLlegadas, guardarAviso, validarAviso } from './avisos.js';
+import { VAPID, avisarLlegadas, esperanAviso, guardarAviso, validarAviso } from './avisos.js';
 import { BOT_ACTIVO, MES_ACTUAL, webhookWhatsApp, whatsappDelSitio } from './atencion.js';
 import { CATEGORIAS, SIN_CATEGORIA, categorizar, normalizar } from './categorias.js';
 import { consulta, pool } from './db.js';
@@ -401,7 +401,8 @@ async function resumen() {
         where c.estado = 'pendiente' and p.imagen_url is null) as fotos_por_revisar,
       (select max(actualizado) from productos) as ultimo_cambio,
       (select max(pedido) from publicaciones where ok) as ultima_publicacion,
-      (select enviados from mensajes_bot where mes = ${MES_ACTUAL}) as mensajes_bot
+      (select enviados from mensajes_bot where mes = ${MES_ACTUAL}) as mensajes_bot,
+      (select count(distinct clave)::int from avisos) as esperan_aviso
   `);
   const r = rows[0];
   return {
@@ -469,6 +470,7 @@ const RUTAS = [
   ['GET', /^\/api\/admin\/fotos$/, ({ url }) => colaDeFotos(url.searchParams)],
   ['POST', /^\/api\/admin\/fotos\/(\d+)$/, ({ id, cuerpo }) => decidirFoto(id, cuerpo)],
   ['POST', /^\/api\/admin\/publicar$/, () => publicar()],
+  ['GET', /^\/api\/admin\/avisos$/, () => esperanAviso(consulta)],
 ];
 
 const servidor = createServer(async (req, res) => {

@@ -3,7 +3,12 @@
 // servidor después le manda un POST a esa dirección.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validarAviso } from './avisos.js';
+import { paginaDe, validarAviso } from './avisos.js';
+
+test('la dirección del producto es la del sitio (rutas.js)', () => {
+  assert.equal(paginaDe('Pedialyte Coco 500ml'), 'https://farmacia-san-karlos.vercel.app/producto/pedialyte-coco-500-ml');
+  assert.equal(paginaDe('Ácido Bórico x 1 Sobre'), 'https://farmacia-san-karlos.vercel.app/producto/acido-borico-x-1-sobre');
+});
 
 const keys = { p256dh: 'B'.repeat(87), auth: 'a'.repeat(22) };
 const con = (endpoint, extra = {}) => ({ suscripcion: { endpoint, keys }, producto: 'Mentis x 24 Cap.', ...extra });

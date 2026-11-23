@@ -55,8 +55,21 @@ export async function guardarAviso(aviso, consulta) {
   return { ok: rows.length === 1 };
 }
 
-/* Los que volvieron a haber: se borran sus avisos y se manda cada uno, una vez.
-   La dirección de la página sale del nombre, como en el sitio (rutas.js). */
+/* La dirección de la página del producto, como en el sitio (rutas.js). */
+export const paginaDe = (nombre) => `${SITIO}/producto/${normalizar(nombre).toLowerCase().replace(/ /g, '-')}`;
+
+/* Para el panel: qué productos que no hay espera la gente y desde cuándo. Le
+   dice a la farmacia qué conviene volver a pedir. Solo nombres y cuentas. */
+export async function esperanAviso(consulta) {
+  const { rows } = await consulta(
+    `select p.nombre, count(*)::int as personas, min(a.creado) as desde
+       from avisos a join productos p on p.clave = a.clave
+      group by p.nombre order by personas desc, desde limit 300`,
+  );
+  return { productos: rows.map((fila) => ({ ...fila, url: paginaDe(fila.nombre) })) };
+}
+
+/* Los que volvieron a haber: se borran sus avisos y se manda cada uno, una vez. */
 export async function avisarLlegadas(claves, consulta) {
   if (!VAPID || !claves?.length) return 0;
   const { rows } = await consulta(
@@ -72,7 +85,7 @@ export async function avisarLlegadas(claves, consulta) {
         {
           titulo: 'Ya llegó',
           cuerpo: `${fila.nombre} ya está en Farmacia San Karlos. Tocá para ver el precio y pedirlo.`,
-          url: `${SITIO}/producto/${normalizar(fila.nombre).toLowerCase().replace(/ /g, '-')}`,
+          url: paginaDe(fila.nombre),
         },
         VAPID,
       ),

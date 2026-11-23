@@ -84,6 +84,12 @@
   .candidato small{color:var(--gris);font-size:.8rem;overflow-wrap:anywhere}
   .candidato a{font-size:.8rem;color:var(--verde-med)}
   .ayuda{color:var(--gris);font-size:.9rem;margin:0 0 14px}
+  .espera{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:10px 12px;border-top:1px solid var(--linea)}
+  .espera:first-child{border-top:0}
+  .espera a{color:var(--tinta);font-weight:600;overflow-wrap:anywhere}
+  .espera span{color:var(--gris);font-size:.88rem;white-space:nowrap}
+  @media(max-width:600px){ .espera{grid-template-columns:minmax(0,1fr) auto} .espera span{grid-column:1/-1} }
+  #lista-esperan>.ayuda{margin:0;padding:14px 12px}
 
   .entrada{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:24px}
   .entrada h1{font-size:1.25rem;margin:0 0 4px;color:var(--verde)}
@@ -119,6 +125,7 @@
     <div class="pestanas" role="tablist">
       <button role="tab" aria-selected="true" data-pestana="productos">Productos</button>
       <button role="tab" aria-selected="false" data-pestana="fotos">Fotos por revisar <span id="cuenta-fotos"></span></button>
+      <button role="tab" aria-selected="false" data-pestana="esperan">Esperan aviso <span id="cuenta-esperan"></span></button>
     </div>
 
     <section id="productos">
@@ -167,6 +174,16 @@
           <button class="btn btn-chico" id="cola-siguiente" type="button">Siguiente →</button>
         </span>
       </div>
+    </section>
+
+    <section id="esperan" hidden>
+      <p class="ayuda">
+        Productos que no hay y que alguien pidió que le avisemos cuando lleguen (el botón
+        “Avisame cuando llegue” de la página de cada producto). Cuando el sistema dice que
+        volvió a haber, a esas personas les llega el aviso solo, y el producto sale de esta
+        lista. Sirve para saber qué conviene volver a pedir al proveedor.
+      </p>
+      <div class="lista" id="lista-esperan"></div>
     </section>
   </main>
 </div>
@@ -247,6 +264,7 @@ async function refrescarResumen() {
     ...(r.mensajes_bot == null ? [] : [el('span', {}, el('b', { texto: miles(r.mensajes_bot) }), ' de 1,000 mensajes del bot este mes')]),
   );
   $('cuenta-fotos').textContent = r.fotos_por_revisar ? `(${miles(r.fotos_por_revisar)})` : '';
+  $('cuenta-esperan').textContent = r.esperan_aviso ? `(${miles(r.esperan_aviso)})` : '';
   $('publicar').disabled = !(r.sin_publicar && r.puede_publicar);
   $('publicar').title = r.puede_publicar ? '' : 'Falta configurar VERCEL_DEPLOY_HOOK en Render';
   return r;
@@ -435,6 +453,25 @@ async function accionCola(hacer) {
 $('cola-anterior').addEventListener('click', () => { paginaCola--; cargarCola(); });
 $('cola-siguiente').addEventListener('click', () => { paginaCola++; cargarCola(); });
 
+/* ---- esperan aviso ---- */
+const fecha = new Intl.DateTimeFormat('es-HN', { day: 'numeric', month: 'long', timeZone: 'America/Tegucigalpa' });
+async function cargarEsperan() {
+  try {
+    const { productos } = await api('/api/admin/avisos');
+    $('lista-esperan').replaceChildren(
+      ...(productos.length
+        ? productos.map((p) =>
+            el('div', { class: 'espera' },
+              el('a', { href: p.url, target: '_blank', rel: 'noopener', texto: p.nombre }),
+              el('b', { texto: `${miles(p.personas)} ${p.personas === 1 ? 'persona' : 'personas'}` }),
+              el('span', { texto: `desde el ${fecha.format(new Date(p.desde))}` })))
+        : [el('p', { class: 'ayuda', texto: 'Por ahora nadie está esperando un aviso.' })]),
+    );
+  } catch (error) {
+    avisar(error.message, 'error');
+  }
+}
+
 /* ---- pestañas ---- */
 for (const boton of document.querySelectorAll('[data-pestana]')) {
   boton.addEventListener('click', () => {
@@ -444,6 +481,7 @@ for (const boton of document.querySelectorAll('[data-pestana]')) {
       $(b.dataset.pestana).hidden = !activa;
     }
     if (boton.dataset.pestana === 'fotos') cargarCola();
+    else if (boton.dataset.pestana === 'esperan') cargarEsperan();
     else cargarProductos();
   });
 }

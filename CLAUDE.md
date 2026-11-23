@@ -1688,6 +1688,11 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
     producto> ya está en Farmacia San Karlos. Tocá para ver el precio y pedirlo.", y al
     tocarla se abre la página del producto. La respuesta de `/api/a2` dice cuántos
     (`avisados`).
+  - **En el panel**, la pestaña "Esperan aviso (N)" lista los productos que la gente
+    espera, cuántas personas y desde cuándo, con el enlace a la página
+    (`GET /api/admin/avisos`, `esperanAviso` en `avisos.js`): es lo que conviene volver
+    a pedir al proveedor, al día y sin armar una planilla. Solo nombres y cuentas, nada
+    de quién.
   - **Web Push sin dependencias** (`backend/src/push.js`, `node:crypto`): el cifrado
     aes128gcm (RFC 8291) y la firma VAPID (RFC 8292). Solo se le manda a los servicios de
     los navegadores (`fcm.googleapis.com`, `push.services.mozilla.com`, `push.apple.com`,
