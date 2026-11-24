@@ -2574,6 +2574,32 @@ redes/google/publicaciones.md     cuatro "Novedades" para el Perfil, con botón 
   Business Connect (businessconnect.apple.com, con un Apple ID) y deja
   corregir el horario del domingo y subir fotos. Lo hace el usuario.
 
+**Lo que se hizo el 24 de noviembre de 2026**, después de la undécima lectura
+(pedido del usuario: "hacé todo lo posible para atraer más clientes", "haz todo
+esto tú solo, no me preguntes nada"):
+
+- **En Facebook solo llegan los reels.** La página tiene 5 seguidores: las
+  publicaciones con foto llegaron a entre 1 y 7 personas cada una, y los reels,
+  que Facebook muestra a quien no sigue la página, a entre 112 y 375 (el que más,
+  "Mi mamá de la nada", 375). Las visitas desde Facebook siguieron a los reels:
+  hubo uno casi por día del 11 al 20 de noviembre y después ninguno, y Facebook
+  bajó de 72 visitas por semana a 12. **Lo que sostiene esas visitas es un reel
+  nuevo cada dos o tres días**, no otra tanda de fotos.
+- La cuarta tanda ya se había publicado entera el 13 de noviembre (su
+  `TEXTOS.md` decía "sin programar"). Se programó el único reel terminado que
+  faltaba subir, el del intercambio, para el 24 a las 22:00 y como historia
+  (ver `redes/reels/LEEME.md`). "Momentos de más actividad" de Business Suite
+  sugería las 10:00 p.m.
+- Marketplace: los 7 anuncios del 14 de noviembre tienen el precio de a2 y entre
+  1 y 8 clics cada uno (los tenis del mismo perfil, cientos). "Renovar" se
+  habilita el 29 de noviembre.
+- Perfil de Google: cuatro novedades programadas para el 2, 9, 16 y 23 de
+  diciembre (`redes/google/publicaciones.md`).
+- La portada suma a "Lo más buscado" los 11 que más subieron en Google
+  (`MAS_BUSCADOS`). `npm run indexnow`: 200, 2.823 direcciones. El sitemap se
+  volvió a enviar en Search Console (2.823 descubiertas); pedir la indexación
+  de las seis `/para/` del 22 dio "Cuota superada" otra vez.
+
 ## Bing (y lo que usan ChatGPT y Copilot para buscar)
 
 El 4 de noviembre de 2026 **Bing no tenía ninguna página del sitio**:

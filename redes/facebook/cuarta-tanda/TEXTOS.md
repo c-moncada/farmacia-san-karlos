@@ -1,7 +1,11 @@
 # Cuarta tanda: 10 publicaciones (17 al 26 de noviembre de 2026)
 
-Preparada el 13 de noviembre de 2026, **sin programar**. Una por día a las 12:00,
-como las anteriores. Si Facebook pregunta "¿Organizas un evento?", se elige
+Preparada el 13 de noviembre de 2026. **Se publicó entera ese mismo día**, de
+11:09 a 11:20, no una por día (visto en Business Suite el 24 de noviembre):
+no volver a programarla. Llegó a entre 1 y 6 personas cada una. La página tiene
+5 seguidores, y una publicación con foto casi no llega a nadie más; los reels,
+que Facebook muestra a quien no sigue la página, llegan a entre 112 y 375. La
+idea era una por día a las 12:00, como las anteriores. Si Facebook pregunta "¿Organizas un evento?", se elige
 **Realizar publicación original**.
 
 **Para qué**: cada una lleva a la página de un producto que Google ya muestra

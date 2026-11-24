@@ -42,3 +42,33 @@ Pasta y cepillos de dientes, jabones, champú, talco y desodorantes, para toda l
 ```
 
 Botón: **Más información** → `https://farmacia-san-karlos.vercel.app/catalogo/higiene-y-cuidado-personal`
+
+## Diciembre (programadas por Claude el 24 de noviembre de 2026)
+
+Las cuatro de arriba salieron el 4, el 11, el 18 y el 25 de noviembre. Estas
+cuatro quedaron programadas desde el editor del perfil, a las 12:00, con el
+botón **Más información**. Google revisa cada una antes de mostrarla. Ninguna
+dice el horario de las fiestas: todavía no se sabe.
+
+| Día | Imagen | Tema | Botón a |
+|---|---|---|---|
+| Mié 2 dic | `tercera-tanda/15-lista.jpg` | El precio a la vista | `/catalogo` |
+| Mié 9 dic | `facebook/interior.jpg` | Domicilio y envíos a San Pedro Sula | `/domicilio` |
+| Mié 16 dic | `publicaciones/05-generico.jpg` | El mismo componente, más barato | `/catalogo` |
+| Mié 23 dic | `facebook/publicacion-piel.jpg` | Para regalar | `/catalogo/cosmeticos-y-cuidado-de-la-piel` |
+
+```
+Ahora en nuestro catálogo ves el precio de cada producto y si hay, actualizado cada hora. Armá tu lista y mandánosla por WhatsApp en un solo mensaje: te la confirmamos y te la llevamos a domicilio en Tegucigalpa.
+```
+
+```
+Llevamos tu pedido a domicilio en toda Tegucigalpa y también hacemos envíos a San Pedro Sula. Escribinos por WhatsApp qué necesitás y te confirmamos el costo del envío.
+```
+
+```
+En cada medicamento de nuestro catálogo te mostramos las otras marcas y los genéricos con el mismo componente y la misma dosis, del más barato al más caro. Antes de cambiar de marca, preguntanos o consultá con tu médico.
+```
+
+```
+¿Te falta un regalo? Cremas, protectores solares y cuidado de la piel, cada uno con su precio en nuestro catálogo. Pasá a vernos al Barrio Guanacaste o pedilo por WhatsApp y te lo llevamos a domicilio en Tegucigalpa.
+```
