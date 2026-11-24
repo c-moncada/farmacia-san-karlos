@@ -413,6 +413,20 @@ export const MAS_BUSCADOS = [
   'mentis-x-24-cap',
   'tibonella-x-28-tab',
   'bolaria-16-mg-x-20-comp',
+  /* Los que más subieron del 15 al 21 de noviembre de 2026 (Search Console,
+     contra la semana anterior) y los que más cita la IA de Google. Rebasin
+     subió igual, pero es controlado; Pulmicort, agotado. */
+  'tresbiot-crema-30-g',
+  'procomil-spray-15-ml',
+  'recoveron-simple-ung-40-g',
+  'somazina-1000-x-5-amp',
+  'neurofortan-infantil-240-ml',
+  'diclosona-x-1-amp',
+  'vitamina-k-x-1-amp',
+  'astymin-3-200-ml-inyectable',
+  'dayamineral-jbe-240-ml',
+  'enterogermina-plus-x-5-ampollas',
+  'kalman-d-x-30-cap',
 ];
 
 /* El botón de la receta, igual en la vitrina y en el catálogo: un nombre por
