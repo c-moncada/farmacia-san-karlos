@@ -1,5 +1,173 @@
 # Reels de Farmacia San Karlos
 
+## La tanda del 24 de noviembre de 2026: cinco reels (`bano/`, `quinientos/`, `maleta/`, `olores/`, `emojis/`)
+
+Pedido del usuario: "Quiero que me generes 5 videos y los subas a todas las plataformas"
+("no me preguntes nada, solo hazlo"). Cinco temas nuevos, ninguno repetido de los
+anteriores, todos con lo que pidió para los videos: sin personas, comedia de la vida diaria
+con la farmacia adentro del chiste, rápidos, algo para que el que mira participe (contar,
+adivinar, decir un número) y solo la voz de Karla. Vertical, 1080 × 1920, 30 cuadros por
+segundo.
+
+| Carpeta | Tema | Dura | Lo que hace el que mira |
+|---|---|---|---|
+| `bano/` | "¿Cuántas de estas hay en tu baño?": el champú con agua, la pasta cortada con tijera, el pedacito de jabón pegado al nuevo, el rollo vacío, el cepillo que parece escoba y la gillette de papá. Giro: "si tenés las seis, ya es hora de cambiarlas", todo nuevo por menos de L 100 | 29,8 s | Cuenta las suyas |
+| `quinientos/` | "¿Cuántas cosas te llevás con 500 lempiras?": catorce cosas caen en la canasta mientras la caja suma; sobran L 31 | 29,3 s | Dice un número al principio |
+| `maleta/` | "Lo que siempre se te olvida en el viaje de diciembre": desodorante, bloqueador ("volviste como camarón"), repelente, curitas y suero "para el primero de enero". Giro: lo que nunca se olvida, cinco mudadas que no usaste | 33,3 s | Contesta con el número |
+| `olores/` | "Olores que te regresan a tu infancia", cuenta regresiva: el talco, la vaselina para la foto, el jabón Camay de la abuela, la latita de Mentolina y el Mertiolate en la raspada | 22,8 s | Contesta con el número |
+| `emojis/` | "Adiviná el producto con tres emojis": hilo dental, manteca de cacao, vitamina C, jabón para perro y, la difícil, el Tinte Caballito. Giro: "si adivinaste la cinco, sos hondureño de verdad" | 32,8 s | Cuenta cuántas le atinó |
+
+Cada carpeta tiene su `guion.mjs` (las frases, los productos con su nombre exacto del
+catálogo y su precio), su `escena.html` (el dibujo y la animación) y su `musica.mjs` (los
+efectos encima de la base). Lo que comparten está en `comun/`:
+
+- `comun/tiempos.mjs`: el cálculo de `intercambio/tiempos.mjs` sin atarlo a un guion. Cada
+  escena se revela en su palabra (`abre`), el precio cae un cuarto de segundo después
+  (`paga`) y queda a la vista al menos `RITMO.ver`. Los tiempos van en `escena.t`, no
+  mezclados con los datos (el error del `dice` de `intercambio/`).
+- `comun/voz.mjs`, `comun/video.mjs`: la voz y el video de cualquier reel de la tanda, desde
+  su carpeta. `video.mjs` saca también el `-ligero.mp4` (menos de 9,5 MB, para subir desde
+  Chrome).
+- `comun/musica.mjs`: la base (la mesa de `cinco-cosas/`, 120 pulsos, el 3-3-2) con el
+  instrumento de cada reel (marimba, campanita, tambor de acero, cajita de música) y los
+  efectos nuevos (la bisagra del botiquín, la caja registradora, el sello, la cremallera,
+  alguien que huele, el tic-tac del reloj).
+- `comun/base.js` y `comun/base.css`: la cámara, los subtítulos, el aviso de los precios y
+  el cierre (la lista con los precios, cómo pedir y la pregunta). `comun/dibujos.js`: los
+  productos sin foto propia, dibujados sin marcas.
+- `comun/reels.test.mjs`: que cada producto exista con ese nombre, que haya, que el precio
+  sea el del catálogo, que ninguno sea controlado, que la cuenta de `quinientos/` cierre
+  (469 + 31 = 500, catorce cosas) y que cada precio se alcance a leer.
+
+**Los precios son los de a2 del 24 de noviembre de 2026** (el catálogo traído ese día). Ninguno
+es medicamento con receta: higiene, cuidado personal, primeros auxilios, la vitamina C suelta
+y el suero oral. No se dice para qué sirve nada: son recuerdos, chistes y una compra.
+
+### Cómo se rehace
+
+```bash
+cd bano
+node ../comun/voz.mjs                     # la voz (una frase sola: node ../comun/voz.mjs b-champu)
+node --test ../comun/reels.test.mjs       # desde redes/reels: node --test comun/reels.test.mjs
+node ../comun/video.mjs                   # el video y el liviano
+node ../comun/video.mjs karla 0,100,300 5 216   # una hoja de contactos en cuadros/hoja.jpg
+```
+
+Antes de rehacer con otros precios: `npm run catalogo` en la raíz y `node --test
+comun/reels.test.mjs`, que avisa qué precio cambió.
+
+### Textos para publicar
+
+Los mismos en Facebook y TikTok. En YouTube, el título es la primera línea.
+
+**bano/**
+```
+¿Cuántas de estas hay en tu baño? 🚿😅 Comentá el número 👇
+
+Si tenés las seis, ya es hora de cambiarlas: todo nuevo por menos de L 100 cada uno.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Farmacia San Karlos, frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo/higiene-y-cuidado-personal
+
+(Precios del 24 de noviembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #Farmacia
+```
+
+**emojis/**
+```
+Adiviná el producto con 3 emojis 🤔 La cinco solo la sabe un hondureño de verdad. ¿Cuántas adivinaste? Comentá el número 👇
+
+Todos están en Farmacia San Karlos, con su precio en la página.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo
+
+(Precios del 24 de noviembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #Adivinanza
+```
+
+**quinientos/**
+```
+¿Cuántas cosas te llevás con L 500? 🛒 Decí tu número antes de que termine y comentalo 👇
+
+Pasta, jabón, champú, crema, algodón… todo con su precio en nuestra página.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Farmacia San Karlos, frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo
+
+(Precios del 24 de noviembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #Farmacia
+```
+
+**olores/**
+```
+Olores que te regresan a tu infancia 🥹 ¿Cuál te regresó a vos? Comentá el número 👇
+
+Todavía los encontrás en Farmacia San Karlos.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo
+
+(Precios del 24 de noviembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #Nostalgia
+```
+
+**maleta/**
+```
+Lo que SIEMPRE se te olvida en el viaje de diciembre 🧳☀️ ¿Cuál se te olvida a vos? Comentá el número 👇
+
+Pasá antes de salir o te lo llevamos: desodorante, bloqueador, repelente, curitas y suero, con su precio en nuestra página.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Farmacia San Karlos, frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo
+
+(Precios del 24 de noviembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #Vacaciones
+```
+
+### Al publicar
+
+- **La voz es de prueba**, como en los otros (el servicio de lectura en voz alta de Edge).
+  **No se oyó**: se armó midiendo y se revisó en hojas de cuadros. No sumarle música en la
+  app: cada uno trae la suya.
+- **Portada:** el primer cuadro, que ya es el titular.
+- **Instagram no**: la cuenta de la farmacia no está en ese Chrome (lo dijo el usuario el 24
+  de noviembre) y no está vinculada a la página en Business Suite ("Publicar en" ofrece
+  "Conectar Instagram"). Se suben desde el teléfono con los `-ligero.mp4` y los textos de
+  arriba, o se conecta Instagram en Business Suite y se programan desde ahí.
+
+### Dónde salió
+
+Lo programó Claude la noche del 24 al 25 de noviembre de 2026, con Claude in Chrome.
+
+| Reel | Facebook (22:00, también como historia) | TikTok (19:00, "Tu marca") | YouTube |
+|---|---|---|---|
+| `bano/` | jueves 26 de noviembre | 26 de noviembre | pendiente |
+| `emojis/` | sábado 28 de noviembre | 28 de noviembre | pendiente |
+| `quinientos/` | lunes 30 de noviembre | 30 de noviembre | pendiente |
+| `olores/` | miércoles 2 de diciembre | 2 de diciembre | pendiente |
+| `maleta/` | viernes 4 de diciembre | 4 de diciembre | pendiente |
+
+- **Facebook**: Business Suite › Crear reel, como en los anteriores (el `click` del campo de
+  archivo reemplazado antes de "Agregar video"). La descripción entra con un evento `paste`.
+  Al prender "Compartir como historia" sale un diálogo con "Compartir historias siempre" ya
+  marcado, que cambia la configuración de la página: se elige "Compartir esta historia".
+  Comprobado en Contenido › Programadas.
+- **TikTok**: en los días libres entre los catorce que ya estaban (que van en los impares). Si
+  al programar todavía revisa el contenido, ofrece solo "Publicar ahora": se cancela y se
+  espera unos minutos.
+- **YouTube**: no se pudo. El canal no está verificado y a las 0:00 del 25 seguía el tope
+  diario ("Alcanzaste el límite diario de cargas"); no quedó ningún borrador. Se propone
+  domicilio el 6 de diciembre, intercambio el 7 y estos cinco del 8 al 12, a las 7:00 p.m.,
+  con el título de la primera línea de cada texto y "#shorts".
+- El de `emojis/` se rehízo antes de subirlo: el aviso de los precios salía oscuro sobre el
+  fondo oscuro (ahora va en blanco).
+
 ## "Regalos con indirecta para el intercambio" (`intercambio/`)
 
 Vertical, 1080 × 1920, 30 cuadros por segundo, 32,8 s, solo la voz de Karla. Pedido del
