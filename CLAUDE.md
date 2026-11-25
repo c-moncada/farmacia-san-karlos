@@ -2208,6 +2208,7 @@ Instagram, la entrega a domicilio y las compras en la tienda.
   opiniones son de la familia Moncada: no se contestan ni se piden más
   (Google borra las que detecta del mismo entorno).
 - **Horario de entrega** (20 de noviembre de 2026, a pedido del usuario, que lo dio igual al de la tienda): cargado en Horario › Agregar otro horario › Entrega, lunes a sábado 8:00 a.m. a 7:00 p.m. y domingo 8:00 a.m. a 2:00 p.m. Quedó pendiente de revisión de Google. El editor se abre desde `business.google.com/u/0/locations` (el lápiz); `business.google.com/edit/l/…` lleva a un selector de cuentas que no termina.
+- **Productos en el Perfil: no se pueden cargar** (24 de noviembre de 2026, se intentó a pedido del usuario). El editor existe (`google.com/local/business/13112832910335736286/editprofile/products`) pero sale vacío y sin botón de agregar, y en el panel del perfil no está "Editar productos": Google no lo ofrece para este perfil (farmacia en Honduras, como Merchant Center). La lista que se iba a cargar eran 26 de cosmética, higiene y primeros auxilios con foto propia, precio y existencia, sin medicamentos ni suplementos (Google los restringe en las fichas gratis) ni fórmulas, biberones o papillas (código de sucedáneos de la leche materna). Si un día aparece el botón, se rearma con ese criterio.
 - La visión general de IA también daba un segundo teléfono, 9464-6077, que no
   está en el perfil ni en el sitio.
 
