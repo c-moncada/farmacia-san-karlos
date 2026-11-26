@@ -2491,6 +2491,12 @@ el 13 y Vercel, leídos en Chrome).
 - Vercel, 7 días (16 al 23): 165 visitantes (−12 %), 223 páginas vistas (−32 %), 80 % de rebote. **Google 87 (68 en la lectura anterior) y Facebook 12 (72)**: la baja de Facebook coincide con el fin de las publicaciones programadas (la última fue el 16) y con que el Marketplace del 14 ya pasó. Más vistas: la portada 13, `/catalogo` 12, Bolaria 11, Naftalina 5, y `/para/gripe-y-alergia`, Nivea Sun 50 y Pedialyte Uva con 4. Honduras 64 %, Estados Unidos 25 %. 89 % en el teléfono.
 - Para leer: comparar dos semanas por URL es `&start_date=20261115&end_date=20261121&compare_start_date=20261108&compare_end_date=20261114` (con `breakdown=page`, `query`, `country`, `device` o `sap`, que es "Aparición en búsquedas"). Vercel Analytics está en `vercel.com/c-moncadas-projects/farmacia-san-karlos/analytics` (con `/c-moncada/` da 404).
 
+**Duodécima lectura** (26 de noviembre de 2026: Search Console con datos hasta el 24 y Vercel de 7 días, leídos en Chrome).
+
+- Del 18 al 24 contra el 11 al 17: **80 clics contra 53 (+51 %)**, 4.790 impresiones contra 3.620, CTR 1,7 % contra 1,5 %, posición 8,8 contra 9,1. La mejor semana desde que hay datos; el 23 de noviembre, 19 clics, el récord de un día. Por día: 616, 610, 694, 655, 558, 828 y 832 impresiones, con 15, 5, 7, 7, 17, 19 y 10 clics. 28 días: 236 clics, 15 mil impresiones, posición 9,1.
+- Los clics los subieron los productos: la portada bajó (4 clics contra 8, con 551 impresiones y posición 3,4). Con 2 o 3 clics cada uno: Camay jabón, Higastion, Jardianz 25, Cyclo 3 Forte, Naftalina, NAN Soya, Mentis, Microdyn y Jabón Creolina. 1.352 páginas con impresiones. Consultas con clic: "farmacia san carlos" (3, posición 2), "farmacia san karlos" (2), enantyum bebible, traxil 1 mg, metrozan, piedra de alumbre.
+- Vercel, 7 días (19 al 26): 150 visitantes (−26 %), 198 páginas vistas (−43 %), 82 % de rebote. Google 83 (87 la semana anterior), Facebook 3 (12) e Instagram 2. **Lo que bajó es lo de Facebook**: Google se mantiene. Más vistas: la portada 12, `/catalogo` 9, Naftalina 6, `/para/gripe-y-alergia` 5, Cyclo 3 Forte 4. Honduras 71 %, Estados Unidos 24 %; 85 % en el teléfono.
+
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
 (`paginaDeProducto`, `fichas-html.js`), y su descripción dice "Precio de
