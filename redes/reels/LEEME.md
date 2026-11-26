@@ -145,13 +145,13 @@ Pasá antes de salir o te lo llevamos: desodorante, bloqueador, repelente, curit
 
 Lo programó Claude la noche del 24 al 25 de noviembre de 2026, con Claude in Chrome.
 
-| Reel | Facebook (22:00, también como historia) | TikTok (19:00, "Tu marca") | YouTube |
+| Reel | Facebook (22:00, también como historia) | TikTok (19:00, "Tu marca") | YouTube (19:00, programado el 25 de noviembre) |
 |---|---|---|---|
-| `bano/` | jueves 26 de noviembre | 26 de noviembre | pendiente |
-| `emojis/` | sábado 28 de noviembre | 28 de noviembre | pendiente |
-| `quinientos/` | lunes 30 de noviembre | 30 de noviembre | pendiente |
-| `olores/` | miércoles 2 de diciembre | 2 de diciembre | pendiente |
-| `maleta/` | viernes 4 de diciembre | 4 de diciembre | pendiente |
+| `bano/` | jueves 26 de noviembre | 26 de noviembre | 8 de diciembre |
+| `emojis/` | sábado 28 de noviembre | 28 de noviembre | 9 de diciembre |
+| `quinientos/` | lunes 30 de noviembre | 30 de noviembre | 10 de diciembre |
+| `olores/` | miércoles 2 de diciembre | 2 de diciembre | 11 de diciembre |
+| `maleta/` | viernes 4 de diciembre | 4 de diciembre | 12 de diciembre |
 
 - **Facebook**: Business Suite › Crear reel, como en los anteriores (el `click` del campo de
   archivo reemplazado antes de "Agregar video"). La descripción entra con un evento `paste`.
@@ -164,7 +164,8 @@ Lo programó Claude la noche del 24 al 25 de noviembre de 2026, con Claude in Ch
 - **YouTube**: no se pudo. El canal no está verificado y a las 0:00 del 25 seguía el tope
   diario ("Alcanzaste el límite diario de cargas"); no quedó ningún borrador. Se propone
   domicilio el 6 de diciembre, intercambio el 7 y estos cinco del 8 al 12, a las 7:00 p.m.,
-  con el título de la primera línea de cada texto y "#shorts".
+  con el título de la primera línea de cada texto y "#shorts". Así quedó: los siete se
+  programaron el 25 de noviembre (domicilio e intercambio por la tarde, estos cinco a la noche).
 - El de `emojis/` se rehízo antes de subirlo: el aviso de los precios salía oscuro sobre el
   fondo oscuro (ahora va en blanco).
 
