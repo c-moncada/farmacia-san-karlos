@@ -357,7 +357,9 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
   html += '<div class="ficha-grid">';
   html += htmlDeFotoGrande(nombre, foto, tipo);
   html += '<div class="ficha-texto">';
-  html += `<h1>${escapar(nombre)}</h1>`;
+  /* El nombre y el precio van juntos en la cabeza: en el teléfono, al lado de
+     la foto (o del icono), para que arriba entre todo. */
+  html += `<div class="ficha-cabeza"><h1>${escapar(nombre)}</h1>`;
   /* El precio (el que paga el cliente, con ISV) y si hay según a2, en un solo
      renglón: con uno más, en el teléfono el botón de WhatsApp se salía de la
      primera pantalla. La etiqueta es la de las listas. "No disponible" lleva
@@ -374,25 +376,53 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
   }
   const precioTexto = precio ? precioEscrito(precio) : '';
   const precioHtml = precio ? `<strong class="ficha-precio">${escapar(precioTexto)}</strong>` : '';
-  if (precioHtml || estado) html += `<p class="ficha-existencia">${precioHtml}${estado}</p>`;
   /* Los botones van pegados al nombre, antes de la nota y del texto de
      siempre. Con la nota arriba, en el teléfono el de WhatsApp quedaba fuera
      de la primera pantalla en 9 de cada 10 páginas con nota (medido el 27 de
      octubre de 2026 en 360×660 y 390×664), y casi todos llegan desde Google
      en el teléfono. Si algo se agrega entre el nombre y los botones, hay que
-     volver a medir. */
-  html += '<div class="ficha-acciones">';
+     volver a medir. Desde el 28 de noviembre de 2026 van en una caja, con los
+     accesos abajo, y enseguida la descripción: en el teléfono entra todo en
+     la primera pantalla. */
+  if (precioHtml || estado) html += `<p class="ficha-existencia">${precioHtml}${estado}</p>`;
+  html += '</div><div class="ficha-acciones">';
   /* Un enlace de verdad a WhatsApp, con el producto ya escrito: funciona sin
-     JavaScript. Acá sí cabe, porque es uno solo y no 2.860. */
+     JavaScript. Acá sí cabe, porque es uno solo y no 2.860. En el teléfono va
+     a media fila y se ve solo la primera palabra ("Preguntar"): el resto
+     queda para el lector de pantalla y en el texto de la página. */
+  const [preguntar, ...porDonde] = FICHAS.productoPreguntar.split(' ');
   html +=
     `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensajeProducto(nombre)))}" target="_blank" rel="noopener">` +
-    `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoPreguntar)}</a>`;
+    `${icono('', ICONO_WHATSAPP)}<span>${escapar(preguntar)}<span class="ficha-resto"> ${escapar(porDonde.join(' '))}</span></span></a>`;
   /* Para armar la lista de a varios, como en el catálogo: la guarda el mismo
      lista-consulta.js, en el mismo lugar del navegador. */
   html +=
     `<button type="button" class="btn btn-s ficha-agregar" data-nombre="${escapar(nombre)}"` +
     `${precioTexto ? ` data-p="${escapar(precioTexto)}"` : ''}` +
     ` aria-label="${escapar(CATALOGO.listaAgregar)}"></button>`;
+  /* Mandárselo a alguien (wa.me sin número abre la lista de contactos), con
+     el precio si es de los que se anuncian, y el recordatorio para volver a
+     pedirlo, que necesita JavaScript (catalogo/recordatorio.js) y por eso
+     viene escondido. Son los accesos de la caja, debajo de los dos botones:
+     al pie de todo, en el teléfono quedaban fuera de la pantalla (28 de
+     noviembre de 2026). Después de los botones y no antes, para no bajar el
+     de WhatsApp. */
+  const compartir = FICHAS.productoCompartirTexto(nombre, NO_EN_VITRINA.test(claveDe(nombre, nota)) ? '' : precioTexto, `${SITIO}${ruta}`);
+  html +=
+    /* Si no hay: "Avisame cuando llegue" va primero. Escrito, es un mensaje a
+       la farmacia y avisa una persona; donde el navegador recibe
+       notificaciones, catalogo/avisos.js lo cambia por el aviso automático.
+       Solo si el dato es de a2 (`hay === false`): el aviso sale cuando a2 dice
+       que volvió a haber, y un "posiblemente agotado" sin dato de a2 no lo
+       diría nunca. */
+    '<p class="ficha-mas">' +
+    (hay === false || agotado
+      ? `<a${hay === false ? ' class="ficha-avisame"' : ''} href="${escapar(enlaceWhatsApp(mensajeAvisame(nombre)))}" target="_blank" rel="noopener">` +
+        `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoAvisame)}</a>`
+      : '') +
+    `<a href="https://wa.me/?text=${escapar(encodeURIComponent(compartir))}" target="_blank" rel="noopener">` +
+    `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoCompartir)}</a>` +
+    `<button type="button" class="ficha-recordar" hidden>${icono('', ICONO_CALENDARIO)}${escapar(FICHAS.productoRecordar)}</button></p>`;
   html += '</div>';
   /* Lo que la farmacia escribió sobre este producto en el panel, si lo hizo:
      es lo único de la página que no se repite en las otras 2.859. Cada
@@ -412,26 +442,6 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
       suyas.map((necesidad) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.frase)}</a>`).join(' · ') +
       '</p>';
   }
-  /* Mandárselo a alguien (wa.me sin número abre la lista de contactos), con
-     el precio si es de los que se anuncian, y el recordatorio para volver a
-     pedirlo, que necesita JavaScript (catalogo/recordatorio.js) y por eso
-     viene escondido. */
-  const compartir = FICHAS.productoCompartirTexto(nombre, NO_EN_VITRINA.test(claveDe(nombre, nota)) ? '' : precioTexto, `${SITIO}${ruta}`);
-  html +=
-    /* Si no hay: "Avisame cuando llegue" va primero. Escrito, es un mensaje a
-       la farmacia y avisa una persona; donde el navegador recibe
-       notificaciones, catalogo/avisos.js lo cambia por el aviso automático.
-       Solo si el dato es de a2 (`hay === false`): el aviso sale cuando a2 dice
-       que volvió a haber, y un "posiblemente agotado" sin dato de a2 no lo
-       diría nunca. */
-    '<p class="ficha-mas">' +
-    (hay === false || agotado
-      ? `<a${hay === false ? ' class="ficha-avisame"' : ''} href="${escapar(enlaceWhatsApp(mensajeAvisame(nombre)))}" target="_blank" rel="noopener">` +
-        `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoAvisame)}</a>`
-      : '') +
-    `<a href="https://wa.me/?text=${escapar(encodeURIComponent(compartir))}" target="_blank" rel="noopener">` +
-    `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoCompartir)}</a>` +
-    `<button type="button" class="ficha-recordar" hidden>${icono('', ICONO_CALENDARIO)}${escapar(FICHAS.productoRecordar)}</button></p>`;
   html += '</div></div></div></section>';
 
   html += '<div class="wrap">';

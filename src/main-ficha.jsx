@@ -84,16 +84,18 @@ function mostrarVecinosCercanos(contenedor) {
 }
 
 /* En la página de un producto, si la farmacia está cerrada ahora (en hora de
-   Tegucigalpa), un renglón debajo de los botones: cuándo contestan. Debajo y
-   no arriba, para no correr el de WhatsApp de la primera pantalla. */
+   Tegucigalpa), un renglón antes del horario: cuándo contestan. Va ahí,
+   debajo de la descripción, y no pegado a los botones: de noche, ahí bajaba
+   la descripción fuera de la primera pantalla del teléfono (28 de noviembre
+   de 2026). */
 function avisarSiCerrado(contenedor) {
-  const acciones = contenedor?.querySelector('.ficha-acciones');
-  const estado = acciones && estadoTienda();
+  const horario = contenedor?.querySelector('.ficha-horario');
+  const estado = horario && estadoTienda();
   if (!estado || estado.abierta) return;
   const aviso = document.createElement('p');
   aviso.className = 'ficha-cerrado';
   aviso.textContent = FICHAS.cerradoAhora(estado.cuando);
-  acciones.after(aviso);
+  horario.before(aviso);
 }
 
 /* "Instalar la app" (public/manifest.webmanifest): cuando el navegador ofrece

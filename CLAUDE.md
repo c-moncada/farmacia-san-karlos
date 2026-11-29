@@ -1625,8 +1625,9 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
 - **"Mandáselo a alguien"** en cada producto: `wa.me/?text=` sin número (WhatsApp abre los
   contactos) con el nombre, el precio y la dirección de la página. Para el que lo paga o la
   familia de afuera. Un controlado va sin el precio, como en Google.
-- Los dos van en `.ficha-mas`, debajo de todo: no mueven el botón de WhatsApp de la primera
-  pantalla.
+- Los dos van en `.ficha-mas`. Hasta el 28 de noviembre de 2026 iban al pie de todo, y en el
+  teléfono no se veían; desde ese día son los accesos de la caja de pedido, debajo de los dos
+  botones (ver "La caja de pedido en la página del producto").
 - **Seis páginas por necesidad más** (la segunda tanda del mismo día, pedido del usuario:
   "cosas que traigan clientes y que sean gratis"): `/para/planificacion-familiar` (25 ese
   día: pastillas e inyecciones anticonceptivas, condones y pruebas de embarazo),
@@ -1765,6 +1766,26 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   página a otra con su total y el micrófono aparece. **No se probó** el dictado de verdad ni
   el `.ics` en un iPhone.
 
+## La caja de pedido en la página del producto (28 de noviembre de 2026)
+
+Pedido: que "Mandáselo a alguien", "Recordármelo" e "Instalar la app" aparecieran arriba
+"porque en móvil no aparecen", con "un balance… para que siempre se muestre toda", y "siempre
+se debe de mostrar la descripción del producto también".
+
+- **La caja** (`.ficha-acciones`): una placa con los dos botones y, debajo de una línea, los
+  accesos (`.ficha-mas`): cuadros iguales con el icono arriba (el aviso, mandárselo, el
+  recordatorio, instalar). Con cuatro, en el teléfono el cuarto ("Instalar") va debajo a lo
+  ancho (`:nth-child(4)`); el aviso guardándose o guardado ocupa la fila. El nombre y el precio
+  van juntos en `.ficha-cabeza`, y la descripción (nota o texto de siempre) justo después de la caja.
+- **En el teléfono la foto va al lado del nombre** (`clamp(108px,34vw,160px)`; sin foto, el
+  icono de 88), no a todo el ancho: así no entraba todo. `.ficha-texto` va con
+  `display:contents`, así que ahí adentro los márgenes no se pliegan. Los botones van a media
+  fila: "Preguntar" (" por WhatsApp" en `.ficha-resto`, solo para el lector de pantalla) y
+  "Agregar". Las migas, en un renglón con "…". "Ahora estamos cerrados…" va antes del horario.
+- Medido con puppeteer, de noche, en 360×660 y 390×664: los accesos terminan entre 403 y 526 px y
+  la descripción empieza entre 441 y 564 (de 4 a 9 renglones a la vista), también con foto,
+  nota, "No disponible" y cuatro accesos. En 320×568 no entra todo. **No se probó en un teléfono.**
+
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
 Pedido: "que el catálogo se pueda indexar por producto". Con los 2.860 en una
@@ -1818,7 +1839,8 @@ se hidrate sin saber en qué página está.
   Ahora termina en 382 px en 360×660 (mediana) y en 563 en el peor caso, con
   foto, nota y etiqueta. El 87% de las impresiones de Search Console es en
   el teléfono: si algo se agrega entre el nombre y los botones, hay que
-  volver a medir.
+  volver a medir. Desde el 28 de noviembre de 2026 los dos botones van en la
+  caja de pedido, con los accesos debajo (ver su sección).
 - "Agregar a tu lista", la misma lista de `/catalogo`.
 - La foto si alguien la aprobó: siempre la de 400 (es la misma dirección
   con `.400.` en vez de `.200.`; Open Food Facts genera siempre los dos
@@ -1829,7 +1851,9 @@ se hidrate sin saber en qué página está.
   usuario las vio "muy chiquitas". Con los botones pegados al nombre (ver
   arriba), el de WhatsApp entra en la primera pantalla también con foto.
   Sin foto, el recuadro del tipo de producto sigue chico (`:empty`): un icono
-  no dice nada que el nombre no diga.
+  no dice nada que el nombre no diga. **En el teléfono, desde el 28 de
+  noviembre de 2026, la foto va al lado del nombre** y no a todo el ancho
+  (ver "La caja de pedido en la página del producto").
 - Sus doce vecinos en la categoría ("Más en Cuidado del bebé"), en orden
   alfabético aunque la lista de la categoría vaya por ventas: así casi
   siempre son el mismo producto en otra presentación. De paso, cada producto

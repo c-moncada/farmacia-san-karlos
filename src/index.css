@@ -1204,8 +1204,14 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-precio{font-size:1.55rem;font-weight:800;line-height:1.1;letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;color:var(--tinta)}
 .ficha-existencia{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:60ch;
-  margin:0 0 14px;color:var(--tinta-2);font-size:.95rem}
-.ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+  margin:0;color:var(--tinta-2);font-size:.95rem}
+/* La caja de pedido: los dos botones y, abajo, los accesos (el aviso,
+   mandárselo a alguien, el recordatorio, instalar la app), juntos en una
+   placa. Con los accesos al pie de la página, en el teléfono quedaban fuera
+   de la pantalla (28 de noviembre de 2026). */
+.ficha-acciones{display:flex;flex-wrap:wrap;gap:12px;max-width:34rem;margin:22px 0 24px;padding:16px;
+  background:var(--placa);border-radius:var(--radio);box-shadow:var(--sombra)}
+.ficha-acciones>.btn{flex:1 1 auto}
 /* El botón que lo suma a la lista, al lado de WhatsApp. Como el "Agregar" de
    cada renglón, lo que se ve lo pone el CSS según aria-pressed; el nombre
    para el lector de pantalla es su aria-label. */
@@ -1220,19 +1226,25 @@ html.con-lista #pie footer{padding-bottom:88px}
 .ficha-horario{margin:18px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
 .ficha-horario a{font-weight:650;white-space:nowrap}
 /* "Ahora estamos cerrados…", con el taco madera del estado "Cerrado". */
-.ficha-cerrado{margin:12px 0 0;padding-left:18px;max-width:60ch;color:var(--tinta-2);font-size:.92rem;font-weight:550;
+.ficha-cerrado+.ficha-horario{margin-top:6px}
+.ficha-cerrado{margin:18px 0 0;padding-left:18px;max-width:60ch;color:var(--tinta-2);font-size:.92rem;font-weight:550;
   background:linear-gradient(var(--cerrado),var(--cerrado)) 0 .45em/9px 9px no-repeat}
 .ficha-para{margin:10px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}
 .ficha-para a{font-weight:650}
-/* Mandárselo a alguien y el recordatorio: dos pastillas chicas, del verde
-   claro de "Agregar", debajo de todo. */
-.ficha-mas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.ficha-mas a,.ficha-mas button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;text-align:left;
+/* Los accesos: cuadros iguales del verde claro de "Agregar", con el icono
+   arriba y el nombre abajo, como los de una aplicación. Si no entran todos en
+   la fila (cuatro en un teléfono chico), el último baja a la suya. */
+.ficha-mas{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;margin:0;padding-top:12px;border-top:1px solid var(--linea)}
+.ficha-mas a,.ficha-mas button{flex:1 1 0;min-width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;min-height:44px;padding:9px 4px;text-align:center;line-height:1.18;text-wrap:balance;
   border:0;border-radius:var(--radio-ctl);background:var(--verde-tenue);color:var(--verde);
-  font:inherit;font-size:.92rem;font-weight:650;text-decoration:none;cursor:pointer;transition:background-color .2s ease}
-.ficha-mas svg{width:18px;height:18px;flex:none}
+  font:inherit;font-size:.78rem;font-weight:650;text-decoration:none;cursor:pointer;transition:background-color .2s ease}
+.ficha-mas svg{width:22px;height:22px;flex:none}
 .ficha-mas [hidden]{display:none}
 .ficha-mas button:disabled{cursor:default}
+/* Guardándose o guardado, el aviso es una frase entera: ocupa la fila, con
+   el icono al lado. */
+.ficha-mas .ficha-avisar:disabled{flex-basis:100%;flex-direction:row;text-align:left}
 @media(hover:hover) and (pointer:fine){ .ficha-mas a:hover,.ficha-mas button:hover{background:#CFE3D7} }
 .nec-enlaces{margin-top:var(--aire-corto)}
 
@@ -1277,14 +1289,43 @@ html.con-lista #pie footer{padding-bottom:88px}
 }
 
 @media(max-width:640px){
-  /* En el teléfono, el recuadro sin foto va arriba y chico, como el icono de
-     una aplicación. La foto va a todo el ancho, como en cualquier tienda,
-     pero con la altura topada: el nombre y el botón de WhatsApp tienen que
-     seguir entrando en la primera pantalla. */
-  .ficha-grid{grid-template-columns:1fr;gap:18px}
-  .ficha-foto{width:88px}
-  .ficha-foto:not(:empty){width:100%;aspect-ratio:auto;height:clamp(220px,36vh,300px)}
-  .ficha-acciones .btn{flex:1 1 100%}
+  /* En el teléfono, arriba tiene que entrar todo: la foto (o el icono), el
+     nombre, el precio, los botones, los accesos y la descripción (28 de
+     noviembre de 2026). Con la foto a todo el ancho no entraba: va al lado
+     del nombre y el precio, como en una lista de productos, y el recuadro
+     sin foto, chico como el icono de una aplicación. .ficha-texto se deshace
+     (display:contents) para que sus partes caigan en la grilla: la cabeza al
+     lado de la foto y lo demás debajo, a lo ancho. */
+  .ficha-hero{padding-top:18px}
+  .migas{margin-bottom:12px}
+  .ficha-grid{gap:0 14px}
+  .ficha-texto{display:contents}
+  .ficha-texto>*{grid-column:1/-1}
+  .ficha-foto{grid-row:1;width:88px}
+  .ficha-foto:not(:empty){width:clamp(108px,34vw,160px)}
+  .ficha-foto img{padding:6px}
+  .ficha-texto>.ficha-cabeza{grid-row:1;grid-column:2;align-self:center}
+  /* A este tamaño, al lado de la foto entra una palabra de 14 letras
+     ("Enterogermina", "Ciprofloxacina") sin partirse. */
+  .ficha-texto h1{font-size:1.4rem;margin-bottom:8px}
+  .ficha-precio{font-size:1.35rem}
+  .ficha-nota,.ficha-texto .lead{font-size:1rem}
+  /* Con el aviso y "Instalar la app" son cuatro accesos y no entran en una
+     fila: el cuarto (siempre "Instalar", que llega último) va debajo, a lo
+     ancho y bajo, con el icono al lado. */
+  .ficha-mas>:nth-child(4){flex-basis:100%;flex-direction:row;gap:8px;padding:8px 12px}
+  /* En la caja, los dos botones a media fila: el de WhatsApp dice solo
+     "Preguntar" (el resto queda para el lector de pantalla) y el otro,
+     "Agregar". Donde ni así entran (320 px), bajan uno debajo del otro. */
+  .ficha-acciones{padding:14px;margin-top:16px}
+  .ficha-acciones>.btn{flex:1 1 0;padding:0 12px}
+  .ficha-resto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ficha-agregar::after{content:"Agregar";content:"Agregar" / ""}
+  .ficha-agregar[aria-pressed="true"]::after{content:"Agregado";content:"Agregado" / ""}
+  /* Las migas en un solo renglón: la última, si no entra, termina en "…". */
+  .migas ol{flex-wrap:nowrap}
+  .migas li:last-child,.migas li:last-child a{min-width:0}
+  .migas li:last-child a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 
 /* ---- al dedo: tamaños ----
