@@ -127,6 +127,42 @@ function ofrecerInstalar(contenedor) {
   return () => window.removeEventListener('beforeinstallprompt', alOfrecer);
 }
 
+/* La foto del producto en grande: un toque en la foto la abre en el visor de
+   la galería de la portada (los estilos .lightbox de Lightbox.jsx), con la
+   misma foto de 400 que ya está cargada. El <dialog> pone Escape, el "Atrás"
+   del teléfono y la vuelta del foco; cualquier toque adentro lo cierra. Sin
+   JavaScript, el enlace abre la foto sola. */
+const ICONO_CERRAR =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"' +
+  ' stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function ampliarFoto(contenedor) {
+  const enlace = contenedor?.querySelector('a.ficha-foto');
+  if (!enlace) return () => {};
+  let visor;
+  const abrir = (evento) => {
+    /* Con Ctrl, Shift o la rueda del mouse, que la abra en otra pestaña. */
+    if (evento.button || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    evento.preventDefault();
+    if (!visor) {
+      visor = document.createElement('dialog');
+      visor.className = 'lightbox lb-producto';
+      visor.setAttribute('aria-label', 'Foto ampliada');
+      visor.innerHTML = `<button class="lb-btn lb-cerrar" type="button" aria-label="Cerrar">${ICONO_CERRAR}</button><img>`;
+      const foto = visor.querySelector('img');
+      foto.src = enlace.href;
+      foto.alt = enlace.querySelector('img').alt;
+      visor.addEventListener('click', () => visor.close());
+      document.body.append(visor);
+    }
+    visor.showModal();
+  };
+  enlace.addEventListener('click', abrir);
+  return () => {
+    enlace.removeEventListener('click', abrir);
+    visor?.remove();
+  };
+}
+
 async function arrancar() {
   const contenedor = document.getElementById('catalogo');
 
@@ -152,6 +188,7 @@ async function arrancar() {
   const detenerInstalar = ofrecerInstalar(contenedor);
   /* "Avisame cuando llegue" automático, en los productos que no hay. */
   const detenerAvisos = iniciarAvisos(contenedor);
+  const detenerFoto = ampliarFoto(contenedor);
   completarBusqueda404(contenedor);
   avisarSiCerrado(contenedor);
   mostrarChipActual();
@@ -165,6 +202,7 @@ async function arrancar() {
     detenerRecordatorio();
     detenerInstalar();
     detenerAvisos();
+    detenerFoto();
   });
 }
 

@@ -1854,6 +1854,16 @@ se hidrate sin saber en qué página está.
   no dice nada que el nombre no diga. **En el teléfono, desde el 28 de
   noviembre de 2026, la foto va al lado del nombre** y no a todo el ancho
   (ver "La caja de pedido en la página del producto").
+  **Se abre en grande al tocarla** (29 de noviembre de 2026, pedido del
+  usuario): el recuadro con foto es un enlace a la misma foto, con una lupa
+  en la esquina (`a.ficha-foto::after`), y `ampliarFoto` (`main-ficha.jsx`)
+  la abre en un `<dialog>` con los estilos del visor de la galería
+  (`.lightbox` y `.lb-producto`): lo más grande que entra debajo de la cruz,
+  hasta 720 px. Se cierra con un toque, la cruz, Escape o "Atrás"; con Ctrl
+  abre la foto en otra pestaña y, sin JavaScript, la foto sola. En 360×660
+  pasa de 122 a 336 px de ancho. Las fotos son de 400 px: en la computadora
+  se ven algo suaves. Para verlas nítidas más grandes habría que recortarlas
+  otra vez de los originales, que traen los precios a mano.
 - Sus doce vecinos en la categoría ("Más en Cuidado del bebé"), en orden
   alfabético aunque la lista de la categoría vaya por ventas: así casi
   siempre son el mismo producto en otra presentación. De paso, cada producto

@@ -621,6 +621,10 @@ export const FICHAS = {
   productoRecordar: 'Recordármelo en un mes',
   /* Solo aparece cuando el navegador ofrece instalar la página (main-ficha.jsx). */
   instalarApp: 'Instalar la app',
+  /* La foto del producto es un enlace a sí misma: un toque la abre en grande
+     (main-ficha.jsx). Es el nombre del enlace para el lector de pantalla; a la
+     vista, la lupa de la esquina. */
+  verFotoGrande: 'Ver la foto más grande',
   /* Debajo de los botones, solo si la farmacia está cerrada en ese momento
      (lo calcula el navegador, en hora de Tegucigalpa): que quien escribe de
      noche sepa cuándo le contestan. */

@@ -573,6 +573,11 @@ header.pegado .nav{height:62px}
 .lb-prev{left:max(22px,env(safe-area-inset-left,0px));top:50%;margin-top:-24px}
 .lb-sig{right:max(22px,env(safe-area-inset-right,0px));top:50%;margin-top:-24px}
 @media(max-width:600px){.lb-prev{left:10px}.lb-sig{right:10px}.lb-btn{width:44px;height:44px}}
+/* La foto de un producto (ampliarFoto, main-ficha.jsx): lo más grande que
+   entra debajo de la cruz, con el mismo aire abajo, hasta 720 px. Las fotos
+   propias son de 400: más grandes se ven algo suaves, pero se lee la caja. */
+.lb-producto img{position:absolute;inset:76px 0;width:calc(100% - 24px);height:calc(100% - 152px);
+  max-width:720px;max-height:720px;margin:auto;object-fit:contain}
 
 /* ---- footer ----
    Cierra con el logo grande, en claro. En el catálogo arranca con la cenefa. */
@@ -1191,6 +1196,13 @@ html.con-lista #pie footer{padding-bottom:88px}
    (13 de octubre de 2026). Sin foto, el icono sigue chico: no dice nada que
    el nombre no diga. */
 .ficha-foto:not(:empty){width:clamp(240px,28vw,360px)}
+/* La foto es un enlace a sí misma: un toque la abre en grande, en el visor de
+   la galería (ampliarFoto, main-ficha.jsx; sin JavaScript, la foto sola). La
+   lupa de la esquina avisa que se puede (29 de noviembre de 2026). */
+a.ficha-foto{position:relative;cursor:zoom-in}
+a.ficha-foto::after{content:"";position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:var(--radio-ctl);
+  background:var(--verde-tenue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322604A' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.3 16.3 21 21M11 8v6M8 11h6'/%3E%3C/svg%3E") center/18px no-repeat}
+@media(hover:hover) and (pointer:fine){ a.ficha-foto:hover::after{background-color:#CFE3D7} }
 /* Más chico que el titular de las otras páginas: es un nombre de producto,
    a veces de cuarenta letras, no una frase. */
 .ficha-texto h1{font-size:clamp(1.9rem,3.6vw,2.85rem);max-width:24ch;margin-bottom:14px;overflow-wrap:anywhere}

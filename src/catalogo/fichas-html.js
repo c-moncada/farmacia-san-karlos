@@ -200,13 +200,16 @@ function vecinos(grupo, indice) {
    Acá va siempre la de 400: la foto se ve de 240 a 360px de ancho (en el
    teléfono, todo el ancho), y la de 200 se veía borrosa hasta en una
    pantalla común. La de 200 queda para las listas. Si la dirección no tiene
-   esa forma, va la que hay. */
+   esa forma, va la que hay.
+
+   Con foto, el recuadro es un enlace a la misma foto: con JavaScript la abre
+   en grande en el visor (ampliarFoto, main-ficha.jsx); sin él, la foto sola. */
 function htmlDeFotoGrande(nombre, foto, tipo) {
   if (!foto) return `<div class="ficha-foto" data-tipo="${tipo}"></div>`;
-  const grande = fotoGrande(foto);
+  const grande = escapar(fotoGrande(foto));
   return (
-    `<div class="ficha-foto" data-tipo="${tipo}"><img src="${escapar(grande)}"` +
-    ` alt="${escapar(nombre)}" width="400" height="400" fetchpriority="high" decoding="async"></div>`
+    `<a class="ficha-foto" data-tipo="${tipo}" href="${grande}" aria-label="${escapar(FICHAS.verFotoGrande)}">` +
+    `<img src="${grande}" alt="${escapar(nombre)}" width="400" height="400" fetchpriority="high" decoding="async"></a>`
   );
 }
 
