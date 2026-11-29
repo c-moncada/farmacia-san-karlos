@@ -104,6 +104,12 @@ export const NEGOCIO = {
       ['Domingo', '8:00 a.m. a 2:00 p.m.'],
     ],
   },
+  /* Lo que cobra la farmacia por llevar un pedido dentro de Tegucigalpa. Lo
+     dijo el usuario el 28 de noviembre de 2026 ("es lo que hemos estado
+     cobrando"), con un pedido: "que siempre consulten". Por eso todo texto que
+     lo nombra pide confirmarlo al pedir. A San Pedro Sula no aplica: ese costo
+     no se pasó. */
+  envio: 'L 90',
   descripcionCorta:
     'Tu farmacia de barrio en Barrio Guanacaste, Tegucigalpa. Medicamentos, cosméticos y cuidado personal, con atención de verdad.',
   descripcionSeo:
@@ -179,7 +185,7 @@ export const PREGUNTAS = [
   },
   {
     q: '¿Hacen entregas a domicilio?',
-    r: `Sí, a toda Tegucigalpa, hasta tu puerta, y también hacemos envíos a San Pedro Sula. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con tu colonia o tu ciudad y te confirmamos el costo del envío.`,
+    r: `Sí, a toda Tegucigalpa, hasta tu puerta, y también hacemos envíos a San Pedro Sula. En Tegucigalpa el envío cuesta ${NEGOCIO.envio}: confirmalo siempre al hacer tu pedido. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con tu colonia o tu ciudad.`,
   },
   /* La del botón "Mandanos la foto de tu receta" de la vitrina y del
      catálogo (7 de noviembre de 2026). */
@@ -514,7 +520,7 @@ export const CATALOGO = {
   listaTotal: 'Total',
   listaTotalParcial: 'Total de lo que tiene precio',
   listaTotalAviso: (sinPrecio) =>
-    `Con los precios de la página. ${sinPrecio ? `${sinPrecio === 1 ? 'El que falta te lo dicen' : 'Los que faltan te los dicen'} por WhatsApp, junto con` : 'Te confirmamos por WhatsApp'} si hay y el costo del envío.`,
+    `Con los precios de la página. ${sinPrecio ? `${sinPrecio === 1 ? 'El que falta te lo dicen' : 'Los que faltan te los dicen'} por WhatsApp, junto con` : 'Te confirmamos por WhatsApp'} si hay y el envío (en Tegucigalpa, ${NEGOCIO.envio}).`,
   /* El renglón del total en el mensaje: lo escribe el cliente. */
   listaTotalMensaje: (total, sinPrecio) =>
     sinPrecio ? `Total según la página, sin lo que no tiene precio: ${total}` : `Total según la página: ${total}`,
@@ -592,7 +598,7 @@ export const FICHAS = {
       : `${producto} está en el catálogo de ${donde}. Escribinos y te decimos al momento el precio y si lo tenemos.`;
   },
   /* Sin punto después del domingo: el de "p.m." ya cierra la oración. */
-  productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto} Llevamos pedidos a domicilio.`,
+  productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto} Llevamos pedidos a domicilio: en ${NEGOCIO.direccion.ciudad}, el envío cuesta ${NEGOCIO.envio} (confirmalo al pedir).`,
   productoPreguntar: 'Preguntar por WhatsApp',
   /* Al lado de "Cómo llegar": en el Perfil de Google las llamadas (65) le
      ganan a los chats (38), y en el teléfono es un toque. */
@@ -709,18 +715,20 @@ export function introCategoria(categoria) {
    portada solo contestaba en una pregunta. La arma catalogo/fichas-html.js
    como texto, con la plantilla de las fichas. Todo lo que dice sale de lo ya
    confirmado (PREGUNTAS, el horario): toda Tegucigalpa y envíos a San Pedro
-   Sula (13 de noviembre de 2026); no nombra costo de envío, tiempos ni
-   formas de pago porque la farmacia todavía no los pasó. Cuando los pase,
-   van acá. Ningún código del navegador lee este objeto.
+   Sula (13 de noviembre de 2026) y el costo en Tegucigalpa, NEGOCIO.envio
+   (28 de noviembre de 2026), siempre con "confirmalo al pedir". No nombra
+   tiempos, formas de pago ni el costo a San Pedro Sula porque la farmacia
+   todavía no los pasó. Cuando los pase, van acá. Ningún código del navegador
+   lee este objeto.
 --------------------------------------------------------------------------- */
 export const DOMICILIO = {
   ruta: '/domicilio',
   miga: 'Servicio a domicilio',
   titulo: `Farmacia a domicilio en ${NEGOCIO.direccion.ciudad}: pedí por WhatsApp — ${NEGOCIO.nombre}`,
-  descripcion: `${NEGOCIO.nombre} lleva tu pedido a domicilio a toda ${NEGOCIO.direccion.ciudad} y hace envíos a San Pedro Sula. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con lo que necesitás o la foto de tu receta y te confirmamos precio, disponibilidad y entrega.`,
+  descripcion: `${NEGOCIO.nombre} lleva tu pedido a domicilio a toda ${NEGOCIO.direccion.ciudad} por ${NEGOCIO.envio} de envío y hace envíos a San Pedro Sula. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con lo que necesitás o la foto de tu receta y te confirmamos precio, disponibilidad y entrega.`,
   h1: 'Farmacia a domicilio',
   h1Destacado: `en ${NEGOCIO.direccion.ciudad}`,
-  lead: 'Pedí por WhatsApp tus medicamentos, lo del bebé o lo que necesités, y te lo llevamos hasta tu puerta en cualquier colonia de Tegucigalpa. También hacemos envíos a San Pedro Sula.',
+  lead: `Pedí por WhatsApp tus medicamentos, lo del bebé o lo que necesités, y te lo llevamos hasta tu puerta en cualquier colonia de Tegucigalpa, por ${NEGOCIO.envio} de envío. También hacemos envíos a San Pedro Sula.`,
   boton: 'Escribinos por WhatsApp',
   catalogo: 'Ver el catálogo',
   pasosTitulo: 'Cómo pedir',
@@ -729,7 +737,7 @@ export const DOMICILIO = {
       'Escribinos',
       `Mandanos por WhatsApp al ${NEGOCIO.telefono.visible} lo que necesitás: los nombres, tu lista del catálogo o la foto de tu receta.`,
     ],
-    ['Te confirmamos', 'Te decimos al momento qué tenemos, cuánto es en total y el costo del envío.'],
+    ['Te confirmamos', `Te decimos al momento qué tenemos y cuánto es en total, con el envío (en Tegucigalpa, ${NEGOCIO.envio}).`],
     ['Te lo llevamos', 'Coordinamos con vos el lugar de entrega y te lo llevamos hasta tu puerta.'],
   ],
   pedirTitulo: 'Qué podés pedir',
@@ -745,6 +753,10 @@ export const DOMICILIO = {
       r: `A toda ${NEGOCIO.direccion.ciudad}, a cualquier colonia, y también hacemos envíos a San Pedro Sula. Decinos por WhatsApp tu colonia o tu ciudad y te confirmamos el costo del envío.`,
     },
     {
+      q: '¿Cuánto cuesta el envío?',
+      r: `En ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.envio}, a cualquier colonia. Confirmalo siempre al hacer tu pedido por WhatsApp. El de San Pedro Sula te lo decimos al momento.`,
+    },
+    {
       q: '¿A qué hora puedo pedir?',
       r: `En el horario de la farmacia: de lunes a sábado de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.domingo.cierraTexto}`,
     },
@@ -756,8 +768,9 @@ export const DOMICILIO = {
    España u otro país y pide lo que necesita su familia en Tegucigalpa
    (confirmado por el usuario el 4 de noviembre de 2026, solo en lempiras).
    Misma forma que DOMICILIO y la misma página (paginaDeServicio en
-   fichas-html.js). Solo dice lo confirmado: ni cómo se paga desde afuera ni
-   el costo del envío, que se coordinan por WhatsApp. */
+   fichas-html.js). Solo dice lo confirmado: el envío en Tegucigalpa
+   (NEGOCIO.envio, el mismo del domicilio), pero no cómo se paga desde afuera,
+   que se coordina por WhatsApp. */
 export const DESDE_AFUERA = {
   ruta: '/desde-afuera',
   miga: 'Pedidos desde afuera',
@@ -774,7 +787,7 @@ export const DESDE_AFUERA = {
       'Escribinos',
       `Mandanos por WhatsApp al +504 ${NEGOCIO.telefono.visible} lo que necesita tu familia: los nombres, la lista del catálogo o la foto de la receta.`,
     ],
-    ['Te confirmamos', 'Te decimos al momento qué tenemos y cuánto es en total, en lempiras.'],
+    ['Te confirmamos', `Te decimos al momento qué tenemos y cuánto es en total, en lempiras, con el envío (en Tegucigalpa, ${NEGOCIO.envio}).`],
     ['Lo entregamos', `Coordinamos con vos el lugar de entrega en ${NEGOCIO.direccion.ciudad}.`],
   ],
   pedirTitulo: 'Qué podés pedir',
