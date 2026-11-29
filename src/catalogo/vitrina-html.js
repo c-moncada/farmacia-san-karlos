@@ -27,6 +27,8 @@ import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
    teléfono y empujaba los otros bloques lejísimos: el resto está en el
    catálogo, y la franja dice cuántos son. */
 const VISIBLES = 6;
+/* Los de "Lo más buscado" que se ven sin abrir el "Ver más". */
+const BUSCADOS_A_LA_VISTA = 24;
 const MAXIMO = 24;
 
 /**
@@ -181,11 +183,19 @@ export function htmlDeVitrina(categorias, productos) {
     `<div class="vit-pie"><p class="vit-aviso">${escapar(VITRINA.aviso)} ${escapar(VITRINA.domicilioPregunta)} ` +
     `<a href="/domicilio">${escapar(VITRINA.domicilio)}</a>.</p>`;
   /* Los enlaces de la portada a los productos que Google más muestra (ver
-     MAS_BUSCADOS), con el estilo de las categorías de abajo. */
-  const buscados = masBuscados(productos);
+     MAS_BUSCADOS), con el estilo de las categorías de abajo. Con 54, en el
+     teléfono eran 1.700 px de enlaces antes de las preguntas: después de los
+     primeros, un "Ver más", escritos igual en el HTML. */
+  const buscados = masBuscados(productos).map((nombre) => `<a href="${rutaProducto(nombre)}">${escapar(nombre)}</a>`);
   if (buscados.length) {
     html += `<nav class="vit-categorias" aria-labelledby="vit-buscado"><p id="vit-buscado">${escapar(VITRINA.masBuscado)}</p>`;
-    html += buscados.map((nombre) => `<a href="${rutaProducto(nombre)}">${escapar(nombre)}</a>`).join('');
+    html += buscados.slice(0, BUSCADOS_A_LA_VISTA).join('');
+    if (buscados.length > BUSCADOS_A_LA_VISTA) {
+      html +=
+        `<details class="vit-mas"><summary><span class="vit-abrir">${escapar(VITRINA.verMas(buscados.length - BUSCADOS_A_LA_VISTA))}</span>` +
+        `<span class="vit-cerrar">${escapar(VITRINA.verMenos)}</span></summary>` +
+        `<div class="vit-categorias">${buscados.slice(BUSCADOS_A_LA_VISTA).join('')}</div></details>`;
+    }
     html += '</nav>';
   }
   html += `<nav class="vit-categorias" aria-labelledby="vit-otra"><p id="vit-otra">${escapar(VITRINA.otraCosa)}</p>`;

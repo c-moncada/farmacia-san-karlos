@@ -468,6 +468,10 @@ header.pegado .nav{height:62px}
   background:var(--placa);color:var(--tinta);font-size:.92rem;font-weight:600;text-decoration:none;
   box-shadow:inset 0 0 0 1px var(--linea-fuerte);transition:transform .16s var(--curva),background-color .2s ease}
 .vit-categorias a:active{transform:scale(.97)}
+/* "Lo más buscado" después de los primeros 24: el "Ver más", a lo ancho y con
+   las mismas pastillas adentro. */
+.vit-categorias .vit-mas{flex:1 1 100%;grid-column:1/-1}
+.vit-mas .vit-categorias{padding-top:10px}
 @media(hover:hover) and (pointer:fine){ .vit-categorias a:hover{background:#F1F6F2} }
 @media(max-width:899px){ .vit-bloques{grid-template-columns:1fr} }
 /* En el teléfono, dos por fila y el frente más bajo: con tres, la caja
@@ -486,6 +490,9 @@ header.pegado .nav{height:62px}
   .vit-categorias p{grid-column:1/-1}
   .vit-categorias a{padding:8px 12px;line-height:1.25}
   .vit-categorias a:last-child:nth-child(even){grid-column:1/-1}
+  /* Adentro del "Ver más" no hay título: la que va a lo ancho es la impar. */
+  .vit-mas .vit-categorias a:last-child:nth-child(even){grid-column:auto}
+  .vit-mas .vit-categorias a:last-child:nth-child(odd){grid-column:1/-1}
 }
 
 /* ---- galería ----

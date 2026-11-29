@@ -56,7 +56,7 @@ export function SchemaOrg() {
        logo: la copa cuadrada de 180 px, porque Google pide al menos 112×112. */
     image: Object.values(FOTOS).filter(existe).map((foto) => new URL(foto.src, NEGOCIO.url).href),
     logo: new URL('/apple-touch-icon.png', NEGOCIO.url).href,
-    sameAs: [NEGOCIO.instagram.url, NEGOCIO.facebook.url],
+    sameAs: [NEGOCIO.instagram.url, NEGOCIO.facebook.url, NEGOCIO.youtube.url, NEGOCIO.tiktok.url],
     /* Hasta dónde llegamos y en qué idioma atendemos: son los datos con los
        que Google decide si mostrarnos ante un "farmacia cerca de mí" hecho
        desde Tegucigalpa. */

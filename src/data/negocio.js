@@ -28,6 +28,10 @@ export const NEGOCIO = {
   facebook: {
     url: 'https://www.facebook.com/farmaciasankarlos',
   },
+  /* Con videos desde el 24 de noviembre de 2026 (los reels de redes/reels/):
+     van en el pie y en el sameAs del JSON-LD. */
+  youtube: { url: 'https://www.youtube.com/@farmaciasankarlos' },
+  tiktok: { url: 'https://www.tiktok.com/@farmaciasankarlos' },
   direccion: {
     calle: 'Avenida Gutemberg, calle principal',
     /* En minúscula porque casi siempre va en medio de la dirección
@@ -433,6 +437,28 @@ export const MAS_BUSCADOS = [
   'dayamineral-jbe-240-ml',
   'enterogermina-plus-x-5-ampollas',
   'kalman-d-x-30-cap',
+  /* Los que más subieron del 21 al 27 de noviembre de 2026 (Search Console,
+     contra la semana anterior y sin contar las citas de la IA de Google):
+     casi todos entre la posición 5 y la 16, con pocos clics o ninguno.
+     Rebasin y Traxil subieron igual, pero son controlados. */
+  'liposan-plus-20-10-x-30-tab',
+  'sulfabismuto-x-4-sobre',
+  'qlaira-x-28-comp',
+  'liposan-40-mg-x-30-comp',
+  'neumotol-bolsa-100-ml',
+  'reumapirin-forte-x-1-tab-uni',
+  'nostrila-spray-nasal-30-ml',
+  'diglet-gotas-15-ml',
+  'sulfato-ferroso-hemofer-x-100-tab',
+  'mupiral-crema-15-g',
+  'flacyrs-x-30-tab',
+  'sargenor-forte-x-10-bebibles',
+  'reumazolon-x-1-tab-uni',
+  'ivermectina-calox-x-1-tab',
+  'viusid-x-21-sobres',
+  'recoveron-n-unguento-40-g',
+  'jardianz-25-mg-x-30-tab',
+  'gabex-plus-x-30-tab',
 ];
 
 /* El botón de la receta, igual en la vitrina y en el catálogo: un nombre por
