@@ -487,6 +487,12 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
         `${escapar(FICHAS.verTodos(miles(grupo.length), categoria.nombre))}</a></p>`,
     });
   }
+  /* Un formulario de verdad que manda a /catalogo?q=…, sin JavaScript. No
+     filtra las repisas: buscar.js solo engancha #cat-buscador. El micrófono
+     se lo pone dictado.js, como a la 404. */
+  html +=
+    `<section class="ficha-buscar"><h2>${escapar(FICHAS.buscarOtro)}</h2>` +
+    `${htmlDeFormularioBuscar(CATALOGO, FICHAS.noEncontradaBoton)}</section>`;
   html += htmlDeAvisos(
     CATALOGO,
     creditosDe(

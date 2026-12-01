@@ -667,6 +667,10 @@ export const FICHAS = {
     `Pedilo a ${NEGOCIO.nombre} por WhatsApp: ${whatsapp}\n\nPrecio y si hay: ${url}`,
   /* Antes del enlace a la página de su necesidad (/para/…), si tiene. */
   productoPara: 'Mirá también:',
+  /* Al final de la página, antes de los avisos (1 de diciembre de 2026): casi
+     todos llegan desde Google buscando este producto, y si no era o necesitan
+     algo más, buscan sin volver atrás. Es el formulario de la 404. */
+  buscarOtro: '¿Buscás otro producto?',
   /* Los que el último inventario daba en 0 (src/data/agotados.txt). Ese
      corte es de un mes puntual, así que "posiblemente", y la invitación a
      preguntar igual. Sin "si no lo tenemos, lo conseguimos": el usuario

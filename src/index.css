@@ -1278,8 +1278,12 @@ a.ficha-foto::after{content:"";position:absolute;right:6px;bottom:6px;width:30px
    El buscador va primero y es un formulario de verdad: manda a
    /catalogo?q=…, sin JavaScript. */
 .ficha-404{padding-top:clamp(24px,3vw,36px)}
-.ficha-404 .cat-caja{max-width:640px;padding-right:6px}
-.ficha-404 .cat-caja .btn{min-height:44px;padding:0 18px}
+.ficha-404 .cat-caja,.ficha-buscar .cat-caja{max-width:640px;padding-right:6px}
+.ficha-404 .cat-caja .btn,.ficha-buscar .cat-caja .btn{min-height:44px;padding:0 18px}
+/* La misma caja al final de la página de un producto, con un título del
+   tamaño de los de las repisas de arriba. */
+.ficha-buscar{margin-top:clamp(28px,4vw,48px)}
+.ficha-buscar h2{margin:0 0 14px;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:800;letter-spacing:-.022em}
 .ficha-salidas{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 0;font-weight:650}
 
 /* ---- /domicilio (paginaDomicilio, en catalogo/fichas-html.js) ----
