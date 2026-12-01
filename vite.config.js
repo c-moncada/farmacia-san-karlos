@@ -15,6 +15,10 @@ export default defineConfig({
        navegador, entre el 1 de enero y el siguiente despliegue no coincidiría
        con el del HTML pre-renderizado y React avisaría del desajuste. */
     __ANIO__: new Date().getFullYear(),
+    /* La fecha de la compilación en hora de Tegucigalpa ("2026-12-01"), por la
+       misma razón: una pregunta con fecha (`hasta`, en PREGUNTAS) deja de salir
+       sola en la primera compilación después de su último día. */
+    __HOY__: JSON.stringify(new Date().toLocaleDateString('en-CA', { timeZone: 'America/Tegucigalpa' })),
     /* Qué fotos del local existen de verdad en public/img, leído al
        compilar. Las que faltan no se dibujan: antes cada una dejaba en la
        página una caja gris con "FOTO: rótulo", que el visitante leía como un

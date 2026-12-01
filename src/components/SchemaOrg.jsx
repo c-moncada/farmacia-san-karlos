@@ -71,6 +71,7 @@ export function SchemaOrg() {
     ],
     knowsLanguage: 'es-HN',
     currenciesAccepted: 'HNL',
+    paymentAccepted: NEGOCIO.pagos,
     /* El catálogo sale de las mismas categorías que la portada enlaza al pie
        de la vitrina ("¿Buscás otra cosa?"): no hay una lista para Google y
        otra para la gente. Cada una lleva su página. */

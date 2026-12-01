@@ -114,6 +114,13 @@ export const NEGOCIO = {
      lo nombra pide confirmarlo al pedir. A San Pedro Sula no aplica: ese costo
      no se pasó. */
   envio: 'L 90',
+  /* Cómo se paga, dicho por el usuario el 1 de diciembre de 2026 (las
+     tarjetas estaban en el Perfil de Google desde el 15 de octubre): en la
+     farmacia, efectivo o tarjeta de débito o de crédito; a domicilio, solo
+     efectivo o transferencia, y la transferencia antes del envío. Va al
+     JSON-LD como `paymentAccepted`; la pregunta de la tarjeta (PREGUNTAS) y la
+     del pago en /domicilio (DOMICILIO) lo dicen con palabras. */
+  pagos: 'Efectivo, tarjeta de débito, tarjeta de crédito, transferencia bancaria',
   descripcionCorta:
     'Tu farmacia de barrio en Barrio Guanacaste, Tegucigalpa. Medicamentos, cosméticos y cuidado personal, con atención de verdad.',
   descripcionSeo:
@@ -187,6 +194,17 @@ export const PREGUNTAS = [
     q: '¿A qué hora abren? ¿Abren los domingos?',
     r: 'Sí. De lunes a sábado abrimos de 8:00 a.m. a 7:00 p.m., y los domingos de 8:00 a.m. a 2:00 p.m.',
   },
+  /* Fin de año (1 de diciembre de 2026). El usuario: "ponle que sí abre y
+     luego corregimos". Son jueves y viernes, así que es el horario de siempre
+     y el "Abierto ahora" ya lo dice bien. `hasta` es el último día en que
+     sale (ver el filtro al final). Si alguno cierra o abre distinto, además de
+     esta respuesta hay que enseñárselo a estadoTienda (useEstadoTienda.js),
+     que no sabe de feriados. */
+  {
+    q: '¿Abren en Navidad y en Año Nuevo?',
+    r: `Sí. El 24, el 25 y el 31 de diciembre de 2026 y el 1 de enero de 2027 abrimos en el horario de siempre: de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}`,
+    hasta: '2027-01-01',
+  },
   {
     q: '¿Hacen entregas a domicilio?',
     r: `Sí, a toda Tegucigalpa, hasta tu puerta, y también hacemos envíos a San Pedro Sula. En Tegucigalpa el envío cuesta ${NEGOCIO.envio}: confirmalo siempre al hacer tu pedido. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con tu colonia o tu ciudad.`,
@@ -222,11 +240,22 @@ export const PREGUNTAS = [
     q: '¿Tienen Rapibac, corresponsal de Banco de Occidente o recargas?',
     r: 'Sí. Además de la farmacia tenemos Rapibac, corresponsal de Banco de Occidente y recargas Tigo y Claro, todo en el mismo lugar.',
   },
+  /* NEGOCIO.pagos, con palabras. */
+  {
+    q: '¿Puedo pagar con tarjeta?',
+    r: 'Sí. En la farmacia aceptamos tarjeta de débito y de crédito, además de efectivo. A domicilio no recibimos tarjeta: pagás en efectivo, o por transferencia antes del envío.',
+  },
   {
     q: '¿Puedo preguntar cómo tomar un medicamento?',
     r: 'Para eso estamos. Te explicamos la dosis, los horarios y las precauciones las veces que haga falta, sin apurarte.',
   },
-];
+].filter(
+  /* Las que tienen fecha (`hasta`) dejan de salir solas en la primera
+     compilación después de ese día: __HOY__ es la fecha de la compilación
+     (vite.config.js), así el HTML y el navegador dicen lo mismo. Fuera de Vite
+     (las pruebas, prerender.js) no existe, y salen todas. */
+  (pregunta) => !pregunta.hasta || typeof __HOY__ !== 'string' || pregunta.hasta >= __HOY__,
+);
 
 /* ---------------------------------------------------------------------------
    La vitrina de la portada (#vitrina, src/catalogo/vitrina-html.js)
@@ -750,9 +779,9 @@ export function introCategoria(categoria) {
    como texto, con la plantilla de las fichas. Todo lo que dice sale de lo ya
    confirmado (PREGUNTAS, el horario): toda Tegucigalpa y envíos a San Pedro
    Sula (13 de noviembre de 2026) y el costo en Tegucigalpa, NEGOCIO.envio
-   (28 de noviembre de 2026), siempre con "confirmalo al pedir". No nombra
-   tiempos, formas de pago ni el costo a San Pedro Sula porque la farmacia
-   todavía no los pasó. Cuando los pase, van acá. Ningún código del navegador
+   (28 de noviembre de 2026), siempre con "confirmalo al pedir". Cómo se paga,
+   desde el 1 de diciembre de 2026. No nombra tiempos ni el costo a San Pedro
+   Sula porque la farmacia todavía no los pasó. Cuando los pase, van acá. Ningún código del navegador
    lee este objeto.
 --------------------------------------------------------------------------- */
 export const DOMICILIO = {
@@ -789,6 +818,11 @@ export const DOMICILIO = {
     {
       q: '¿Cuánto cuesta el envío?',
       r: `En ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.envio}, a cualquier colonia. Confirmalo siempre al hacer tu pedido por WhatsApp. El de San Pedro Sula te lo decimos al momento.`,
+    },
+    /* NEGOCIO.pagos, lo de domicilio (1 de diciembre de 2026). */
+    {
+      q: '¿Cómo pago el pedido?',
+      r: 'En efectivo, o por transferencia antes del envío. A domicilio no recibimos tarjeta: con tarjeta se paga en la farmacia.',
     },
     {
       q: '¿A qué hora puedo pedir?',
