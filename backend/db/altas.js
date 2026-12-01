@@ -110,4 +110,18 @@ export const ALTAS = [
   // Va con el pañal de adulto que ya estaba, en la misma categoría.
   { nombre: 'Pañal Adulto L Pega x 10 Unid.', categoria: 'Cuidado del bebé' },
   { nombre: 'Tozz Control x 1 Blister', categoria: 'Otros productos' },
+
+  /* Lo nuevo en a2 desde el 22 de noviembre, con unidades (1 de diciembre de
+     2026). El nombre da la misma clave que el de a2, como los de arriba.
+     Quedaron afuera, para que los confirme la farmacia, los que pueden ser un
+     segundo renglón de un producto que ya está: Oddent Gingival "Naran" (pasta
+     y enjuague), Alergil "Hosp", Albendazol ASOL Susp 10 ml, Andimibe 20/10 y
+     "Nrisperaron" 3 mg. */
+  { nombre: 'Antigripal Flufin ASOL x 1 Tab. Uni.', categoria: 'Tabletas y cápsulas' },
+  // Otra marca que el Genial, que se acabó: con lo del bebé, como el chupete.
+  { nombre: 'Mordedor Agua Minitree x 1', categoria: 'Cuidado del bebé' },
+  // Desodorante en crema: con los talcos Nodor, no con las cremas de la piel.
+  { nombre: 'Nodor Crema Tarro 60G.', categoria: 'Higiene y cuidado personal' },
+  // En a2 es un renglón aparte del de 1 litro, y los dos tienen unidades.
+  { nombre: 'Alcohol Clinico 980ml', categoria: 'Primeros auxilios y material médico' },
 ];

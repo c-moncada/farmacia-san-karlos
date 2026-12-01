@@ -66,4 +66,11 @@ export const ALIAS_A2 = [
   ['ACETAMINOFEN MK GOTAS 30 ML', 'Acetaminofen MK Gotas'],
   ['COLGATE PASTA ORIG MAX PRO Y TRI 75 ML', 'Colgate Pasta Orig. Max. Pro. 75ml'],
   ['PISACAINA 2 VIAL 50 ML', 'Lidocaina 2% Vial 50ml'],
+  // a2 les puso la dosis el 25 de noviembre de 2026: el renglón de antes quedó
+  // quieto desde el 8, con las mismas unidades que el nuevo, y el sitio los
+  // mostraba con ese dato congelado. Es la dosis de cada ampolla (Voltaren 75
+  // mg en 3 ml, Enantyum 50 mg en 2 ml). Si los dos renglones siguieran vivos,
+  // se suman las unidades, como en cualquier par.
+  ['VOLTAREN 75 MG X 1 AMP UNI', 'Voltaren x 1 Amp. Uni.'],
+  ['ENANTYUM 50 MG X 1 AMP', 'Enantyum C x 1 Amp.'],
 ];
