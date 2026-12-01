@@ -951,7 +951,27 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    `alias-a2.js` y se les copió el renglón de a2 en `precios` para que salieran
    con precio en esa publicación. **Nafazol "A" quedó sin par**: la "A" que a2
    ya no dice puede ser otra fórmula, como la "D" de Carbotussin; si la
-   farmacia confirma que es el mismo, se suma el par. El bot está
+   farmacia confirma que es el mismo, se suma el par.
+   **El 1 de diciembre de 2026**, con la base otra vez: 51 renglones de a2
+   con unidades y sin producto, casi todos los del 22 (pares de
+   `alias-a2.js`, cuyo renglón viejo queda en `precios` sin uso, y los
+   dudosos). Se dieron de alta cuatro nuevos (Antigripal Flufin ASOL, con 98
+   unidades, Mordedor Minitree, Nodor Crema 60 g y Alcohol Clínico 980 ml,
+   que en a2 es otro renglón que el de 1 litro), y Voltaren y Enantyum en
+   ampolla van con su par: a2 les puso la dosis el 25 de noviembre y el sitio
+   los seguía mostrando con el dato del 8, congelado. Así se nota un
+   renombre: el renglón del sitio deja de cambiar y aparece uno nuevo con las
+   mismas unidades. **Falta que la farmacia diga** si estos son un segundo
+   renglón de uno que ya está: Oddent Gingival "Naran" en pasta y en enjuague
+   (los del sitio quedaron en 0 el 28 de noviembre y estos entraron el 1 de
+   diciembre con una unidad), Alergil "Hosp" (22 unidades, al lado del de
+   21), Albendazol ASOL Susp 10 ml (al lado del que no dice los ml), Andimibe
+   20/10 y "Nrisperaron" 3 mg (al lado de "NRisperidona", en 0), y Goifeme
+   Espuma Afeitar 14 oz, que puede ser la "Shave Cream Afeitar 14 Onzas"
+   oculta el 15 de noviembre. Hilo SAV 50 m no se sabe qué es. Las cuatro
+   altas salieron publicadas el mismo día, con su precio (`npm run indexnow`:
+   200, 2.827 direcciones). Los dos pares entran con la siguiente lectura que
+   mande la PC. El bot está
    prendido en Render desde el 14 de noviembre de 2026, **con el número de
    prueba de Meta** (ver "La prueba piloto", en "El bot"): falta el número
    propio del bot, el paso 8 de `backend/LEEME-bot.md`.
@@ -1869,6 +1889,12 @@ se hidrate sin saber en qué página está.
   siempre son el mismo producto en otra presentación. De paso, cada producto
   queda enlazado desde los de al lado: Google puede recorrer una categoría
   entera de página en página.
+- Al final, antes de los avisos, **"¿Buscás otro producto?"** (1 de diciembre
+  de 2026): el formulario de la 404 (`htmlDeFormularioBuscar`), que manda a
+  `/catalogo?q=…` sin JavaScript, con el micrófono que le pone `dictado.js`.
+  Casi todos llegan a una página de producto desde Google: si no era, o
+  necesitan algo más, buscan sin volver atrás. No filtra las repisas de la
+  página, porque `buscar.js` solo engancha `#cat-buscador`.
 
 **Desde la portada**: desde el 7 de noviembre de 2026 los enlaces a las
 categorías los da la vitrina ("¿Buscás otra cosa?", las 15); lo que sigue es
