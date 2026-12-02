@@ -858,7 +858,12 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    Metformina Denk, Nexium, Norvasc, Nifedipina Denk, Clozapina,
    Risperidona…), en la hoja "Siguientes, sin publicar" de
    `notas-propuestas-lote-12.xlsx`: el siguiente lote por ventas empieza en
-   el puesto 1208 y puede arrancar por esas.
+   el puesto 1208 y puede arrancar por esas. **16 de esas 18 entraron el 2 de
+   diciembre de 2026**, aprobadas por el usuario ("hazlo ahora"), al final de
+   `backend/db/notas.js`. Quedaron afuera N Clozapina 100 (ya tenía nota) y
+   Nebilet (ya no está en el catálogo). Con ellas, Nexium, Norvasc, Lyrica,
+   Neurontin y Medrol entran en "Mismo componente" y el buscador los
+   encuentra por su principio activo.
    **Lote 13, por impresiones** (4 de noviembre de 2026,
    `notas-propuestas-lote-13.xlsx`): de los 60 primeros sin nota de la cuarta
    lectura de Search Console, **15 listas**, aprobadas por el usuario el mismo
