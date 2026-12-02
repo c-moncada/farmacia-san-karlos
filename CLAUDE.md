@@ -1929,6 +1929,13 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   componente, no una clase). "Zithromax" se corregía a Citrolax, un laxante, y "Epamin" a
   heparina. Una pasada del corrector con todos los `ACTIVOS` que no están en ningún nombre no
   encontró otra corrección peligrosa.
+- **Las categorías también se sugieren** (`CLAVES_CATEGORIAS`, en `negocio.js`): "vitaminas",
+  "suplementos", "cosméticos", "maquillaje", "piel", "botiquín", "inyecciones", "íntimo" e
+  "higiene" muestran "Te puede servir: Vitaminas y suplementos (47)". "vitaminas" traía 10 de 47:
+  Centrum o Ensure no lo dicen en el nombre. Por el nombre exacto de la categoría, que viene de la
+  base: si se renombra, la entrada deja de usarse sola.
+- **max-image-preview:large** en el `<head>` de los tres HTML: Google puede mostrar la foto grande
+  en los resultados y en Discover. La 404 conserva su `noindex` (Google junta las dos).
 - **"¿Buscás otro producto?"** (`htmlDeBuscarOtro`) también al pie de cada necesidad y de
   `/genericos`, no solo en cada producto.
 - **Las flechas de las repisas, solo con mouse** (`estantes.js`): en el teléfono no se ven, pero el
