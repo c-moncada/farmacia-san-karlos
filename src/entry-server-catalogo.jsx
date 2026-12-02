@@ -4,6 +4,7 @@ import {
   htmlDeNecesidades,
   paginaDesdeAfuera,
   paginaDomicilio,
+  paginaGenericos,
   paginaNoEncontrada,
   paginasDeFichas,
   paginasDeNecesidades,
@@ -57,6 +58,7 @@ export function renderFichas() {
     otras: [
       paginaDomicilio(CATEGORIAS_CATALOGO),
       paginaDesdeAfuera(CATEGORIAS_CATALOGO),
+      paginaGenericos(CATEGORIAS_CATALOGO, PRODUCTOS),
       ...paginasDeNecesidades(CATEGORIAS_CATALOGO, PRODUCTOS),
     ],
   };

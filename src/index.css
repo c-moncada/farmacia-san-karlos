@@ -791,7 +791,7 @@ footer p,footer a{color:#C9D8CF;font-size:.96rem;margin:0 0 7px;text-decoration:
 .cat-grupo{content-visibility:auto;--fila:300px;--resto:80px;
   contain-intrinsic-size:auto calc(var(--items,60) / var(--columnas) * var(--fila) + var(--resto))}
 @media(min-width:900px){.cat-grupo{--fila:287px}}
-.cat-resumen .cat-grupo{contain-intrinsic-size:auto 385px}
+.cat-resumen .cat-grupo,.ficha-genericos .cat-grupo{contain-intrinsic-size:auto 385px}
 /* content-visibility recorta lo que se sale de la sección, y en las repisas
    (el resumen y los vecinos de un producto) se salen dos cosas a propósito:
    la fila, que llega de borde a borde (--margen), y las flechas, que van

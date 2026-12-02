@@ -38,11 +38,13 @@ import {
   DOMICILIO,
   enlaceWhatsApp,
   FICHAS,
+  GENERICOS,
   introCategoria,
   mensajeDesdeAfuera,
   mensajeDomicilio,
   mensajeAvisame,
   mensajeGeneral,
+  mensajeGenerico,
   mensajeProducto,
   mensajeReceta,
   NECESIDAD_PAGINA,
@@ -70,7 +72,7 @@ import {
 } from './lista-html.js';
 import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
 import { claveDe, necesidadesPorProducto, productosPorNecesidad } from './vitrina-html.js';
-import { equivalentesPorProducto } from './equivalentes.js';
+import { equivalentesPorProducto, gruposDeEquivalentes } from './equivalentes.js';
 import { FOTOS } from '../data/fotos.js';
 
 /* Sin la barra del final: NEGOCIO.url termina en "/" y las rutas empiezan con
@@ -464,7 +466,9 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
         .join(''),
       clase: 'ficha-vecinos ficha-equivalentes',
       contar: false,
-      pie: `<p class="ficha-todos">${escapar(FICHAS.equivalentesAviso)}</p>`,
+      pie:
+        `<p class="ficha-todos">${escapar(FICHAS.equivalentesAviso)} ` +
+        `<a href="${GENERICOS.ruta}">${escapar(GENERICOS.enlace)}</a></p>`,
     });
   }
   if (cerca.length) {
@@ -615,6 +619,78 @@ function paginaDeServicio(categorias, textos, mensaje) {
 
 export const paginaDomicilio = (categorias) => paginaDeServicio(categorias, DOMICILIO, mensajeDomicilio());
 export const paginaDesdeAfuera = (categorias) => paginaDeServicio(categorias, DESDE_AFUERA, mensajeDesdeAfuera());
+
+/* /genericos: todas las repisas de "Mismo componente" (equivalentes.js)
+   juntas, por orden alfabético del componente, cada una con el color de su
+   categoría (en un grupo todos tienen la misma: es la forma). La enlazan el
+   pie de esa repisa en cada producto y el footer. */
+export function paginaGenericos(categorias, productos) {
+  const { ruta } = GENERICOS;
+  const migas = [['Inicio', '/']];
+  const grupos = gruposDeEquivalentes(categorias, productos).sort((a, b) => alfabetico.compare(a.titulo, b.titulo));
+  const whatsapp =
+    `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensajeGenerico()))}" target="_blank" rel="noopener">` +
+    `${icono('', ICONO_WHATSAPP)}${escapar(GENERICOS.boton)}</a>`;
+
+  let html = '<section class="cat-hero"><div class="wrap cat-hero-grid"><div>';
+  html += migasHtml(migas);
+  html += `<h1>${escapar(GENERICOS.h1)} <span class="destaca">${escapar(GENERICOS.h1Destacado)}</span></h1>`;
+  html += `<p class="lead">${escapar(GENERICOS.lead)}</p>`;
+  html += `<div class="cta dom-cta">${whatsapp}<a class="btn btn-s" href="/catalogo">${escapar(GENERICOS.catalogo)}</a></div>`;
+  html += '</div>';
+  html += htmlDeFotoEstantes();
+  html += '</div></section>';
+
+  html += '<div class="wrap ficha-genericos">';
+  /* El mismo componente y dosis en dos formas (tableta e inyectable) da dos
+     repisas con el mismo título: ahí el título suma la categoría. */
+  const repetidos = new Set(grupos.map(({ titulo }) => titulo).filter((t, i, todos) => todos.indexOf(t) !== i));
+  for (const { titulo, productos: grupo } of grupos) {
+    const categoria = categorias[grupo[0][1]].nombre;
+    const visible = repetidos.has(titulo) ? `${titulo} (${categoria.toLowerCase()})` : titulo;
+    html += htmlDeGrupo({
+      nombre: categoria,
+      titulo: escapar(visible.charAt(0).toUpperCase() + visible.slice(1)),
+      cuantos: grupo.length,
+      items: grupo
+        .map(([nombre, , foto, , agotado, hay, precio]) =>
+          htmlDeProducto(nombre, foto, CATALOGO, agotado, { conMarca: true, hay, precio }),
+        )
+        .join(''),
+      clase: 'ficha-vecinos ficha-equivalentes',
+      contar: false,
+    });
+  }
+  html += `<div class="cta dom-cta">${whatsapp}</div>`;
+  html += '</div>';
+  html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
+  html += htmlDeBandeja(CATALOGO);
+
+  const cuantos = grupos.reduce((suma, { productos: grupo }) => suma + grupo.length, 0);
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      FARMACIA,
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${SITIO}${ruta}#catalogo`,
+        name: `${GENERICOS.h1} ${GENERICOS.h1Destacado} en ${NEGOCIO.nombre}`,
+        url: `${SITIO}${ruta}`,
+        numberOfItems: cuantos,
+        provider: { '@id': FARMACIA['@id'] },
+      },
+      migasJsonld([...migas, [GENERICOS.miga, ruta]]),
+    ],
+  };
+
+  return {
+    ruta,
+    cuantos,
+    grupos: grupos.length,
+    cabeza: cabeza({ titulo: GENERICOS.titulo, descripcion: GENERICOS.descripcion(miles(cuantos)), ruta, jsonld }),
+    contenido: html,
+  };
+}
 
 /* Las necesidades que tienen página (/para/…): las que tienen algún producto
    que hay. */

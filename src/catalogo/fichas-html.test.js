@@ -102,3 +102,25 @@ test('cada producto enlaza a la página de su necesidad, también si no hay', ()
   const categoria = paginas.find((pagina) => pagina.tipo === 'categoria').contenido;
   assert.ok(categoria.includes('href="/para/presion-y-corazon"'), 'la categoría enlaza a las necesidades');
 });
+
+test('/genericos: cada grupo de "Mismo componente", del más barato al más caro, y nada de controlados', async () => {
+  const { paginaGenericos } = await import('./fichas-html.js');
+  const categorias = [{ nombre: 'Tabletas y cápsulas', cuenta: 5 }];
+  const inventados = [
+    ['Glucofage 850mg x 30 Tab.', 0, null, 'Tabletas de metformina 850 mg.', false, true, 250],
+    ['Metformina ASOL 850mg x 1 Tab. Uni.', 0, null, null, false, true, 3],
+    ['Metformina MK 500mg x 1 Tab. Uni.', 0, null, null, false, true, 2],
+    ['Rivotril 2mg x 30 Tab.', 0, null, 'Tabletas de clonazepam 2 mg.', false, true, 300],
+    ['Clonazepam ASOL 2mg x 1 Tab.', 0, null, null, false, true, 5],
+  ];
+  const pagina = paginaGenericos(categorias, inventados);
+  assert.equal(pagina.ruta, '/genericos');
+  assert.equal(pagina.grupos, 1, 'la de 500 mg va sola y el clonazepam es controlado');
+  assert.equal(pagina.cuantos, 2);
+  assert.equal((pagina.contenido.match(/class="cat-item"/g) ?? []).length, 2);
+  assert.match(pagina.contenido, /Metformina 850 mg/);
+  assert.ok(pagina.contenido.indexOf('Metformina ASOL') < pagina.contenido.indexOf('Glucofage'), 'el más barato primero');
+  assert.doesNotMatch(pagina.contenido, /Rivotril|Clonazepam/);
+  const producto = paginasDeFichas(categorias, inventados).find((p) => p.nombre === 'Glucofage 850mg x 30 Tab.');
+  assert.match(producto.contenido, /<a href="\/genericos">/);
+});

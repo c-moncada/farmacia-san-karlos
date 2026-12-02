@@ -269,7 +269,7 @@ if (malFormada) morir(`"${malFormada.nombre}" da una dirección que no sirve: "$
 
 /* Toda dirección a la que apunta una página tiene que existir. */
 const existentes = new Set(['/', '/catalogo', ...rutas, ...otras.map((p) => p.ruta)]);
-const ENLACE_INTERNO = /href="(\/(?:catalogo|producto|para)\/[^"#?]*)"/g;
+const ENLACE_INTERNO = /href="(\/(?:(?:catalogo|producto|para)\/[^"#?]*|genericos))"/g;
 
 let bytes = 0;
 const cuenta = { categoria: 0, producto: 0 };

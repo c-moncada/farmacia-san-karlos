@@ -577,6 +577,26 @@ export const NECESIDAD_PAGINA = {
   categorias: 'Mirá por categoría',
 };
 
+/* /genericos (1 de diciembre de 2026, paginaGenericos en fichas-html.js):
+   todas las repisas de "Mismo componente" juntas. Es lo que promete el Perfil
+   de Google ("siempre te mostramos la opción genérica equivalente"), en una
+   página que se puede encontrar buscando "genérico de …". Los grupos salen de
+   equivalentes.js, con su regla estricta. */
+export const GENERICOS = {
+  ruta: '/genericos',
+  miga: 'Genéricos',
+  titulo: `Genéricos y otras marcas con el mismo componente: precios en ${NEGOCIO.direccion.ciudad}, Honduras — ${NEGOCIO.nombre}`,
+  descripcion: (cuantos) =>
+    `${cuantos} medicamentos agrupados por principio activo, dosis y forma, del más barato al más caro, en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Preguntá por el genérico por WhatsApp.`,
+  h1: 'Genéricos y otras marcas',
+  h1Destacado: 'con el mismo componente',
+  lead: 'Cada repisa junta los medicamentos del catálogo con el mismo principio activo, la misma dosis y la misma forma, del más barato al más caro. El precio y si hay salen del sistema de la farmacia y se actualizan cada hora. Antes de cambiar de marca, preguntanos o consultá con tu médico, y para los que la requieren, traé tu receta.',
+  boton: 'Preguntá por el genérico',
+  catalogo: 'Ver todo el catálogo',
+  /* Al pie de la repisa "Mismo componente" de cada producto. */
+  enlace: 'Ver todos los genéricos',
+};
+
 /* ---------------------------------------------------------------------------
    Catálogo (/catalogo)
 
@@ -927,6 +947,10 @@ export const DESDE_AFUERA = {
 
 export function mensajeDomicilio() {
   return 'Hola, les escribo desde la página. Quiero hacer un pedido a domicilio.';
+}
+
+export function mensajeGenerico() {
+  return 'Hola, les escribo desde la página. Quiero saber si tienen el genérico de un medicamento.';
 }
 
 export function mensajeDesdeAfuera() {

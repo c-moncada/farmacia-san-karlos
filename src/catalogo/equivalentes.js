@@ -102,16 +102,14 @@ export function dosisDe(texto) {
 }
 
 /**
- * Producto → { titulo, otros } para cada uno que tiene al menos un
- * equivalente. `titulo` dice el componente y la dosis ("metformina 850 mg"; en
- * una combinación, los componentes y "en la misma dosis", porque el orden de
- * las dosis no se sabe) y `otros`, los demás productos del grupo, del más
- * barato al más caro (sin precio, al final).
+ * Los grupos de dos o más productos equivalentes: { titulo, productos }, con
+ * los productos del más barato al más caro (sin precio, al final). Los usan la
+ * repisa de cada producto y la página /genericos.
  *
  * @param {{nombre: string}[]} categorias
  * @param {[string, number, string|null, string|null, boolean?, boolean|null?, number|null?][]} productos
  */
-export function equivalentesPorProducto(categorias, productos) {
+export function gruposDeEquivalentes(categorias, productos) {
   const grupos = new Map();
   for (const producto of productos) {
     const [nombre, cat, , nota] = producto;
@@ -127,18 +125,35 @@ export function equivalentesPorProducto(categorias, productos) {
     if (!dosis.firma) continue;
     const prolongada = PROLONGADA.test(`${nombre} ${primer}`);
     const llave = `${activos.join('+')}|${dosis.firma}|${cat}|${prolongada}`;
-    if (!grupos.has(llave)) grupos.set(llave, { activos, dosis, productos: [] });
+    if (!grupos.has(llave)) grupos.set(llave, { activos, dosis, prolongada, productos: [] });
     grupos.get(llave).productos.push(producto);
   }
 
+  return [...grupos.values()]
+    .filter(({ productos: grupo }) => grupo.length >= 2)
+    .map(({ activos, dosis, prolongada, productos: grupo }) => ({
+      titulo: (activos.length === 1
+        ? `${activos[0]} ${dosis.legible}`
+        : `${activos.slice(0, -1).join(', ')} y ${activos.at(-1)}, en la misma dosis`) +
+        (prolongada ? ', de liberación prolongada' : ''),
+      productos: [...grupo].sort((a, b) => (a[6] ?? Infinity) - (b[6] ?? Infinity)),
+    }));
+}
+
+/**
+ * Producto → { titulo, otros } para cada uno que tiene al menos un
+ * equivalente. `titulo` dice el componente y la dosis ("metformina 850 mg"; en
+ * una combinación, los componentes y "en la misma dosis", porque el orden de
+ * las dosis no se sabe) y `otros`, los demás productos del grupo, del más
+ * barato al más caro (sin precio, al final).
+ *
+ * @param {{nombre: string}[]} categorias
+ * @param {[string, number, string|null, string|null, boolean?, boolean|null?, number|null?][]} productos
+ */
+export function equivalentesPorProducto(categorias, productos) {
   const mapa = new Map();
-  for (const { activos, dosis, productos: grupo } of grupos.values()) {
-    if (grupo.length < 2) continue;
-    const ordenados = [...grupo].sort((a, b) => (a[6] ?? Infinity) - (b[6] ?? Infinity));
-    const titulo = activos.length === 1
-      ? `${activos[0]} ${dosis.legible}`
-      : `${activos.slice(0, -1).join(', ')} y ${activos.at(-1)}, en la misma dosis`;
-    for (const producto of grupo) mapa.set(producto[0], { titulo, otros: ordenados.filter((p) => p !== producto) });
+  for (const { titulo, productos: ordenados } of gruposDeEquivalentes(categorias, productos)) {
+    for (const producto of ordenados) mapa.set(producto[0], { titulo, otros: ordenados.filter((p) => p !== producto) });
   }
   return mapa;
 }
