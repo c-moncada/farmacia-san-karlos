@@ -510,6 +510,20 @@ export const NECESIDADES = [
       /\b(CREOLINA|AGUA DESTILADA|PERLA ETER|PERLA BACALAO|ISOPROPILICO|BORAX|AMONIACO|ALUMBRE|NAFTALINA|AZUFRE X|GLICERINA|BICARBONATO|ACIDO BORICO|ALCANFOR|MANTECA DE CACAO|ACEITE RICINO|ACEITE MINERAL|VIOLETA (DE )?GENCIANA|TINTURA DE ARNICA|SAL INGLESA|AGUA FLORIDA|VINAGRE|ALCOHOL QUEMAR|VASELINA)\b/,
     excepto: /\bDERMACARE\b/,
   },
+  /* Lo que se compra para los papás o los abuelos (1 de diciembre de 2026),
+     también desde afuera. Por el nombre: "Adulto" solo es la presentación
+     de Gripex, Tosan o Afrin, y no va. */
+  {
+    id: 'adulto-mayor',
+    claves: 'MAYOR MAYORES ANCIANO ANCIANOS ANCIANA ABUELO ABUELOS ABUELA ABUELAS ABUELITO ABUELITA',
+    titulo: 'Adulto mayor',
+    frase: 'Productos para el adulto mayor',
+    texto: 'Pañales de adulto, Ensure y Glucerna, Centrum Silver, Corega y Fixodent para la dentadura, bastón, rodilleras, tobilleras, muñequeras y pastillero semanal.',
+    tono: 'agua',
+    soloPagina: true,
+    soloNombre: true,
+    regla: /\b(PANAL ADULTO|ENSURE|GLUCERNA|CENTRUM SILVER|COREGA|FIXODENT|BASTON|RODILLERA|TOBILLERA|MUNEQUERA|PASTILLERO)\b/,
+  },
 ];
 
 /* Lo que nunca va en la vitrina aunque coincida: los controlados (opioides,
