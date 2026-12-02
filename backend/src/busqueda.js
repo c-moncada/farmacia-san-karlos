@@ -194,9 +194,13 @@ export function parecido(item, consulta) {
    estaban a una o dos letras de otra cosa. "Quemadura" llevaba a la levadura de
    cerveza, "infección" a 166 inyectables, "antibiótico" a un jabón, "laxante" a
    un medicamento para el colesterol y "dolor" a los colorantes. En salud, un
-   producto equivocado es peor que el vacío, que ofrece preguntar por WhatsApp. */
+   producto equivocado es peor que el vacío, que ofrece preguntar por WhatsApp.
+   Desde el 1 de diciembre de 2026, también los nombres de necesidades con su
+   página: "sarna" llevaba a Sartax, un medicamento para la presión. */
 const SIN_CORREGIR = new Set([
   'ANTIBIOTICO', 'ARTRITIS', 'CABEZA', 'CASPA', 'DOLOR', 'HONGO', 'INFECCION', 'INSOMNIO', 'LAXANTE', 'MAQUINA', 'QUEMADURA',
+  'ACIDEZ', 'ALMORRANA', 'COLESTEROL', 'DIABETES', 'DIARREA', 'FIEBRE', 'GASTRITIS', 'HEMORROIDE', 'LOMBRIZ', 'LOMBRICES',
+  'PARASITO', 'PIOJO', 'PRESION', 'SARNA', 'TIROIDES', 'VARICES',
 ]);
 
 function plegar(palabra) {

@@ -62,6 +62,7 @@ import {
   htmlDeFotoEstantes,
   htmlDeGrupo,
   htmlDeProducto,
+  htmlDeSugerencias,
   htmlDeVacio,
   icono,
   ICONO_CALENDARIO,
@@ -287,6 +288,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
   html += '</nav>';
 
   html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${escapar(CATALOGO.conteo(cuantos))}</p>`;
+  html += sugerenciasDe(necesidades);
 
   html += htmlDeGrupo({
     nombre,
@@ -698,6 +700,20 @@ function necesidadesConPagina(categorias, productos) {
   return productosPorNecesidad(categorias, productos)
     .filter((bloque) => bloque.todos.length)
     .map((bloque) => bloque.necesidad);
+}
+
+/* Los enlaces que el buscador muestra cuando lo escrito nombra una
+   necesidad con página, o los genéricos (htmlDeSugerencias). */
+function sugerenciasDe(necesidades) {
+  return htmlDeSugerencias([
+    ...necesidades.filter((n) => n.claves).map((n) => [rutaNecesidad(n), n.frase, n.claves]),
+    [GENERICOS.ruta, `${GENERICOS.h1} ${GENERICOS.h1Destacado}`, GENERICOS.claves],
+  ]);
+}
+
+/* La de /catalogo (entry-server-catalogo.jsx). */
+export function htmlDeSugerenciasCatalogo(categorias, productos) {
+  return sugerenciasDe(necesidadesConPagina(categorias, productos));
 }
 
 /* "Por necesidad" al pie de /catalogo (entry-server-catalogo.jsx), como al

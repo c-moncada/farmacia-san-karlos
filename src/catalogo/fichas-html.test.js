@@ -124,3 +124,15 @@ test('/genericos: cada grupo de "Mismo componente", del más barato al más caro
   const producto = paginasDeFichas(categorias, inventados).find((p) => p.nombre === 'Glucofage 850mg x 30 Tab.');
   assert.match(producto.contenido, /<a href="\/genericos">/);
 });
+
+test('el buscador de cada categoría trae, escondidos, los enlaces a las necesidades y a los genéricos', () => {
+  const categorias = [{ nombre: 'Tabletas y cápsulas', cuenta: 2 }];
+  const inventados = [
+    ['Metformina ASOL 850mg x 1 Tab. Uni.', 0, null, null, false, true, 3],
+    ['Glucofage 850mg x 30 Tab.', 0, null, 'Tabletas de metformina 850 mg.', false, true, 250],
+  ];
+  const categoria = paginasDeFichas(categorias, inventados).find((p) => p.tipo === 'categoria');
+  assert.match(categoria.contenido, /<nav class="vit-categorias cat-sugerencias"[^>]* hidden>/);
+  assert.match(categoria.contenido, /<a href="\/para\/diabetes" data-claves="[^"]*\bAZUCAR\b[^"]*" hidden>/);
+  assert.match(categoria.contenido, /<a href="\/genericos" data-claves="GENERICO GENERICOS" hidden>/);
+});

@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { ParteAlta, ParteAltaFicha } from './AppCatalogo.jsx';
 import {
   htmlDeNecesidades,
+  htmlDeSugerenciasCatalogo,
   paginaDesdeAfuera,
   paginaDomicilio,
   paginaGenericos,
@@ -35,6 +36,7 @@ export function render() {
       CATALOGO,
       CREDITOS_FOTOS,
       htmlDeNecesidades(CATEGORIAS_CATALOGO, PRODUCTOS),
+      htmlDeSugerenciasCatalogo(CATEGORIAS_CATALOGO, PRODUCTOS),
     ),
     pie: renderToString(<Footer />),
   };

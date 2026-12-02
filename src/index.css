@@ -494,6 +494,13 @@ header.pegado .nav{height:62px}
   .vit-mas .vit-categorias a:last-child:nth-child(even){grid-column:auto}
   .vit-mas .vit-categorias a:last-child:nth-child(odd){grid-column:1/-1}
 }
+/* Arriba de los resultados del buscador, el enlace a la página de lo que se
+   nombró (buscar.js): casi siempre uno solo, a lo ancho en el teléfono. Los
+   escondidos siguen en el HTML, y el display de arriba le gana al [hidden]. */
+.vit-categorias.cat-sugerencias{display:flex;margin:-8px 0 18px}
+.cat-sugerencias[hidden],.cat-sugerencias a[hidden]{display:none}
+.vit-categorias.cat-sugerencias a{background:var(--verde-tenue);font-weight:700}
+@media(max-width:560px){ .cat-sugerencias a{flex:1 1 100%} }
 
 /* ---- galería ----
    Solo las fotos que existen (Galeria.jsx las cuenta y lo dice en data-n), y

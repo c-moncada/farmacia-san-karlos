@@ -278,10 +278,16 @@ export const PREGUNTAS = [
 
    `texto` nombra lo que hay adentro: si un día se ocultan todos los de un
    tipo, hay que sacarlo de la frase, como en INTRO_CATEGORIAS. `tono` es el
-   color del bloque (.vit-bloque[data-tono] en index.css). */
+   color del bloque (.vit-bloque[data-tono] en index.css).
+
+   `claves` (1 de diciembre de 2026) son las palabras con que la gente
+   nombra esa necesidad en el buscador ("azúcar", "lombrices"), ya
+   normalizadas: buscar una muestra arriba de los resultados el enlace a su
+   página (buscar.js). Ningún nombre del catálogo las dice, y daban cero. */
 export const NECESIDADES = [
   {
     id: 'diabetes',
+    claves: 'DIABETES DIABETICO DIABETICOS DIABETICA AZUCAR GLUCOSA GLICEMIA INSULINA',
     titulo: 'Diabetes',
     frase: 'Medicamentos para la diabetes',
     texto: 'Metformina, glibenclamida, insulina, jeringas, el glucómetro y sus tiras.',
@@ -291,6 +297,7 @@ export const NECESIDADES = [
   },
   {
     id: 'corazon',
+    claves: 'PRESION HIPERTENSION HIPERTENSO HIPERTENSA CORAZON CARDIACO ARTERIAL',
     titulo: 'Presión y corazón',
     frase: 'Medicamentos para la presión y el corazón',
     texto: 'Losartán, irbesartán, enalapril, amlodipino, atorvastatina y la cardioaspirina.',
@@ -300,6 +307,7 @@ export const NECESIDADES = [
   },
   {
     id: 'ninos',
+    claves: 'NINO NINOS NINA BEBE BEBES INFANTIL',
     titulo: 'Niños y bebés',
     frase: 'Productos para niños y bebés',
     texto: 'Leches, Pedialyte, Gerber, pañales, mamaderas y medicina para niños.',
@@ -314,6 +322,7 @@ export const NECESIDADES = [
   },
   {
     id: 'gripe',
+    claves: 'GRIPE GRIPA RESFRIADO RESFRIO CATARRO TOS ALERGIA ALERGIAS CONGESTION SINUSITIS',
     titulo: 'Gripe y alergia',
     frase: 'Medicamentos para la gripe y la alergia',
     texto: 'Antigripales, jarabes para la tos, Vick y antialérgicos como loratadina y cetirizina.',
@@ -324,6 +333,7 @@ export const NECESIDADES = [
   },
   {
     id: 'dolor',
+    claves: 'DOLOR DOLORES FIEBRE CALENTURA ANALGESICO ANALGESICOS',
     titulo: 'Dolor y fiebre',
     frase: 'Medicamentos para el dolor y la fiebre',
     texto: 'Acetaminofén, ibuprofeno, diclofenaco, Panadol y Doloneurobión.',
@@ -336,6 +346,7 @@ export const NECESIDADES = [
   },
   {
     id: 'estomago',
+    claves: 'ESTOMAGO GASTRITIS ACIDEZ AGRURAS DIARREA ESTRENIMIENTO INDIGESTION REFLUJO VOMITO NAUSEAS GASES',
     titulo: 'Estómago',
     frase: 'Medicamentos para el estómago',
     texto: 'Omeprazol, antiácidos, Peptobismol, sueros orales y fibra.',
@@ -352,6 +363,7 @@ export const NECESIDADES = [
      cada producto. `texto` nombra solo lo que había adentro ese día. */
   {
     id: 'planificacion',
+    claves: 'ANTICONCEPTIVO ANTICONCEPTIVOS ANTICONCEPTIVA ANTICONCEPTIVAS PLANIFICACION PLANIFICAR',
     titulo: 'Planificación familiar',
     frase: 'Anticonceptivos y planificación familiar',
     texto: 'Pastillas e inyecciones anticonceptivas, condones y pruebas de embarazo.',
@@ -363,6 +375,7 @@ export const NECESIDADES = [
   },
   {
     id: 'colesterol',
+    claves: 'COLESTEROL TRIGLICERIDOS',
     titulo: 'Colesterol',
     frase: 'Medicamentos para el colesterol',
     texto: 'Atorvastatina, ezetimiba, fenofibrato y ciprofibrato.',
@@ -372,6 +385,7 @@ export const NECESIDADES = [
   },
   {
     id: 'tiroides',
+    claves: 'TIROIDES HIPOTIROIDISMO HIPERTIROIDISMO',
     titulo: 'Tiroides',
     frase: 'Medicamentos para la tiroides',
     texto: 'Levotiroxina (Eutirox) en todas sus dosis y metimazol.',
@@ -381,6 +395,7 @@ export const NECESIDADES = [
   },
   {
     id: 'desparasitantes',
+    claves: 'PARASITOS PARASITO LOMBRICES DESPARASITANTE DESPARASITANTES DESPARASITAR',
     titulo: 'Desparasitantes',
     frase: 'Desparasitantes',
     texto: 'Albendazol, mebendazol, ivermectina y piperazina, en tabletas, sobres y suspensión.',
@@ -390,6 +405,7 @@ export const NECESIDADES = [
   },
   {
     id: 'hongos',
+    claves: 'HONGO HONGOS MICOSIS ANTIMICOTICO ANTIMICOTICOS',
     titulo: 'Hongos',
     frase: 'Medicamentos para los hongos',
     texto: 'Clotrimazol, ketoconazol, fluconazol y terbinafina: cremas, óvulos, cápsulas y champú.',
@@ -400,6 +416,7 @@ export const NECESIDADES = [
   },
   {
     id: 'acne',
+    claves: 'ACNE ESPINILLAS BARROS',
     titulo: 'Acné',
     frase: 'Productos para el acné',
     texto: 'Jabones, geles y cremas para el acné.',
@@ -411,6 +428,7 @@ export const NECESIDADES = [
   /* 1 de diciembre de 2026: cinco más, revisadas a mano contra el catálogo. */
   {
     id: 'ojos',
+    claves: 'OJO OJOS VISTA CONJUNTIVITIS',
     titulo: 'Ojos',
     frase: 'Colirios y gotas para los ojos',
     texto: 'Lágrimas artificiales, colirios con nafazolina, antibióticos y para el glaucoma.',
@@ -421,6 +439,7 @@ export const NECESIDADES = [
   },
   {
     id: 'antibioticos',
+    claves: 'ANTIBIOTICO ANTIBIOTICOS',
     titulo: 'Antibióticos',
     frase: 'Antibióticos',
     texto: 'Amoxicilina, azitromicina, ciprofloxacina, cefalexina, metronidazol y más, en tabletas, suspensión e inyectables.',
@@ -431,6 +450,7 @@ export const NECESIDADES = [
   },
   {
     id: 'embarazo',
+    claves: 'EMBARAZO EMBARAZADA EMBARAZADAS PRENATAL PRENATALES LACTANCIA',
     titulo: 'Embarazo y lactancia',
     frase: 'Vitaminas prenatales, ácido fólico y lactancia',
     texto: 'Ácido fólico, prenatales, hierro con ácido fólico, el extractor de leche y protectores de lactancia.',
@@ -441,6 +461,7 @@ export const NECESIDADES = [
   },
   {
     id: 'hemorroides',
+    claves: 'HEMORROIDES ALMORRANAS VARICES',
     titulo: 'Hemorroides y várices',
     frase: 'Medicamentos para las hemorroides y las várices',
     texto: 'Diosmina (Daflon, Diosmil, Flacyrs), Cyclo 3 Forte, Dovec y cremas rectales.',
@@ -450,6 +471,7 @@ export const NECESIDADES = [
   },
   {
     id: 'piojos',
+    claves: 'PIOJO PIOJOS LIENDRES SARNA ESCABIOSIS',
     titulo: 'Piojos y sarna',
     frase: 'Productos para los piojos y la sarna',
     texto: 'Permetrina, gamabenceno en champú, crema y sobre, loción y jabón escabicida.',
@@ -597,6 +619,8 @@ export const GENERICOS = {
   catalogo: 'Ver todo el catálogo',
   /* Al pie de la repisa "Mismo componente" de cada producto. */
   enlace: 'Ver todos los genéricos',
+  /* Las del buscador, como las de NECESIDADES. */
+  claves: 'GENERICO GENERICOS',
 };
 
 /* ---------------------------------------------------------------------------

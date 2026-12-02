@@ -118,6 +118,27 @@ export function iniciarBuscador(contenedor) {
     }
   }
 
+  /* Lo escrito que nombra una necesidad con página ("diabetes",
+     "lombrices") o los genéricos muestra su enlace arriba de los resultados
+     (htmlDeSugerencias). Esas palabras no están en ningún nombre: daban cero,
+     o algo engañoso ("presión" traía una pinza de cejas). */
+  const sugerencias = contenedor.querySelector('.cat-sugerencias');
+  const sugeridos = [...(sugerencias?.querySelectorAll('a[data-claves]') ?? [])].map((a) => ({
+    a,
+    claves: new Set(a.dataset.claves.split(' ')),
+  }));
+  function sugerir(texto) {
+    const palabras = normalizar(texto).split(' ');
+    let alguna = false;
+    for (const { a, claves } of sugeridos) {
+      const sirve = palabras.some((palabra) => claves.has(palabra));
+      if (a.hidden === sirve) a.hidden = !sirve;
+      alguna ||= sirve;
+    }
+    if (sugerencias && sugerencias.hidden === alguna) sugerencias.hidden = !alguna;
+    return alguna;
+  }
+
   /* Se arma la primera vez que una búsqueda da cero: quien encuentra lo que
      busca nunca paga el vocabulario. */
   let corregir = null;
@@ -220,9 +241,13 @@ export function iniciarBuscador(contenedor) {
     let { visiblesPorGrupo, coincidenPorGrupo } = filtrar(consulta);
 
     /* Cero resultados: antes de decir que no está, se prueba con las palabras
-       corregidas. Si así aparece algo, se muestra y el contador avisa. */
+       corregidas. Si así aparece algo, se muestra y el contador avisa. No si
+       lo escrito nombra una necesidad: es una palabra de verdad ("sarna" se
+       corregía a Sartax, un medicamento para la presión), y su enlace ya está
+       arriba. */
+    const sugerida = sugerir(entrada.value);
     let corregida = null;
-    if (consulta.length && sumar(visiblesPorGrupo) === 0) {
+    if (consulta.length && sumar(visiblesPorGrupo) === 0 && !sugerida) {
       corregir ??= crearCorrector(items.map((item) => item.li.textContent.trim()));
       const propuesta = corregir(entrada.value);
       if (propuesta) {

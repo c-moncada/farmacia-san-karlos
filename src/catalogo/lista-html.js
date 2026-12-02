@@ -299,6 +299,21 @@ export function htmlDeBuscador(placeholder, etiqueta) {
   return html;
 }
 
+/* Las páginas que nombra una búsqueda ("diabetes", "lombrices", "genéricos"),
+   arriba de los resultados: van escritas y escondidas, y buscar.js muestra la
+   que corresponde a lo escrito. Cada enlace es [ruta, texto, claves], con las
+   claves ya normalizadas (NECESIDADES y GENERICOS en negocio.js). */
+export function htmlDeSugerencias(enlaces) {
+  if (!enlaces.length) return '';
+  return (
+    '<nav class="vit-categorias cat-sugerencias" aria-labelledby="cat-sug" hidden><p id="cat-sug">Te puede servir:</p>' +
+    enlaces
+      .map(([ruta, texto, claves]) => `<a href="${ruta}" data-claves="${escapar(claves)}" hidden>${escapar(texto)}</a>`)
+      .join('') +
+    '</nav>'
+  );
+}
+
 /* Una categoría: la placa con su título y sus productos.
 
    content-visibility:auto (en el CSS, sobre .cat-grupo) hace que el navegador
@@ -380,8 +395,9 @@ export function htmlDeAvisos(textos, creditos) {
  * @param {{fuente: string, licencia: string, url: string}[]} creditos  de dónde son las fotos
  */
 /* `pie`: lo que va después de la lista y antes de los avisos (en /catalogo,
-   los enlaces a las páginas por necesidad: entry-server-catalogo.jsx). */
-export function htmlDeLista(categorias, productos, textos, creditos = [], pie = '') {
+   los enlaces a las páginas por necesidad: entry-server-catalogo.jsx).
+   `sugerencias`: htmlDeSugerencias, debajo del contador. */
+export function htmlDeLista(categorias, productos, textos, creditos = [], pie = '', sugerencias = '') {
   const porCategoria = categorias.map(() => []);
   for (const [nombre, categoria, foto, , agotado, hay, precio] of productos) {
     porCategoria[categoria]?.push([nombre, foto, agotado, hay, precio]);
@@ -445,6 +461,7 @@ export function htmlDeLista(categorias, productos, textos, creditos = [], pie = 
   /* aria-live: quien navega con lector de pantalla no ve la lista acortarse,
      así que se le dice cuántos resultados quedaron. */
   html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${escapar(textos.conteo(miles(productos.length)))}</p>`;
+  html += sugerencias;
 
   for (let i = 0; i < categorias.length; i++) {
     const grupo = porCategoria[i];
