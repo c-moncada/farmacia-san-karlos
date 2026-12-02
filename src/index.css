@@ -1261,6 +1261,8 @@ a.ficha-foto::after{content:"";position:absolute;right:6px;bottom:6px;width:30px
 .ficha-horario a{font-weight:650;white-space:nowrap}
 /* "Ahora estamos cerrados…", con el taco madera del estado "Cerrado". */
 .ficha-cerrado+.ficha-horario{margin-top:6px}
+/* Si no hay, la alternativa con el mismo componente que sí (1 de diciembre de 2026). */
+.ficha-alternativa{margin:14px 0 16px;max-width:60ch;font-weight:600}
 .ficha-cerrado{margin:18px 0 0;padding-left:18px;max-width:60ch;color:var(--tinta-2);font-size:.92rem;font-weight:550;
   background:linear-gradient(var(--cerrado),var(--cerrado)) 0 .45em/9px 9px no-repeat}
 .ficha-para{margin:10px 0 0;color:var(--tinta-2);font-size:.95rem;max-width:60ch}

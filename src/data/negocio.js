@@ -821,6 +821,9 @@ export const FICHAS = {
      el navegador recibe notificaciones, el aviso es automático
      (catalogo/avisos.js) y el botón pasa por estos tres textos. */
   productoAvisame: 'Avisame cuando llegue',
+  /* Si no hay y otro con el mismo componente sí (1 de diciembre de 2026). */
+  productoAlternativa: 'Con el mismo componente y la misma dosis, sí hay:',
+  productoAlternativaAviso: 'Antes de cambiar de marca, preguntanos.',
   avisoGuardando: 'Guardando el aviso…',
   avisoListo: 'Listo: te avisamos en este teléfono cuando llegue',
   avisoFallo: 'Pedí el aviso por WhatsApp',

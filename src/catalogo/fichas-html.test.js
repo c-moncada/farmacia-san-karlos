@@ -136,3 +136,17 @@ test('el buscador de cada categoría trae, escondidos, los enlaces a las necesid
   assert.match(categoria.contenido, /<a href="\/para\/diabetes" data-claves="[^"]*\bAZUCAR\b[^"]*" hidden>/);
   assert.match(categoria.contenido, /<a href="\/genericos" data-claves="GENERICO GENERICOS" hidden>/);
 });
+
+test('si no hay, la alternativa con el mismo componente que sí hay va debajo de los botones', () => {
+  const categorias = [{ nombre: 'Tabletas y cápsulas', cuenta: 3 }];
+  const inventados = [
+    ['Viagra 100mg x 1 Tab.', 0, null, 'Tabletas de sildenafil 100 mg.', true, false, 280],
+    ['Sildenafil Finlay 100mg x 1 Tab. Uni.', 0, null, null, false, true, 42],
+    ['Sildenafil MK 100mg x 2 Tab.', 0, null, null, true, false, 60],
+  ];
+  const paginas = paginasDeFichas(categorias, inventados);
+  const viagra = paginas.find((p) => p.nombre === 'Viagra 100mg x 1 Tab.').contenido;
+  assert.match(viagra, /<p class="ficha-alternativa">[^<]*<a href="\/producto\/sildenafil-finlay-100-mg-x-1-tab-uni">Sildenafil Finlay 100mg x 1 Tab\. Uni\.<\/a> \(L 42\.00\)/);
+  const finlay = paginas.find((p) => p.nombre === 'Sildenafil Finlay 100mg x 1 Tab. Uni.').contenido;
+  assert.doesNotMatch(finlay, /ficha-alternativa/, 'el que hay no la lleva');
+});

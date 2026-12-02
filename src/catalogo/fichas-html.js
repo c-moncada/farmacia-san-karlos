@@ -435,6 +435,18 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
     `${icono('', ICONO_WHATSAPP)}${escapar(FICHAS.productoCompartir)}</a>` +
     `<button type="button" class="ficha-recordar" hidden>${icono('', ICONO_CALENDARIO)}${escapar(FICHAS.productoRecordar)}</button></p>`;
   html += '</div>';
+  /* Si no hay y otro con el mismo componente sí (equivalentes.js, que pone
+     primero los que hay), el enlace va acá, debajo de los botones: en su
+     repisa, más abajo, quien llegó buscando este no lo veía. */
+  const alternativa =
+    (hay === false || agotado) &&
+    equivalentesDe.get(nombre)?.otros.find(([, , , , ag, h]) => !(h === false || (h !== true && ag)));
+  if (alternativa) {
+    html +=
+      `<p class="ficha-alternativa">${escapar(FICHAS.productoAlternativa)} ` +
+      `<a href="${rutaProducto(alternativa[0])}">${escapar(alternativa[0])}</a>` +
+      `${alternativa[6] ? ` (${escapar(precioEscrito(alternativa[6]))})` : ''}. ${escapar(FICHAS.productoAlternativaAviso)}</p>`;
+  }
   /* Lo que la farmacia escribió sobre este producto en el panel, si lo hizo:
      es lo único de la página que no se repite en las otras 2.859. Cada
      renglón de la nota es un párrafo. */
