@@ -63,6 +63,10 @@ const ACTIVOS = [
   ['lidocaína'], ['óxido de zinc'],
   ['hierro', 'ferroso', 'férrico'], ['vitamina B12', 'metilcobalamina', 'cianocobalamina'], ['cafeína'], ['orfenadrina'],
   ['metocarbamol'], ['carisoprodol'], ['clorzoxazona'], ['tizanidina'], ['pridinol'], ['tiamina'], ['piridoxina'],
+  /* 1 de diciembre de 2026. El bicarbonato y el ácido cítrico, para que Alka-Seltzer no se junte con
+     una aspirina sola. */
+  ['sucralfato'], ['fosfomicina'], ['rupatadina'], ['diosmina'], ['hesperidina'], ['otilonio'], ['flunarizina'],
+  ['betahistina'], ['ácido acetilsalicílico', 'acetilsalicílico'], ['tiocolchicósido'], ['bicarbonato'], ['ácido cítrico', 'cítrico'],
 ].map((nombres) => ({
   nombre: nombres[0],
   regla: new RegExp(`\\b(${nombres.map((n) => normalizar(n)).join('|')})\\b`),
