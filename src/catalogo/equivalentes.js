@@ -44,7 +44,7 @@ const ACTIVOS = [
   ['ácido fusídico', 'fusídico'], ['fluconazol'], ['itraconazol'], ['ketoconazol'], ['clotrimazol'], ['miconazol'],
   ['terbinafina'], ['nistatina'], ['tolnaftato'], ['albendazol'], ['mebendazol'], ['nitazoxanida'], ['ivermectina'],
   ['permetrina'], ['aciclovir'], ['valaciclovir'], ['omeprazol'], ['esomeprazol'], ['pantoprazol'], ['lansoprazol'],
-  ['ranitidina'], ['famotidina'], ['metoclopramida'], ['domperidona'], ['loperamida'], ['hioscina', 'butilhioscina'],
+  ['ranitidina'], ['famotidina'], ['metoclopramida'], ['domperidona'], ['loperamida'], ['hioscina', 'butilhioscina', 'butilescopolamina'],
   ['simeticona', 'dimeticona'], ['bisacodilo'], ['lactulosa'], ['ondansetrón'], ['dimenhidrinato'], ['trimebutina'],
   ['loratadina'], ['desloratadina'], ['cetirizina'], ['levocetirizina'], ['fexofenadina'], ['clorfenamina', 'clorfeniramina'],
   ['difenhidramina'], ['hidroxicina'], ['montelukast'], ['salbutamol'], ['budesonida'], ['beclometasona'], ['fluticasona'],
@@ -67,6 +67,8 @@ const ACTIVOS = [
      una aspirina sola. */
   ['sucralfato'], ['fosfomicina'], ['rupatadina'], ['diosmina'], ['hesperidina'], ['otilonio'], ['flunarizina'],
   ['betahistina'], ['ácido acetilsalicílico', 'acetilsalicílico'], ['tiocolchicósido'], ['bicarbonato'], ['ácido cítrico', 'cítrico'],
+  ['ciprofibrato'], ['pancreatina'], ['dobesilato de calcio', 'dobesilato'], ['subsalicilato de bismuto', 'subsalicilato'],
+  ['bromfeniramina'],
 ].map((nombres) => ({
   nombre: nombres[0],
   regla: new RegExp(`\\b(${nombres.map((n) => normalizar(n)).join('|')})\\b`),
