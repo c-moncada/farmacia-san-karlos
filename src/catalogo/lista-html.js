@@ -22,6 +22,7 @@
 import { existe, FOTOS } from '../data/fotos.js';
 import { BOTON_RECETA, enlaceWhatsApp, FICHAS, mensajeGeneral, mensajeReceta } from '../data/negocio.js';
 import { rutaCategoria, rutaProducto } from './rutas.js';
+import { activosDe } from './activos.js';
 
 /* El nombre de un producto sale de la base de datos de la farmacia y lleva
    comillas adentro más de una vez: Aceite Carminativo 25 ml "G". Sin escapar,
@@ -190,12 +191,16 @@ export function htmlDeProducto(
   foto,
   textos,
   agotado,
-  { enRepisa = false, conMarca = false, hay = null, precio = null, tipo = null } = {},
+  { enRepisa = false, conMarca = false, hay = null, precio = null, tipo = null, activos = [] } = {},
 ) {
   /* `tipo` (data-tipo): el color y el icono de su categoría, para una lista
-     que junta productos de varias, como la de cada necesidad. */
+     que junta productos de varias, como la de cada necesidad. `activos`
+     (data-a): los principios activos de la nota que el nombre no dice
+     (activosDe), para que el buscador encuentre Diflucan al buscar
+     "fluconazol"; el textContent sigue siendo el nombre solo. */
+  const a = activos.length ? ` data-a="${activos.join(' ')}"` : '';
   return (
-    `<li class="cat-item"${enRepisa ? ' data-r' : ''}${tipo ? ` data-tipo="${tipo}"` : ''}${precioDe(precio)}><a href="${rutaProducto(nombre)}"` +
+    `<li class="cat-item"${enRepisa ? ' data-r' : ''}${tipo ? ` data-tipo="${tipo}"` : ''}${a}${precioDe(precio)}><a href="${rutaProducto(nombre)}"` +
     `${existencia(agotado, hay)}${conMarca && !foto ? ` data-marca="${escapar(marcaDe(nombre))}"` : ''}>` +
     `${htmlDeMiniatura(foto)}${escapar(nombre)}</a>` +
     `<button type="button" class="cat-agregar" aria-label="${escapar(textos.listaAgregar)}"></button></li>`
@@ -399,8 +404,8 @@ export function htmlDeAvisos(textos, creditos) {
    `sugerencias`: htmlDeSugerencias, debajo del contador. */
 export function htmlDeLista(categorias, productos, textos, creditos = [], pie = '', sugerencias = '') {
   const porCategoria = categorias.map(() => []);
-  for (const [nombre, categoria, foto, , agotado, hay, precio] of productos) {
-    porCategoria[categoria]?.push([nombre, foto, agotado, hay, precio]);
+  for (const [nombre, categoria, foto, nota, agotado, hay, precio] of productos) {
+    porCategoria[categoria]?.push([nombre, foto, agotado, hay, precio, nota]);
   }
 
   /* El titular tampoco pasa por React. Es texto fijo —no tiene un solo estado
@@ -472,12 +477,18 @@ export function htmlDeLista(categorias, productos, textos, creditos = [], pie = 
     /* En la repisa van los más vendidos de la categoría que no están ya en
        "Lo más vendido": la de tabletas no repite las nueve de arriba. */
     let enRepisa = 0;
-    const items = grupo.map(([producto, foto, agotado, hay, precio]) => {
+    const items = grupo.map(([producto, foto, agotado, hay, precio, nota]) => {
       const visible = enRepisa < POR_REPISA && !enVitrina.has(producto);
       if (visible) enRepisa++;
       /* La marca solo en los que se ven en la repisa: escrita en los 2.876 son
          ~60 KB más en esta página, y al buscar las cajas van con el icono. */
-      return htmlDeProducto(producto, foto, textos, agotado, { enRepisa: visible, conMarca: visible, hay, precio });
+      return htmlDeProducto(producto, foto, textos, agotado, {
+        enRepisa: visible,
+        conMarca: visible,
+        hay,
+        precio,
+        activos: activosDe(producto, nota),
+      });
     });
     /* Al final de la repisa, la caja que lleva a la categoría entera. Solo en
        el resumen: al buscar, la lista ya muestra todo lo que coincide. */

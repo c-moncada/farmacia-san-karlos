@@ -74,6 +74,7 @@ import {
 import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
 import { claveDe, necesidadesPorProducto, productosPorNecesidad } from './vitrina-html.js';
 import { equivalentesPorProducto, gruposDeEquivalentes } from './equivalentes.js';
+import { activosDe } from './activos.js';
 import { FOTOS } from '../data/fotos.js';
 
 /* Sin la barra del final: NEGOCIO.url termina en "/" y las rutas empiezan con
@@ -295,8 +296,8 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
     titulo: escapar(nombre),
     cuantos: grupo.length,
     items: grupo
-      .map(([producto, foto, , agotado, hay, precio]) =>
-        htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true, hay, precio }),
+      .map(([producto, foto, nota, agotado, hay, precio]) =>
+        htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true, hay, precio, activos: activosDe(producto, nota) }),
       )
       .join(''),
   });

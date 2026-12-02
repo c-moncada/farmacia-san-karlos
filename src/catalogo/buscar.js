@@ -72,7 +72,9 @@ export function iniciarBuscador(contenedor) {
   const items = [];
   grupos.forEach((grupo, indiceGrupo) => {
     for (const li of grupo.querySelectorAll('.cat-item')) {
-      const clave = normalizar(li.textContent.trim());
+      /* Con los principios activos que dice su nota (data-a, lista-html.js):
+         "fluconazol" encuentra también Diflucan. */
+      const clave = normalizar(`${li.textContent.trim()} ${li.dataset.a ?? ''}`);
       /* "No disponible" o "Posiblemente agotado" (existencia, en lista-html.js). */
       const enlace = li.querySelector('a');
       const falta = enlace?.hasAttribute('data-nohay') || enlace?.hasAttribute('data-agotado') ? 1 : 0;
