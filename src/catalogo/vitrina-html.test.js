@@ -73,7 +73,7 @@ test('las necesidades con página y sin bloque en la portada (22 de noviembre de
   const paginas = Object.fromEntries(
     TODAS.filter(({ necesidad }) => necesidad.soloPagina).map(({ necesidad, todos }) => [necesidad.id, todos.map(([n]) => n)]),
   );
-  assert.deepEqual(Object.keys(paginas), ['planificacion', 'colesterol', 'tiroides', 'desparasitantes', 'hongos', 'acne']);
+  assert.deepEqual(Object.keys(paginas), ['planificacion', 'colesterol', 'tiroides', 'desparasitantes', 'hongos', 'acne', 'ojos', 'antibioticos', 'embarazo', 'hemorroides', 'piojos']);
   const tiene = (id, patron) => paginas[id].some((nombre) => patron.test(nombre));
   assert.ok(tiene('planificacion', /Mesigyna|Depoprovera/) && tiene('planificacion', /Prueba Embarazo/));
   assert.ok(tiene('colesterol', /Atorvastatina|Liposan/));
@@ -81,9 +81,13 @@ test('las necesidades con página y sin bloque en la portada (22 de noviembre de
   assert.ok(tiene('desparasitantes', /Albendazol/));
   assert.ok(tiene('hongos', /Fluconazol/) && tiene('hongos', /Andivagil/));
   assert.ok(!tiene('planificacion', /lubricante/i), 'un lubricante no es planificación');
+  assert.ok(tiene('ojos', /Lagrimax/) && !tiene('ojos', /Spray/), 'el spray nasal de nafazolina no es de los ojos');
+  assert.ok(tiene('antibioticos', /Amoxicilina/) && tiene('embarazo', /Prenatales|Acfol/));
+  assert.ok(tiene('hemorroides', /Daflon/) && tiene('piojos', /Permetrina/));
+  assert.ok(!tiene('embarazo', /Bencobal/), 'un complejo B no es prenatal');
   assert.ok(!Object.values(paginas).flat().some((nombre) => /Cytotec|Misoprostol|Tramadol|Rivotril/i.test(nombre)), 'ningún controlado');
   const portada = htmlDeVitrina(CATEGORIAS_CATALOGO, PRODUCTOS);
-  assert.ok(!/\/para\/(planificacion|colesterol|tiroides|desparasitantes|hongos|acne)/.test(portada), 'no salen en la portada');
+  assert.ok(!/\/para\/(planificacion|colesterol|tiroides|desparasitantes|hongos|acne|ojos|antibioticos|embarazo|hemorroides|piojos)/.test(portada), 'no salen en la portada');
 });
 
 test('ningún controlado en la portada', () => {
