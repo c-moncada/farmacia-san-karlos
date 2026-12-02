@@ -337,6 +337,9 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
     ],
   };
 
+  /* Al compartirla, la foto propia del más vendido que la tiene, como en las
+     páginas por necesidad. */
+  const [conFoto, foto] = grupo.find(([, f]) => f?.startsWith('/img/productos/')) ?? [];
   return {
     tipo: 'categoria',
     ruta,
@@ -347,6 +350,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
       descripcion: FICHAS.descripcionCategoria(nombre, cuantos, intro),
       ruta,
       jsonld,
+      imagen: foto ? { src: SITIO + fotoGrande(foto), alt: conFoto } : undefined,
     }),
     contenido: html,
   };
