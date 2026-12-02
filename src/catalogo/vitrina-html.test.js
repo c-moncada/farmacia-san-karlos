@@ -73,7 +73,7 @@ test('las necesidades con página y sin bloque en la portada (22 de noviembre de
   const paginas = Object.fromEntries(
     TODAS.filter(({ necesidad }) => necesidad.soloPagina).map(({ necesidad, todos }) => [necesidad.id, todos.map(([n]) => n)]),
   );
-  assert.deepEqual(Object.keys(paginas), ['planificacion', 'colesterol', 'tiroides', 'desparasitantes', 'hongos', 'acne', 'ojos', 'antibioticos', 'embarazo', 'hemorroides', 'piojos', 'botica', 'adulto-mayor']);
+  assert.deepEqual(Object.keys(paginas), ['planificacion', 'colesterol', 'tiroides', 'desparasitantes', 'hongos', 'acne', 'ojos', 'antibioticos', 'embarazo', 'hemorroides', 'piojos', 'botica', 'adulto-mayor', 'relajantes']);
   const tiene = (id, patron) => paginas[id].some((nombre) => patron.test(nombre));
   assert.ok(tiene('planificacion', /Mesigyna|Depoprovera/) && tiene('planificacion', /Prueba Embarazo/));
   assert.ok(tiene('colesterol', /Atorvastatina|Liposan/));

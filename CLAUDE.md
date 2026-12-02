@@ -1893,6 +1893,8 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   Fixodent, bastón, rodilleras, tobilleras, muñequeras y el pastillero. `soloNombre`, porque
   "Adulto" solo es la presentación de Gripex, Tosan o Afrin. Lo que se compra para los papás,
   también desde afuera.
+- **`/para/relajantes-musculares`** (6): metocarbamol, tiocolchicósido, Conflexil Plus, Delorflex
+  y Espadol. Poco, pero "relajante muscular" daba cero. Con eso son 19 necesidades con página.
 - **"Lo que más se pide"** (`htmlDeMasPedidos`, en `fichas-html.js`): los 12 más vendidos que hay,
   sin controlados, en `/domicilio`, `/desde-afuera` y la 404, con "Agregar" y la barra de la
   lista. Quien llega a esas páginas desde Google puede armar el pedido sin ir al catálogo.

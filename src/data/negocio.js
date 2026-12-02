@@ -524,6 +524,17 @@ export const NECESIDADES = [
     soloNombre: true,
     regla: /\b(PANAL ADULTO|ENSURE|GLUCERNA|CENTRUM SILVER|COREGA|FIXODENT|BASTON|RODILLERA|TOBILLERA|MUNEQUERA|PASTILLERO)\b/,
   },
+  {
+    id: 'relajantes',
+    claves: 'MUSCULAR MUSCULARES MUSCULO MUSCULOS RELAJANTE RELAJANTES CONTRACTURA',
+    titulo: 'Relajantes musculares',
+    frase: 'Relajantes musculares',
+    texto: 'Metocarbamol, tiocolchicósido y las combinaciones con relajante muscular, como Conflexil Plus, Delorflex y Espadol.',
+    tono: 'noche',
+    soloPagina: true,
+    regla:
+      /\b(METOCARBAMOL|TIOCOLCHICOSIDO|ORFENADRINA|CARISOPRODOL|CLORZOXAZONA|TIZANIDINA|PRIDINOL|CICLOBENZAPRINA|BACLOFENO|RELAJANTES? MUSCULAR(ES)?|MIORRELAJANTE)\b/,
+  },
 ];
 
 /* Lo que nunca va en la vitrina aunque coincida: los controlados (opioides,
