@@ -114,7 +114,7 @@ test('corrige errores de tipeo hacia una palabra del catálogo', () => {
 });
 
 test('no cambia una palabra de verdad por otro producto', () => {
-  for (const palabra of ['quemadura', 'quemaduras', 'infeccion', 'antibiotico', 'antibioticos', 'laxante', 'dolor', 'dolores', 'caspa', 'hongos', 'sarna', 'piojos', 'lombrices', 'colesterol', 'tiroides', 'presion', 'gastritis', 'varices']) {
+  for (const palabra of ['quemadura', 'quemaduras', 'infeccion', 'antibiotico', 'antibioticos', 'laxante', 'dolor', 'dolores', 'caspa', 'hongos', 'sarna', 'piojos', 'lombrices', 'colesterol', 'tiroides', 'presion', 'gastritis', 'varices', 'flujo', 'canas', 'covid', 'colico', 'colicos', 'depresion', 'riñon']) {
     assert.equal(corregir(palabra), null, palabra);
   }
   assert.equal(corregir('dolor de cabeza'), null);

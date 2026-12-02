@@ -214,11 +214,16 @@ export function parecido(item, consulta) {
    un medicamento para el colesterol y "dolor" a los colorantes. En salud, un
    producto equivocado es peor que el vacío, que ofrece preguntar por WhatsApp.
    Desde el 1 de diciembre de 2026, también los nombres de necesidades con su
-   página: "sarna" llevaba a Sartax, un medicamento para la presión. */
+   página: "sarna" llevaba a Sartax, un medicamento para la presión. Y
+   síntomas que caían en otra cosa: "flujo" en fluconazol, "canas" en Canesten,
+   "covid" en Povidine, "cólico" en ácido fólico, "depresión" en una pinza de
+   cejas. */
 const SIN_CORREGIR = new Set([
   'ANTIBIOTICO', 'ARTRITIS', 'CABEZA', 'CASPA', 'DOLOR', 'HONGO', 'INFECCION', 'INSOMNIO', 'LAXANTE', 'MAQUINA', 'QUEMADURA',
   'ACIDEZ', 'ALMORRANA', 'COLESTEROL', 'DIABETES', 'DIARREA', 'FIEBRE', 'GASTRITIS', 'HEMORROIDE', 'LOMBRIZ', 'LOMBRICES',
   'PARASITO', 'PIOJO', 'PRESION', 'SARNA', 'TIROIDES', 'VARICES', 'LANCETA',
+  'CANAS', 'COLICO', 'COLITIS', 'CORTADA', 'CORTADURA', 'COVID', 'DEPRESION', 'ERECCION', 'ESPINILLA', 'FLUJO', 'GASES',
+  'GOLPE', 'MEMORIA', 'NAUSEA', 'RINON', 'ZIKA',
 ]);
 
 function plegar(palabra) {
