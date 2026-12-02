@@ -430,7 +430,7 @@ Sin router, sin librería de estado, sin CSS-in-JS, sin partir el bundle: es una
 
 ### Hecho
 
-- Secciones de la portada (desde el 7 de noviembre de 2026): hero, la vitrina por necesidad (ver "La vitrina de la portada"), galería mosaico, "Preguntas" (11 preguntas frecuentes desde el 1 de diciembre de 2026; la de fin de año, hasta el 1 de enero), "Visitanos" con horario y mapa, footer. "Qué encontrás" (el mosaico de 6 rubros) y "Por qué la gente vuelve" salieron ese día, a pedido del usuario.
+- Secciones de la portada (desde el 7 de noviembre de 2026): hero, la vitrina por necesidad (ver "La vitrina de la portada"), galería mosaico, "Preguntas" (12 preguntas frecuentes desde el 1 de diciembre de 2026; la de fin de año, hasta el 1 de enero), "Visitanos" con horario y mapa, footer. "Qué encontrás" (el mosaico de 6 rubros) y "Por qué la gente vuelve" salieron ese día, a pedido del usuario.
 - **Segunda página `/catalogo`** con los 2.860 productos reales y consulta por WhatsApp. Tiene su propia sección más abajo.
 - `Header.jsx` recibe `nav`, `inicio` y `cta`, porque el header se usa en las dos páginas y no dicen lo mismo: en la portada el logo lleva al tope y el botón es "Cómo llegar"; en el catálogo el logo vuelve a la portada y el botón es WhatsApp.
 - JSON-LD `schema.org/Pharmacy`: nombre, dirección, horario (Mo-Sa 08:00-19:00 y Su 08:00-14:00), Instagram, `telephone` y `geo`. Las coordenadas (14.1061231, -87.1993166) **no se inventaron**: salen del código de inserción que da el propio Google Maps.
@@ -1863,8 +1863,31 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   (elige el contacto) con los productos, el total, el +504 3282-8249 y `/catalogo`
   (`mensajeListaCompartida`). Para quien la paga o la retira. `mensajeLista`, el que lee el bot,
   no cambió: lo prueba `negocio.test.js`.
-- **Falta** pedir la indexación de `/genericos` y de las cinco `/para/` nuevas en Search Console;
-  mientras tanto Google las encuentra por el sitemap y por la portada.
+- **Lo que hay, primero.** Al buscar, entre igual de parecidos, lo que hay va antes que lo "No
+  disponible" o "Posiblemente agotado" (`falta`, de `data-nohay`/`data-agotado`); en "Mismo
+  componente" y `/genericos`, primero las que hay, de la más barata a la más cara.
+- **Cómo se dice acá.** Daban cero teniendo el producto: "pañitos" (y "pañitos húmedos", "toallas
+  húmedas": las Toallitas), "tiritas", "electrolitos", "pañuelos", "mamila", "leche de magnesia",
+  "gotas para los ojos" y "para el oído", "lágrimas artificiales", "crema humectante", "crema para
+  bebé" (Baby), "repelente de mosquitos", "zancudos" y "leche Nan" (`SINONIMOS` y `FRASES` en
+  `backend/src/busqueda.js`; los prueba `buscar.test.js`). Siguen en cero porque no están en el
+  catálogo: alcohol en gel, tensiómetro, muletas, sal de frutas.
+- **Correcciones peligrosas, bloqueadas** (`SIN_CORREGIR`): "flujo" iba a fluconazol, "canas" a
+  Canesten, "covid" a Povidine, "zika" a Cikalma, "cólico" a ácido fólico, "lancetas" a
+  Lanzogastric, "depresión" y "erección" a una pinza de cejas, "riñón" a Rinotapp. Para buscar
+  más: correr el corrector con una lista de síntomas y mirar a qué producto caen. Las que caen en
+  un producto que se llama así ("menopausia" → Menopause Care, "cicatriz" → Cicatricure) quedan.
+- **`/para/botica`** (33 productos): creolina, agua destilada, perlas de éter, bórax, alumbre,
+  azufre, glicerina, alcanfor… La portada salía en Google para "dónde comprar creolina" (y agua
+  destilada, perlas de éter, alcohol isopropílico, bórax, amoníaco) y no había una página que los
+  juntara. Lleva `soloNombre`: la regla mira solo el nombre, porque por la composición entraban
+  Alka-Seltzer (bicarbonato), Vick (alcanfor) y cremas con vaselina.
+- **Cada producto** enlaza a `/desde-afuera` ("¿Vivís fuera de Honduras?"), al lado de "Llamar".
+- **Una pregunta más en la portada** (y en el `FAQPage`): "¿Puedo ver los precios antes de
+  pedir?", con el enlace al catálogo. Son 12.
+- **Falta** pedir la indexación de `/genericos`, de `/para/botica` y de las cinco `/para/` nuevas
+  en Search Console; mientras tanto Google las encuentra por el sitemap y por la portada. Claude in
+  Chrome no estaba conectado esa noche: la lectura de Search Console quedó sin hacer.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
