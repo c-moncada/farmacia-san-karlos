@@ -20,6 +20,7 @@ import {
   BOTON_RECETA,
   CATALOGO,
   enlaceWhatsApp,
+  GENERICOS,
   MAS_BUSCADOS,
   mensajeReceta,
   NECESIDAD_PAGINA,
@@ -217,7 +218,7 @@ export function htmlDeVitrina(categorias, productos) {
     html += soloPagina
       .map(({ necesidad }) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.titulo)}</a>`)
       .join('');
-    html += '</nav>';
+    html += `<a href="${GENERICOS.ruta}">${escapar(GENERICOS.miga)}</a></nav>`;
   }
   html += `<nav class="vit-categorias" aria-labelledby="vit-otra"><p id="vit-otra">${escapar(VITRINA.otraCosa)}</p>`;
   html += categorias
