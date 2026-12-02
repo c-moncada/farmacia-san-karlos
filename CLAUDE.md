@@ -365,7 +365,7 @@ src/data/catalogo-*.js        GENERADOS al compilar desde la API, no versionados
 src/data/whatsapp-sitio.txt   GENERADO al compilar: el número del bot, o vacío si los botones van a la farmacia
 src/data/agotados.txt         los que el inventario daba en 0: "Posiblemente agotado"
 src/catalogo/lista-html.js    arma los 2.860 productos como texto HTML, sin React (y sus piezas)
-src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto; también /domicilio, /desde-afuera y /para/…
+src/catalogo/fichas-html.js   arma cada página de categoría y de producto, y la 404, como texto; también /domicilio, /desde-afuera, /para/…, /genericos y /componente/…
 src/catalogo/vitrina-html.js  la vitrina de la portada: los productos por necesidad, como texto, al compilar
 src/catalogo/rutas.js         la dirección de cada categoría y cada producto, sacada del nombre
 src/catalogo/buscar.js        el buscador, trabajando sobre el DOM (lo que entiende, en backend/src/busqueda.js)
@@ -373,7 +373,7 @@ src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
 src/catalogo/dictado.js       el micrófono del buscador: buscar con la voz, donde el navegador sabe escuchar
 src/catalogo/recordatorio.js  "Recordármelo en un mes" en cada producto: .ics en el iPhone, Google Calendar en los demás
 src/catalogo/avisos.js        "Avisame cuando llegue" automático: suscribe el navegador (public/sw.js) y lo manda a la API
-src/catalogo/equivalentes.js  "Mismo componente": mismo principio activo, dosis y forma, para la página de cada medicamento y /genericos
+src/catalogo/equivalentes.js  "Mismo componente" (mismo principio activo, dosis y forma), para cada medicamento y /genericos; y lo que lleva cada principio activo, para /componente/…
 src/catalogo/llms.js          /llms.txt, el resumen del sitio para los buscadores con IA (lo escribe prerender.js)
 src/catalogo/activos.js       los principios activos que se reconocen (ACTIVOS) y activosDe, para Mismo componente y el buscador
 src/catalogo/renombres.js     la página que lleva de la dirección vieja de un producto renombrado a la nueva
@@ -1963,7 +1963,56 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
 - **Falta** pedir la indexación de `/genericos`, `/para/botica`, `/para/adulto-mayor` y las cinco
   `/para/` nuevas en Search Console; mientras tanto Google las encuentra por el sitemap y por la
   portada, y Bing por IndexNow (200, 2.835 direcciones). Claude in Chrome no estaba conectado
-  esa noche: la lectura de Search Console quedó sin hacer.
+  esa noche: la lectura de Search Console quedó sin hacer (se hizo el 2 de diciembre: la
+  decimocuarta lectura).
+
+## Una página por principio activo (2 de diciembre de 2026)
+
+Pedido: "necesito que sigas haciendo cambios en el código que traigan más clientes" (y, después
+de una pausa, "termina lo que no terminaste"). En la decimocuarta lectura de Search Console se
+buscaba mucho el nombre genérico con el precio ("metformina 850 precio en honduras",
+"atorvastatina 40 mg precio honduras", "pregabalina precio en honduras"), y para eso solo estaba
+la página de cada marca.
+
+- **78 páginas `/componente/…`** (`/componente/metformina`, `/componente/acetaminofen`…), una por
+  principio activo de `ACTIVOS`: todo lo del catálogo que lo lleva, solo o combinado, en
+  cualquier dosis y forma, lo que hay primero y, entre eso, por ventas. Las arma
+  `paginasDeComponentes` (`fichas-html.js`) con `productosPorComponente` (`equivalentes.js`); la
+  dirección sale de `rutaComponente` (`rutas.js`) y los textos de `COMPONENTES` y
+  `mensajeComponente` (`negocio.js`). La más grande ese día, acetaminofén, con 35 productos; las
+  más chicas, 3.
+- **La regla** es la de la vitrina (`claveDe`: el nombre y el primer renglón de la nota), no la
+  de "Mismo componente": dice qué llevan, no que sean equivalentes. Afuera: los controlados
+  (`NO_EN_VITRINA`), los anticonceptivos y hormonales (`HORMONAL`: el Perla, con sus tabletas de
+  hierro, caía entre los suplementos de hierro), los que solo acompañan a otro (`ACOMPANANTES`:
+  cafeína, bicarbonato, ácido cítrico, tiamina, piridoxina, hesperidina y ácido clavulánico) y
+  los que tienen menos de tres productos (`MINIMO_POR_COMPONENTE`: la página diría lo mismo que la
+  del producto). Losartán no tiene: el catálogo tiene dos.
+- **Cada página**: el titular "Metformina en Tegucigalpa", las migas Inicio › Genéricos, un texto
+  con cuántos productos, sus otros nombres ("acetaminofén (paracetamol)", "hioscina
+  (butilhioscina, butilescopolamina)"), "desde" el precio más bajo de lo que hay y el aviso de no
+  cambiar de marca ni de dosis sin preguntar; WhatsApp y "Ver los genéricos"; la grilla de las
+  necesidades (`nec-lista`), cada caja con el color de su categoría; "Por necesidad", las
+  categorías y "¿Buscás otro producto?". El título es "Metformina: precios en Tegucigalpa,
+  Honduras — …", el JSON-LD lleva `OfferCatalog` y migas, y al compartirla sale la foto propia del
+  primero que la tiene. Pesan de 15 a 26 KB.
+- **Las enlazan** cada producto que lleva el componente ("Mirá también: Medicamentos para la
+  diabetes · Todo con metformina"), el índice "Por componente" al pie de `/genericos` (las 78,
+  por orden alfabético) y `/llms.txt` ("## Por componente"). La portada no: serían 78 enlaces
+  más. El buscador tampoco las sugiere: buscar "metformina" ya trae todos sus productos.
+- `prerender.js` las controla como a las demás `otras` (header, footer, titular, migas,
+  canónica, WhatsApp, la cuenta de cajas y que cada una sea un enlace), y `ENLACE_INTERNO` revisa
+  también los enlaces a `/componente/…`. `npm test` las prueba con productos inventados
+  (`fichas-html.test.js`). `falta` (`equivalentes.js`) se exporta: la usan el orden de estas
+  páginas y el "desde".
+- Publicado el mismo día (commit 31be4ac): el sitemap pasó a 2.914 direcciones e IndexNow
+  respondió 200. Revisado en producción en 375 px con el navegador de la app, porque Claude in
+  Chrome no se conectó: no se sale de la pantalla y no falla ningún archivo.
+- **Falta** pedir la indexación en Search Console de `/genericos`, de las ocho `/para/` del 1 de
+  diciembre (botica, adulto mayor, relajantes musculares, ojos, antibióticos, embarazo y
+  lactancia, hemorroides y várices, piojos y sarna) y de algunas `/componente/` (metformina,
+  atorvastatina, pregabalina, acetaminofén). La cuota es de unas 10 por día. Mientras tanto Google
+  las encuentra por el sitemap y por `/genericos`, que está en el pie de todas las páginas.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
@@ -2733,6 +2782,16 @@ el 13 y Vercel, leídos en Chrome).
 - Vercel, 7 días (22 al 29): 163 visitantes (+1 %), 266 páginas vistas (+19 %), 69 % de rebote. Google 87, Instagram 2, Facebook 2, Bing 1. **Con reels el 24, el 26 y el 28 en Facebook, Facebook trajo 2 visitas**: los reels no traen gente al sitio. Más vistas: la portada 17, `/catalogo` 12, Naftalina 5, higiene 4; sprays, tabletas y `/para/planificacion-familiar`, 3. Honduras 72 %, Estados Unidos 21 %; 86 % en el teléfono.
 - **Lo que se hizo ese día**: "Lo más buscado" suma los 18 que más subieron (Liposan Plus y 40, Sulfabismuto, Qlaira, Neumotol, Reumapirin Forte, Nostrila spray, Diglet gotas, Hemofer, Mupiral, Flacyrs, Sargenor Forte, Reumazolon, Ivermectina Calox, Viusid, Recoveron N, Jardianz 25 y Gabex Plus). Son 54 en la portada: los primeros 24 a la vista y los demás en un "Ver 30 más" (`BUSCADOS_A_LA_VISTA` en `vitrina-html.js`, escritos igual en el HTML), porque en el teléfono la lista medía 1.676 px antes de las preguntas; cerrada, 824. Y YouTube y TikTok van en el pie y en el `sameAs`.
 - Para leer las citas de la IA por página: `search-analytics/ai?resource_id=…&breakdown=page`, con las mismas fechas. Para cruzarlas con la tabla común se guardan en el `localStorage` de Search Console: lo que se lee en la página se pierde al navegar.
+
+**Decimocuarta lectura** (2 de diciembre de 2026, en la consola, con Claude in Chrome muy lento:
+la comparación por semana no llegó a cargar).
+
+- 3 meses: 482 clics, 34.011 impresiones, posición 9.
+- Noviembre, por página: la portada 31 clics, Mentis 7, NAN Soya 5.
+- Indexación: 2.556 indexadas y 361 sin indexar (354 "descubierta, sin indexar" y 7 404).
+- Entre las consultas, varias del nombre genérico con el precio ("metformina 850 precio en
+  honduras", "atorvastatina 40 mg precio honduras", "pregabalina precio en honduras"): de ahí las
+  páginas por componente (ver "Una página por principio activo").
 
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
