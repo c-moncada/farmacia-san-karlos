@@ -1928,6 +1928,11 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   "butilhioscina" no encuentra Buscapina. `ACTIVOS` se mudó de `equivalentes.js` a `activos.js`
   para que `lista-html.js` lo use sin importar `equivalentes.js` (que importa `vitrina-html.js`,
   que importa `lista-html.js`).
+- **2 de diciembre de 2026, a la mañana**: `activosDe` devuelve todos los nombres del componente
+  (`ACTIVOS` guarda `nombres`), así "butilhioscina" encuentra Buscapina. Esa mañana la API de
+  Render no despertó en los tres intentos de 2 minutos de `traer-catalogo.js` (Neon contestaba
+  bien y Render no tenía incidentes); a los minutos despertó en 44 s. Una compilación que cae por
+  eso deja en línea la versión anterior: se vuelve a compilar y listo.
 - **Marcas de afuera → su genérico** (`SINONIMOS`): Motrin, Prilosec, Losec, Glucophage, Lipitor,
   Zithromax, Flagyl, Keflex, Singulair, Cialis, Celebrex, Arcoxia, Mobic, Epamin, Zyloprim,
   Mycostatin, Zoloft, Prozac y Lexapro llevan a los productos con ese principio activo (el mismo
