@@ -835,6 +835,9 @@ export function paginasDeNecesidades(categorias, productos) {
       ],
     };
 
+    /* Al compartirla, la foto propia del más vendido que la tiene (sin crédito
+       que mostrar), en vez de la fachada: se ve qué hay adentro. */
+    const [conFoto, foto] = todos.find(([, f]) => f?.startsWith('/img/productos/')) ?? [];
     return {
       ruta,
       cuantos: todos.length,
@@ -843,6 +846,7 @@ export function paginasDeNecesidades(categorias, productos) {
         descripcion: NECESIDAD_PAGINA.descripcion(necesidad.texto, miles(todos.length)),
         ruta,
         jsonld,
+        imagen: foto ? { src: SITIO + fotoGrande(foto), alt: conFoto } : undefined,
       }),
       contenido: html,
     };
