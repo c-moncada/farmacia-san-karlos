@@ -1885,9 +1885,22 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
 - **Cada producto** enlaza a `/desde-afuera` ("¿Vivís fuera de Honduras?"), al lado de "Llamar".
 - **Una pregunta más en la portada** (y en el `FAQPage`): "¿Puedo ver los precios antes de
   pedir?", con el enlace al catálogo. Son 12.
-- **Falta** pedir la indexación de `/genericos`, de `/para/botica` y de las cinco `/para/` nuevas
-  en Search Console; mientras tanto Google las encuentra por el sitemap y por la portada. Claude in
-  Chrome no estaba conectado esa noche: la lectura de Search Console quedó sin hacer.
+- **`/para/adulto-mayor`** (21): pañales de adulto, Ensure y Glucerna, Centrum Silver, Corega y
+  Fixodent, bastón, rodilleras, tobilleras, muñequeras y el pastillero. `soloNombre`, porque
+  "Adulto" solo es la presentación de Gripex, Tosan o Afrin. Lo que se compra para los papás,
+  también desde afuera.
+- **"Lo que más se pide"** (`htmlDeMasPedidos`, en `fichas-html.js`): los 12 más vendidos que hay,
+  sin controlados, en `/domicilio`, `/desde-afuera` y la 404, con "Agregar" y la barra de la
+  lista. Quien llega a esas páginas desde Google puede armar el pedido sin ir al catálogo.
+  `prerender.js` cuenta esas cajas (`cuantos`).
+- **Al compartir una página por necesidad o de categoría**, el `og:image` es la foto propia de su
+  producto más vendido que la tiene, no la fachada.
+- **"Lo más buscado"** suma creolina, agua destilada, perlas de éter, alcohol isopropílico, bórax
+  y piedra de alumbre (`MAS_BUSCADOS`): la portada salía para "dónde comprar" cada uno.
+- **Falta** pedir la indexación de `/genericos`, `/para/botica`, `/para/adulto-mayor` y las cinco
+  `/para/` nuevas en Search Console; mientras tanto Google las encuentra por el sitemap y por la
+  portada, y Bing por IndexNow (200, 2.835 direcciones). Claude in Chrome no estaba conectado
+  esa noche: la lectura de Search Console quedó sin hacer.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
