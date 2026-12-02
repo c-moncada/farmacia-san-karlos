@@ -765,6 +765,8 @@ function navDeNecesidades(necesidades, id, titulo) {
   return (
     `<nav class="vit-categorias" aria-labelledby="${id}"><p id="${id}">${escapar(titulo)}</p>` +
     necesidades.map((necesidad) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.titulo)}</a>`).join('') +
+    /* Y los genéricos, que no son una necesidad pero se buscan igual. */
+    `<a href="${GENERICOS.ruta}">${escapar(GENERICOS.miga)}</a>` +
     '</nav>'
   );
 }
