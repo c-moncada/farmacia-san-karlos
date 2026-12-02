@@ -87,7 +87,9 @@ test('las necesidades con página y sin bloque en la portada (22 de noviembre de
   assert.ok(!tiene('embarazo', /Bencobal/), 'un complejo B no es prenatal');
   assert.ok(!Object.values(paginas).flat().some((nombre) => /Cytotec|Misoprostol|Tramadol|Rivotril/i.test(nombre)), 'ningún controlado');
   const portada = htmlDeVitrina(CATEGORIAS_CATALOGO, PRODUCTOS);
-  assert.ok(!/\/para\/(planificacion|colesterol|tiroides|desparasitantes|hongos|acne|ojos|antibioticos|embarazo|hemorroides|piojos)/.test(portada), 'no salen en la portada');
+  /* Sin bloque, pero con su enlace al pie, en "Por necesidad". */
+  assert.ok(!/<section class="vit-bloque"[^>]*aria-labelledby="vit-(planificacion|colesterol|ojos)"/.test(portada), 'no son bloques de la portada');
+  assert.match(portada, /aria-labelledby="vit-nec"><p id="vit-nec">Por necesidad<\/p><a href="\/para\/planificacion-familiar">Planificación familiar<\/a>/);
 });
 
 test('ningún controlado en la portada', () => {

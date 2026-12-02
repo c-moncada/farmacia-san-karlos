@@ -16,7 +16,17 @@
  * En el navegador no necesita JavaScript: cada producto es un enlace a su
  * página, donde está el botón de WhatsApp, y "Ver más" es un <details>.
  */
-import { BOTON_RECETA, CATALOGO, enlaceWhatsApp, MAS_BUSCADOS, mensajeReceta, NECESIDADES, NO_EN_VITRINA, VITRINA } from '../data/negocio.js';
+import {
+  BOTON_RECETA,
+  CATALOGO,
+  enlaceWhatsApp,
+  MAS_BUSCADOS,
+  mensajeReceta,
+  NECESIDAD_PAGINA,
+  NECESIDADES,
+  NO_EN_VITRINA,
+  VITRINA,
+} from '../data/negocio.js';
 import { escapar, htmlDeFormularioBuscar, htmlDeMiniatura, icono, ICONO_WHATSAPP, marcaDe, tipoDeCategoria } from './lista-html.js';
 import { normalizar } from './normalizar.js';
 import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
@@ -174,9 +184,8 @@ export function htmlDeVitrina(categorias, productos) {
     `${icono('', ICONO_WHATSAPP)}${escapar(BOTON_RECETA)}</a>`;
   html += `<a class="btn btn-p" href="/catalogo">${escapar(VITRINA.catalogo)}</a></div></div>`;
   /* Las de `soloPagina` tienen su página (/para/…) pero no bloque acá. */
-  const bloques = productosPorNecesidad(categorias, productos).filter(
-    (bloque) => bloque.productos.length && !bloque.necesidad.soloPagina,
-  );
+  const todos = productosPorNecesidad(categorias, productos).filter((bloque) => bloque.productos.length);
+  const bloques = todos.filter((bloque) => !bloque.necesidad.soloPagina);
   html += `<div class="vit-bloques">${bloques.map(htmlDeBloque).join('')}</div>`;
   /* Con el enlace de la portada a la página del servicio a domicilio. */
   html +=
@@ -196,6 +205,16 @@ export function htmlDeVitrina(categorias, productos) {
         `<span class="vit-cerrar">${escapar(VITRINA.verMenos)}</span></summary>` +
         `<div class="vit-categorias">${buscados.slice(BUSCADOS_A_LA_VISTA).join('')}</div></details>`;
     }
+    html += '</nav>';
+  }
+  /* Y a las de `soloPagina`: sin esto, la portada no enlazaba a ninguna
+     (1 de diciembre de 2026). */
+  const soloPagina = todos.filter((bloque) => bloque.necesidad.soloPagina);
+  if (soloPagina.length) {
+    html += `<nav class="vit-categorias" aria-labelledby="vit-nec"><p id="vit-nec">${escapar(NECESIDAD_PAGINA.porNecesidad)}</p>`;
+    html += soloPagina
+      .map(({ necesidad }) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.titulo)}</a>`)
+      .join('');
     html += '</nav>';
   }
   html += `<nav class="vit-categorias" aria-labelledby="vit-otra"><p id="vit-otra">${escapar(VITRINA.otraCosa)}</p>`;
