@@ -1903,6 +1903,16 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   hay ("Con el mismo componente y la misma dosis, sí hay: Sildenafil Finlay… (L 42.00). Antes de
   cambiar de marca, preguntanos."), el primero de su repisa de equivalentes. Eran 13 de 328 ese
   día (Viagra, Diflucan, Glisulin, Antal…); lo prueba `fichas-html.test.js`.
+- **Más principios activos en `ACTIVOS`** (`equivalentes.js`): sucralfato, fosfomicina,
+  rupatadina, diosmina, hesperidina, otilonio, flunarizina, betahistina, ácido acetilsalicílico,
+  tiocolchicósido, ciprofibrato, pancreatina, dobesilato de calcio, subsalicilato de bismuto,
+  bromfeniramina, y la butilescopolamina como otro nombre de la hioscina; el bicarbonato y el
+  ácido cítrico para que Alka-Seltzer no se junte con una aspirina sola. De 49 a 56 grupos, sin
+  que cambiara ninguno de antes: Andilisyn con Buscapina, Bolaria con Betaserc y la MK, Dovec con
+  Doxium, Sucrassyl con Sucramal. **Afuera a propósito** los hormonales (anticonceptivos,
+  medroxiprogesterona) y los psiquiátricos (quetiapina…): ahí un equivalente mal leído es más
+  delicado. Para buscar más: las palabras con terminación de fármaco de las notas que aparecen
+  en dos o más productos y no están en `ACTIVOS`, y comparar los grupos antes y después.
 - **Lighthouse en el teléfono** (local, ese día): la portada, `/para/botica`, `/domicilio` y un
   producto dan 100 en accesibilidad, SEO y navegación por agentes, y 96 en buenas prácticas por el
   script de Analytics, que en local da 404.
