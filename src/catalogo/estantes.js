@@ -15,7 +15,14 @@ const FLECHA =
   ' stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>';
 
 export function iniciarEstantes(contenedor) {
-  if (!contenedor) return () => {};
+  /* Sin mouse las flechas no se ven, y medir las repisas (scrollWidth) al
+     cargar obligaba a calcular la página entera: 200 a 280 ms en un teléfono
+     lento, en /catalogo (1 de diciembre de 2026). La misma condición que el
+     CSS de .cat-flecha.
+     shortcut: si se conecta un mouse con la página abierta, las flechas
+     aparecen recién al recargar; si hiciera falta, escuchar el change del
+     matchMedia. */
+  if (!contenedor || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
   const filas = contenedor.querySelectorAll('.cat-vitrina .cat-fila, .cat-resumen .cat-fila, .ficha-vecinos .cat-fila');
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
   const alCambiar = new Map();
