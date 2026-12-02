@@ -375,6 +375,7 @@ src/catalogo/recordatorio.js  "Recordármelo en un mes" en cada producto: .ics e
 src/catalogo/avisos.js        "Avisame cuando llegue" automático: suscribe el navegador (public/sw.js) y lo manda a la API
 src/catalogo/equivalentes.js  "Mismo componente": mismo principio activo, dosis y forma, para la página de cada medicamento y /genericos
 src/catalogo/llms.js          /llms.txt, el resumen del sitio para los buscadores con IA (lo escribe prerender.js)
+src/catalogo/activos.js       los principios activos que se reconocen (ACTIVOS) y activosDe, para Mismo componente y el buscador
 src/catalogo/renombres.js     la página que lleva de la dirección vieja de un producto renombrado a la nueva
 src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador. La definición está en backend/src/normalizar.js
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
@@ -1913,6 +1914,15 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   medroxiprogesterona) y los psiquiátricos (quetiapina…): ahí un equivalente mal leído es más
   delicado. Para buscar más: las palabras con terminación de fármaco de las notas que aparecen
   en dos o más productos y no están en `ACTIVOS`, y comparar los grupos antes y después.
+- **El buscador también busca por el principio activo** que dice la nota (el primer renglón, la
+  composición aprobada): cada producto de `/catalogo` y de las categorías cuya nota nombra uno de
+  `ACTIVOS` que su nombre no dice lleva `data-a` (`activosDe`, en `activos.js`), y `buscar.js` lo
+  suma a su clave. "fluconazol" trae Diflucan, CanesOral y Baten; "sildenafil", Viagra; "hioscina",
+  Buscapina y Andilisyn. 351 productos ese día, 12 KB más en `/catalogo`. El `textContent` sigue
+  siendo el nombre solo. Lleva el nombre principal del activo, no sus otros nombres:
+  "butilhioscina" no encuentra Buscapina. `ACTIVOS` se mudó de `equivalentes.js` a `activos.js`
+  para que `lista-html.js` lo use sin importar `equivalentes.js` (que importa `vitrina-html.js`,
+  que importa `lista-html.js`).
 - **Lighthouse en el teléfono** (local, ese día): la portada, `/para/botica`, `/domicilio` y un
   producto dan 100 en accesibilidad, SEO y navegación por agentes, y 96 en buenas prácticas por el
   script de Analytics, que en local da 404.
