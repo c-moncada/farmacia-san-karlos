@@ -55,7 +55,7 @@ const SINONIMOS = [
   { dice: ['FORMULA'], es: ['ENFAMIL', 'ENFAGROW', 'NESTOGENO', 'SIMILAC', 'NUTRILON'], marcas: ['NAN', 'NIDO'] },
   { dice: ['PERFUME', 'FRAGANCIA'], es: ['COLONIA', 'AGUA FLORIDA'] },
   { dice: ['RASTRILLO', 'RASURADORA', 'RASURAR', 'AFEITADORA', 'AFEITAR'], es: ['PRESTOBARBA', 'GILLETTE HOJAS', 'SHAVE'] },
-  { dice: ['PACHA', 'BIBERON', 'TETERO'], es: ['MAMADERA'], marcas: ['PEPE'] },
+  { dice: ['PACHA', 'BIBERON', 'TETERO', 'MAMILA'], es: ['MAMADERA'], marcas: ['PEPE'] },
   { dice: ['CHUPON'], es: ['CHUPETE'] },
   { dice: ['VENDITA'], es: ['CURITA'] },
   { dice: ['CUBREBOCA', 'TAPABOCA'], es: ['MASCARILLA QUIRURGICA'] },
@@ -66,6 +66,13 @@ const SINONIMOS = [
   { dice: ['TINTE'], es: ['KOLESTON', 'BIGEN'] },
   { dice: ['VAPORUB'], es: ['VICK X 1 LATA', 'VICK TARR'] },
   { dice: ['ROZADURA'], es: ['DESITIN'] },
+  /* 1 de diciembre de 2026: daban cero teniendo el producto. "Pañitos" es como
+     se les dice acá a las toallitas húmedas; "tiritas", en España. */
+  { dice: ['PANITO'], es: ['TOALLITA'] },
+  { dice: ['TIRITA'], es: ['CURITA'] },
+  { dice: ['ELECTROLITO'], es: ['PEDIALYTE', 'ORALECTRIL', 'SUERO'] },
+  { dice: ['PANUELO'], es: ['KLEENEX'] },
+  { dice: ['MICROPORE'], es: ['ESPARADRAPO'] },
 ];
 
 /* Dos palabras que juntas son una cosa y cada una sola es otra: como todas
@@ -81,6 +88,12 @@ const FRASES = [
   [/\bSUEROS? ORAL(ES)?\b/g, 'SUERO'],
   [/\bFORMULAS? (INFANTIL(ES)?|(PARA |DE )BEBES?)\b/g, 'FORMULA'],
   [/\bLECHE ((PARA |DE )BEBES?|EN POLVO)\b/g, 'FORMULA'],
+  /* 1 de diciembre de 2026: cada palabra sola existe, juntas daban cero. */
+  [/\b(TOALLAS?|TOALLITAS?|PANITOS?) HUMED[AO]S?\b/g, 'TOALLITA'],
+  [/\bLECHE (DE )?MAGNESIA\b/g, 'MAGNESIA'],
+  [/\bGOTAS? ((PARA )?(LOS |EL )?OJOS?|OFTALMICAS?)\b/g, 'COLIRIO'],
+  [/\bGOTAS? (PARA )?(LOS |EL )?OIDOS?\b/g, 'GOTAS OTICAS'],
+  [/\bLAGRIMAS? ARTIFICIAL(ES)?\b/g, 'LAGRIMA'],
 ];
 
 /* La gente escribe frases: "jarabe para la tos", "crema para quemaduras".

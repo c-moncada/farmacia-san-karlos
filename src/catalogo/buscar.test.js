@@ -184,3 +184,25 @@ test('el bot encuentra los productos que tienen palabras de relleno en el nombre
     });
   assert.deepEqual(perdidos, []);
 });
+
+test('cómo se les dice acá (1 de diciembre de 2026): daban cero teniendo el producto', () => {
+  for (const [texto, esperado] of [
+    ['pañitos', /Toallitas/],
+    ['pañitos humedos', /Toallitas/],
+    ['toallas humedas', /Toallitas/],
+    ['tiritas', /Curita/],
+    ['electrolitos', /Pedialyte|Oralectril|Suero/],
+    ['pañuelos', /Kleenex/],
+    ['mamila', /Mamadera/],
+    ['leche de magnesia', /Magnesia/],
+    ['gotas para los ojos', /Colirio/],
+    ['gotas para el oido', /Oticas/],
+    ['lagrimas artificiales', /Lagrima/],
+  ]) {
+    const primeros = enOrden(texto);
+    assert.ok(primeros.length > 0, `${texto}: cero`);
+    assert.match(primeros[0], esperado, texto);
+  }
+  /* Lo de antes sigue igual. */
+  assert.match(enOrden('toalla sanitaria')[0], /Kotex|Saba/);
+});

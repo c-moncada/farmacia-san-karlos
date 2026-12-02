@@ -352,7 +352,7 @@ export const NECESIDADES = [
   },
   {
     id: 'estomago',
-    claves: 'ESTOMAGO GASTRITIS ACIDEZ AGRURAS DIARREA ESTRENIMIENTO INDIGESTION REFLUJO VOMITO NAUSEAS GASES',
+    claves: 'ESTOMAGO GASTRITIS ACIDEZ AGRURAS DIARREA ESTRENIMIENTO INDIGESTION REFLUJO VOMITO NAUSEAS GASES ANTIACIDO ANTIACIDOS LAXANTE LAXANTES',
     titulo: 'Estómago',
     frase: 'Medicamentos para el estómago',
     texto: 'Omeprazol, antiácidos, Peptobismol, sueros orales y fibra.',
