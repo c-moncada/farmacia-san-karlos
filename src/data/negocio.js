@@ -107,6 +107,12 @@ export const NEGOCIO = {
       ['Lunes a sábado', '8:00 a.m. a 7:00 p.m.'],
       ['Domingo', '8:00 a.m. a 2:00 p.m.'],
     ],
+    /* Los feriados de fin de año, con el horario de siempre: provisional
+       ("ponle que sí abre y luego corregimos", 1 de diciembre de 2026), como
+       la pregunta de fin de año de PREGUNTAS y el horario especial del Perfil
+       de Google. Van al JSON-LD (SchemaOrg.jsx) mientras no pasen. Si un día
+       cierra o abre distinto, se corrige acá, en esa pregunta y en el Perfil. */
+    especiales: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'],
   },
   /* Lo que cobra la farmacia por llevar un pedido dentro de Tegucigalpa. Lo
      dijo el usuario el 28 de noviembre de 2026 ("es lo que hemos estado

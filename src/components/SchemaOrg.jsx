@@ -15,6 +15,7 @@ import { NEGOCIO, PREGUNTAS } from '../data/negocio.js';
    son las que da el propio código de inserción de Google Maps. */
 export function SchemaOrg() {
   const { direccion, horario } = NEGOCIO;
+  const especiales = horario.especiales.filter((dia) => typeof __HOY__ !== 'string' || dia >= __HOY__);
 
   const farmacia = {
     '@type': 'Pharmacy',
@@ -49,6 +50,19 @@ export function SchemaOrg() {
         closes: reloj(horario.domingo.cierraMin),
       },
     ],
+    /* Los feriados de fin de año (horario.especiales), los que todavía no
+       pasaron: __HOY__ es la fecha de la compilación, la misma en el HTML y
+       en el navegador. Con esto Google y los asistentes contestan "¿abre el
+       25?" con lo mismo que dicen la pregunta de fin de año y el Perfil. */
+    ...(especiales.length && {
+      specialOpeningHoursSpecification: especiales.map((dia) => ({
+        '@type': 'OpeningHoursSpecification',
+        validFrom: dia,
+        validThrough: dia,
+        opens: reloj(horario.abreMin),
+        closes: reloj(horario.cierraMin),
+      })),
+    }),
     /* La ficha del Perfil de Empresa por Place ID, el mismo enlace de
        "Cómo llegar": ata esta página a esa ficha y no a la "San Carlos". */
     hasMap: NEGOCIO.mapaBusqueda,

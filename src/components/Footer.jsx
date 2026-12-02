@@ -65,6 +65,11 @@ export function Footer({ cenefa = true }) {
             <a href={enlaceWhatsApp(mensajeGeneral())} target="_blank" rel="noopener">
               WhatsApp
             </a>
+            {/* Las opiniones son lo que más pesa para salir en Maps: el cuadro
+                para escribir una, en todas las páginas (como en Visitanos). */}
+            <a href={NEGOCIO.resenas} target="_blank" rel="noopener">
+              Dejanos tu opinión
+            </a>
             <a href={instagram.url} target="_blank" rel="noopener">
               Instagram
             </a>
