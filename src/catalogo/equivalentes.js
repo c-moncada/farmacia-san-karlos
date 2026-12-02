@@ -33,8 +33,8 @@ import { ACTIVOS } from './activos.js';
 
 const SIN_FORMA = new Set(['Otros productos', 'Vitaminas y suplementos']);
 /* Lo que la caja dice "No disponible" o "Posiblemente agotado" (existencia, en
-   lista-html.js): [.., agotado, hay, precio]. */
-const falta = ([, , , , agotado, hay]) => (hay === false || (hay !== true && agotado) ? 1 : 0);
+   lista-html.js): [.., agotado, hay, precio]. Lo usan también las páginas por componente (fichas-html.js). */
+export const falta =([, , , , agotado, hay]) => (hay === false || (hay !== true && agotado) ? 1 : 0);
 /* Señas de que lleva algo más que lo que se reconoció. Sobre el texto como
    está escrito: normalizar() borra el "+" y la "/". */
 const MEZCLA = /\+|\/|\b(con|plus|compuest[oa]|duo|combi|complejo|vitaminas?|cafe[ií]na)\b/i;
@@ -123,6 +123,47 @@ export function equivalentesPorProducto(categorias, productos) {
   const mapa = new Map();
   for (const { titulo, productos: ordenados } of gruposDeEquivalentes(categorias, productos)) {
     for (const producto of ordenados) mapa.set(producto[0], { titulo, otros: ordenados.filter((p) => p !== producto) });
+  }
+  return mapa;
+}
+
+/* La página de cada principio activo (/componente/…, 2 de diciembre de 2026):
+   todo lo que lo lleva, solo o combinado, con cualquier dosis y forma. No dice
+   que sean equivalentes, solo qué llevan, así que la regla es la de la vitrina
+   (claveDe: el nombre y la composición de la nota), sin los controlados. Los
+   que solo van acompañando a otro (la cafeína del Panadol Extra, el ácido
+   clavulánico de la amoxicilina, el bicarbonato del Alka-Seltzer) no tienen
+   página, y los anticonceptivos no entran: el Perla, con sus tabletas de
+   hierro, salía entre los suplementos de hierro. Con menos de tres productos,
+   la página diría lo mismo que la de cada uno. */
+const ACOMPANANTES = new Set(['cafeína', 'bicarbonato', 'ácido cítrico', 'tiamina', 'piridoxina', 'hesperidina', 'ácido clavulánico']);
+const HORMONAL =
+  /\b(ANTICONCEPTIV\w*|ETINILESTRADIOL|ESTRADIOL|NORGESTREL|LEVONORGESTREL|DROSPIRENONA|DESOGESTREL|GESTODENO|DIENOGEST|NORETISTERONA|CIPROTERONA|MEDROXIPROGESTERONA)\b/;
+const MINIMO_POR_COMPONENTE = 3;
+
+/**
+ * [{ activo, productos }] para cada principio activo con página, en el orden
+ * de ACTIVOS; los productos, los que hay primero y, entre ellos, en el orden
+ * del catálogo (por ventas).
+ *
+ * @param {[string, number, string|null, string|null, boolean?, boolean|null?, number|null?][]} productos
+ */
+export function productosPorComponente(productos) {
+  const claves = productos.map(([nombre, , , nota]) => claveDe(nombre, nota));
+  const sirve = claves.map((clave) => !NO_EN_VITRINA.test(clave) && !HORMONAL.test(clave));
+  return ACTIVOS.filter(({ nombre }) => !ACOMPANANTES.has(nombre))
+    .map((activo) => ({
+      activo,
+      productos: productos.filter((_, i) => sirve[i] && activo.regla.test(claves[i])).sort((a, b) => falta(a) - falta(b)),
+    }))
+    .filter(({ productos: lista }) => lista.length >= MINIMO_POR_COMPONENTE);
+}
+
+/* Producto → los principios activos suyos que tienen página. */
+export function componentesPorProducto(productos) {
+  const mapa = new Map();
+  for (const { activo, productos: lista } of productosPorComponente(productos)) {
+    for (const [nombre] of lista) mapa.set(nombre, [...(mapa.get(nombre) ?? []), activo]);
   }
   return mapa;
 }

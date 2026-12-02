@@ -38,3 +38,8 @@ export function rutaProducto(nombre) {
 export function rutaNecesidad(necesidad) {
   return `/para/${slug(necesidad.titulo)}`;
 }
+
+/* La página de cada principio activo (ACTIVOS en activos.js). */
+export function rutaComponente(activo) {
+  return `/componente/${slug(activo.nombre)}`;
+}

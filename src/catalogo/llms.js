@@ -11,10 +11,10 @@
 /**
  * @param {{ negocio: object, whatsapp: string, sitio: string, total: number,
  *   paginas: [string, string, string?][], necesidades: [string, string, string][],
- *   categorias: [string, string, number][], preguntas: {q: string, r: string}[] }} datos
+ *   componentes?: [string, string, string][], categorias: [string, string, number][], preguntas: {q: string, r: string}[] }} datos
  *   Cada enlace es [título, ruta, nota].
  */
-export function textoLlms({ negocio, whatsapp, sitio, total, paginas, necesidades, categorias, preguntas }) {
+export function textoLlms({ negocio, whatsapp, sitio, total, paginas, necesidades, componentes = [], categorias, preguntas }) {
   const { direccion: d, horario: h } = negocio;
   const enlace = ([titulo, ruta, nota]) => `- [${titulo}](${sitio}${ruta})${nota ? `: ${nota}` : ''}`;
   return [
@@ -39,6 +39,7 @@ export function textoLlms({ negocio, whatsapp, sitio, total, paginas, necesidade
     '',
     ...necesidades.map(enlace),
     '',
+    ...(componentes.length ? ['## Por componente', '', ...componentes.map(enlace), ''] : []),
     '## Categorías del catálogo',
     '',
     ...categorias.map(([titulo, ruta, cuantos]) => enlace([titulo, ruta, `${cuantos} productos`])),

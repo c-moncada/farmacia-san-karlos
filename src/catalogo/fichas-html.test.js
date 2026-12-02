@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { paginasDeFichas, paginasDeNecesidades } from './fichas-html.js';
+import { paginaGenericos, paginasDeComponentes, paginasDeFichas, paginasDeNecesidades } from './fichas-html.js';
 import { rutaProducto } from './rutas.js';
 
 /* Lo sella vite.config.js al compilar; acá no hay compilación. */
@@ -149,4 +149,47 @@ test('si no hay, la alternativa con el mismo componente que sí hay va debajo de
   assert.match(viagra, /<p class="ficha-alternativa">[^<]*<a href="\/producto\/sildenafil-finlay-100-mg-x-1-tab-uni">Sildenafil Finlay 100mg x 1 Tab\. Uni\.<\/a> \(L 42\.00\)/);
   const finlay = paginas.find((p) => p.nombre === 'Sildenafil Finlay 100mg x 1 Tab. Uni.').contenido;
   assert.doesNotMatch(finlay, /ficha-alternativa/, 'el que hay no la lleva');
+});
+
+test('/componente/…: lo que lleva el principio activo, sin controlados ni anticonceptivos, y lo que hay primero', () => {
+  const categorias = [
+    { nombre: 'Tabletas y cápsulas', cuenta: 10 },
+    { nombre: 'Jarabes', cuenta: 1 },
+  ];
+  const inventados = [
+    ['Glucofage 850mg x 30 Tab.', 0, null, 'Tabletas de metformina 850 mg.', true, false, 250],
+    ['Metformina ASOL 850mg x 1 Tab. Uni.', 0, null, null, false, true, 3],
+    ['Janumet 50/1000 x 28 Tab.', 0, null, 'Tabletas de sitagliptina y metformina.', false, true, 900],
+    ['Calmante x 30 Tab.', 0, null, 'Tabletas de clonazepam y metformina.', false, true, 300],
+    ['Panadol x 1 Tab.', 0, null, 'Tabletas de acetaminofén y cafeína.', false, true, 2],
+    ['Panadol Extra x 1 Tab.', 0, null, 'Tabletas de acetaminofén y cafeína.', false, true, 3],
+    ['Cafiaspirina x 1 Tab.', 0, null, 'Tabletas de ácido acetilsalicílico y cafeína.', false, true, 2],
+    ['Tempra Jbe 120ml', 1, null, 'Jarabe de paracetamol.', false, true, 150],
+    ['Acido Folico MK x 1 Tab.', 0, null, null, false, true, 1],
+    ['Acido Folico ASOL x 100 Tab.', 0, null, null, false, true, 60],
+    ['Femiplus x 28 Tab.', 0, null, 'Tabletas de etinilestradiol, levonorgestrel y ácido fólico.', false, true, 200],
+  ];
+  const paginas = paginasDeComponentes(categorias, inventados);
+  assert.deepEqual(
+    paginas.map((pagina) => [pagina.ruta, pagina.cuantos]),
+    [
+      ['/componente/acetaminofen', 3],
+      ['/componente/metformina', 3],
+    ],
+    'la cafeína solo acompaña, el ácido fólico sin el anticonceptivo no llega a tres y el controlado no cuenta',
+  );
+  const [acetaminofen, metformina] = paginas;
+  assert.match(metformina.cabeza, /<title>Metformina: precios en Tegucigalpa, Honduras — /);
+  assert.match(metformina.cabeza, /desde L 3\.00/, 'el más barato de los que hay');
+  assert.ok(!metformina.contenido.includes('Calmante'), 'el controlado no va');
+  assert.ok(metformina.contenido.indexOf('Janumet') < metformina.contenido.indexOf('Glucofage'), 'lo que hay, primero');
+  assert.match(acetaminofen.contenido, /acetaminofén \(paracetamol\)/, 'dice sus otros nombres');
+
+  const fichas = paginasDeFichas(categorias, inventados);
+  const de = (nombre) => fichas.find((pagina) => pagina.tipo === 'producto' && pagina.nombre === nombre).contenido;
+  assert.match(de('Glucofage 850mg x 30 Tab.'), /<a href="\/componente\/metformina">Todo con metformina<\/a>/);
+  assert.match(de('Janumet 50/1000 x 28 Tab.'), /<a href="\/componente\/metformina">/);
+  assert.doesNotMatch(de('Calmante x 30 Tab.'), /\/componente\//, 'el controlado no la enlaza');
+  assert.doesNotMatch(de('Femiplus x 28 Tab.'), /\/componente\//);
+  assert.match(paginaGenericos(categorias, inventados).contenido, /<a href="\/componente\/acetaminofen">Acetaminofén<\/a>/);
 });

@@ -271,7 +271,7 @@ if (malFormada) morir(`"${malFormada.nombre}" da una dirección que no sirve: "$
 
 /* Toda dirección a la que apunta una página tiene que existir. */
 const existentes = new Set(['/', '/catalogo', ...rutas, ...otras.map((p) => p.ruta)]);
-const ENLACE_INTERNO = /href="(\/(?:(?:catalogo|producto|para)\/[^"#?]*|genericos))"/g;
+const ENLACE_INTERNO = /href="(\/(?:(?:catalogo|producto|para|componente)\/[^"#?]*|genericos))"/g;
 
 let bytes = 0;
 const cuenta = { categoria: 0, producto: 0 };
@@ -450,6 +450,9 @@ const llms = textoLlms({
     [`${GENERICOS.h1} ${GENERICOS.h1Destacado}`, GENERICOS.ruta, 'del más barato al más caro'],
   ].filter(([, ruta]) => existentes.has(ruta)),
   necesidades: NECESIDADES.map((n) => [n.titulo, rutaNecesidad(n), n.texto]).filter(([, ruta]) => existentes.has(ruta)),
+  componentes: otras
+    .filter((pagina) => pagina.ruta.startsWith('/componente/'))
+    .map((pagina) => [pagina.titulo, pagina.ruta, `${pagina.cuantos} productos`]),
   categorias: CATEGORIAS_CATALOGO.filter((c) => c.cuenta > 0).map((c) => [c.nombre, rutaCategoria(c.nombre), c.cuenta]),
   preguntas: PREGUNTAS.filter((p) => !p.hasta || p.hasta >= hoyTegucigalpa),
 });

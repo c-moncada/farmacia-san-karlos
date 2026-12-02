@@ -703,6 +703,31 @@ export const GENERICOS = {
   claves: 'GENERICO GENERICOS',
 };
 
+/* La página de cada principio activo (/componente/metformina…,
+   paginasDeComponentes en fichas-html.js, 2 de diciembre de 2026): todo lo del
+   catálogo que lo lleva, en cualquier dosis y forma. Search Console trae búsquedas por el
+   nombre genérico con el precio ("metformina 850 precio en honduras",
+   "atorvastatina 40 mg precio honduras", "pregabalina precio en honduras") y
+   solo había la página de cada marca. Dice qué llevan, no para qué sirven. */
+export const COMPONENTES = {
+  titulo: (componente) => `${conMayuscula(componente)}: precios en ${NEGOCIO.direccion.ciudad}, Honduras — ${NEGOCIO.nombre}`,
+  descripcion: (componente, cuantos, desde) =>
+    `${conMayuscula(componente)} en ${NEGOCIO.nombre}: ${cuantos} productos de distintas marcas y presentaciones${desde ? `, desde ${desde}` : ''}, con precio y disponibilidad. ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Pedí por WhatsApp.`,
+  /* `tambien`: sus otros nombres ("paracetamol"), o nada. */
+  lead: (componente, tambien, cuantos, desde) =>
+    `Los ${cuantos} productos del catálogo que llevan ${componente}${tambien ? ` (${tambien})` : ''}, solo o combinado, de distintas marcas, dosis y presentaciones${desde ? `, desde ${desde}` : ''}. El precio y si hay salen del sistema de la farmacia y se actualizan cada hora: confirmalo por WhatsApp. Antes de cambiar de marca o de dosis, preguntanos o consultá con tu médico, y para los medicamentos que la requieren, traé tu receta.`,
+  boton: 'Preguntar por WhatsApp',
+  genericos: 'Ver los genéricos',
+  /* En "Mirá también" de cada producto que lo lleva. */
+  enlace: (componente) => `Todo con ${componente}`,
+  /* El índice, al pie de /genericos. */
+  indice: 'Por componente',
+};
+
+export function mensajeComponente(componente) {
+  return `Hola, les escribo desde la página. Quiero preguntar por los productos con ${componente}.`;
+}
+
 /* ---------------------------------------------------------------------------
    Catálogo (/catalogo)
 

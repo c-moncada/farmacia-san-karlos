@@ -12,6 +12,7 @@ test('llms.txt: título, resumen, datos del negocio, enlaces y preguntas', () =>
     total: 2796,
     paginas: [['Servicio a domicilio', '/domicilio']],
     necesidades: [['Diabetes', '/para/diabetes', 'Metformina.']],
+    componentes: [['Metformina', '/componente/metformina', '12 productos']],
     categorias: [['Inyectables', '/catalogo/inyectables', 90]],
     preguntas: PREGUNTAS,
   });
@@ -22,5 +23,6 @@ test('llms.txt: título, resumen, datos del negocio, enlaces y preguntas', () =>
   assert.match(texto, /- \[Diabetes\]\(https:\/\/ejemplo\.test\/para\/diabetes\): Metformina\./);
   assert.match(texto, /- \[Inyectables\]\(https:\/\/ejemplo\.test\/catalogo\/inyectables\): 90 productos/);
   assert.match(texto, /### ¿A qué hora abren\?/);
+  assert.match(texto, /## Por componente\n\n- \[Metformina\]\(https:\/\/ejemplo\.test\/componente\/metformina\): 12 productos/);
   assert.doesNotMatch(texto, /undefined|null/);
 });

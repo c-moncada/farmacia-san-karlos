@@ -35,6 +35,8 @@ import {
   BOTON_RECETA,
   CATALOGO,
   CLAVES_CATEGORIAS,
+  COMPONENTES,
+  conMayuscula,
   DESDE_AFUERA,
   DOMICILIO,
   enlaceWhatsApp,
@@ -44,6 +46,7 @@ import {
   mensajeDesdeAfuera,
   mensajeDomicilio,
   mensajeAvisame,
+  mensajeComponente,
   mensajeGeneral,
   mensajeGenerico,
   mensajeProducto,
@@ -72,9 +75,15 @@ import {
   precioEscrito,
   tipoDeCategoria,
 } from './lista-html.js';
-import { rutaCategoria, rutaNecesidad, rutaProducto } from './rutas.js';
+import { rutaCategoria, rutaComponente, rutaNecesidad, rutaProducto } from './rutas.js';
 import { claveDe, necesidadesPorProducto, productosPorNecesidad } from './vitrina-html.js';
-import { equivalentesPorProducto, gruposDeEquivalentes } from './equivalentes.js';
+import {
+  componentesPorProducto,
+  equivalentesPorProducto,
+  falta,
+  gruposDeEquivalentes,
+  productosPorComponente,
+} from './equivalentes.js';
 import { activosDe } from './activos.js';
 import { FOTOS } from '../data/fotos.js';
 
@@ -238,6 +247,8 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
   const necesidadesDe = necesidadesPorProducto(categorias, productos, necesidades);
   /* Mismo principio activo, dosis y forma (equivalentes.js). */
   const equivalentesDe = equivalentesPorProducto(categorias, productos);
+  /* Los principios activos con página (/componente/…). */
+  const componentesDe = componentesPorProducto(productos);
 
   const paginas = [];
   categorias.forEach((categoria, i) => {
@@ -247,7 +258,9 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
     /* La categoría va por ventas; los vecinos de cada producto, por nombre
        (ver vecinos()). */
     const porNombre = grupo.toSorted((a, b) => alfabetico.compare(a[0], b[0]));
-    porNombre.forEach((_, j) => paginas.push(paginaDeProducto(categoria, porNombre, j, creditos, necesidadesDe, equivalentesDe)));
+    porNombre.forEach((_, j) =>
+      paginas.push(paginaDeProducto(categoria, porNombre, j, creditos, necesidadesDe, equivalentesDe, componentesDe)),
+    );
   });
   return paginas;
 }
@@ -367,7 +380,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
   };
 }
 
-function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equivalentesDe = new Map()) {
+function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equivalentesDe = new Map(), componentesDe = new Map()) {
   const [nombre, foto, nota, agotado, hay, precio] = grupo[indice];
   const ruta = rutaProducto(nombre);
   const rutaCat = rutaCategoria(categoria.nombre);
@@ -468,13 +481,17 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
     ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a>` +
     ` <a href="tel:${NEGOCIO.telefono.tel}">${escapar(FICHAS.productoLlamar)}</a>` +
     ` <a href="${DESDE_AFUERA.ruta}">${escapar(FICHAS.productoDesdeAfuera)}</a></p>`;
-  /* La página de su necesidad (/para/…), con las otras opciones: debajo de
-     los botones, así no los baja. */
-  const suyas = necesidadesDe.get(nombre);
-  if (suyas) {
+  /* La página de su necesidad (/para/…) y la de cada principio activo que
+     lleva (/componente/…), con las otras opciones: debajo de los botones, así
+     no los baja. */
+  const suyas = [
+    ...(necesidadesDe.get(nombre) ?? []).map((necesidad) => [rutaNecesidad(necesidad), necesidad.frase]),
+    ...(componentesDe.get(nombre) ?? []).map((activo) => [rutaComponente(activo), COMPONENTES.enlace(activo.nombre)]),
+  ];
+  if (suyas.length) {
     html +=
       `<p class="ficha-para">${escapar(FICHAS.productoPara)} ` +
-      suyas.map((necesidad) => `<a href="${rutaNecesidad(necesidad)}">${escapar(necesidad.frase)}</a>`).join(' · ') +
+      suyas.map(([destino, texto]) => `<a href="${destino}">${escapar(texto)}</a>`).join(' · ') +
       '</p>';
   }
   html += '</div></div></div></section>';
@@ -728,6 +745,17 @@ export function paginaGenericos(categorias, productos) {
       contar: false,
     });
   }
+  /* Y lo de cada componente en cualquier dosis y forma (/componente/…): es la
+     página que las enlaza a todas. */
+  const componentes = productosPorComponente(productos)
+    .map(({ activo }) => activo)
+    .sort((a, b) => alfabetico.compare(a.nombre, b.nombre));
+  if (componentes.length) {
+    html +=
+      `<div class="nec-pie"><nav class="vit-categorias" aria-labelledby="gen-comp"><p id="gen-comp">${escapar(COMPONENTES.indice)}</p>` +
+      componentes.map((activo) => `<a href="${rutaComponente(activo)}">${escapar(conMayuscula(activo.nombre))}</a>`).join('') +
+      '</nav></div>';
+  }
   html += `<div class="cta dom-cta">${whatsapp}</div>`;
   html += htmlDeBuscarOtro();
   html += '</div>';
@@ -818,13 +846,7 @@ export function paginasDeNecesidades(categorias, productos) {
   const receta =
     `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensajeReceta()))}" target="_blank" rel="noopener">` +
     `${icono('', ICONO_WHATSAPP)}${escapar(BOTON_RECETA)}</a>`;
-  const conCategorias =
-    `<nav class="vit-categorias" aria-labelledby="nec-cat"><p id="nec-cat">${escapar(NECESIDAD_PAGINA.categorias)}</p>` +
-    categorias
-      .filter((categoria) => categoria.cuenta > 0)
-      .map((categoria) => `<a href="${rutaCategoria(categoria.nombre)}">${escapar(categoria.nombre)}</a>`)
-      .join('') +
-    '</nav>';
+  const conCategorias = navDeCategorias(categorias);
 
   return bloques.map(({ necesidad, todos }) => {
     const ruta = rutaNecesidad(necesidad);
@@ -885,6 +907,105 @@ export function paginasDeNecesidades(categorias, productos) {
       cabeza: cabeza({
         titulo: NECESIDAD_PAGINA.titulo(necesidad.frase),
         descripcion: NECESIDAD_PAGINA.descripcion(necesidad.texto, miles(todos.length)),
+        ruta,
+        jsonld,
+        imagen: foto ? { src: SITIO + fotoGrande(foto), alt: conFoto } : undefined,
+      }),
+      contenido: html,
+    };
+  });
+}
+
+/* "Mirá por categoría": las 15 categorías, al pie de cada necesidad y de cada
+   componente. */
+function navDeCategorias(categorias) {
+  return (
+    `<nav class="vit-categorias" aria-labelledby="nec-cat"><p id="nec-cat">${escapar(NECESIDAD_PAGINA.categorias)}</p>` +
+    categorias
+      .filter((categoria) => categoria.cuenta > 0)
+      .map((categoria) => `<a href="${rutaCategoria(categoria.nombre)}">${escapar(categoria.nombre)}</a>`)
+      .join('') +
+    '</nav>'
+  );
+}
+
+/* /componente/metformina, /componente/acetaminofen…: todo lo que lleva un
+   principio activo, solo o combinado, en cualquier dosis y forma
+   (productosPorComponente, en equivalentes.js), lo que hay primero (2 de
+   diciembre de 2026). En Search Console se busca mucho el nombre genérico con
+   "precio" ("losartan precio honduras"), y para eso solo estaba la página de
+   cada marca. No dice que sean equivalentes: eso lo dice "Mismo componente",
+   con su regla estricta. Las migas la ponen debajo de /genericos, que las
+   enlaza a todas, y cada producto enlaza a las suyas ("Mirá también"). */
+export function paginasDeComponentes(categorias, productos) {
+  const necesidades = necesidadesConPagina(categorias, productos);
+  const pie = `${navDeNecesidades(necesidades, 'comp-nec', NECESIDAD_PAGINA.porNecesidad)}${navDeCategorias(categorias)}`;
+  const migas = [['Inicio', '/'], [GENERICOS.miga, GENERICOS.ruta]];
+
+  return productosPorComponente(productos).map(({ activo, productos: lista }) => {
+    const ruta = rutaComponente(activo);
+    const titulo = conMayuscula(activo.nombre);
+    const cuantos = miles(lista.length);
+    /* "Desde": el más barato de los que hay hoy. */
+    const precios = lista.filter((producto) => !falta(producto) && producto[6]).map((producto) => producto[6]);
+    const desde = precios.length ? precioEscrito(Math.min(...precios)) : '';
+    const whatsapp =
+      `<a class="btn btn-p" href="${escapar(enlaceWhatsApp(mensajeComponente(activo.nombre)))}" target="_blank" rel="noopener">` +
+      `${icono('', ICONO_WHATSAPP)}${escapar(COMPONENTES.boton)}</a>`;
+
+    let html = '<section class="cat-hero"><div class="wrap cat-hero-grid"><div>';
+    html += migasHtml(migas);
+    html += `<h1>${escapar(titulo)} <span class="destaca">en ${escapar(NEGOCIO.direccion.ciudad)}</span></h1>`;
+    html += `<p class="lead">${escapar(COMPONENTES.lead(activo.nombre, activo.nombres.slice(1).join(', '), cuantos, desde))}</p>`;
+    html += `<div class="cta dom-cta">${whatsapp}<a class="btn btn-s" href="${GENERICOS.ruta}">${escapar(COMPONENTES.genericos)}</a></div>`;
+    html += '</div>';
+    html += htmlDeFotoEstantes();
+    html += '</div></section>';
+
+    html += '<div class="wrap cat-con-marca">';
+    html += htmlDeGrupo({
+      nombre: categorias[lista[0][1]].nombre,
+      titulo: escapar(conMayuscula(COMPONENTES.enlace(activo.nombre))),
+      cuantos: lista.length,
+      clase: 'nec-lista',
+      items: lista
+        .map(([nombre, cat, foto, , agotado, hay, precio]) =>
+          htmlDeProducto(nombre, foto, CATALOGO, agotado, { conMarca: true, hay, precio, tipo: tipoDeCategoria(categorias[cat].nombre) }),
+        )
+        .join(''),
+    });
+    html += `<div class="nec-pie">${pie}</div>`;
+    html += htmlDeBuscarOtro();
+    html += '</div>';
+    html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
+    html += htmlDeBandeja(CATALOGO);
+
+    const jsonld = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        FARMACIA,
+        {
+          '@type': 'OfferCatalog',
+          '@id': `${SITIO}${ruta}#catalogo`,
+          name: `${titulo} en ${NEGOCIO.nombre}`,
+          url: `${SITIO}${ruta}`,
+          numberOfItems: lista.length,
+          provider: { '@id': FARMACIA['@id'] },
+        },
+        migasJsonld([...migas, [titulo, ruta]]),
+      ],
+    };
+
+    /* Al compartirla, la foto propia del primero que la tiene, como en las de
+       cada necesidad. */
+    const [conFoto, , foto] = lista.find(([, , f]) => f?.startsWith('/img/productos/')) ?? [];
+    return {
+      ruta,
+      titulo,
+      cuantos: lista.length,
+      cabeza: cabeza({
+        titulo: COMPONENTES.titulo(activo.nombre),
+        descripcion: COMPONENTES.descripcion(activo.nombre, cuantos, desde),
         ruta,
         jsonld,
         imagen: foto ? { src: SITIO + fotoGrande(foto), alt: conFoto } : undefined,

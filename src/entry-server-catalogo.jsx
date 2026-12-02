@@ -7,6 +7,7 @@ import {
   paginaDomicilio,
   paginaGenericos,
   paginaNoEncontrada,
+  paginasDeComponentes,
   paginasDeFichas,
   paginasDeNecesidades,
 } from './catalogo/fichas-html.js';
@@ -62,6 +63,8 @@ export function renderFichas() {
       paginaDesdeAfuera(CATEGORIAS_CATALOGO, PRODUCTOS),
       paginaGenericos(CATEGORIAS_CATALOGO, PRODUCTOS),
       ...paginasDeNecesidades(CATEGORIAS_CATALOGO, PRODUCTOS),
+      /* Y la de cada principio activo (/componente/…). */
+      ...paginasDeComponentes(CATEGORIAS_CATALOGO, PRODUCTOS),
     ],
   };
 }
