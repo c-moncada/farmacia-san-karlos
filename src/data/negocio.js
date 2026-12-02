@@ -655,6 +655,21 @@ export const NECESIDAD_PAGINA = {
   categorias: 'Mirá por categoría',
 };
 
+/* Las palabras que nombran una categoría del catálogo y no están en los
+   nombres de sus productos (1 de diciembre de 2026): "vitaminas" traía 10
+   productos de 47, porque Centrum o Ensure no lo dicen. Como las `claves` de
+   NECESIDADES, muestran arriba de los resultados el enlace a la página de la
+   categoría. Por el nombre exacto de la categoría, que viene de la base: si
+   un día se renombra, la entrada deja de usarse sola. */
+export const CLAVES_CATEGORIAS = {
+  'Vitaminas y suplementos': 'VITAMINA VITAMINAS SUPLEMENTO SUPLEMENTOS MULTIVITAMINICO MULTIVITAMINICOS',
+  'Cosméticos y cuidado de la piel': 'COSMETICO COSMETICOS MAQUILLAJE PIEL',
+  'Cuidado femenino': 'FEMENINO FEMENINA INTIMO INTIMA',
+  'Primeros auxilios y material médico': 'BOTIQUIN AUXILIOS CURACION',
+  Inyectables: 'INYECCION INYECCIONES INYECTABLE INYECTABLES',
+  'Higiene y cuidado personal': 'HIGIENE ASEO',
+};
+
 /* /genericos (1 de diciembre de 2026, paginaGenericos en fichas-html.js):
    todas las repisas de "Mismo componente" juntas. Es lo que promete el Perfil
    de Google ("siempre te mostramos la opción genérica equivalente"), en una

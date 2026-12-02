@@ -34,6 +34,7 @@
 import {
   BOTON_RECETA,
   CATALOGO,
+  CLAVES_CATEGORIAS,
   DESDE_AFUERA,
   DOMICILIO,
   enlaceWhatsApp,
@@ -289,7 +290,7 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
   html += '</nav>';
 
   html += `<p id="cat-conteo" class="cat-conteo" aria-live="polite">${escapar(CATALOGO.conteo(cuantos))}</p>`;
-  html += sugerenciasDe(necesidades);
+  html += sugerenciasDe(necesidades, categorias);
 
   html += htmlDeGrupo({
     nombre,
@@ -760,16 +761,19 @@ function necesidadesConPagina(categorias, productos) {
 
 /* Los enlaces que el buscador muestra cuando lo escrito nombra una
    necesidad con página, o los genéricos (htmlDeSugerencias). */
-function sugerenciasDe(necesidades) {
+function sugerenciasDe(necesidades, categorias) {
   return htmlDeSugerencias([
     ...necesidades.filter((n) => n.claves).map((n) => [rutaNecesidad(n), n.frase, n.claves]),
     [GENERICOS.ruta, `${GENERICOS.h1} ${GENERICOS.h1Destacado}`, GENERICOS.claves],
+    ...categorias
+      .filter((c) => c.cuenta > 0 && CLAVES_CATEGORIAS[c.nombre])
+      .map((c) => [rutaCategoria(c.nombre), `${c.nombre} (${miles(c.cuenta)})`, CLAVES_CATEGORIAS[c.nombre]]),
   ]);
 }
 
 /* La de /catalogo (entry-server-catalogo.jsx). */
 export function htmlDeSugerenciasCatalogo(categorias, productos) {
-  return sugerenciasDe(necesidadesConPagina(categorias, productos));
+  return sugerenciasDe(necesidadesConPagina(categorias, productos), categorias);
 }
 
 /* "Por necesidad" al pie de /catalogo (entry-server-catalogo.jsx), como al
