@@ -229,6 +229,8 @@ export const PREGUNTAS = [
   {
     q: '¿Tienen medicamentos genéricos?',
     r: 'Sí. Siempre te mostramos la opción genérica equivalente al lado de la de marca para que decidás vos.',
+    /* Desde el 1 de diciembre de 2026: la página que los junta a todos. */
+    enlace: ['/genericos', 'Ver los genéricos con su precio'],
   },
   {
     q: '¿Qué más puedo encontrar aparte de medicinas?',

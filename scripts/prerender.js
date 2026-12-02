@@ -20,7 +20,9 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CATEGORIAS_CATALOGO, TOTAL_PRODUCTOS } from '../src/data/catalogo-categorias.js';
-import { NEGOCIO } from '../src/data/negocio.js';
+import { DESDE_AFUERA, DOMICILIO, GENERICOS, NECESIDADES, NEGOCIO, PREGUNTAS } from '../src/data/negocio.js';
+import { textoLlms } from '../src/catalogo/llms.js';
+import { rutaCategoria, rutaNecesidad } from '../src/catalogo/rutas.js';
 
 const raiz = process.cwd();
 const dist = path.join(raiz, 'dist');
@@ -431,6 +433,27 @@ ${urls.join('\n')}
 </urlset>
 `;
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
+
+/* /llms.txt, para los buscadores con IA (src/catalogo/llms.js): solo enlaces
+   a páginas que esta compilación escribió. Fuera de Vite PREGUNTAS trae
+   también las que ya vencieron (`hasta`): se filtran con la fecha de hoy en
+   Tegucigalpa, la misma cuenta que __HOY__ en vite.config.js. */
+const hoyTegucigalpa = new Intl.DateTimeFormat('en-CA', { timeZone: NEGOCIO.horario.zona }).format(new Date());
+const llms = textoLlms({
+  negocio: NEGOCIO,
+  whatsapp: WHATSAPP,
+  sitio: SITIO,
+  total: TOTAL_PRODUCTOS,
+  paginas: [
+    ['Servicio a domicilio', DOMICILIO.ruta],
+    ['Pedidos desde afuera de Honduras', DESDE_AFUERA.ruta],
+    [`${GENERICOS.h1} ${GENERICOS.h1Destacado}`, GENERICOS.ruta, 'del más barato al más caro'],
+  ].filter(([, ruta]) => existentes.has(ruta)),
+  necesidades: NECESIDADES.map((n) => [n.titulo, rutaNecesidad(n), n.texto]).filter(([, ruta]) => existentes.has(ruta)),
+  categorias: CATEGORIAS_CATALOGO.filter((c) => c.cuenta > 0).map((c) => [c.nombre, rutaCategoria(c.nombre), c.cuenta]),
+  preguntas: PREGUNTAS.filter((p) => !p.hasta || p.hasta >= hoyTegucigalpa),
+});
+await writeFile(path.join(dist, 'llms.txt'), llms);
 
 /* La lista para Google Merchant Center (src/catalogo/merchant.js): solo lo que
    no es medicamento, con foto propia y con el precio de a2. */
