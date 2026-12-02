@@ -121,13 +121,18 @@ test('no cambia una palabra de verdad por otro producto', () => {
 });
 
 /* Los resultados como los ordena buscar.js: el más parecido primero y, entre
-   parecidos, el que más se vende (PRODUCTOS ya viene por ventas). */
+   parecidos, lo que hay antes que lo que falta (existencia, en lista-html.js)
+   y el que más se vende (PRODUCTOS ya viene por ventas). */
+const falta = PRODUCTOS.map(([, , , , agotado, hay]) => (hay === false || (hay !== true && agotado) ? 1 : 0));
 const enOrden = (texto) => {
   const consulta = armarConsulta(texto);
   return items
     .map((item, puesto) => ({ item, puesto }))
     .filter(({ item }) => coincide(item, consulta))
-    .sort((a, b) => parecido(a.item, consulta) - parecido(b.item, consulta) || a.puesto - b.puesto)
+    .sort(
+      (a, b) =>
+        parecido(a.item, consulta) - parecido(b.item, consulta) || falta[a.puesto] - falta[b.puesto] || a.puesto - b.puesto,
+    )
     .map(({ puesto }) => nombres[puesto]);
 };
 

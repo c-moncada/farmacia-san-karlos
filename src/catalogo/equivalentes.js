@@ -69,6 +69,9 @@ const ACTIVOS = [
 }));
 
 const SIN_FORMA = new Set(['Otros productos', 'Vitaminas y suplementos']);
+/* Lo que la caja dice "No disponible" o "Posiblemente agotado" (existencia, en
+   lista-html.js): [.., agotado, hay, precio]. */
+const falta = ([, , , , agotado, hay]) => (hay === false || (hay !== true && agotado) ? 1 : 0);
 /* Señas de que lleva algo más que lo que se reconoció. Sobre el texto como
    está escrito: normalizar() borra el "+" y la "/". */
 const MEZCLA = /\+|\/|\b(con|plus|compuest[oa]|duo|combi|complejo|vitaminas?|cafe[ií]na)\b/i;
@@ -103,8 +106,11 @@ export function dosisDe(texto) {
 
 /**
  * Los grupos de dos o más productos equivalentes: { titulo, productos }, con
- * los productos del más barato al más caro (sin precio, al final). Los usan la
- * repisa de cada producto y la página /genericos.
+ * los que hay primero y, entre ellos, del más barato al más caro (sin precio,
+ * al final). Los usan la repisa de cada producto y la página /genericos.
+ * Desde el 1 de diciembre de 2026 los que faltan ("No disponible" o
+ * "Posiblemente agotado") van al final: la alternativa que sirve es la que se
+ * puede pedir hoy.
  *
  * @param {{nombre: string}[]} categorias
  * @param {[string, number, string|null, string|null, boolean?, boolean|null?, number|null?][]} productos
@@ -136,7 +142,7 @@ export function gruposDeEquivalentes(categorias, productos) {
         ? `${activos[0]} ${dosis.legible}`
         : `${activos.slice(0, -1).join(', ')} y ${activos.at(-1)}, en la misma dosis`) +
         (prolongada ? ', de liberación prolongada' : ''),
-      productos: [...grupo].sort((a, b) => (a[6] ?? Infinity) - (b[6] ?? Infinity)),
+      productos: [...grupo].sort((a, b) => falta(a) - falta(b) || (a[6] ?? Infinity) - (b[6] ?? Infinity)),
     }));
 }
 

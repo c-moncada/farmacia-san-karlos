@@ -35,6 +35,15 @@ test('junta el mismo componente, la misma dosis y la misma forma, del más barat
   assert.deepEqual(mapa.get('Metformina MK 850mg x 30 Tab.').otros.map(([n]) => n), ['Metformina ASOL 850mg x 1 Tab. Uni.', 'Glisulin 850mg x 30 Tab.']);
 });
 
+test('los que faltan van al final, aunque sean más baratos', () => {
+  const grupo = equivalentesPorProducto(CATEGORIAS, [
+    p('Metformina ASOL 850mg x 1 Tab. Uni.', 0, null, 3, false),
+    p('Glisulin 850mg x 30 Tab.', 0, 'Tabletas de metformina 850 mg.', 262),
+    p('Metformina MK 850mg x 30 Tab.', 0, null, 248),
+  ]).get('Glisulin 850mg x 30 Tab.');
+  assert.deepEqual(grupo.otros.map(([n]) => n), ['Metformina MK 850mg x 30 Tab.', 'Metformina ASOL 850mg x 1 Tab. Uni.']);
+});
+
 test('no junta: otra dosis, liberación prolongada, algo más en la fórmula, controlados, concentraciones, envases ni "Otros"', () => {
   for (const nombre of [
     'Metformina Denk 500mg x 30 Tab.',

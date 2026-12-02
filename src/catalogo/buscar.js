@@ -73,7 +73,10 @@ export function iniciarBuscador(contenedor) {
   grupos.forEach((grupo, indiceGrupo) => {
     for (const li of grupo.querySelectorAll('.cat-item')) {
       const clave = normalizar(li.textContent.trim());
-      items.push({ li, grupo: indiceGrupo, clave, palabras: ` ${clave} ` });
+      /* "No disponible" o "Posiblemente agotado" (existencia, en lista-html.js). */
+      const enlace = li.querySelector('a');
+      const falta = enlace?.hasAttribute('data-nohay') || enlace?.hasAttribute('data-agotado') ? 1 : 0;
+      items.push({ li, grupo: indiceGrupo, clave, palabras: ` ${clave} `, falta });
     }
   });
 
@@ -182,7 +185,9 @@ export function iniciarBuscador(contenedor) {
   function juntar(consulta) {
     const enOrden = items.filter((item) => !item.li.hidden);
     for (const item of enOrden) item.parecido = parecido(item, consulta);
-    enOrden.sort((a, b) => a.parecido - b.parecido || a.puesto - b.puesto);
+    /* Entre igual de parecidos, primero lo que hay (1 de diciembre de 2026):
+       el que busca "omeprazol" quiere ver antes el que puede pedir ya. */
+    enOrden.sort((a, b) => a.parecido - b.parecido || a.falta - b.falta || a.puesto - b.puesto);
 
     if (!unidos) {
       unidos = document.createElement('section');

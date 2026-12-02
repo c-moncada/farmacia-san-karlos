@@ -620,7 +620,7 @@ export const GENERICOS = {
     `${cuantos} medicamentos agrupados por principio activo, dosis y forma, del más barato al más caro, en ${NEGOCIO.nombre}, ${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}. Preguntá por el genérico por WhatsApp.`,
   h1: 'Genéricos y otras marcas',
   h1Destacado: 'con el mismo componente',
-  lead: 'Cada repisa junta los medicamentos del catálogo con el mismo principio activo, la misma dosis y la misma forma, del más barato al más caro. El precio y si hay salen del sistema de la farmacia y se actualizan cada hora. Antes de cambiar de marca, preguntanos o consultá con tu médico, y para los que la requieren, traé tu receta.',
+  lead: 'Cada repisa junta los medicamentos del catálogo con el mismo principio activo, la misma dosis y la misma forma: primero los que hay, del más barato al más caro. El precio y si hay salen del sistema de la farmacia y se actualizan cada hora. Antes de cambiar de marca, preguntanos o consultá con tu médico, y para los que la requieren, traé tu receta.',
   boton: 'Preguntá por el genérico',
   catalogo: 'Ver todo el catálogo',
   /* Al pie de la repisa "Mismo componente" de cada producto. */
@@ -792,7 +792,7 @@ export const FICHAS = {
      descripción del Perfil de Google: mostrar la opción genérica equivalente. */
   equivalentesTitulo: (componente) => `Mismo componente: ${componente}`,
   equivalentesAviso:
-    'Otras marcas y presentaciones con el mismo componente, la misma dosis y la misma forma, de la más barata a la más cara. Antes de cambiar de marca, preguntanos o consultá con tu médico.',
+    'Otras marcas y presentaciones con el mismo componente, la misma dosis y la misma forma: primero las que hay, de la más barata a la más cara. Antes de cambiar de marca, preguntanos o consultá con tu médico.',
   recordatorioTitulo: (producto) => `Comprar ${producto}`,
   recordatorioDetalle: (whatsapp, url) =>
     `Pedilo a ${NEGOCIO.nombre} por WhatsApp: ${whatsapp}\n\nPrecio y si hay: ${url}`,
