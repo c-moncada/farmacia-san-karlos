@@ -293,7 +293,7 @@ export const PREGUNTAS = [
 export const NECESIDADES = [
   {
     id: 'diabetes',
-    claves: 'DIABETES DIABETICO DIABETICOS DIABETICA AZUCAR GLUCOSA GLICEMIA INSULINA',
+    claves: 'DIABETES DIABETICO DIABETICOS DIABETICA AZUCAR GLUCOSA GLICEMIA INSULINA LANCETA LANCETAS',
     titulo: 'Diabetes',
     frase: 'Medicamentos para la diabetes',
     texto: 'Metformina, glibenclamida, insulina, jeringas, el glucómetro y sus tiras.',

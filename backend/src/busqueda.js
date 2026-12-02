@@ -73,6 +73,9 @@ const SINONIMOS = [
   { dice: ['ELECTROLITO'], es: ['PEDIALYTE', 'ORALECTRIL', 'SUERO'] },
   { dice: ['PANUELO'], es: ['KLEENEX'] },
   { dice: ['MICROPORE'], es: ['ESPARADRAPO'] },
+  { dice: ['HUMECTANTE'], es: ['HIDRAT'] },
+  { dice: ['BEBE'], es: ['BABY'] },
+  { dice: ['REPELENTE', 'ZANCUDO', 'MOSQUITO'], es: ['REPELENTE'], marcas: ['OFF'] },
 ];
 
 /* Dos palabras que juntas son una cosa y cada una sola es otra: como todas
@@ -94,6 +97,8 @@ const FRASES = [
   [/\bGOTAS? ((PARA )?(LOS |EL )?OJOS?|OFTALMICAS?)\b/g, 'COLIRIO'],
   [/\bGOTAS? (PARA )?(LOS |EL )?OIDOS?\b/g, 'GOTAS OTICAS'],
   [/\bLAGRIMAS? ARTIFICIAL(ES)?\b/g, 'LAGRIMA'],
+  [/\bREPELENTES? (DE |PARA )?(LOS )?(MOSQUITOS?|ZANCUDOS?|INSECTOS?)\b/g, 'REPELENTE'],
+  [/\bLECHES? (NAN|NIDO|ENFAMIL|ENFAGROW|NESTOGENO|NUTRILON|SIMILAC|PEDIASURE|ENSURE|GLUCERNA)\b/g, '$1'],
 ];
 
 /* La gente escribe frases: "jarabe para la tos", "crema para quemaduras".
@@ -213,7 +218,7 @@ export function parecido(item, consulta) {
 const SIN_CORREGIR = new Set([
   'ANTIBIOTICO', 'ARTRITIS', 'CABEZA', 'CASPA', 'DOLOR', 'HONGO', 'INFECCION', 'INSOMNIO', 'LAXANTE', 'MAQUINA', 'QUEMADURA',
   'ACIDEZ', 'ALMORRANA', 'COLESTEROL', 'DIABETES', 'DIARREA', 'FIEBRE', 'GASTRITIS', 'HEMORROIDE', 'LOMBRIZ', 'LOMBRICES',
-  'PARASITO', 'PIOJO', 'PRESION', 'SARNA', 'TIROIDES', 'VARICES',
+  'PARASITO', 'PIOJO', 'PRESION', 'SARNA', 'TIROIDES', 'VARICES', 'LANCETA',
 ]);
 
 function plegar(palabra) {

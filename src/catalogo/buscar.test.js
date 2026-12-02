@@ -198,11 +198,18 @@ test('cómo se les dice acá (1 de diciembre de 2026): daban cero teniendo el pr
     ['gotas para los ojos', /Colirio/],
     ['gotas para el oido', /Oticas/],
     ['lagrimas artificiales', /Lagrima/],
+    ['crema humectante', /Hidratante/],
+    ['crema para bebe', /Baby/],
+    ['repelente de mosquitos', /Repelente|Off/],
+    ['zancudos', /Repelente|Off/],
+    ['leche nan', /^Nan /],
   ]) {
     const primeros = enOrden(texto);
     assert.ok(primeros.length > 0, `${texto}: cero`);
     assert.match(primeros[0], esperado, texto);
   }
+  /* "Lancetas" llevaba a Lanzogastric, un medicamento para el estómago. */
+  assert.equal(corregir('lancetas'), null);
   /* Lo de antes sigue igual. */
   assert.match(enOrden('toalla sanitaria')[0], /Kotex|Saba/);
 });
