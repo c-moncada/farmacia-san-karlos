@@ -252,6 +252,11 @@ export function paginasDeFichas(categorias, productos, creditos = []) {
   return paginas;
 }
 
+/* Si la caja de un producto de las fichas ([nombre, foto, nota, agotado, hay,
+   precio]) dice "No disponible" o "Posiblemente agotado" (existencia, en
+   lista-html.js). */
+const faltaEnFicha = ([, , , agotado, hay]) => hay === false || (hay !== true && agotado);
+
 function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
   const { nombre } = categorias[indice];
   const ruta = rutaCategoria(nombre);
@@ -296,7 +301,11 @@ function paginaDeCategoria(categorias, indice, grupo, creditos, necesidades) {
     nombre,
     titulo: escapar(nombre),
     cuantos: grupo.length,
-    items: grupo
+    /* Por ventas, con lo que no hay al final (1 de diciembre de 2026): siguen
+       en la página, para Google y para quien los busque, pero la primera
+       pantalla muestra lo que se puede pedir hoy. Sin data-orden, el buscador
+       de la categoría ordena por el orden de la página, así que también. */
+    items: [...grupo.filter((p) => !faltaEnFicha(p)), ...grupo.filter(faltaEnFicha)]
       .map(([producto, foto, nota, agotado, hay, precio]) =>
         htmlDeProducto(producto, foto, CATALOGO, agotado, { conMarca: true, hay, precio, activos: activosDe(producto, nota) }),
       )

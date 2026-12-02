@@ -1864,6 +1864,9 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   (elige el contacto) con los productos, el total, el +504 3282-8249 y `/catalogo`
   (`mensajeListaCompartida`). Para quien la paga o la retira. `mensajeLista`, el que lee el bot,
   no cambió: lo prueba `negocio.test.js`.
+- **En cada página de categoría**, por ventas con lo que no hay al final (`faltaEnFicha`): siguen
+  en la página, pero la primera pantalla muestra lo que se puede pedir hoy. `/catalogo` no cambia:
+  su `data-orden` cuenta con el orden de ventas adentro de cada categoría.
 - **Lo que hay, primero.** Al buscar, entre igual de parecidos, lo que hay va antes que lo "No
   disponible" o "Posiblemente agotado" (`falta`, de `data-nohay`/`data-agotado`); en "Mismo
   componente" y `/genericos`, primero las que hay, de la más barata a la más cara.
