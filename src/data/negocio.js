@@ -948,6 +948,8 @@ export const DOMICILIO = {
     ['Te lo llevamos', 'Coordinamos con vos el lugar de entrega y te lo llevamos hasta tu puerta.'],
   ],
   pedirTitulo: 'Qué podés pedir',
+  /* La repisa de los más vendidos que hay (1 de diciembre de 2026). */
+  masPedidos: 'Lo que más se pide',
   pedirTexto:
     'Todo lo del catálogo: medicamentos de marca y genéricos, cosméticos, cuidado de la piel, vitaminas, cuidado personal y primeros auxilios. Ahí está el precio de cada producto y si hay, actualizados cada hora.',
   categorias: 'Mirá por categoría',
@@ -1003,6 +1005,7 @@ export const DESDE_AFUERA = {
     ['Lo entregamos', `Coordinamos con vos el lugar de entrega en ${NEGOCIO.direccion.ciudad}.`],
   ],
   pedirTitulo: 'Qué podés pedir',
+  masPedidos: DOMICILIO.masPedidos,
   pedirTexto: DOMICILIO.pedirTexto,
   categorias: 'Mirá por categoría',
   preguntasTitulo: 'Preguntas sobre los pedidos desde afuera',

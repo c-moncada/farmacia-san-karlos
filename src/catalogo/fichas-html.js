@@ -566,7 +566,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
    header, el footer y la barra de la lista son los mismos); los textos y el
    porqué están en DOMICILIO y DESDE_AFUERA (negocio.js), que tienen la misma
    forma. Sin FAQPage: varias de sus preguntas ya van marcadas en la portada. */
-function paginaDeServicio(categorias, textos, mensaje) {
+function paginaDeServicio(categorias, textos, mensaje, productos = []) {
   const { ruta } = textos;
   const migas = [['Inicio', '/']];
   const whatsapp =
@@ -589,6 +589,31 @@ function paginaDeServicio(categorias, textos, mensaje) {
     .join('');
   html += '</ol>';
   html += `<h2>${escapar(textos.pedirTitulo)}</h2><p>${escapar(textos.pedirTexto)}</p>`;
+  /* Los más vendidos que hay, sin controlados, para armar la lista acá mismo
+     (1 de diciembre de 2026): quien llega desde Google no tiene que irse al
+     catálogo para empezar. Cada caja con el color de su categoría. */
+  const pedidos = productos
+    .filter(([nombre, , , nota, agotado]) => !agotado && !NO_EN_VITRINA.test(claveDe(nombre, nota)))
+    .slice(0, VECINOS);
+  if (pedidos.length) {
+    html += htmlDeGrupo({
+      nombre: textos.masPedidos,
+      titulo: escapar(textos.masPedidos),
+      cuantos: pedidos.length,
+      items: pedidos
+        .map(([nombre, cat, foto, , agotado, hay, precio]) =>
+          htmlDeProducto(nombre, foto, CATALOGO, agotado, {
+            conMarca: true,
+            hay,
+            precio,
+            tipo: tipoDeCategoria(categorias[cat].nombre),
+          }),
+        )
+        .join(''),
+      clase: 'ficha-vecinos',
+      contar: false,
+    });
+  }
   html += `<nav class="vit-categorias" aria-labelledby="dom-cat"><p id="dom-cat">${escapar(textos.categorias)}</p>`;
   html += categorias
     .filter((categoria) => categoria.cuenta > 0)
@@ -606,6 +631,7 @@ function paginaDeServicio(categorias, textos, mensaje) {
   html += '</dl>';
   html += `<div class="cta dom-cta">${whatsapp}</div>`;
   html += '</div>';
+  html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
   html += htmlDeBandeja(CATALOGO);
 
   const jsonld = {
@@ -615,13 +641,16 @@ function paginaDeServicio(categorias, textos, mensaje) {
 
   return {
     ruta,
+    cuantos: pedidos.length,
     cabeza: cabeza({ titulo: textos.titulo, descripcion: textos.descripcion, ruta, jsonld }),
     contenido: html,
   };
 }
 
-export const paginaDomicilio = (categorias) => paginaDeServicio(categorias, DOMICILIO, mensajeDomicilio());
-export const paginaDesdeAfuera = (categorias) => paginaDeServicio(categorias, DESDE_AFUERA, mensajeDesdeAfuera());
+export const paginaDomicilio = (categorias, productos) =>
+  paginaDeServicio(categorias, DOMICILIO, mensajeDomicilio(), productos);
+export const paginaDesdeAfuera = (categorias, productos) =>
+  paginaDeServicio(categorias, DESDE_AFUERA, mensajeDesdeAfuera(), productos);
 
 /* /genericos: todas las repisas de "Mismo componente" (equivalentes.js)
    juntas, por orden alfabético del componente, cada una con el color de su

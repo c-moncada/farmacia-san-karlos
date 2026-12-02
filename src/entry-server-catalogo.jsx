@@ -58,8 +58,8 @@ export function renderFichas() {
        un producto: /domicilio, /desde-afuera y la de cada necesidad de la
        vitrina (/para/…). */
     otras: [
-      paginaDomicilio(CATEGORIAS_CATALOGO),
-      paginaDesdeAfuera(CATEGORIAS_CATALOGO),
+      paginaDomicilio(CATEGORIAS_CATALOGO, PRODUCTOS),
+      paginaDesdeAfuera(CATEGORIAS_CATALOGO, PRODUCTOS),
       paginaGenericos(CATEGORIAS_CATALOGO, PRODUCTOS),
       ...paginasDeNecesidades(CATEGORIAS_CATALOGO, PRODUCTOS),
     ],
