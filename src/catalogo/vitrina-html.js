@@ -69,14 +69,16 @@ export function masBuscados(productos) {
 
 /* Si un producto entra en una necesidad, sin mirar si hay: su nombre o su
    composición nombran algo de la regla, o es de la categoría del bloque, y no
-   es un controlado ni uno de los parecidos que saca `excepto`. */
+   es un controlado ni uno de los parecidos que saca `excepto`. Con
+   `soloNombre`, la regla mira solo el nombre: en la botica, la composición de
+   Alka-Seltzer (bicarbonato) o de Vick (alcanfor) la metía adentro. */
 function entra(necesidad, categorias, [nombre, cat, , nota]) {
   const clave = claveDe(nombre, nota);
   const categoria = necesidad.categoria ? categorias.findIndex((c) => c.nombre === necesidad.categoria) : -1;
   return (
     !NO_EN_VITRINA.test(clave) &&
     !necesidad.excepto?.test(normalizar(nombre)) &&
-    (necesidad.regla.test(clave) || cat === categoria)
+    (necesidad.regla.test(necesidad.soloNombre ? normalizar(nombre) : clave) || cat === categoria)
   );
 }
 

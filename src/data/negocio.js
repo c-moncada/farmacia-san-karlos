@@ -492,6 +492,24 @@ export const NECESIDADES = [
     soloPagina: true,
     regla: /\b(PIOJOS?|PEDICULICIDA|PERMETRINA|GAMABENCENO|ESCABICIDA|LINDANO|BENZOATO DE BENCILO)\b/,
   },
+  /* Lo de botica (1 de diciembre de 2026): la portada salía en Google para
+     "dónde comprar creolina", "agua destilada", "perlas de éter", "bórax"…
+     y no había una página que los juntara. No son medicamentos de receta: el
+     aviso de la página sobra, pero no estorba. Los jabones y cremas de marca
+     con azufre o manzanilla no van. */
+  {
+    id: 'botica',
+    claves: 'BOTICA',
+    titulo: 'Botica',
+    frase: 'Productos de botica',
+    texto: 'Creolina, agua destilada, perlas de éter, alcohol isopropílico, bórax, piedra de alumbre, azufre, glicerina, bicarbonato, ácido bórico, alcanfor, aceite de ricino, violeta de genciana, sal inglesa y más.',
+    tono: 'gris',
+    soloPagina: true,
+    soloNombre: true,
+    regla:
+      /\b(CREOLINA|AGUA DESTILADA|PERLA ETER|PERLA BACALAO|ISOPROPILICO|BORAX|AMONIACO|ALUMBRE|NAFTALINA|AZUFRE X|GLICERINA|BICARBONATO|ACIDO BORICO|ALCANFOR|MANTECA DE CACAO|ACEITE RICINO|ACEITE MINERAL|VIOLETA (DE )?GENCIANA|TINTURA DE ARNICA|SAL INGLESA|AGUA FLORIDA|VINAGRE|ALCOHOL QUEMAR|VASELINA)\b/,
+    excepto: /\bDERMACARE\b/,
+  },
 ];
 
 /* Lo que nunca va en la vitrina aunque coincida: los controlados (opioides,
