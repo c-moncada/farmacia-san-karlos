@@ -76,6 +76,29 @@ const SINONIMOS = [
   { dice: ['HUMECTANTE'], es: ['HIDRAT'] },
   { dice: ['BEBE'], es: ['BABY'] },
   { dice: ['REPELENTE', 'ZANCUDO', 'MOSQUITO'], es: ['REPELENTE'], marcas: ['OFF'] },
+  /* Marcas de afuera, o de antes, que acá están con el genérico (1 de
+     diciembre de 2026): el mismo principio activo, no una clase ni un
+     síntoma. "Zithromax" se corregía a Citrolax, un laxante, y "Epamin" a
+     heparina. En la página la clave lleva también el principio activo de la
+     nota (data-a), así que la marca trae también las otras marcas. */
+  { dice: ['MOTRIN'], es: ['IBUPROFENO'] },
+  { dice: ['PRILOSEC', 'LOSEC'], es: ['OMEPRAZOL'] },
+  { dice: ['GLUCOPHAGE'], es: ['METFORMINA'] },
+  { dice: ['LIPITOR'], es: ['ATORVASTATINA'] },
+  { dice: ['ZITHROMAX'], es: ['AZITROMICINA'] },
+  { dice: ['FLAGYL'], es: ['METRONIDAZOL'] },
+  { dice: ['KEFLEX'], es: ['CEFALEXINA'] },
+  { dice: ['SINGULAIR'], es: ['MONTELUKAST'] },
+  { dice: ['CIALIS'], es: ['TADALAFIL'] },
+  { dice: ['CELEBREX'], es: ['CELECOXIB'] },
+  { dice: ['ARCOXIA'], es: ['ETORICOXIB'] },
+  { dice: ['MOBIC'], es: ['MELOXICAM'] },
+  { dice: ['EPAMIN'], es: ['FENITOINA'] },
+  { dice: ['ZYLOPRIM'], es: ['ALOPURINOL'] },
+  { dice: ['MYCOSTATIN'], es: ['NISTATINA'] },
+  { dice: ['ZOLOFT'], es: ['SERTRALINA'] },
+  { dice: ['PROZAC'], es: ['FLUOXETINA'] },
+  { dice: ['LEXAPRO'], es: ['ESCITALOPRAM'] },
 ];
 
 /* Dos palabras que juntas son una cosa y cada una sola es otra: como todas
@@ -223,7 +246,7 @@ const SIN_CORREGIR = new Set([
   'ACIDEZ', 'ALMORRANA', 'COLESTEROL', 'DIABETES', 'DIARREA', 'FIEBRE', 'GASTRITIS', 'HEMORROIDE', 'LOMBRIZ', 'LOMBRICES',
   'PARASITO', 'PIOJO', 'PRESION', 'SARNA', 'TIROIDES', 'VARICES', 'LANCETA',
   'CANAS', 'COLICO', 'COLITIS', 'CORTADA', 'CORTADURA', 'COVID', 'DEPRESION', 'ERECCION', 'ESPINILLA', 'FLUJO', 'GASES',
-  'GOLPE', 'MEMORIA', 'NAUSEA', 'RINON', 'ZIKA',
+  'GOLPE', 'MEMORIA', 'NAUSEA', 'RINON', 'ZIKA', 'MOBIC', 'ZITHROMAX', 'EPAMIN',
 ]);
 
 function plegar(palabra) {

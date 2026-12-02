@@ -203,6 +203,10 @@ test('cómo se les dice acá (1 de diciembre de 2026): daban cero teniendo el pr
     ['repelente de mosquitos', /Repelente|Off/],
     ['zancudos', /Repelente|Off/],
     ['leche nan', /^Nan /],
+    ['zithromax', /Azitromicina/],
+    ['glucophage', /Metformina/],
+    ['motrin', /Ibuprofeno/],
+    ['epamin', /Fenitoina/i],
   ]) {
     const primeros = enOrden(texto);
     assert.ok(primeros.length > 0, `${texto}: cero`);
