@@ -562,6 +562,30 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
   };
 }
 
+/* La repisa de los más vendidos que hay, sin controlados (1 de diciembre de
+   2026), para armar la lista sin ir al catálogo: en /domicilio, /desde-afuera
+   y la 404. Cada caja con el color de su categoría. Devuelve el HTML y cuántos
+   lleva (prerender.js los cuenta). */
+function htmlDeMasPedidos(categorias, productos, titulo) {
+  const pedidos = productos
+    .filter(([nombre, , , nota, agotado]) => !agotado && !NO_EN_VITRINA.test(claveDe(nombre, nota)))
+    .slice(0, VECINOS);
+  if (!pedidos.length) return ['', 0];
+  const html = htmlDeGrupo({
+    nombre: titulo,
+    titulo: escapar(titulo),
+    cuantos: pedidos.length,
+    items: pedidos
+      .map(([nombre, cat, foto, , agotado, hay, precio]) =>
+        htmlDeProducto(nombre, foto, CATALOGO, agotado, { conMarca: true, hay, precio, tipo: tipoDeCategoria(categorias[cat].nombre) }),
+      )
+      .join(''),
+    clase: 'ficha-vecinos',
+    contar: false,
+  });
+  return [html, pedidos.length];
+}
+
 /* /domicilio y /desde-afuera: texto fijo con la plantilla de las fichas (el
    header, el footer y la barra de la lista son los mismos); los textos y el
    porqué están en DOMICILIO y DESDE_AFUERA (negocio.js), que tienen la misma
@@ -589,31 +613,8 @@ function paginaDeServicio(categorias, textos, mensaje, productos = []) {
     .join('');
   html += '</ol>';
   html += `<h2>${escapar(textos.pedirTitulo)}</h2><p>${escapar(textos.pedirTexto)}</p>`;
-  /* Los más vendidos que hay, sin controlados, para armar la lista acá mismo
-     (1 de diciembre de 2026): quien llega desde Google no tiene que irse al
-     catálogo para empezar. Cada caja con el color de su categoría. */
-  const pedidos = productos
-    .filter(([nombre, , , nota, agotado]) => !agotado && !NO_EN_VITRINA.test(claveDe(nombre, nota)))
-    .slice(0, VECINOS);
-  if (pedidos.length) {
-    html += htmlDeGrupo({
-      nombre: textos.masPedidos,
-      titulo: escapar(textos.masPedidos),
-      cuantos: pedidos.length,
-      items: pedidos
-        .map(([nombre, cat, foto, , agotado, hay, precio]) =>
-          htmlDeProducto(nombre, foto, CATALOGO, agotado, {
-            conMarca: true,
-            hay,
-            precio,
-            tipo: tipoDeCategoria(categorias[cat].nombre),
-          }),
-        )
-        .join(''),
-      clase: 'ficha-vecinos',
-      contar: false,
-    });
-  }
+  const [masPedidos, cuantos] = htmlDeMasPedidos(categorias, productos, textos.masPedidos);
+  html += masPedidos;
   html += `<nav class="vit-categorias" aria-labelledby="dom-cat"><p id="dom-cat">${escapar(textos.categorias)}</p>`;
   html += categorias
     .filter((categoria) => categoria.cuenta > 0)
@@ -641,7 +642,7 @@ function paginaDeServicio(categorias, textos, mensaje, productos = []) {
 
   return {
     ruta,
-    cuantos: pedidos.length,
+    cuantos,
     cabeza: cabeza({ titulo: textos.titulo, descripcion: textos.descripcion, ruta, jsonld }),
     contenido: html,
   };
@@ -852,7 +853,7 @@ export function paginasDeNecesidades(categorias, productos) {
    existe). Lo primero es un buscador de verdad —un formulario que va a
    /catalogo?q=…—, que funciona sin JavaScript; con JavaScript, main-ficha.jsx
    le escribe el nombre que traía la dirección. */
-export function paginaNoEncontrada() {
+export function paginaNoEncontrada(categorias = [], productos = []) {
   let html = '<section class="cat-hero"><div class="wrap">';
   html += `<h1>${escapar(FICHAS.noEncontradaH1)} <span class="destaca">${escapar(FICHAS.noEncontradaDestacado)}</span></h1>`;
   html += `<p class="lead">${escapar(FICHAS.noEncontradaTexto)}</p>`;
@@ -863,7 +864,11 @@ export function paginaNoEncontrada() {
     `<p class="ficha-salidas"><a href="/catalogo">Ver todo el catálogo</a>` +
     ` <a href="/">Volver al inicio</a>` +
     ` <a href="${escapar(enlaceWhatsApp(mensajeGeneral()))}" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>`;
+  /* Quien llega por un producto renombrado u oculto puede seguir de acá. */
+  html += htmlDeMasPedidos(categorias, productos, DOMICILIO.masPedidos)[0];
   html += '</div>';
+  html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
+  html += htmlDeBandeja(CATALOGO);
 
   return {
     cabeza: cabeza({ titulo: FICHAS.noEncontradaTitulo, descripcion: FICHAS.noEncontradaTexto }),

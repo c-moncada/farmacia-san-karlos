@@ -53,7 +53,7 @@ export function renderFichas() {
     arriba: renderToString(<ParteAltaFicha />),
     pie: renderToString(<Footer />),
     paginas: paginasDeFichas(CATEGORIAS_CATALOGO, PRODUCTOS, CREDITOS_FOTOS),
-    noEncontrada: paginaNoEncontrada(),
+    noEncontrada: paginaNoEncontrada(CATEGORIAS_CATALOGO, PRODUCTOS),
     /* Las páginas con la misma plantilla que no son de una categoría ni de
        un producto: /domicilio, /desde-afuera y la de cada necesidad de la
        vitrina (/para/…). */

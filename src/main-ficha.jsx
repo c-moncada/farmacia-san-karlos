@@ -42,7 +42,7 @@ async function armarEnDesarrollo(contenedor) {
   const ruta = pedido.has('c') ? `/catalogo/${pedido.get('c')}` : `/producto/${pedido.get('p')}`;
   const pagina =
     paginasDeFichas(CATEGORIAS_CATALOGO, PRODUCTOS, CREDITOS_FOTOS).find((p) => p.ruta === ruta) ??
-    paginaNoEncontrada();
+    paginaNoEncontrada(CATEGORIAS_CATALOGO, PRODUCTOS);
   contenedor.innerHTML = pagina.contenido;
   document.title = pagina.cabeza.match(/<title>(.*?)<\/title>/)?.[1] ?? document.title;
 }
