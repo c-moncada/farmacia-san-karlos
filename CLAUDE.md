@@ -1923,6 +1923,18 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   "butilhioscina" no encuentra Buscapina. `ACTIVOS` se mudó de `equivalentes.js` a `activos.js`
   para que `lista-html.js` lo use sin importar `equivalentes.js` (que importa `vitrina-html.js`,
   que importa `lista-html.js`).
+- **Marcas de afuera → su genérico** (`SINONIMOS`): Motrin, Prilosec, Losec, Glucophage, Lipitor,
+  Zithromax, Flagyl, Keflex, Singulair, Cialis, Celebrex, Arcoxia, Mobic, Epamin, Zyloprim,
+  Mycostatin, Zoloft, Prozac y Lexapro llevan a los productos con ese principio activo (el mismo
+  componente, no una clase). "Zithromax" se corregía a Citrolax, un laxante, y "Epamin" a
+  heparina. Una pasada del corrector con todos los `ACTIVOS` que no están en ningún nombre no
+  encontró otra corrección peligrosa.
+- **"¿Buscás otro producto?"** (`htmlDeBuscarOtro`) también al pie de cada necesidad y de
+  `/genericos`, no solo en cada producto.
+- **Las flechas de las repisas, solo con mouse** (`estantes.js`): en el teléfono no se ven, pero el
+  código las creaba y medía cada repisa al cargar, y eso obligaba a calcular la página entera
+  (200 a 280 ms con el procesador ×4, en `/catalogo`). Ahora no corre sin `(hover: hover) and
+  (pointer: fine)`, la misma condición del CSS.
 - **Lighthouse en el teléfono** (local, ese día): la portada, `/para/botica`, `/domicilio` y un
   producto dan 100 en accesibilidad, SEO y navegación por agentes, y 96 en buenas prácticas por el
   script de Analytics, que en local da 404.
