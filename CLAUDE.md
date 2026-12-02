@@ -373,7 +373,8 @@ src/catalogo/estantes.js      las flechas de las repisas, solo con mouse
 src/catalogo/dictado.js       el micrófono del buscador: buscar con la voz, donde el navegador sabe escuchar
 src/catalogo/recordatorio.js  "Recordármelo en un mes" en cada producto: .ics en el iPhone, Google Calendar en los demás
 src/catalogo/avisos.js        "Avisame cuando llegue" automático: suscribe el navegador (public/sw.js) y lo manda a la API
-src/catalogo/equivalentes.js  "Mismo componente": mismo principio activo, dosis y forma, para la página de cada medicamento
+src/catalogo/equivalentes.js  "Mismo componente": mismo principio activo, dosis y forma, para la página de cada medicamento y /genericos
+src/catalogo/llms.js          /llms.txt, el resumen del sitio para los buscadores con IA (lo escribe prerender.js)
 src/catalogo/renombres.js     la página que lleva de la dirección vieja de un producto renombrado a la nueva
 src/catalogo/normalizar.js    la normalización (buscador, direcciones); aparte para que la portada no cargue el buscador. La definición está en backend/src/normalizar.js
 src/components/               una sección por archivo + Foto, Piso, Lightbox, Iconos
@@ -1813,6 +1814,57 @@ se debe de mostrar la descripción del producto también".
 - Medido con puppeteer, de noche, en 360×660 y 390×664: los accesos terminan entre 403 y 526 px y
   la descripción empieza entre 441 y 564 (de 4 a 9 renglones a la vista), también con foto,
   nota, "No disponible" y cuatro accesos. En 320×568 no entra todo. **No se probó en un teléfono.**
+
+## Más caminos hasta los productos (1 de diciembre de 2026)
+
+Pedido: "hasta que no llegues al limite de 5 horas no pares de hacer mejoras en el código que
+atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la compilación:
+
+- **Cinco necesidades más** con página y sin bloque en la portada (`soloPagina`):
+  `/para/ojos` (35 ese día), `/para/antibioticos` (59), `/para/embarazo-y-lactancia` (15),
+  `/para/hemorroides-y-varices` (13) y `/para/piojos-y-sarna` (5). Revisadas a mano contra el
+  catálogo: el spray nasal de nafazolina no es de los ojos (`excepto`) y Bencobal, un complejo B,
+  no es prenatal. Llevan el "traé tu receta" de todas. `vitrina-html.test.js` las prueba.
+- **`/genericos`**: todas las repisas de "Mismo componente" (`equivalentes.js`, con su regla
+  estricta) en una página, por orden alfabético del componente: 49 grupos y 120 medicamentos ese
+  día. `gruposDeEquivalentes` es la cuenta que usan la página y la repisa de cada producto. La
+  liberación prolongada va en el título ("diclofenaco 75 mg, de liberación prolongada"), también
+  en esa repisa; si el mismo título cae en dos formas, la página le suma la categoría. La enlazan
+  el pie de "Mismo componente" en cada producto, el footer ("Genéricos y otras marcas") y la
+  pregunta de genéricos de la portada (`enlace`); `ENLACE_INTERNO` de `prerender.js` la revisa.
+- **`/llms.txt`** (`src/catalogo/llms.js`, lo escribe `prerender.js`): el resumen para los
+  buscadores con IA en el formato de llmstxt.org, con la dirección, el horario, el teléfono, el
+  domicilio, los pagos, las páginas, las necesidades, las categorías y las preguntas (las que
+  vencieron, no). Lighthouse lo daba por faltante. Vercel lo sirve en UTF-8; `vite preview` no, y
+  ahí las tildes se ven mal.
+- **El buscador lleva a la necesidad.** "diabetes", "azúcar", "colesterol", "lombrices",
+  "hongos", "antibiótico", "genéricos"… daban cero, y otras engañaban: "presión" traía una pinza
+  de cejas y "sarna" se corregía a Sartax, un medicamento para la presión. Cada necesidad tiene
+  sus `claves` (normalizadas) y GENERICOS las suyas; `/catalogo` y cada categoría traen, debajo
+  del contador, la lista de enlaces escrita y escondida (`htmlDeSugerencias`), y `buscar.js`
+  muestra el que nombra lo escrito: "Te puede servir: Medicamentos para la diabetes". Con una
+  sugerencia a la vista no se corrige la palabra, y esas palabras se sumaron a `SIN_CORREGIR`
+  (`backend/src/busqueda.js`), que usa también el bot. Lleva a la página de una clase de
+  medicamentos, no recomienda uno: "infección" no lleva a los antibióticos, a propósito.
+- **La portada enlaza las once `soloPagina`** en "Por necesidad", al pie de la vitrina, entre
+  "Lo más buscado" y las categorías. Antes no enlazaba ninguna.
+- **JSON-LD**: `specialOpeningHoursSpecification` con el 24, 25 y 31 de diciembre y el 1 de enero
+  (`horario.especiales`, provisional como la pregunta de fin de año), solo los que no pasaron
+  (`__HOY__`). Lo mismo que el horario especial del Perfil de Google.
+- **Footer**: "Dejanos tu opinión" (`NEGOCIO.resenas`) en todas las páginas.
+- **La foto del hero se ve apenas baja.** `.foto.sin-foto img{opacity:0}` la escondía hasta que
+  React la marcaba cargada: en un teléfono lento la foto ya bajada seguía invisible esperando al
+  JavaScript. Ahora se esconden solo las `loading="lazy"`. Medido en la compilación local con
+  Slow 4G y el procesador ×4 (chrome-devtools): el LCP de la portada pasó de 2,57 s a 1,89 s (la
+  espera después de bajar la foto, de 785 a 101 ms) y el CLS sigue en 0. La página de un producto
+  da 2,0 s; lo que la frena es la hoja de estilos, y de noche el aviso "Ahora estamos cerrados…"
+  corre lo de abajo (CLS 0,05, dentro de lo bueno).
+- **"Mandale la lista a alguien"**, debajo del total de la lista de consulta: WhatsApp sin número
+  (elige el contacto) con los productos, el total, el +504 3282-8249 y `/catalogo`
+  (`mensajeListaCompartida`). Para quien la paga o la retira. `mensajeLista`, el que lee el bot,
+  no cambió: lo prueba `negocio.test.js`.
+- **Falta** pedir la indexación de `/genericos` y de las cinco `/para/` nuevas en Search Console;
+  mientras tanto Google las encuentra por el sitemap y por la portada.
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
