@@ -303,7 +303,7 @@ export const NECESIDADES = [
   },
   {
     id: 'corazon',
-    claves: 'PRESION HIPERTENSION HIPERTENSO HIPERTENSA CORAZON CARDIACO ARTERIAL',
+    claves: 'PRESION HIPERTENSION HIPERTENSO HIPERTENSA CORAZON CARDIACO ARTERIAL TENSION',
     titulo: 'Presión y corazón',
     frase: 'Medicamentos para la presión y el corazón',
     texto: 'Losartán, irbesartán, enalapril, amlodipino, atorvastatina y la cardioaspirina.',
@@ -339,7 +339,7 @@ export const NECESIDADES = [
   },
   {
     id: 'dolor',
-    claves: 'DOLOR DOLORES FIEBRE CALENTURA ANALGESICO ANALGESICOS',
+    claves: 'DOLOR DOLORES FIEBRE CALENTURA ANALGESICO ANALGESICOS MIGRANA JAQUECA',
     titulo: 'Dolor y fiebre',
     frase: 'Medicamentos para el dolor y la fiebre',
     texto: 'Acetaminofén, ibuprofeno, diclofenaco, Panadol y Doloneurobión.',
@@ -352,7 +352,7 @@ export const NECESIDADES = [
   },
   {
     id: 'estomago',
-    claves: 'ESTOMAGO GASTRITIS ACIDEZ AGRURAS DIARREA ESTRENIMIENTO INDIGESTION REFLUJO VOMITO NAUSEAS GASES ANTIACIDO ANTIACIDOS LAXANTE LAXANTES',
+    claves: 'ESTOMAGO GASTRITIS ACIDEZ AGRURAS DIARREA ESTRENIMIENTO INDIGESTION REFLUJO VOMITO NAUSEAS GASES ANTIACIDO ANTIACIDOS LAXANTE LAXANTES COLITIS ULCERA',
     titulo: 'Estómago',
     frase: 'Medicamentos para el estómago',
     texto: 'Omeprazol, antiácidos, Peptobismol, sueros orales y fibra.',
@@ -411,7 +411,7 @@ export const NECESIDADES = [
   },
   {
     id: 'hongos',
-    claves: 'HONGO HONGOS MICOSIS ANTIMICOTICO ANTIMICOTICOS',
+    claves: 'HONGO HONGOS MICOSIS ANTIMICOTICO ANTIMICOTICOS CANDIDIASIS ATLETA',
     titulo: 'Hongos',
     frase: 'Medicamentos para los hongos',
     texto: 'Clotrimazol, ketoconazol, fluconazol y terbinafina: cremas, óvulos, cápsulas y champú.',
