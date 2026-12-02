@@ -74,6 +74,6 @@ test('activosDe: lo que la nota dice y el nombre no, para el buscador', async ()
   assert.deepEqual(activosDe('Diflucan 150mg x 1 Cap.', 'Diflucan 150 mg, cápsula de fluconazol, de Pfizer.\nPara los hongos.'), ['FLUCONAZOL']);
   assert.deepEqual(activosDe('Fluconazol Calox 150mg x 1 Cap', 'Cápsula de fluconazol 150 mg.'), [], 'si el nombre ya lo dice, no se repite');
   assert.deepEqual(activosDe('Viagra 100mg x 1 Tab.', null), []);
-  assert.deepEqual(activosDe('Panadol Ultra x 1 Sobre', 'Panadol Ultra, sobre de acetaminofén 1 g con cafeína.'), ['ACETAMINOFEN', 'CAFEINA']);
+  assert.deepEqual(activosDe('Panadol Ultra x 1 Sobre', 'Panadol Ultra, sobre de acetaminofén 1 g con cafeína.'), ['ACETAMINOFEN', 'PARACETAMOL', 'CAFEINA']);
   assert.deepEqual(activosDe('X', 'Primer renglón sin nada.\nSegundo renglón con fluconazol.'), [], 'solo el primer renglón, la composición');
 });

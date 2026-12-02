@@ -48,18 +48,21 @@ export const ACTIVOS = [
   ['bromfeniramina'],
 ].map((nombres) => ({
   nombre: nombres[0],
+  nombres,
   regla: new RegExp(`\\b(${nombres.map((n) => normalizar(n)).join('|')})\\b`),
 }));
 
 /* Los que el primer renglón de la nota (la composición, escrita con su fuente
    y aprobada) nombra y el nombre no: el buscador los suma al producto, así
    "fluconazol" encuentra también Diflucan y "sildenafil", Viagra. Solo la
-   composición, nunca para qué sirve: decidir eso no le toca al buscador. */
+   composición, nunca para qué sirve: decidir eso no le toca al buscador. Con
+   todos sus nombres: "butilhioscina" encuentra Buscapina, que la nota llama
+   hioscina. */
 export function activosDe(nombre, nota) {
   if (!nota) return [];
   const composicion = normalizar(nota.split('\n')[0]);
   const delNombre = normalizar(nombre);
-  return ACTIVOS.filter(({ regla }) => regla.test(composicion) && !regla.test(delNombre)).map(({ nombre: n }) =>
-    normalizar(n),
+  return ACTIVOS.filter(({ regla }) => regla.test(composicion) && !regla.test(delNombre)).flatMap(({ nombres }) =>
+    nombres.map(normalizar),
   );
 }
