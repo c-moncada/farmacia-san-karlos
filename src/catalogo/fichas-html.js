@@ -511,12 +511,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
         `${escapar(FICHAS.verTodos(miles(grupo.length), categoria.nombre))}</a></p>`,
     });
   }
-  /* Un formulario de verdad que manda a /catalogo?q=…, sin JavaScript. No
-     filtra las repisas: buscar.js solo engancha #cat-buscador. El micrófono
-     se lo pone dictado.js, como a la 404. */
-  html +=
-    `<section class="ficha-buscar"><h2>${escapar(FICHAS.buscarOtro)}</h2>` +
-    `${htmlDeFormularioBuscar(CATALOGO, FICHAS.noEncontradaBoton)}</section>`;
+  html += htmlDeBuscarOtro();
   html += htmlDeAvisos(
     CATALOGO,
     creditosDe(
@@ -601,6 +596,18 @@ function htmlDeMasPedidos(categorias, productos, titulo) {
     contar: false,
   });
   return [html, pedidos.length];
+}
+
+/* "¿Buscás otro producto?": un formulario de verdad que manda a
+   /catalogo?q=…, sin JavaScript. No filtra lo de la página: buscar.js solo
+   engancha #cat-buscador. El micrófono se lo pone dictado.js, como a la 404.
+   En cada producto, y desde el 1 de diciembre de 2026 al pie de cada
+   necesidad y de /genericos. */
+function htmlDeBuscarOtro() {
+  return (
+    `<section class="ficha-buscar"><h2>${escapar(FICHAS.buscarOtro)}</h2>` +
+    `${htmlDeFormularioBuscar(CATALOGO, FICHAS.noEncontradaBoton)}</section>`
+  );
 }
 
 /* /domicilio y /desde-afuera: texto fijo con la plantilla de las fichas (el
@@ -712,6 +719,7 @@ export function paginaGenericos(categorias, productos) {
     });
   }
   html += `<div class="cta dom-cta">${whatsapp}</div>`;
+  html += htmlDeBuscarOtro();
   html += '</div>';
   html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
   html += htmlDeBandeja(CATALOGO);
@@ -833,6 +841,7 @@ export function paginasDeNecesidades(categorias, productos) {
     });
     const otras = bloques.map((bloque) => bloque.necesidad).filter((otra) => otra !== necesidad);
     html += `<div class="nec-pie">${navDeNecesidades(otras, 'nec-otras', NECESIDAD_PAGINA.otras)}${conCategorias}</div>`;
+    html += htmlDeBuscarOtro();
     html += '</div>';
     html += `<p id="cat-ayuda" class="sr">${escapar(CATALOGO.ayudaProducto)}</p>`;
     html += htmlDeBandeja(CATALOGO);
