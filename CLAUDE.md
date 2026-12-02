@@ -1897,6 +1897,15 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   producto más vendido que la tiene, no la fachada.
 - **"Lo más buscado"** suma creolina, agua destilada, perlas de éter, alcohol isopropílico, bórax
   y piedra de alumbre (`MAS_BUSCADOS`): la portada salía para "dónde comprar" cada uno.
+- **"Genéricos"** va al final de cada fila "Por necesidad" (`navDeNecesidades` y la de la
+  portada): `/catalogo`, las categorías, las necesidades y la vitrina.
+- **El producto que no hay** lleva, debajo de los botones, el de mismo componente y dosis que sí
+  hay ("Con el mismo componente y la misma dosis, sí hay: Sildenafil Finlay… (L 42.00). Antes de
+  cambiar de marca, preguntanos."), el primero de su repisa de equivalentes. Eran 13 de 328 ese
+  día (Viagra, Diflucan, Glisulin, Antal…); lo prueba `fichas-html.test.js`.
+- **Lighthouse en el teléfono** (local, ese día): la portada, `/para/botica`, `/domicilio` y un
+  producto dan 100 en accesibilidad, SEO y navegación por agentes, y 96 en buenas prácticas por el
+  script de Analytics, que en local da 404.
 - **Falta** pedir la indexación de `/genericos`, `/para/botica`, `/para/adulto-mayor` y las cinco
   `/para/` nuevas en Search Console; mientras tanto Google las encuentra por el sitemap y por la
   portada, y Bing por IndexNow (200, 2.835 direcciones). Claude in Chrome no estaba conectado
