@@ -439,7 +439,8 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
   html +=
     `<p class="ficha-horario">${escapar(FICHAS.productoHorario).replace(FRASE_DOMICILIO, `<a href="${DOMICILIO.ruta}">${FRASE_DOMICILIO}</a>`)}` +
     ` <a href="${escapar(NEGOCIO.mapaBusqueda)}" target="_blank" rel="noopener">Cómo llegar</a>` +
-    ` <a href="tel:${NEGOCIO.telefono.tel}">${escapar(FICHAS.productoLlamar)}</a></p>`;
+    ` <a href="tel:${NEGOCIO.telefono.tel}">${escapar(FICHAS.productoLlamar)}</a>` +
+    ` <a href="${DESDE_AFUERA.ruta}">${escapar(FICHAS.productoDesdeAfuera)}</a></p>`;
   /* La página de su necesidad (/para/…), con las otras opciones: debajo de
      los botones, así no los baja. */
   const suyas = necesidadesDe.get(nombre);

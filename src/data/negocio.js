@@ -760,6 +760,9 @@ export const FICHAS = {
   /* Al lado de "Cómo llegar": en el Perfil de Google las llamadas (65) le
      ganan a los chats (38), y en el teléfono es un toque. */
   productoLlamar: `Llamar al ${NEGOCIO.telefono.visible}`,
+  /* El 9 % de los clics de Google viene de Estados Unidos y España: la página
+     de los pedidos desde afuera, al lado de "Llamar" (1 de diciembre de 2026). */
+  productoDesdeAfuera: '¿Vivís fuera de Honduras?',
   /* Debajo de todo, dos cosas chicas (22 de noviembre de 2026). Mandárselo a
      alguien por WhatsApp: el que lo paga, o la familia de afuera (un tercio
      de las visitas de la semana es de Estados Unidos). Y un recordatorio en
