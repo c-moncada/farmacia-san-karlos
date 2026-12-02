@@ -606,6 +606,15 @@ export const MAS_BUSCADOS = [
   'recoveron-n-unguento-40-g',
   'jardianz-25-mg-x-30-tab',
   'gabex-plus-x-30-tab',
+  /* 1 de diciembre de 2026: la botica. La portada salía para "dónde comprar
+     creolina", agua destilada, perlas de éter, alcohol isopropílico y bórax
+     (decimotercera lectura): el enlace lleva esas búsquedas al producto. */
+  'creolina-medio-litro-500-ml',
+  'agua-destilada-500-ml',
+  'perla-eter-bolsita-x-10',
+  'alcohol-isopropilico-480-ml',
+  'borax-x-1-bolsa-g-y-libra',
+  'piedra-de-alumbre-sol-x-4-sobres',
 ];
 
 /* El botón de la receta, igual en la vitrina y en el catálogo: un nombre por
