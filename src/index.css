@@ -341,7 +341,12 @@ header.pegado .nav{height:62px}
 .foto figcaption .marco svg{width:22px;height:22px}
 .foto figcaption span{display:block;font-weight:500;color:var(--tinta-2);font-size:.8rem;margin-top:5px;max-width:28ch}
 .foto.sin-foto{box-shadow:none}
-.foto.sin-foto img{opacity:0}       /* opacity, NO display:none: si no, las imágenes lazy nunca cargan */
+/* opacity, NO display:none: si no, las imágenes lazy nunca cargan. Solo las
+   lazy: la del hero (sin loading) se ve apenas baja. Escondida, esperaba a
+   que React hidratara para marcarla cargada, y en un teléfono lento la foto
+   ya bajada seguía invisible (785 ms del LCP, 1 de diciembre de 2026). Si
+   falla, la tapa el figcaption, que es opaco. */
+.foto.sin-foto img[loading="lazy"]{opacity:0}
 .foto.con-foto{cursor:zoom-in}
 /* Al pasar el mouse la foto no se agranda: se oscurece apenas el borde de
    abajo, que alcanza para decir "esto se abre". */
