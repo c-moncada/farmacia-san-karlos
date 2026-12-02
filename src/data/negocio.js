@@ -670,6 +670,7 @@ export const CATALOGO = {
   listaAgregar: 'Agregar a tu lista',
   listaVaciar: 'Vaciar la lista',
   listaEnviar: 'Enviar por WhatsApp',
+  listaCompartir: 'Mandale la lista a alguien',
   /* El total de la lista (22 de noviembre de 2026), con los precios que ya
      muestra la página: el de a2 al compilar, que la farmacia confirma. */
   listaSinPrecio: 'Precio por confirmar',
@@ -1006,12 +1007,26 @@ export function mensajeAvisame(producto) {
    { nombre, cantidad }: con más de uno, "2 x " adelante, como escribe el bot
    su resumen (y como lo lee: nombresDelSitio en backend/src/bot.js). `total`
    es el renglón del total, si la lista lo sabe. */
-export function mensajeLista(productos, total = '') {
-  const renglones = productos
+const renglonesDeLista = (productos) =>
+  productos
     .map((producto) => (typeof producto === 'string' ? { nombre: producto, cantidad: 1 } : producto))
     .map(({ nombre, cantidad }) => `- ${cantidad > 1 ? `${cantidad} x ` : ''}${nombre}`)
     .join('\n');
-  return `Hola, les escribo desde el catálogo de la página.\n\n*Quisiera pedir:*\n${renglones}${total ? `\n\n${total}` : ''}\n\nGracias.`;
+
+export function mensajeLista(productos, total = '') {
+  return `Hola, les escribo desde el catálogo de la página.\n\n*Quisiera pedir:*\n${renglonesDeLista(productos)}${total ? `\n\n${total}` : ''}\n\nGracias.`;
+}
+
+/* "Mandale la lista a alguien" (1 de diciembre de 2026): la misma lista para
+   quien la paga o la va a retirar (la familia de afuera, alguien de la casa),
+   con cómo pedirla. Va de persona a persona: el número lleva el +504 y no
+   pasa por el bot. */
+export function mensajeListaCompartida(productos, total = '') {
+  return (
+    `Te paso mi lista de ${NEGOCIO.nombre} (${NEGOCIO.direccion.barrio}, ${NEGOCIO.direccion.ciudad}):\n\n` +
+    `${renglonesDeLista(productos)}${total ? `\n\n${total}` : ''}\n\n` +
+    `Se pide por WhatsApp al +504 ${NEGOCIO.telefono.visible}. Los precios están en ${NEGOCIO.url}catalogo`
+  );
 }
 
 export function mensajeBusquedaSinResultados(texto) {

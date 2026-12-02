@@ -1113,6 +1113,9 @@ html.con-lista #pie footer{padding-bottom:88px}
 .cat-bandeja-total p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-weight:750}
 .cat-bandeja-total strong{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
 .cat-bandeja-total small{display:block;margin-top:3px;font-size:.82rem;line-height:1.4;color:var(--tinta-2)}
+/* Debajo del total, para quien la paga o la retira (1 de diciembre de 2026). */
+.cat-bandeja-compartir{display:inline-flex;align-items:center;min-height:40px;margin-top:2px;font-size:.9rem;
+  font-weight:700;color:var(--verde);text-underline-offset:3px}
 /* En la barra, el total al lado de la cuenta. */
 .cat-bandeja-suma{margin-left:8px;padding-left:9px;border-left:1px solid rgba(255,255,255,.35);
   font-weight:750;font-variant-numeric:tabular-nums}
@@ -1370,7 +1373,7 @@ a.ficha-foto::after{content:"";position:absolute;right:6px;bottom:6px;width:30px
    Visitanos) ganan alto de verdad; donde no hay otro enlace cerca (las migas,
    el título de una repisa) crece solo el área que responde, sin mover nada. */
 @media(pointer:coarse){
-  .cat-chips button,.cat-chips a,.vit-categorias a,.cat-bandeja-vaciar{min-height:44px}
+  .cat-chips button,.cat-chips a,.vit-categorias a,.cat-bandeja-vaciar,.cat-bandeja-compartir{min-height:44px}
   #cat-limpiar,.cat-bandeja-quitar,.cat-microfono,.cat-bandeja-cant button{width:44px;height:44px}
   .ficha-mas a,.ficha-mas button{min-height:44px}
   footer a{padding-block:10px;margin:0}

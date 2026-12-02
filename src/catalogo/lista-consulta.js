@@ -23,7 +23,7 @@
  * mensaje dice que es el total "según la página", porque lo confirma la
  * farmacia. Cuántas unidades hay en la farmacia sigue sin saberse acá.
  */
-import { CATALOGO, enlaceWhatsApp, mensajeLista } from '../data/negocio.js';
+import { CATALOGO, enlaceWhatsApp, mensajeLista, mensajeListaCompartida } from '../data/negocio.js';
 
 /* La lista se guarda en el navegador de quien la armó, para que recargar la
    página o ir a la portada y volver no la borre. Es una comodidad y nada
@@ -244,7 +244,19 @@ export function iniciarListaConsulta(contenedor, { descartar = true } = {}) {
        farmacia. Sin ningún precio no se muestra: "L 0.00" se leería como
        gratis. */
     pieTotal.replaceChildren();
-    if (!total.centavos) return;
+    if (!elegidos.length) return;
+    /* Para quien la paga o la retira: la lista por WhatsApp a cualquier
+       contacto (wa.me sin número abre los contactos), también sin precios. */
+    const compartir = document.createElement('a');
+    compartir.className = 'cat-bandeja-compartir';
+    compartir.target = '_blank';
+    compartir.rel = 'noopener';
+    compartir.href = `https://wa.me/?text=${encodeURIComponent(mensajeListaCompartida(elegidos, totalDelMensaje(total)))}`;
+    compartir.textContent = CATALOGO.listaCompartir;
+    if (!total.centavos) {
+      pieTotal.append(compartir);
+      return;
+    }
     const fila = document.createElement('p');
     const rotulo = document.createElement('span');
     rotulo.textContent = total.sinPrecio ? CATALOGO.listaTotalParcial : CATALOGO.listaTotal;
@@ -253,7 +265,11 @@ export function iniciarListaConsulta(contenedor, { descartar = true } = {}) {
     fila.append(rotulo, suma);
     const aviso = document.createElement('small');
     aviso.textContent = CATALOGO.listaTotalAviso(total.sinPrecio);
-    pieTotal.append(fila, aviso);
+    pieTotal.append(fila, aviso, compartir);
+  }
+
+  function totalDelMensaje(total) {
+    return total.centavos ? CATALOGO.listaTotalMensaje(lempiras(total.centavos), total.sinPrecio) : '';
   }
 
   function actualizar() {
@@ -265,9 +281,7 @@ export function iniciarListaConsulta(contenedor, { descartar = true } = {}) {
     document.documentElement.classList.toggle('con-lista', n > 0);
     pintarCuenta(n, total);
     pintarDetalle(total);
-    enviar.href = n
-      ? enlaceWhatsApp(mensajeLista(elegidos, total.centavos ? CATALOGO.listaTotalMensaje(lempiras(total.centavos), total.sinPrecio) : ''))
-      : '#';
+    enviar.href = n ? enlaceWhatsApp(mensajeLista(elegidos, totalDelMensaje(total))) : '#';
     if (!n) abrirDetalle(false);
     guardar(elegidos);
   }
