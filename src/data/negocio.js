@@ -215,6 +215,13 @@ export const PREGUNTAS = [
     q: '¿Hacen entregas a domicilio?',
     r: `Sí, a toda Tegucigalpa, hasta tu puerta, y también hacemos envíos a San Pedro Sula. En Tegucigalpa el envío cuesta ${NEGOCIO.envio}: confirmalo siempre al hacer tu pedido. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con tu colonia o tu ciudad.`,
   },
+  /* 1 de diciembre de 2026: lo que piden las búsquedas con "precio" (965 al
+     mes en Search Console), dicho en la portada y en el FAQPage. */
+  {
+    q: '¿Puedo ver los precios antes de pedir?',
+    r: 'Sí. En el catálogo cada producto dice su precio en lempiras y si hay, según el sistema de la farmacia, que se actualiza cada hora. Al pedir por WhatsApp te lo confirmamos.',
+    enlace: ['/catalogo', 'Ver el catálogo con precios'],
+  },
   /* La del botón "Mandanos la foto de tu receta" de la vitrina y del
      catálogo (7 de noviembre de 2026). */
   {
