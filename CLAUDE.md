@@ -1960,11 +1960,10 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
 - **Lighthouse en el teléfono** (local, ese día): la portada, `/para/botica`, `/domicilio` y un
   producto dan 100 en accesibilidad, SEO y navegación por agentes, y 96 en buenas prácticas por el
   script de Analytics, que en local da 404.
-- **Falta** pedir la indexación de `/genericos`, `/para/botica`, `/para/adulto-mayor` y las cinco
-  `/para/` nuevas en Search Console; mientras tanto Google las encuentra por el sitemap y por la
-  portada, y Bing por IndexNow (200, 2.835 direcciones). Claude in Chrome no estaba conectado
-  esa noche: la lectura de Search Console quedó sin hacer (se hizo el 2 de diciembre: la
-  decimocuarta lectura).
+- **Indexación** (2 de diciembre de 2026): `/genericos` y las ocho `/para/` nuevas ya estaban en
+  Google sin pedirlo: las rastreó esa madrugada, por el sitemap y por la portada. Bing las tiene
+  por IndexNow (200, 2.835 direcciones). Claude in Chrome no estaba conectado esa noche: la lectura
+  de Search Console se hizo el 2 (la decimocuarta).
 
 ## Una página por principio activo (2 de diciembre de 2026)
 
@@ -2008,11 +2007,13 @@ la página de cada marca.
 - Publicado el mismo día (commit 31be4ac): el sitemap pasó a 2.914 direcciones e IndexNow
   respondió 200. Revisado en producción en 375 px con el navegador de la app, porque Claude in
   Chrome no se conectó: no se sale de la pantalla y no falla ningún archivo.
-- **Falta** pedir la indexación en Search Console de `/genericos`, de las ocho `/para/` del 1 de
-  diciembre (botica, adulto mayor, relajantes musculares, ojos, antibióticos, embarazo y
-  lactancia, hemorroides y várices, piojos y sarna) y de algunas `/componente/` (metformina,
-  atorvastatina, pregabalina, acetaminofén). La cuota es de unas 10 por día. Mientras tanto Google
-  las encuentra por el sitemap y por `/genericos`, que está en el pie de todas las páginas.
+- **Indexación** (2 de diciembre de 2026): `/genericos` y las ocho `/para/` del 1 de diciembre ya
+  estaban en Google (las rastreó esa madrugada). `/componente/metformina` daba "Google no reconoce
+  esta URL", y al pedir su indexación Search Console contestó "Cuota superada", como el 17 y el 24
+  de noviembre. Se volvió a enviar el sitemap (Sitemaps › `sitemap.xml`): Google lo había leído por
+  última vez el 28 de noviembre, con 2.823 direcciones y sin las 78 de componente. **Falta** mirar
+  en unos días que Sitemaps diga unas 2.914 y, si alguna sigue afuera, pedir la indexación de
+  metformina, atorvastatina, pregabalina y acetaminofén (la cuota es de unas 10 por día).
 
 ## Las páginas de cada categoría y de cada producto (2 de octubre de 2026)
 
@@ -2783,8 +2784,8 @@ el 13 y Vercel, leídos en Chrome).
 - **Lo que se hizo ese día**: "Lo más buscado" suma los 18 que más subieron (Liposan Plus y 40, Sulfabismuto, Qlaira, Neumotol, Reumapirin Forte, Nostrila spray, Diglet gotas, Hemofer, Mupiral, Flacyrs, Sargenor Forte, Reumazolon, Ivermectina Calox, Viusid, Recoveron N, Jardianz 25 y Gabex Plus). Son 54 en la portada: los primeros 24 a la vista y los demás en un "Ver 30 más" (`BUSCADOS_A_LA_VISTA` en `vitrina-html.js`, escritos igual en el HTML), porque en el teléfono la lista medía 1.676 px antes de las preguntas; cerrada, 824. Y YouTube y TikTok van en el pie y en el `sameAs`.
 - Para leer las citas de la IA por página: `search-analytics/ai?resource_id=…&breakdown=page`, con las mismas fechas. Para cruzarlas con la tabla común se guardan en el `localStorage` de Search Console: lo que se lee en la página se pierde al navegar.
 
-**Decimocuarta lectura** (2 de diciembre de 2026, en la consola, con Claude in Chrome muy lento:
-la comparación por semana no llegó a cargar).
+**Decimocuarta lectura** (2 de diciembre de 2026, en la consola. A la mañana Claude in Chrome
+andaba muy lento y la comparación por semana no cargó: se leyó después, el mismo día).
 
 - 3 meses: 482 clics, 34.011 impresiones, posición 9.
 - Noviembre, por página: la portada 31 clics, Mentis 7, NAN Soya 5.
@@ -2792,6 +2793,21 @@ la comparación por semana no llegó a cargar).
 - Entre las consultas, varias del nombre genérico con el precio ("metformina 850 precio en
   honduras", "atorvastatina 40 mg precio honduras", "pregabalina precio en honduras"): de ahí las
   páginas por componente (ver "Una página por principio activo").
+- Del 25 de noviembre al 1 de diciembre contra el 18 al 24: 77 clics contra 80, 6.680 impresiones
+  contra 4.790 (+39 %), CTR 1,2 % contra 1,7 %, posición 11,2 contra 8,8. El 1 de diciembre solo,
+  1.260 impresiones en la posición 19,5.
+- **La posición bajó porque Google muestra más productos más abajo**, no porque cayeran los de
+  arriba. En los productos, las impresiones de la posición 10 a la 20 pasaron de 458 a 1.090 y las
+  de más de 20, de 393 a 995; arriba también crecieron (de la 1 a la 5, de 1.380 a 1.814; de la 5
+  a la 10, de 2.127 a 2.307). 230 páginas de producto salieron por primera vez (846 impresiones).
+  Los clics de las posiciones 1 a 5 bajaron de 42 a 34.
+- Las funciones de IA generativa: 2.340 impresiones contra 1.560, y el informe ya da clics: 40
+  contra 37.
+- Clics de la semana: la portada 6 y, con 2 cada uno, `/catalogo`, Enantyum bebible, Terfamex 30
+  mg, el esparadrapo de tela de 1 pulgada, Hirudoid Forte gel, Calcigenol Doble, el alcohol de
+  quemar y el champú Dermacare. Las que más subieron en impresiones: Enterogermina Plus (22 → 60),
+  la solución salina de 500 ml (2 → 30), Nostrila spray (15 → 41, de la posición 9,8 a la 4,9),
+  Reumazolon, Liposan Plus, Viusid y el alcohol isopropílico (0 → 22).
 
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
