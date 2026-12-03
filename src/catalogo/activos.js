@@ -46,11 +46,38 @@ export const ACTIVOS = [
   ['betahistina'], ['ácido acetilsalicílico', 'acetilsalicílico'], ['tiocolchicósido'], ['bicarbonato'], ['ácido cítrico', 'cítrico'],
   ['ciprofibrato'], ['pancreatina'], ['dobesilato de calcio', 'dobesilato'], ['subsalicilato de bismuto', 'subsalicilato'],
   ['bromfeniramina'],
-].map((nombres) => ({
-  nombre: nombres[0],
-  nombres,
-  regla: new RegExp(`\\b(${nombres.map((n) => normalizar(n)).join('|')})\\b`),
-}));
+].map(conRegla);
+
+function conRegla(nombres) {
+  return { nombre: nombres[0], nombres, regla: new RegExp(`\\b(${nombres.map((n) => normalizar(n)).join('|')})\\b`) };
+}
+
+/* Solo para el buscador (3 de diciembre de 2026): los que nombran las notas y
+   ACTIVOS no tiene. No van en ACTIVOS porque ahí arman "Mismo componente" y
+   /componente/…, que piden revisar cada grupo. Salieron de las palabras del
+   primer renglón de las notas que el nombre del producto no dice. */
+const SOLO_BUSCADOR = [
+  ['ciprofloxacino', 'ciprofloxacina'], ['algestona', 'dihidroxiprogesterona'], ['estradiol'], ['etinilestradiol'],
+  ['levonorgestrel'], ['norgestrel'], ['noretisterona'], ['drospirenona'], ['dienogest'], ['ciproterona'], ['clormadinona'],
+  ['progesterona'], ['medroxiprogesterona'], ['cabergolina'], ['clonazepam'], ['clordiazepóxido'], ['clidinio'],
+  ['fentermina'], ['ergotamina'], ['litio'], ['risperidona'], ['levodopa'], ['carbidopa'], ['amantadina'], ['piracetam'],
+  ['citicolina'], ['vincamina'], ['bumetanida'], ['metildopa'], ['isosorbida'], ['cilostazol'], ['heparina'],
+  ['etamsilato'], ['hidrosmina'], ['ruscogeninas', 'ruscus', 'rusco'], ['ebastina'], ['ketotifeno'], ['carbinoxamina'],
+  ['feniramina'], ['pirilamina'], ['triprolidina', 'tripolidina'], ['doxilamina'], ['meclizina'], ['pamabrom'],
+  ['levodropropizina'], ['clenbuterol'], ['indometacina'], ['ácido mefenámico', 'mefenámico'], ['clonixinato'],
+  ['metotrexato'], ['hidroxicloroquina'], ['minociclina'], ['penicilina'], ['bacitracina'], ['polimixina'], ['tirotricina'],
+  ['paromomicina', 'aminosidina'], ['quinfamida'], ['nifuroxazida'], ['isoconazol'], ['clioquinol'], ['podofilina'],
+  ['policresuleno'], ['decualinio'], ['cetilpiridinio'], ['benzalconio'], ['benzocaína'], ['dibucaína'], ['fenazopiridina'],
+  ['flavoxato'], ['propinox'], ['cinitaprida'], ['metisoprinol', 'inosina pranobex'], ['metadoxina'], ['silimarina'],
+  ['ácido ursodesoxicólico', 'ursodesoxicólico'], ['enoxolona'], ['colagenasa'], ['hidroquinona'], ['resorcina', 'resorcinol'],
+  ['fitomenadiona', 'vitamina K'], ['benfotiamina'], ['nicotinamida'], ['taurina'], ['ornitina'], ['citidina'], ['uridina'],
+  ['condroitina', 'condroitin'], ['bromelina'], ['papaína'], ['pepsina'], ['saccharomyces'], ['lactobacillus'],
+  ['serenoa', 'palma enana'], ['valeriana'], ['pasiflora'], ['alcanfor'], ['mentol'], ['bismuto'], ['magnesio'], ['calcio'],
+  ['potasio'], ['fluoruro'], ['yodopovidona', 'povidona'], ['insulina'], ['homatropina'], ['ácido algínico', 'algínico'],
+  ['ácido salicílico', 'salicílico'], ['ácido bórico', 'bórico'], ['omega 3'],
+  ['zinc'], ['vitamina C', 'ácido ascórbico'], ['vitamina D', 'vitamina D3', 'colecalciferol'], ['bacillus clausii'],
+  ['hiedra', 'hedera helix'], ['fosfato de sodio'], ['DEET'],
+].map(conRegla);
 
 /* Los que el primer renglón de la nota (la composición, escrita con su fuente
    y aprobada) nombra y el nombre no: el buscador los suma al producto, así
@@ -62,7 +89,7 @@ export function activosDe(nombre, nota) {
   if (!nota) return [];
   const composicion = normalizar(nota.split('\n')[0]);
   const delNombre = normalizar(nombre);
-  return ACTIVOS.filter(({ regla }) => regla.test(composicion) && !regla.test(delNombre)).flatMap(({ nombres }) =>
+  return [...ACTIVOS, ...SOLO_BUSCADOR].filter(({ regla }) => regla.test(composicion) && !regla.test(delNombre)).flatMap(({ nombres }) =>
     nombres.map(normalizar),
   );
 }

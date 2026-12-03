@@ -1938,6 +1938,12 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   Render no despertó en los tres intentos de 2 minutos de `traer-catalogo.js` (Neon contestaba
   bien y Render no tenía incidentes); a los minutos despertó en 44 s. Una compilación que cae por
   eso deja en línea la versión anterior: se vuelve a compilar y listo.
+- **3 de diciembre de 2026**: `activosDe` también reconoce ~110 componentes que solo sirven para buscar
+  (`SOLO_BUSCADOR` en `activos.js`: clonazepam, ebastina, levodopa, estradiol, zinc…), sacados de las
+  palabras del primer renglón de las notas. No entran en `ACTIVOS`, así que "Mismo componente" y
+  `/componente/…` no cambian. De 798 productos con nota, 460 llevan `data-a` (eran 357); el resto dice el
+  componente en el nombre o no es un medicamento. **Un producto sin nota solo se encuentra por su nombre**:
+  el componente sale de la nota aprobada, no se adivina.
 - **Marcas de afuera → su genérico** (`SINONIMOS`): Motrin, Prilosec, Losec, Glucophage, Lipitor,
   Zithromax, Flagyl, Keflex, Singulair, Cialis, Celebrex, Arcoxia, Mobic, Epamin, Zyloprim,
   Mycostatin, Zoloft, Prozac y Lexapro llevan a los productos con ese principio activo (el mismo
