@@ -919,6 +919,24 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    Bioplexin 25.000: Punto Farma solo tiene Dexa-Bioplexin, otro producto).
    La búsqueda de Punto Farma se lee con `fetch`: la página trae, en el
    estado de Angular, `"name":"…","provider":N,"description":"<composición>"`.
+   **Lote 16, por impresiones** (5 de diciembre de 2026,
+   `notas-propuestas-lote-16.xlsx`, **sin publicar: espera la aprobación del
+   usuario**): de las 333 páginas de producto con 12 impresiones o más en 28
+   días (hasta el 3 de diciembre), 166 no tenían nota. **26 listas**, con
+   Punto Farma, la caja (foto propia) y MedlinePlus, entre ellas Procomil,
+   Tresbiot, Neumotol, Somazina 1000, Venofer, Valpakine, Mopen Plus
+   suspensión, Sertralina Calox, Quetiapina 300, Fortrans, Fenceta, Rigresan,
+   Tovat C, Tertalon, Uroberry, Isoprinosine, Exgas Forte y Gamesan.
+   **Tartarosal, el producto con más impresiones (119), es de uso
+   veterinario** ("ruminatorio, tónico y reconstituyente para animales", de
+   Laboratorio Sandoval): la nota lo dice. **8 dudosas** (Sulfabismuto,
+   Eliproxen, Recoveron N, Pulmicort, los dos Neurofortan, Tusifar,
+   Bronchovaxom Infantil). Quedaron afuera los controlados y los
+   anticonceptivos. Para cruzar Search Console con el catálogo sin bajar
+   archivos: la celda de la dirección trae pegado el texto de los botones
+   ("Copiar URL…"), hay que cortarla en el primer espacio; y una conexión
+   del navegador a un servidor local se cuelga (Chrome la bloquea), así que
+   se pasó una huella corta de cada dirección en tandas de 950 caracteres.
    **El título de los productos no se toca hasta principios de diciembre de
    2026**: cambió el 4 de noviembre (ver la cuarta lectura de Search Console).
    La descripción y el marcado sí cambiaron el 11 de noviembre, por decisión
