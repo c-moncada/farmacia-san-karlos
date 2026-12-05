@@ -2815,6 +2815,15 @@ andaba muy lento y la comparación por semana no cargó: se leyó después, el m
   la solución salina de 500 ml (2 → 30), Nostrila spray (15 → 41, de la posición 9,8 a la 4,9),
   Reumazolon, Liposan Plus, Viusid y el alcohol isopropílico (0 → 22).
 
+**Decimoquinta lectura** (5 de diciembre de 2026: Search Console con datos hasta el 3 y Vercel de 7 días, leídos en Chrome).
+
+- Del 27 de noviembre al 3 de diciembre contra el 20 al 26: 83 clics contra 81, 7.050 impresiones contra 5.370 (+31 %), CTR 1,2 % contra 1,5 %, posición 11 contra 8,6. Sigue lo de la decimocuarta: Google muestra más productos, más abajo. Clics: la portada 5; con 2, Enterogermina Plus (65 impresiones, eran 33), `/catalogo`, Enantyum bebible, Fenoket "M", Dicynone, el esparadrapo de tela, Hirudoid Forte, Calcigenol Doble y el champú Dermacare.
+- Las `/para/` casi no salen: 5 impresiones en la semana entre todas, en la posición 43.
+- En 28 días, las más mostradas sin un clic siguen siendo marcas en la posición 6 a 10: tartarosal y rubadol forte (82 cada una), liposan plus (65), sulfabismuto (61), mirticir (59), eliproxen (55), cardiodelor (53). El título no se toca hasta medir el 9 (pendiente 6).
+- **"… para qué sirve"**: 71 consultas, 242 impresiones y ningún clic. Las de productos con nota salen arriba (liposan plus 20 10, en 9,4; tresbiot, en 4,5; kaler y rebasin, en 1); las de los que no tienen, en la 40 a la 78 (Irilina gotas, Bioplexin 25000, Menaxol Forte, Kalman D, Gabex Plus, Fosfocil GU, Dipronova, Nodik 500, Mencetamol). Una nota más sirve, pero se escribe con fuente y la aprueba el usuario.
+- Vercel, 7 días (28 de noviembre al 5 de diciembre): 251 visitantes (+53 %), 400 páginas vistas (+59 %), 78 % de rebote. Google 98, Bing 2, Instagram 2, Facebook 3, Gemini 1. Honduras 49 %, Estados Unidos 45 %; 88 % en el teléfono.
+- **Lo que se hizo ese día**: en cada producto con una nota de dos renglones o más, un `h2` "¿Qué es y para qué sirve Liposan Plus 20/10?" encima de la nota (`FICHAS.productoNotaTitulo`; el nombre es el que la nota escribe antes de la primera coma, `nombreDeNota` en `fichas-html.js`, o si no `marcaDe`). Las notas van siempre en ese orden (qué es, para qué sirve, cuidados), así que el título dice lo que la página ya contesta. 797 páginas. El título y la descripción del resultado no cambiaron. `npm run indexnow`: 200, 2.914.
+
 **El precio en el resultado de Google** (11 de noviembre de 2026). Cada
 producto con precio de a2 lleva en su JSON-LD un `Product` con su `Offer`
 (`paginaDeProducto`, `fichas-html.js`), y su descripción dice "Precio de
