@@ -906,8 +906,8 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    la lista se saca con el mismo cálculo de `htmlDeLista` (12 de la vitrina
    y 12 por categoría que no están en ella).
    **Lote 15, las presentaciones de "para qué sirve"** (5 de diciembre de
-   2026, `notas-propuestas-lote-15.xlsx`, **sin publicar: espera la
-   aprobación del usuario**): las presentaciones sin nota de los productos
+   2026, `notas-propuestas-lote-15.xlsx`; las 15 listas, aprobadas por el
+   usuario el mismo día, al final de `backend/db/notas.js`): las presentaciones sin nota de los productos
    que Google mostraba para "… para qué sirve". **15 listas** (Nodik en
    tableta y en suspensión de 30 y 60 ml, Histafed jarabe, Menaxol Forte
    efervescente, Clopafar vial y tableta, Dediacol jarabe, Dipronova 1 ml,
