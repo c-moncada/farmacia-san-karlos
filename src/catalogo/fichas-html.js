@@ -71,6 +71,7 @@ import {
   icono,
   ICONO_CALENDARIO,
   ICONO_WHATSAPP,
+  marcaDe,
   miles,
   precioEscrito,
   tipoDeCategoria,
@@ -474,7 +475,16 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
   /* Lo que la farmacia escribió sobre este producto en el panel, si lo hizo:
      es lo único de la página que no se repite en las otras 2.859. Cada
      renglón de la nota es un párrafo. */
-  if (nota) html += nota.split('\n').map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
+  if (nota) {
+    /* Las notas van en un orden fijo (qué es, para qué sirve, cuidados), y 71
+       búsquedas de noviembre de 2026 pedían "… para qué sirve" sin un clic:
+       el título dice que la página lo contesta. */
+    const renglones = nota.split('\n');
+    if (renglones.length > 1) {
+      html += `<h2 class="ficha-nota-titulo">${escapar(FICHAS.productoNotaTitulo(nombreDeNota(renglones[0], nombre)))}</h2>`;
+    }
+    html += renglones.map((p) => `<p class="ficha-nota">${escapar(p)}</p>`).join('');
+  }
   html += `<p class="lead">${escapar(FICHAS.productoLead(nombre, precioTexto))}</p>`;
   html +=
     `<p class="ficha-horario">${escapar(FICHAS.productoHorario).replace(FRASE_DOMICILIO, `<a href="${DOMICILIO.ruta}">${FRASE_DOMICILIO}</a>`)}` +
@@ -1040,4 +1050,12 @@ export function paginaNoEncontrada(categorias = [], productos = []) {
     cabeza: cabeza({ titulo: FICHAS.noEncontradaTitulo, descripcion: FICHAS.noEncontradaTexto }),
     contenido: html,
   };
+}
+
+/* El nombre con que la nota presenta al producto: lo de antes de la primera
+   coma ("Liposan Plus 20/10, comprimidos de…"), si es corto; si no, la marca
+   del nombre del catálogo. */
+export function nombreDeNota(primerRenglon, nombre) {
+  const antes = primerRenglon.split(',')[0].trim();
+  return antes.length >= 3 && antes.length <= 40 && antes !== primerRenglon.trim() ? antes : marcaDe(nombre);
 }

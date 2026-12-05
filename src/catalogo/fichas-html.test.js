@@ -193,3 +193,14 @@ test('/componente/…: lo que lleva el principio activo, sin controlados ni anti
   assert.doesNotMatch(de('Femiplus x 28 Tab.'), /\/componente\//);
   assert.match(paginaGenericos(categorias, inventados).contenido, /<a href="\/componente\/acetaminofen">Acetaminofén<\/a>/);
 });
+
+test('la nota de varios renglones lleva "¿Qué es y para qué sirve…?" con el nombre que ella usa', () => {
+  const contenido = Object.fromEntries(
+    paginasDeFichas([{ nombre: 'Otros productos', cuenta: productos.length }], productos)
+      .filter((pagina) => pagina.tipo === 'producto')
+      .map((pagina) => [pagina.nombre, pagina.contenido]),
+  );
+  assert.match(contenido['Kemicol Shampoo 120ml'], /<h2 class="ficha-nota-titulo">¿Qué es y para qué sirve Kemicol\?<\/h2>/);
+  assert.doesNotMatch(contenido['Calmante x 30 Tab.'], /ficha-nota-titulo/, 'una nota de un renglón no lleva título');
+  assert.doesNotMatch(contenido['Tartarosal x 1 Sobre'], /ficha-nota-titulo/);
+});

@@ -855,6 +855,7 @@ export const FICHAS = {
   },
   /* Sin punto después del domingo: el de "p.m." ya cierra la oración. */
   productoHorario: `Abrimos de lunes a sábado, de ${NEGOCIO.horario.abreTexto} a ${NEGOCIO.horario.cierraTexto}, y los domingos hasta las ${NEGOCIO.horario.domingo.cierraTexto} Llevamos pedidos a domicilio: en ${NEGOCIO.direccion.ciudad}, el envío cuesta ${NEGOCIO.envio} (confirmalo al pedir).`,
+  productoNotaTitulo: (producto) => `¿Qué es y para qué sirve ${producto}?`,
   productoPreguntar: 'Preguntar por WhatsApp',
   /* Al lado de "Cómo llegar": en el Perfil de Google las llamadas (65) le
      ganan a los chats (38), y en el teléfono es un toque. */
