@@ -905,6 +905,20 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    fórmula. Con un cambio de ventas o de productos, el resumen muestra otros:
    la lista se saca con el mismo cálculo de `htmlDeLista` (12 de la vitrina
    y 12 por categoría que no están en ella).
+   **Lote 15, las presentaciones de "para qué sirve"** (5 de diciembre de
+   2026, `notas-propuestas-lote-15.xlsx`, **sin publicar: espera la
+   aprobación del usuario**): las presentaciones sin nota de los productos
+   que Google mostraba para "… para qué sirve". **15 listas** (Nodik en
+   tableta y en suspensión de 30 y 60 ml, Histafed jarabe, Menaxol Forte
+   efervescente, Clopafar vial y tableta, Dediacol jarabe, Dipronova 1 ml,
+   Fosfocil 1 g I.M. y suspensión, Hidroclor ungüento, Antal 25, Vantal
+   bucofaríngeo 200 ml y Kaler jarabe), con Punto Farma, la caja (foto
+   propia) y MedlinePlus; **3 dudosas** (Kalman 600, que en la caja es en
+   cápsulas; Exepan, cuya caja dice "160 mg/5 ml, antipirético" sin el
+   componente; Fosfocil 0,5 g) y **2 sin datos** (Irilina jarabe y
+   Bioplexin 25.000: Punto Farma solo tiene Dexa-Bioplexin, otro producto).
+   La búsqueda de Punto Farma se lee con `fetch`: la página trae, en el
+   estado de Angular, `"name":"…","provider":N,"description":"<composición>"`.
    **El título de los productos no se toca hasta principios de diciembre de
    2026**: cambió el 4 de noviembre (ver la cuarta lectura de Search Console).
    La descripción y el marcado sí cambiaron el 11 de noviembre, por decisión
@@ -2820,7 +2834,7 @@ andaba muy lento y la comparación por semana no cargó: se leyó después, el m
 - Del 27 de noviembre al 3 de diciembre contra el 20 al 26: 83 clics contra 81, 7.050 impresiones contra 5.370 (+31 %), CTR 1,2 % contra 1,5 %, posición 11 contra 8,6. Sigue lo de la decimocuarta: Google muestra más productos, más abajo. Clics: la portada 5; con 2, Enterogermina Plus (65 impresiones, eran 33), `/catalogo`, Enantyum bebible, Fenoket "M", Dicynone, el esparadrapo de tela, Hirudoid Forte, Calcigenol Doble y el champú Dermacare.
 - Las `/para/` casi no salen: 5 impresiones en la semana entre todas, en la posición 43.
 - En 28 días, las más mostradas sin un clic siguen siendo marcas en la posición 6 a 10: tartarosal y rubadol forte (82 cada una), liposan plus (65), sulfabismuto (61), mirticir (59), eliproxen (55), cardiodelor (53). El título no se toca hasta medir el 9 (pendiente 6).
-- **"… para qué sirve"**: 71 consultas, 242 impresiones y ningún clic. Las de productos con nota salen arriba (liposan plus 20 10, en 9,4; tresbiot, en 4,5; kaler y rebasin, en 1); las de los que no tienen, en la 40 a la 78 (Irilina gotas, Bioplexin 25000, Menaxol Forte, Kalman D, Gabex Plus, Fosfocil GU, Dipronova, Nodik 500, Mencetamol). Una nota más sirve, pero se escribe con fuente y la aprueba el usuario.
+- **"… para qué sirve"**: 71 consultas, 242 impresiones y ningún clic. Las de productos con nota salen arriba (liposan plus 20 10, en 9,4; tresbiot, en 4,5; kaler y rebasin, en 1); otras salen en la 40 a la 78 aunque tienen nota (Irilina gotas, Menaxol Forte, Kalman D, Gabex Plus, Fosfocil GU, Dipronova, Mencetamol), y las que de verdad no tenían eran otras presentaciones (Nodik, Bioplexin 25000, Kaler jarabe…). Para esas se armó el lote 15 (abajo, en el pendiente 6).
 - Vercel, 7 días (28 de noviembre al 5 de diciembre): 251 visitantes (+53 %), 400 páginas vistas (+59 %), 78 % de rebote. Google 98, Bing 2, Instagram 2, Facebook 3, Gemini 1. Honduras 49 %, Estados Unidos 45 %; 88 % en el teléfono.
 - **Lo que se hizo ese día**: en cada producto con una nota de dos renglones o más, un `h2` "¿Qué es y para qué sirve Liposan Plus 20/10?" encima de la nota (`FICHAS.productoNotaTitulo`; el nombre es el que la nota escribe antes de la primera coma, `nombreDeNota` en `fichas-html.js`, o si no `marcaDe`). Las notas van siempre en ese orden (qué es, para qué sirve, cuidados), así que el título dice lo que la página ya contesta. 797 páginas. El título y la descripción del resultado no cambiaron. `npm run indexnow`: 200, 2.914.
 
