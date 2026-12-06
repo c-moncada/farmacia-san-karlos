@@ -937,6 +937,36 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    ("Copiar URL…"), hay que cortarla en el primer espacio; y una conexión
    del navegador a un servidor local se cuelga (Chrome la bloquea), así que
    se pasó una huella corta de cada dirección en tandas de 950 caracteres.
+   **Lote 17, por impresiones** (5 de diciembre de 2026,
+   `notas-propuestas-lote-17.xlsx`; las 54 listas, aprobadas por el usuario
+   el mismo día, al final de `backend/db/notas.js`): de las 453 páginas de
+   producto con 12 impresiones o más en los 28 días leídos ese día, 215
+   seguían sin nota después del lote 16. Afuera, los controlados (Traxil,
+   Sedatival, Obeclox, Etizepan, Btan, Migretil), los anticonceptivos y
+   hormonales (Qlaira, Mesygest, Daniele, Primabela, Provera, Progestin), las
+   dudosas del lote 16 y lo que no es de salud. **54 listas**, con Punto Farma
+   y MedlinePlus: Trayenta, Glicemet 5/500, Pressar-D 300/12.5, Vastarel LP,
+   Rupax, Xielas, Ryaltris, Montelukast SolFarma, Derma 3, Kemicol crema,
+   Fungifar Ultra, Reversal Flex y Cort, Musculare, Martesia 75, Sophipren,
+   Sophixin DX, Zefalox, Tetraciclina MK, Tinidazol Arsal, Laxol, Lactulax,
+   Canesten V 500, Tamsulon Duo, Olexa… Lo que conviene confirmar va en la
+   última columna (Cikalma Jbe es el "Cikalma Fiebre" de Punto Farma; Zamen
+   30 mg, que Punto Farma no tiene; Betaduo, de 1 o 2 ml). **10 dudosas**
+   (Dicongest jarabe, Ferrum 16, FortZink jarabe, Magnesia Elcott, Argesyl
+   Forte, Astymin Forte, Medox ABC, Sudagrip ampolla, Pylori Pack Plus 1,
+   Nutrison Adulto) y unas 130 sin datos, casi todas porque no están en Punto
+   Farma. Con ellas entraron 25 productos en las páginas por necesidad, 11 en
+   "Mismo componente" y 8 páginas de componente (rupatadina, meloxicam,
+   irbesartán, glibenclamida, hidroclorotiazida, lactulosa, mometasona,
+   beclometasona). Para ver eso antes de publicar: las notas puestas en una
+   copia del catálogo, comparando `necesidadesPorProducto`,
+   `gruposDeEquivalentes` y `productosPorComponente` antes y después, y `npm
+   test` con esa copia. Lo que se aprendió: la regla `PRECIO` lee "LP 80" como
+   "Lps 80" (la nota dice "Vastarel LP, trimetazidina 80 mg"); el buscador de
+   Punto Farma a veces devuelve otro producto (buscar "mentis" trajo
+   Isoprinosine), así que se filtra por nombre; y cada producto se busca
+   aparte aunque la primera palabra se repita (con una búsqueda por palabra,
+   "Pressar 300" quedó sin ficha: va al próximo lote).
    **El título de los productos no se toca hasta principios de diciembre de
    2026**: cambió el 4 de noviembre (ver la cuarta lectura de Search Console).
    La descripción y el marcado sí cambiaron el 11 de noviembre, por decisión
@@ -1812,7 +1842,9 @@ día, no acá). Lo que se hizo apunta a que quien ya llegó pida, vuelva y traig
   - **La regla es estricta, a propósito** (información de salud): el mismo conjunto de
     principios activos (`ACTIVOS`, ~200, con sinónimos: acetaminofén y paracetamol), la
     misma dosis (del nombre, o del primer renglón de la nota; "por ml" es concentración;
-    el peso del envase, de 5 g para arriba, no cuenta), la misma categoría (la forma) y
+    el peso del envase, de 5 g para arriba, no cuenta; desde el 5 de diciembre de 2026,
+    si el nombre y la nota dan los mismos números con otra unidad, como "Eutirox 100mg" y
+    "100 microgramos", manda la nota), la misma categoría (la forma) y
     liberación prolongada solo con prolongada. No entran: "Otros productos", "Vitaminas y
     suplementos", los controlados, los que no tienen dosis y los que tienen un solo
     principio activo reconocido pero señas de llevar algo más (`MEZCLA`: "+", "/", "con",
