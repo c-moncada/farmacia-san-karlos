@@ -920,8 +920,8 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    La búsqueda de Punto Farma se lee con `fetch`: la página trae, en el
    estado de Angular, `"name":"…","provider":N,"description":"<composición>"`.
    **Lote 16, por impresiones** (5 de diciembre de 2026,
-   `notas-propuestas-lote-16.xlsx`, **sin publicar: espera la aprobación del
-   usuario**): de las 333 páginas de producto con 12 impresiones o más en 28
+   `notas-propuestas-lote-16.xlsx`; las 26 listas, aprobadas por el usuario
+   el mismo día, al final de `backend/db/notas.js`): de las 333 páginas de producto con 12 impresiones o más en 28
    días (hasta el 3 de diciembre), 166 no tenían nota. **26 listas**, con
    Punto Farma, la caja (foto propia) y MedlinePlus, entre ellas Procomil,
    Tresbiot, Neumotol, Somazina 1000, Venofer, Valpakine, Mopen Plus
