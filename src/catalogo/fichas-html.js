@@ -812,6 +812,7 @@ function sugerenciasDe(necesidades, categorias) {
   return htmlDeSugerencias([
     ...necesidades.filter((n) => n.claves).map((n) => [rutaNecesidad(n), n.frase, n.claves]),
     [GENERICOS.ruta, `${GENERICOS.h1} ${GENERICOS.h1Destacado}`, GENERICOS.claves],
+    [DOMICILIO.ruta, DOMICILIO.miga, DOMICILIO.claves],
     ...categorias
       .filter((c) => c.cuenta > 0 && CLAVES_CATEGORIAS[c.nombre])
       .map((c) => [rutaCategoria(c.nombre), `${c.nombre} (${miles(c.cuenta)})`, CLAVES_CATEGORIAS[c.nombre]]),

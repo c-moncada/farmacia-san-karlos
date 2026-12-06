@@ -27,6 +27,8 @@ const EQUIVALENCIAS = [
   { palabras: ['AMPOLLA', 'INYECCION', 'INYECTABLE'], abreviatura: 'AMP' },
   { palabras: ['VIAL', 'INYECCION', 'INYECTABLE'] },
   { palabras: ['UNGUENTO'], abreviatura: 'UNG' },
+  /* "Ovul." en Acromona, Andizol y Sufrexal: "andizol óvulos" no los encontraba (6 de diciembre de 2026). */
+  { palabras: ['OVULO'], abreviatura: 'OVUL' },
   { palabras: ['ACETAMINOFEN', 'PARACETAMOL'] },
 ];
 
@@ -99,6 +101,8 @@ const SINONIMOS = [
   { dice: ['ZOLOFT'], es: ['SERTRALINA'] },
   { dice: ['PROZAC'], es: ['FLUOXETINA'] },
   { dice: ['LEXAPRO'], es: ['ESCITALOPRAM'] },
+  /* 6 de diciembre de 2026: el formol es la formalina, y se corregía a "fórmula", la leche de bebé. */
+  { dice: ['FORMOL'], es: ['FORMALINA'] },
 ];
 
 /* Dos palabras que juntas son una cosa y cada una sola es otra: como todas
@@ -122,6 +126,8 @@ const FRASES = [
   [/\bLAGRIMAS? ARTIFICIAL(ES)?\b/g, 'LAGRIMA'],
   [/\bREPELENTES? (DE |PARA )?(LOS )?(MOSQUITOS?|ZANCUDOS?|INSECTOS?)\b/g, 'REPELENTE'],
   [/\bLECHES? (NAN|NIDO|ENFAMIL|ENFAGROW|NESTOGENO|NUTRILON|SIMILAC|PEDIASURE|ENSURE|GLUCERNA)\b/g, '$1'],
+  /* 6 de diciembre de 2026: en el sistema es "Solución Salina". */
+  [/\b(AGUA|SUERO)S? (SALIN[AO]|FISIOLOGIC[AO])S?\b/g, 'SOLUCION SALINA'],
 ];
 
 /* La gente escribe frases: "jarabe para la tos", "crema para quemaduras".
@@ -129,6 +135,10 @@ const FRASES = [
    búsqueda en cero. Se ignoran, salvo que sean lo único que se escribió. */
 const PALABRAS_VACIAS = new Set([
   'A', 'AL', 'CON', 'DE', 'DEL', 'EL', 'EN', 'LA', 'LAS', 'LOS', 'PARA', 'POR', 'UN', 'UNA', 'Y',
+  /* 6 de diciembre de 2026: quien llega desde Google escribe "pregabalina precio", y "medicina" se
+     corregía a Mesigyna, una inyección anticonceptiva. El bot ya sacaba "precio" (RELLENO, bot.js). */
+  'PRECIO', 'PRECIOS', 'COSTO', 'BARATO', 'BARATA', 'BARATOS', 'BARATAS',
+  'MEDICINA', 'MEDICINAS', 'MEDICAMENTO', 'MEDICAMENTOS', 'REMEDIO', 'REMEDIOS',
 ]);
 
 /* En el sistema casi todo está en singular ("Pañal", "Crema", "Gasa") y la
@@ -147,6 +157,9 @@ function variantes(termino) {
   const salida = [{ texto: termino, entera: false }];
   const raiz = singular(termino);
   if (raiz) salida.push({ texto: raiz, entera: false });
+  /* "25000" encuentra "Bioplexin 25,000" y "1200", "Unicil 1,200,000": normalizado, el nombre lleva los
+     miles separados ("25 000"). */
+  if (/^\d{4,}$/.test(termino)) salida.push({ texto: termino.replace(/\B(?=(\d{3})+$)/g, ' '), entera: false });
   for (const { palabras, abreviatura } of EQUIVALENCIAS) {
     const reconocida =
       termino === abreviatura ||
@@ -176,6 +189,33 @@ export function armarConsulta(texto) {
   const terminos = unida.split(' ').filter(Boolean);
   const utiles = terminos.filter((termino) => !PALABRAS_VACIAS.has(termino));
   return (utiles.length ? utiles : terminos).map(variantes);
+}
+
+/* Lo que se le suma al nombre: la dosis, la forma, para quién, lo que la marca agrega o el laboratorio.
+   "traxil 1 mg", "andovical crema", "matricaria bebés", "ulticlox jarabe" y "fenacox arsal" daban cero
+   teniendo Traxil, Andovical, Matricaria, Ulticlox y Fenacox en otra presentación (6 de diciembre de
+   2026: unas 40 de las búsquedas de Google que daban cero en el sitio eran así). */
+const DESCRIPTORES = new Set([
+  'NINO', 'NINA', 'BEBE', 'INFANTIL', 'PEDIATRICO', 'PEDIATRICA', 'ADULTO', 'ADULTA',
+  'CREMA', 'GEL', 'GELES', 'POMADA', 'UNGUENTO', 'JARABE', 'JARABES', 'SUSPENSION', 'GOTA', 'SPRAY', 'INHALADOR',
+  'AEROSOL', 'OVULO', 'SOBRE', 'SOBRES', 'TABLETA', 'PASTILLA', 'CAPSULA', 'COMPRIMIDO', 'INYECTABLE',
+  'INYECTABLES', 'INYECCION', 'AMPOLLA', 'VIAL', 'BEBIBLE', 'BEBIBLES', 'LOCION', 'COLIRIO', 'POLVO',
+  'EFERVESCENTE', 'EFERVESCENTES', 'ORAL', 'VAGINAL', 'IV', 'IM',
+  'MG', 'G', 'GR', 'GRAMO', 'ML', 'MCG', 'UI', 'OZ',
+  'FORTE', 'FUERTE', 'PLUS', 'COMPUESTO', 'COMPUESTA', 'COMPLEX', 'RAPID', 'DUO',
+  'ARSAL', 'ASOL', 'CALOX', 'DENK', 'FINLAY', 'MK', 'PAILL', 'SOLFARMA',
+]);
+const esDescriptor = (termino) => /^\d+$/.test(termino) || DESCRIPTORES.has(termino) || DESCRIPTORES.has(singular(termino));
+
+/* Lo escrito sin esas palabras, para cuando da cero: buscar.js muestra las otras presentaciones de lo
+   mismo y avisa ("No encontramos «traxil 1 mg». Te mostramos 1 resultado de «traxil»"). Null si no hay
+   nada que sacar o si no queda un nombre: "crema 30 g" no se vuelve todas las cremas. */
+export function relajar(texto) {
+  const palabras = texto.trim().split(/\s+/);
+  const terminosDe = (cruda) => normalizar(cruda).split(' ').filter(Boolean);
+  const quedan = palabras.filter((cruda) => !terminosDe(cruda).every(esDescriptor));
+  const conNombre = quedan.some((cruda) => terminosDe(cruda).some((t) => /^[A-Z]{4,}$/.test(t) && !PALABRAS_VACIAS.has(t)));
+  return conNombre && quedan.length < palabras.length ? quedan.join(' ') : null;
 }
 
 /* Todos los términos tienen que aparecer, en cualquier orden y en cualquier
@@ -247,6 +287,11 @@ const SIN_CORREGIR = new Set([
   'PARASITO', 'PIOJO', 'PRESION', 'SARNA', 'TIROIDES', 'VARICES', 'LANCETA',
   'CANAS', 'COLICO', 'COLITIS', 'CORTADA', 'CORTADURA', 'COVID', 'DEPRESION', 'ERECCION', 'ESPINILLA', 'FLUJO', 'GASES',
   'GOLPE', 'MEMORIA', 'NAUSEA', 'RINON', 'ZIKA', 'MOBIC', 'ZITHROMAX', 'EPAMIN',
+  /* 6 de diciembre de 2026, con las búsquedas de Google y palabras comunes: "silla" iba a Cialis,
+     "oxímetro" a un antibiótico, "proteína" a Proternal, "horarios" a un Chapstick, "mejor" a Menorobis y
+     "reumavit", que no está, a Reumapirin. */
+  'ABIERTO', 'ABIERTA', 'CERRADO', 'CERRADA', 'HORA', 'HORARIO', 'MEJOR', 'OFERTA', 'PROMOCION', 'DESCUENTO',
+  'DORMIR', 'RASPADURA', 'HUESO', 'CINTURA', 'PROTEINA', 'OXIMETRO', 'SILLA', 'COLLARIN', 'REUMAVIT',
 ]);
 
 function plegar(palabra) {

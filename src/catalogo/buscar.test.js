@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PRODUCTOS } from '../data/catalogo-productos.js';
 import { CONSULTAS_DEL_LOCAL, PREGUNTA_DE_SALUD, crearCatalogo, sinRelleno } from '../../backend/src/bot.js';
-import { armarConsulta, coincide, crearCorrector, parecido } from '../../backend/src/busqueda.js';
+import { armarConsulta, coincide, crearCorrector, parecido, relajar } from '../../backend/src/busqueda.js';
 import { CATEGORIAS_CATALOGO } from '../data/catalogo-categorias.js';
 import { puestosDeVenta } from './buscar.js';
 import { ordenDeVentas } from './lista-html.js';
@@ -216,4 +216,49 @@ test('cómo se les dice acá (1 de diciembre de 2026): daban cero teniendo el pr
   assert.equal(corregir('lancetas'), null);
   /* Lo de antes sigue igual. */
   assert.match(enOrden('toalla sanitaria')[0], /Kotex|Saba/);
+});
+
+/* Lo que se le suma al nombre (6 de diciembre de 2026): de las búsquedas de Google que daban cero en el
+   sitio, unas 40 eran un producto que está, con una palabra de más. Sin ella, la página muestra las otras
+   presentaciones y avisa. */
+test('sin la dosis, la forma o para quién, se ven las otras presentaciones de lo mismo', () => {
+  assert.equal(relajar('traxil 1 mg'), 'traxil');
+  assert.equal(relajar('Matricaria bebés'), 'Matricaria');
+  assert.equal(relajar('fenacox arsal'), 'fenacox');
+  assert.equal(relajar('crema 30 g'), null, '"crema 30 g" no se vuelve todas las cremas');
+  assert.equal(relajar('omeprazol'), null, 'nada que sacar');
+  for (const [texto, esperado] of [
+    ['andovical crema', /^Andovical/],
+    ['matricaria bebes', /^Matricaria/],
+    ['ulticlox jarabe', /^Ulticlox/],
+    ['kaler 1 mg', /^Kaler/],
+    ['menaxol 200 mg', /^Menaxol/],
+  ]) {
+    const primeros = enOrden(relajar(texto));
+    assert.ok(primeros.length > 0, `${texto}: cero`);
+    assert.match(primeros[0], esperado, texto);
+  }
+});
+
+test('palabras comunes no se corrigen a un producto (6 de diciembre de 2026)', () => {
+  /* "silla" iba a Cialis, "oxímetro" a un antibiótico, "medicina" a Mesigyna. */
+  for (const palabra of ['precio', 'medicina', 'silla', 'oximetro', 'proteina', 'horarios', 'abierto', 'mejor', 'reumavit', 'dormir']) {
+    assert.equal(corregir(palabra), null, palabra);
+  }
+});
+
+test('"precio", los miles, el formol, el agua salina y los "Ovul." (6 de diciembre de 2026)', () => {
+  assert.ok(contar('pregabalina') > 0 && contar('pregabalina precio') === contar('pregabalina'));
+  for (const [texto, esperado] of [
+    ['bioplexin 25000', /^Bioplexin 25,000/],
+    ['unicil 1200', /^Unicil 1,200/],
+    ['formol', /^Formalina/],
+    ['agua salina', /Solucion Salina/],
+    ['suero fisiologico', /Solucion Salina/],
+  ]) {
+    const primeros = enOrden(texto);
+    assert.ok(primeros.length > 0, `${texto}: cero`);
+    assert.match(primeros[0], esperado, texto);
+  }
+  assert.ok(enOrden('andizol ovulos').some((nombre) => /Ovul\./.test(nombre)), 'los que dicen "Ovul."');
 });

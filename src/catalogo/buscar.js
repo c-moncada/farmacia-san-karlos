@@ -9,7 +9,7 @@
  * El "Agregar" de cada producto no es cosa de este archivo: eso lo maneja
  * catalogo/lista-consulta.js.
  */
-import { armarConsulta, coincide, crearCorrector, parecido } from '../../backend/src/busqueda.js';
+import { armarConsulta, coincide, crearCorrector, parecido, relajar } from '../../backend/src/busqueda.js';
 import { CATALOGO, enlaceWhatsApp, mensajeBusquedaSinResultados } from '../data/negocio.js';
 import { normalizar } from './normalizar.js';
 
@@ -247,23 +247,31 @@ export function iniciarBuscador(contenedor) {
     let consulta = armarConsulta(entrada.value);
     let { visiblesPorGrupo, coincidenPorGrupo } = filtrar(consulta);
 
-    /* Cero resultados: antes de decir que no está, se prueba con las palabras
-       corregidas. Si así aparece algo, se muestra y el contador avisa. No si
-       lo escrito nombra una necesidad: es una palabra de verdad ("sarna" se
-       corregía a Sartax, un medicamento para la presión), y su enlace ya está
-       arriba. */
+    /* Cero resultados: antes de decir que no está, se prueba sin lo que se
+       le suma al nombre ("traxil 1 mg" muestra el Traxil que hay, relajar en
+       busqueda.js) y con las palabras corregidas. Si así aparece algo, se
+       muestra y el contador avisa. La corrección no, si lo escrito nombra una
+       necesidad: es una palabra de verdad ("sarna" se corregía a Sartax, un
+       medicamento para la presión), y su enlace ya está arriba. */
     const sugerida = sugerir(entrada.value);
+    const escrita = consulta;
     let corregida = null;
-    if (consulta.length && sumar(visiblesPorGrupo) === 0 && !sugerida) {
-      corregir ??= crearCorrector(items.map((item) => item.li.textContent.trim()));
-      const propuesta = corregir(entrada.value);
-      if (propuesta) {
+    if (consulta.length && sumar(visiblesPorGrupo) === 0) {
+      const propuestas = [relajar(entrada.value)];
+      if (!sugerida) {
+        corregir ??= crearCorrector(items.map((item) => item.li.textContent.trim()));
+        /* Corregida, pero no también relajada: "lexobron 750", que no está, mostraba Oxobron. */
+        propuestas.push(corregir(entrada.value));
+      }
+      for (const propuesta of propuestas) {
+        if (!propuesta) continue;
         const otra = armarConsulta(propuesta);
         const conOtra = filtrar(otra);
         if (sumar(conOtra.visiblesPorGrupo) > 0) {
           corregida = propuesta;
           consulta = otra;
           ({ visiblesPorGrupo, coincidenPorGrupo } = conOtra);
+          break;
         }
       }
     }
@@ -273,7 +281,8 @@ export function iniciarBuscador(contenedor) {
     resumen?.classList.toggle('cat-resumen', categoriaActiva === TODAS && !consulta.length);
 
     const unida = consulta.length > 0 && grupos.length > 0;
-    if (unida) juntar(consulta);
+    /* Con lo escrito también: entre los Tosan de «tosan infantil niños», primero el Infantil. */
+    if (unida) juntar(corregida ? [...consulta, ...escrita] : consulta);
     else separar();
     pintarChips(unida ? coincidenPorGrupo : null);
 

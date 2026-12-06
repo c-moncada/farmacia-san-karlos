@@ -1534,6 +1534,43 @@ no viajan una segunda vez. Filtrar es esconder nodos, no redibujarlos.
   - La maqueta llevaba el tipo escrito en cada caja ("Sobre", "Tableta"). No
     se hizo: lo dicen el color y el icono, y casi siempre el nombre ("x 1
     Sobre").
+- **Con las búsquedas de Google** (6 de diciembre de 2026). Las 1.000 consultas
+  de Search Console de 3 meses, sin "precio", "honduras", "para qué sirve"…
+  (754 distintas), pasadas por el buscador como lo hace la página: 643
+  encontraban algo, 87 daban cero y 17 se corregían. Después del cambio dan
+  cero 40, casi todas productos que el catálogo no tiene o búsquedas que no
+  son de productos ("san karlos", "abierta 24 horas"). Lo que se hizo:
+  - **Sin lo que se le suma al nombre** (`relajar`, en
+    `backend/src/busqueda.js`): si lo escrito da cero, se prueba sin la dosis,
+    la forma, para quién, lo que la marca agrega ("forte", "plus",
+    "compuesto") o el laboratorio, y la página muestra las otras
+    presentaciones de lo mismo con el aviso de siempre ("No encontramos «traxil
+    1 mg». Te mostramos 1 resultado de «traxil»"). "andovical crema" trae el
+    ungüento, "matricaria bebés" la Matricaria, "ulticlox jarabe" la
+    suspensión. Va antes que la corrección y también cuando lo escrito nombra
+    una necesidad (queda una palabra que está tal cual en el catálogo). Si no
+    queda un nombre de cuatro letras o más, no se hace: "crema 30 g" no se
+    vuelve todas las cremas. Los resultados se ordenan también por lo escrito:
+    entre los Tosan de «tosan infantil niños», primero el Infantil. **No se
+    corrige y relaja a la vez**: así "lexobron 750", que no está, mostraba
+    Oxobron, y "betan 3 mg" una crema Betaderm.
+  - **Palabras comunes que se corregían a un producto** (`SIN_CORREGIR`):
+    "silla" iba a Cialis, "oxímetro" a un antibiótico, "proteína" a
+    Proternal, "medicina" a Mesigyna, "precio" a una pinza de cejas,
+    "horarios" a un Chapstick. Para buscar más: pasar por el corrector una
+    lista de palabras que no son nombres (síntomas, partes del cuerpo, lo que
+    se pregunta en el mostrador) y mirar a qué producto caen.
+  - "precio", "costo", "barato", "medicina", "medicamento" y "remedio" son
+    palabras vacías: "pregabalina precio" encuentra la pregabalina. El bot ya
+    sacaba "precio" con `sinRelleno`.
+  - "25000" encuentra "Bioplexin 25,000" (normalizado, el nombre lleva "25
+    000"); "andizol óvulos", los que dicen "Ovul."; "formol", la formalina
+    (se corregía a "fórmula", la leche de bebé); "agua salina" y "suero
+    fisiológico", la Solución Salina.
+  - "cosmética" sugiere Cosméticos, y "domicilio", "envío" y "delivery", la
+    página del servicio a domicilio (`DOMICILIO.claves`).
+  - El bot usa `armarConsulta` y el corrector, así que gana las palabras vacías
+    y `SIN_CORREGIR`, pero no `relajar`.
 
 **Nada de esto puede volver a un componente de React.** Cuando el contador
 estaba en el árbol, el buscador le escribía el texto antes de que `hydrateRoot`

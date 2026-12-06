@@ -676,7 +676,7 @@ export const NECESIDAD_PAGINA = {
    un día se renombra, la entrada deja de usarse sola. */
 export const CLAVES_CATEGORIAS = {
   'Vitaminas y suplementos': 'VITAMINA VITAMINAS SUPLEMENTO SUPLEMENTOS MULTIVITAMINICO MULTIVITAMINICOS',
-  'Cosméticos y cuidado de la piel': 'COSMETICO COSMETICOS MAQUILLAJE PIEL',
+  'Cosméticos y cuidado de la piel': 'COSMETICO COSMETICOS COSMETICA COSMETICAS MAQUILLAJE PIEL',
   'Cuidado femenino': 'FEMENINO FEMENINA INTIMO INTIMA',
   'Primeros auxilios y material médico': 'BOTIQUIN AUXILIOS CURACION',
   Inyectables: 'INYECCION INYECCIONES INYECTABLE INYECTABLES',
@@ -997,6 +997,8 @@ export function introCategoria(categoria) {
 export const DOMICILIO = {
   ruta: '/domicilio',
   miga: 'Servicio a domicilio',
+  /* Las del buscador, como las de NECESIDADES (6 de diciembre de 2026): "domicilio" daba cero. */
+  claves: 'DOMICILIO ENVIO ENVIOS DELIVERY',
   titulo: `Farmacia a domicilio en ${NEGOCIO.direccion.ciudad}: pedí por WhatsApp — ${NEGOCIO.nombre}`,
   descripcion: `${NEGOCIO.nombre} lleva tu pedido a domicilio a toda ${NEGOCIO.direccion.ciudad} por ${NEGOCIO.envio} de envío y hace envíos a San Pedro Sula. Escribinos por WhatsApp al ${NEGOCIO.telefono.visible} con lo que necesitás o la foto de tu receta y te confirmamos precio, disponibilidad y entrega.`,
   h1: 'Farmacia a domicilio',
