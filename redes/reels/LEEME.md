@@ -1,5 +1,88 @@
 # Reels de Farmacia San Karlos
 
+## La tanda del 2 de diciembre de 2026: tres reels (`botiquin/`, `caro/`, `zoom/`)
+
+Pedido del usuario: "generá la mayor cantidad de videos posible", "conforme vayas
+terminando velo subiendo a todas las redes" y "de 30 a 45 segundos cada video". Salen de
+la base de `comun/`, como la tanda del 24 de noviembre, y `comun/reels.test.mjs` los prueba
+igual (precio, existencia, sin controlados) y además que duren 30 segundos o más
+(`NUEVOS`). Sin medicamentos de receta y sin decir para qué sirve nada. Solo la voz de
+Karla. Los precios son los de a2 del 2 de diciembre.
+
+| Reel | De qué es | Dura |
+|---|---|---|
+| `botiquin/` | "¿Cuántas de estas tenés en tu botiquín?": ocho cosas (alcohol, algodón, gasa, curitas, esparadrapo, Povidine, hisopos, suero), cada una con su chiste, que entran a la repisa mientras el que mira cuenta. Remate: "si tenés las ocho, tu mamá te crió bien". | 36 s |
+| `caro/` | "¿Más caro o más barato?": cuatro rondas de concurso (Camay contra Lactibón, Colgate chiquita contra Corega, las dos Agua Florida, el pepe Avent contra la mamadera Bambi), con el reloj y los dos botones. | 45 s |
+| `zoom/` | "Adiviná el producto por el zoom": seis fotos propias que arrancan muy de cerca dentro de una lupa y se alejan (Agua Florida, Pedialyte, Nivea, pepe Avent, Koleston, Colgate). El punto de partida de cada una es `foco` en el guion. | 44 s |
+
+Para rehacer uno: `cd botiquin && node ../comun/voz.mjs && node ../comun/video.mjs`.
+
+### Textos para publicar
+
+En TikTok, la última línea entre paréntesis dice "Los precios son del día en que se
+grabó; los de hoy, en la página." En YouTube, el título es la primera frase con
+"#shorts" y el enlace va completo (`https://farmacia-san-karlos.vercel.app/catalogo`).
+
+**botiquin/**
+```
+¿Cuántas de estas tenés en tu botiquín? 🩹 Comentá el número 👇
+
+Lo que te falte está en Farmacia San Karlos, con su precio en nuestra página.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo
+
+(Precios del 2 de diciembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #Botiquín
+```
+
+**caro/**
+```
+¿Más caro o más barato? 🤔 Contá cuántas atinás y comentá el número 👇
+
+Todos los precios están en nuestra página, actualizados cada hora.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Farmacia San Karlos, frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo
+
+(Precios del 2 de diciembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #MasCaroOMasBarato
+```
+
+**zoom/**
+```
+Adiviná el producto por el zoom 🔍 ¿Cuántas sacaste? Comentá el número 👇
+
+Las seis están en Farmacia San Karlos, con su precio en nuestra página.
+📲 Pedí por WhatsApp: 3282-8249
+🛵 Te lo llevamos a domicilio en Tegucigalpa
+📍 Frente a Banco de Occidente, Barrio Guanacaste
+👉 farmacia-san-karlos.vercel.app/catalogo
+
+(Precios del 2 de diciembre; los de hoy, en la página.)
+#Tegucigalpa #Honduras #Adivina
+```
+
+### Dónde salió
+
+Lo programó Claude el 2 de diciembre de 2026 con Claude in Chrome, en los días libres que
+quedaban después de los ya programados.
+
+| Reel | Facebook (22:00, también como historia) | YouTube (19:00) | TikTok (19:00, "Tu marca") |
+|---|---|---|---|
+| `botiquin/` | sábado 5 de diciembre | 13 de diciembre | 6 de diciembre |
+| `caro/` | domingo 6 de diciembre | 14 de diciembre | 8 de diciembre (pendiente) |
+| `zoom/` | lunes 7 de diciembre | 15 de diciembre | 10 de diciembre (pendiente) |
+
+- TikTok mostró ese día un aviso escondido de "Has alcanzado el límite de comprobaciones
+  de hoy": si la revisión del contenido no termina, el video no se puede programar
+  (solo ofrece "Publicar ahora") y hay que subirlo otra vez al día siguiente.
+- Instagram: el 6 de diciembre de 2026, junto con los demás reels (ver "Instagram" en el CLAUDE.md de la raíz).
+- `olores/` ya no pasa la prueba de precios: el Mertiolate subió de L 26 a L 29. El video
+  ya está programado con el precio del 24 de noviembre, y su texto lo aclara.
+
 ## La tanda del 24 de noviembre de 2026: cinco reels (`bano/`, `quinientos/`, `maleta/`, `olores/`, `emojis/`)
 
 Pedido del usuario: "Quiero que me generes 5 videos y los subas a todas las plataformas"
