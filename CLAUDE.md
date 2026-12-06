@@ -967,6 +967,32 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    Isoprinosine), así que se filtra por nombre; y cada producto se busca
    aparte aunque la primera palabra se repita (con una búsqueda por palabra,
    "Pressar 300" quedó sin ficha: va al próximo lote).
+   **Lote 18, por impresiones** (6 de diciembre de 2026,
+   `notas-propuestas-lote-18.xlsx`; las 114 listas, aprobadas por el usuario
+   el mismo día, al final de `backend/db/notas.js`): los siguientes sin nota
+   que Google más mostraba y, en una segunda vuelta, las gotas sin nota (para
+   los ojos, los oídos, la nariz y las orales). **114 listas**, con la caja
+   (foto propia), Punto Farma, MedlinePlus y PLM, y las hermanas que ya tenían
+   nota (las fórmulas Nestógeno, NAN y Nutrilon): entre ellas Matricaria (el
+   polvo de Mapeca), Creolina, Recoverón N, KidCal, Durofil, Andimibe, Klovul,
+   seis Pressar, tres Predial Plus, Isoptin SR, Beclogen Trio, Bisolvon y 47
+   gotas (Tobradex, Todex, Trazidex, Tobrex, Vigadexa, Vigamox, Patanol,
+   Krytantek, Agglad, Brimopress, Predsol Forte, Naphacel, Neopolicort,
+   Otomixin, Otolit, Espaven, Nistatina…). **46 dudosas**, casi todas gotas
+   cuya fórmula no se encontró para esa presentación (Otosedan, Congestrin,
+   Acrotussin D, Broncopulmin, Moxar, Sertal, Somazina gotas, Cikalma gotas,
+   Borbalán gotas, Nasolin; Broncopulmin y el Borbalán de Punto Farma llevan
+   efedrina) y otras que ya habían quedado dudosas en lotes anteriores
+   (Sulfabismuto, Eliproxen, Calcigenol Doble, UltraDoceplex, Dovec "H"), y
+   **86 sin datos**. Con ellas
+   entran seis páginas de componente (tobramicina, budesonida, prednisolona,
+   oximetazolina, olopatadina y brimonidina) y siete grupos de "Mismo
+   componente" (Pressar 300 con su suelto, Acetaminofén MK gotas con Acetan,
+   Andimibe con Liposan Plus 20/10, Agglad con Brimopress, AlferNol con
+   Patanol, Predsol Forte con Sophipren y Tobradex con Todex y Trazidex); para
+   que se juntaran bien hizo falta sumar componentes a `ACTIVOS` (ver "Más
+   caminos hasta los productos", el 6 de diciembre). Se probaron como el lote
+   17: puestas en una copia del catálogo, con `npm test`.
    **El título de los productos no se toca hasta principios de diciembre de
    2026**: cambió el 4 de noviembre (ver la cuarta lectura de Search Console).
    La descripción y el marcado sí cambiaron el 11 de noviembre, por decisión
