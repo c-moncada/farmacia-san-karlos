@@ -42,7 +42,7 @@ const MEZCLA = /\+|\/|\b(con|plus|compuest[oa]|duo|combi|complejo|vitaminas?|caf
 const PROLONGADA = /\b(SR|XR|LP|retard|prolongada|extendida)\b/i;
 /* Una dosis: el número, la unidad y, si sigue "por ml" o "por 5 ml", que es
    una concentración. */
-const DOSIS = /(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|g|ui|%)(?![a-z])(\s*(?:por|\/)\s*(\d+(?:[.,]\d+)?)?\s*ml\b)?/gi;
+const DOSIS = /(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|microgramos?|g|ui|%)(?![a-z])(\s*(?:por|\/)\s*(\d+(?:[.,]\d+)?)?\s*ml\b)?/gi;
 
 /* La firma de la dosis, para comparar ("850mg", "15mg/5ml"), y cómo se lee
    ("850 mg", "15 mg por 5 ml"). "1 g" y "1000 mg" dan lo mismo. Los gramos de
@@ -57,7 +57,7 @@ export function dosisDe(texto) {
       valor *= 1000;
       u = 'mg';
     }
-    if (u === 'µg') u = 'mcg';
+    if (u === 'µg' || u.startsWith('microgramo')) u = 'mcg';
     const cantidad = u === 'mg' && valor >= 1000 && valor % 1000 === 0
       ? `${valor / 1000} g`
       : `${String(valor).replace('.', ',')} ${u === 'ui' ? 'UI' : u}`;
@@ -66,6 +66,8 @@ export function dosisDe(texto) {
   const firmas = [...dosis.keys()].sort();
   return { firma: firmas.join('+'), legible: firmas.map((f) => dosis.get(f)).join(' + ') };
 }
+
+const numeros = (firma) => (firma.match(/\d+(?:\.\d+)?/g) ?? []).join('+');
 
 /**
  * Los grupos de dos o más productos equivalentes: { titulo, productos }, con
@@ -90,7 +92,11 @@ export function gruposDeEquivalentes(categorias, productos) {
     const primer = (nota ?? '').split('\n')[0];
     if (activos.length === 1 && MEZCLA.test(`${nombre} ${primer}`)) continue;
     const delNombre = dosisDe(nombre);
-    const dosis = delNombre.firma ? delNombre : dosisDe(primer);
+    const deLaNota = dosisDe(primer);
+    /* "Eutirox 100mg" y, en la nota, "100 microgramos": con los mismos números
+       y otra unidad, manda la nota, que es la composición aprobada. */
+    const otraUnidad = deLaNota.firma && deLaNota.firma !== delNombre.firma && numeros(deLaNota.firma) === numeros(delNombre.firma);
+    const dosis = delNombre.firma && !otraUnidad ? delNombre : deLaNota;
     if (!dosis.firma) continue;
     const prolongada = PROLONGADA.test(`${nombre} ${primer}`);
     const llave = `${activos.join('+')}|${dosis.firma}|${cat}|${prolongada}`;

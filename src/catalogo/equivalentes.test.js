@@ -67,6 +67,13 @@ test('la dosis: gramos, concentraciones y el peso del envase', () => {
   assert.deepEqual(dosisDe('ambroxol 15 mg por 5 ml'), { firma: '15mg/5ml', legible: '15 mg por 5 ml' });
   assert.deepEqual(dosisDe('Crema 30G.'), { firma: '', legible: '' });
   assert.deepEqual(dosisDe('Betametasona 0,05 %'), { firma: '0.05%', legible: '0,05 %' });
+  assert.deepEqual(dosisDe('levotiroxina sódica 100 microgramos'), { firma: '100mcg', legible: '100 mcg' });
+});
+
+test('si el nombre dice "100mg" y la nota "100 microgramos", el título dice la de la nota', () => {
+  const nota = 'Eutirox 100, tabletas de levotiroxina sódica 100 microgramos, de Merck.';
+  const grupo = equivalentesPorProducto(CATEGORIAS, [p('Eutirox 100mg x 50 Tab.', 0, nota, 450), p('Eutirox 100mg x 1 Tab. Uni.', 0, nota, 10)]).get('Eutirox 100mg x 50 Tab.');
+  assert.equal(grupo.titulo, 'levotiroxina 100 mcg');
 });
 
 test('activosDe: lo que la nota dice y el nombre no, para el buscador', async () => {
