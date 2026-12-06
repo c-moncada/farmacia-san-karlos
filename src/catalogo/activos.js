@@ -48,6 +48,9 @@ export const ACTIVOS = [
   ['betahistina'], ['ácido acetilsalicílico', 'acetilsalicílico'], ['tiocolchicósido'], ['bicarbonato'], ['ácido cítrico', 'cítrico'],
   ['ciprofibrato'], ['pancreatina'], ['dobesilato de calcio', 'dobesilato'], ['subsalicilato de bismuto', 'subsalicilato'],
   ['bromfeniramina'],
+  /* 6 de diciembre de 2026: los de los colirios para la alergia y el glaucoma. El timolol y la dorzolamida
+     van aunque no armen grupo: sin ellos, Krytantek (dorzolamida, timolol y brimonidina) pasaba por brimonidina sola. */
+  ['olopatadina'], ['brimonidina'], ['timolol'], ['dorzolamida'],
 ].map(conRegla);
 
 function conRegla(nombres) {
@@ -80,7 +83,7 @@ const SOLO_BUSCADOR = [
   ['zinc'], ['vitamina C', 'ácido ascórbico'], ['vitamina D', 'vitamina D3', 'colecalciferol'], ['bacillus clausii'],
   ['hiedra', 'hedera helix'], ['fosfato de sodio'], ['DEET'],
   /* 6 de diciembre de 2026, de las notas del lote 18: los de las gotas para los ojos y los que faltaban. */
-  ['ofloxacina', 'ofloxacino'], ['timolol'], ['dorzolamida'], ['brimonidina'], ['latanoprost'], ['olopatadina'],
+  ['ofloxacina', 'ofloxacino'], ['latanoprost'], ['azelastina'], ['metilcelulosa'], ['antipirina'],
   ['nepafenaco'], ['fluorometolona'], ['tetrizolina', 'tetrahidrozolina'], ['hipromelosa', 'hidroxipropilmetilcelulosa'],
   ['ácido hialurónico', 'hialurónico', 'hialuronato'], ['verapamilo'], ['disulfiram'], ['peróxido de benzoilo', 'benzoilo'],
   ['ciclobenzaprina'], ['glucosamina'], ['acexamato', 'ácido acexámico', 'acexámico'],

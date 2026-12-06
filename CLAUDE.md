@@ -2018,10 +2018,13 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   moxifloxacina y tobramicina. **"Ojos"** reconoce "Ofteno" (la línea de Laboratorios Sophia) y "para los
   ojos" (como lo dicen las notas): entraron 3A Ofteno, Krytantek, Trazidex, Hidroclor ungüento y Ojo de
   Águila, que el nombre no dice colirio. **"Dolor y fiebre" deja afuera las gotas para los ojos**: el
-  diclofenaco de 3A Ofteno es para después de una operación de cataratas. El buscador suma los
-  componentes de los colirios (timolol, dorzolamida, brimonidina, latanoprost, olopatadina, nepafenaco,
-  fluorometolona, tetrizolina, hipromelosa) y la ofloxacina, el verapamilo, el disulfiram, el peróxido de
-  benzoilo, la ciclobenzaprina, la glucosamina y el acexamato. Lo prueban `equivalentes.test.js` y
+  diclofenaco de 3A Ofteno es para después de una operación de cataratas. Entran también en `ACTIVOS`
+  la olopatadina y la brimonidina (con las notas del lote, Alfer Nol se junta con Patanol y Agglad con
+  Brimopress), y el timolol y la dorzolamida, que no arman grupo pero hacen falta para que Krytantek
+  (dorzolamida, timolol y brimonidina) no pase por brimonidina sola. El buscador suma los componentes de
+  los otros colirios (latanoprost, azelastina, nepafenaco, fluorometolona, tetrizolina, hipromelosa,
+  metilcelulosa), la antipirina de las gotas para el oído y la ofloxacina, el verapamilo, el disulfiram,
+  el peróxido de benzoilo, la ciclobenzaprina, la glucosamina y el acexamato. Lo prueban `equivalentes.test.js` y
   `vitrina-html.test.js`. **El "con" de `MEZCLA` se dejó como está**: saca a 16 productos de un solo
   componente, casi todos mezclas de verdad ("con lanolina") o el envase ("con jeringa"); los que se
   juntarían bien (Irbesartan ASOL con Pressar 300, dos Panadol) no pagan una regla más fina en algo de
