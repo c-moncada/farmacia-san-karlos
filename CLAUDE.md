@@ -2008,6 +2008,24 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   `/componente/…` no cambian. De 798 productos con nota, 460 llevan `data-a` (eran 357); el resto dice el
   componente en el nombre o no es un medicamento. **Un producto sin nota solo se encuentra por su nombre**:
   el componente sale de la nota aprobada, no se adivina.
+- **6 de diciembre de 2026, al armar el lote 18 de notas**: la **tobramicina** entra en `ACTIVOS`. Sin
+  ella, Tobradex, Todex y Trazidex (tobramicina con dexametasona) se juntaban como "dexametasona 0,1 % +
+  0,3 %", porque una combinación de la que se reconoce un solo componente pasa por ese componente solo.
+  Al sumar notas de combinaciones, cada componente tiene que estar en `ACTIVOS`, o la nota tiene que
+  decir "con" ("nafazolina 0,1 % con pirilamina"). "Ciprofloxacino" y "moxifloxacino" pasan a ser otros
+  nombres de la ciprofloxacina y la moxifloxacina: Ciproxina (su nota dice "ciprofloxacino") se junta
+  con la Ciprofloxacina ASOL de 500 mg y entra en Antibióticos, que suma también ofloxacina,
+  moxifloxacina y tobramicina. **"Ojos"** reconoce "Ofteno" (la línea de Laboratorios Sophia) y "para los
+  ojos" (como lo dicen las notas): entraron 3A Ofteno, Krytantek, Trazidex, Hidroclor ungüento y Ojo de
+  Águila, que el nombre no dice colirio. **"Dolor y fiebre" deja afuera las gotas para los ojos**: el
+  diclofenaco de 3A Ofteno es para después de una operación de cataratas. El buscador suma los
+  componentes de los colirios (timolol, dorzolamida, brimonidina, latanoprost, olopatadina, nepafenaco,
+  fluorometolona, tetrizolina, hipromelosa) y la ofloxacina, el verapamilo, el disulfiram, el peróxido de
+  benzoilo, la ciclobenzaprina, la glucosamina y el acexamato. Lo prueban `equivalentes.test.js` y
+  `vitrina-html.test.js`. **El "con" de `MEZCLA` se dejó como está**: saca a 16 productos de un solo
+  componente, casi todos mezclas de verdad ("con lanolina") o el envase ("con jeringa"); los que se
+  juntarían bien (Irbesartan ASOL con Pressar 300, dos Panadol) no pagan una regla más fina en algo de
+  salud. Esas notas se corrigen en el panel.
 - **Marcas de afuera → su genérico** (`SINONIMOS`): Motrin, Prilosec, Losec, Glucophage, Lipitor,
   Zithromax, Flagyl, Keflex, Singulair, Cialis, Celebrex, Arcoxia, Mobic, Epamin, Zyloprim,
   Mycostatin, Zoloft, Prozac y Lexapro llevan a los productos con ese principio activo (el mismo

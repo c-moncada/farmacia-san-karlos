@@ -15,9 +15,11 @@ export const ACTIVOS = [
   ['meloxicam'], ['celecoxib'], ['etoricoxib'], ['piroxicam'], ['nimesulida'], ['dexketoprofeno'], ['ketoprofeno'],
   ['amoxicilina'], ['ácido clavulánico', 'clavulánico', 'clavulanato'], ['ampicilina'], ['dicloxacilina'], ['cefalexina'],
   ['cefadroxilo'], ['cefixima'], ['ceftriaxona'], ['cefuroxima'], ['azitromicina'], ['claritromicina'], ['eritromicina'],
-  ['ciprofloxacina'], ['levofloxacina'], ['moxifloxacina'], ['norfloxacina'], ['doxiciclina'], ['tetraciclina'],
-  ['clindamicina'], ['metronidazol'], ['tinidazol'], ['secnidazol'], ['nitrofurantoína'], ['trimetoprim', 'trimetoprima'],
-  ['sulfametoxazol'], ['gentamicina'], ['cloranfenicol'], ['lincomicina'], ['neomicina'], ['clostebol'], ['mupirocina'],
+  /* 6 de diciembre de 2026: la tobramicina (sin ella, los colirios de tobramicina con dexametasona se
+     juntaban como dexametasona sola) y "ciprofloxacino" y "moxifloxacino", como los escriben algunas notas. */
+  ['ciprofloxacina', 'ciprofloxacino'], ['levofloxacina'], ['moxifloxacina', 'moxifloxacino'], ['norfloxacina'], ['doxiciclina'],
+  ['tetraciclina'], ['clindamicina'], ['metronidazol'], ['tinidazol'], ['secnidazol'], ['nitrofurantoína'], ['trimetoprim', 'trimetoprima'],
+  ['sulfametoxazol'], ['gentamicina'], ['tobramicina'], ['cloranfenicol'], ['lincomicina'], ['neomicina'], ['clostebol'], ['mupirocina'],
   ['ácido fusídico', 'fusídico'], ['fluconazol'], ['itraconazol'], ['ketoconazol'], ['clotrimazol'], ['miconazol'],
   ['terbinafina'], ['nistatina'], ['tolnaftato'], ['albendazol'], ['mebendazol'], ['nitazoxanida'], ['ivermectina'],
   ['permetrina'], ['aciclovir'], ['valaciclovir'], ['omeprazol'], ['esomeprazol'], ['pantoprazol'], ['lansoprazol'],
@@ -57,7 +59,7 @@ function conRegla(nombres) {
    /componente/…, que piden revisar cada grupo. Salieron de las palabras del
    primer renglón de las notas que el nombre del producto no dice. */
 const SOLO_BUSCADOR = [
-  ['ciprofloxacino', 'ciprofloxacina'], ['algestona', 'dihidroxiprogesterona'], ['estradiol'], ['etinilestradiol'],
+  ['algestona', 'dihidroxiprogesterona'], ['estradiol'], ['etinilestradiol'],
   ['levonorgestrel'], ['norgestrel'], ['noretisterona'], ['drospirenona'], ['dienogest'], ['ciproterona'], ['clormadinona'],
   ['progesterona'], ['medroxiprogesterona'], ['cabergolina'], ['clonazepam'], ['clordiazepóxido'], ['clidinio'],
   ['fentermina'], ['ergotamina'], ['litio'], ['risperidona'], ['levodopa'], ['carbidopa'], ['amantadina'], ['piracetam'],
@@ -77,6 +79,11 @@ const SOLO_BUSCADOR = [
   ['ácido salicílico', 'salicílico'], ['ácido bórico', 'bórico'], ['omega 3'],
   ['zinc'], ['vitamina C', 'ácido ascórbico'], ['vitamina D', 'vitamina D3', 'colecalciferol'], ['bacillus clausii'],
   ['hiedra', 'hedera helix'], ['fosfato de sodio'], ['DEET'],
+  /* 6 de diciembre de 2026, de las notas del lote 18: los de las gotas para los ojos y los que faltaban. */
+  ['ofloxacina', 'ofloxacino'], ['timolol'], ['dorzolamida'], ['brimonidina'], ['latanoprost'], ['olopatadina'],
+  ['nepafenaco'], ['fluorometolona'], ['tetrizolina', 'tetrahidrozolina'], ['hipromelosa', 'hidroxipropilmetilcelulosa'],
+  ['ácido hialurónico', 'hialurónico', 'hialuronato'], ['verapamilo'], ['disulfiram'], ['peróxido de benzoilo', 'benzoilo'],
+  ['ciclobenzaprina'], ['glucosamina'], ['acexamato', 'ácido acexámico', 'acexámico'],
 ].map(conRegla);
 
 /* Los que el primer renglón de la nota (la composición, escrita con su fuente

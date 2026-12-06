@@ -44,6 +44,17 @@ test('lo que se parece y no es', () => {
   assert.ok(!hay('ninos', /Aspirina/) && !hay('dolor', /Aspirina Niño/), 'la aspirina no se le da a un niño');
 });
 
+test('las gotas para los ojos van en Ojos, no en Dolor y fiebre (6 de diciembre de 2026)', () => {
+  const de = (id) =>
+    productosPorNecesidad(CATEGORIAS_CATALOGO, [
+      ['3A Ofteno Gotas 5ml', 5, null, '3A Ofteno, gotas para los ojos de diclofenaco sódico 0,1 %.', false, true, 100],
+      ['Nazil Gotas 15ml', 5, null, 'Nazil Ofteno, gotas para los ojos de nafazolina 0,1 %.', false, true, 80],
+      ['Diclofenac ASOL 50mg x 1 Tab.', 0, null, null, false, true, 3],
+    ]).find(({ necesidad }) => necesidad.id === id).todos.map(([n]) => n);
+  assert.deepEqual(de('dolor'), ['Diclofenac ASOL 50mg x 1 Tab.']);
+  assert.deepEqual(de('ojos'), ['3A Ofteno Gotas 5ml', 'Nazil Gotas 15ml']);
+});
+
 test('arriba de cada bloque no hay dos con la misma primera palabra, si alcanza', () => {
   for (const [id, nombres] of Object.entries(bloques)) {
     const primera = (nombre) => nombre.split(/\s+/)[0].toLowerCase();

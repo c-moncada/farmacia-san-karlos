@@ -354,8 +354,9 @@ export const NECESIDADES = [
     regla:
       /\b(ACETAMINOFEN|PARACETAMOL|IBUPROFENO|NAPROXENO|DICLOFENACO?|KETOROLACO|KETOPROFENO|DEXKETOPROFENO|METAMIZOL|DIPIRONA|ASPIRINA|CELECOXIB|ETORICOXIB|MELOXICAM|NIMESULIDA|PANADOL|ADVIL|DOLO|DOLOFIN)\b/,
     /* La aspirina del corazón y la de 100 mg que el sistema llama "Niño" no
-       son para el dolor ni para la fiebre de un niño. */
-    excepto: /\bCARDIO|\bASPIRINA NINO\b/,
+       son para el dolor ni para la fiebre de un niño, y el diclofenaco en
+       gotas para los ojos (3A Ofteno) es para después de una operación. */
+    excepto: /\bCARDIO|\bASPIRINA NINO\b|\b(COLIRIO|OFTENO|OFTALMIC\w*|PARA LOS OJOS)\b/,
   },
   {
     id: 'estomago',
@@ -447,7 +448,8 @@ export const NECESIDADES = [
     texto: 'Lágrimas artificiales, colirios con nafazolina, antibióticos y para el glaucoma.',
     tono: 'agua',
     soloPagina: true,
-    regla: /\b(COLIRIO|LAGRIMAS?|LAGRIMAX|OFTALMIC\w*)\b/,
+    /* "Ofteno" es la línea de gotas para los ojos de Laboratorios Sophia; "para los ojos", como lo dicen las notas. */
+    regla: /\b(COLIRIO|LAGRIMAS?|LAGRIMAX|OFTALMIC\w*|OFTENO|PARA LOS OJOS)\b/,
     excepto: /\b(SPRAY|NASAL)\b/,
   },
   {
@@ -459,7 +461,7 @@ export const NECESIDADES = [
     tono: 'verde',
     soloPagina: true,
     regla:
-      /\b(AMOXICILINA|AMPICILINA|AZITROMICINA|CLARITROMICINA|ERITROMICINA|CIPROFLOXACINA|LEVOFLOXACINA|CEFALEXINA|CEFADROXILO|CEFTRIAXONA|CEFIXIMA|CEFUROXIMA|DICLOXACILINA|DOXICICLINA|CLINDAMICINA|TRIMETOPRIM\w*|SULFAMETOXAZOL|NITROFURANTOINA|METRONIDAZOL|TINIDAZOL|PENICILINA|BENZATINICA)\b/,
+      /\b(AMOXICILINA|AMPICILINA|AZITROMICINA|CLARITROMICINA|ERITROMICINA|CIPROFLOXACIN\w*|LEVOFLOXACINA|OFLOXACIN\w*|MOXIFLOXACIN\w*|TOBRAMICINA|CEFALEXINA|CEFADROXILO|CEFTRIAXONA|CEFIXIMA|CEFUROXIMA|DICLOXACILINA|DOXICICLINA|CLINDAMICINA|TRIMETOPRIM\w*|SULFAMETOXAZOL|NITROFURANTOINA|METRONIDAZOL|TINIDAZOL|PENICILINA|BENZATINICA)\b/,
   },
   {
     id: 'embarazo',

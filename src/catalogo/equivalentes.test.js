@@ -62,6 +62,17 @@ test('no junta: otra dosis, liberación prolongada, algo más en la fórmula, co
   }
 });
 
+test('la tobramicina con dexametasona es una combinación, y "ciprofloxacino" es ciprofloxacina (6 de diciembre de 2026)', () => {
+  const m = equivalentesPorProducto([{ nombre: 'Gotas y colirios' }, { nombre: 'Tabletas y cápsulas' }], [
+    p('Tobradex Colirio 5 ml', 0, 'Tobradex, suspensión para los ojos de tobramicina 0,3 % y dexametasona 0,1 %.'),
+    p('Todex Colirio 5ml', 0, 'Todex, suspensión para los ojos de tobramicina 0,3 % y dexametasona 0,1 %.'),
+    p('Ciproxina 500mg x 1 Tab. Uni.', 1, 'Ciproxina 500 mg, tableta de ciprofloxacino, de Bayer.'),
+    p('Ciprofloxacina ASOL 500mg x 1 Tab.', 1),
+  ]);
+  assert.equal(m.get('Tobradex Colirio 5 ml').titulo, 'tobramicina y dexametasona, en la misma dosis');
+  assert.equal(m.get('Ciproxina 500mg x 1 Tab. Uni.').titulo, 'ciprofloxacina 500 mg');
+});
+
 test('la dosis: gramos, concentraciones y el peso del envase', () => {
   assert.deepEqual(dosisDe('Tinidazol 1G. x 4 Tab.'), { firma: '1000mg', legible: '1 g' });
   assert.deepEqual(dosisDe('ambroxol 15 mg por 5 ml'), { firma: '15mg/5ml', legible: '15 mg por 5 ml' });
