@@ -1016,6 +1016,16 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    del usuario (ver "El precio en el resultado de Google"): lo que se mida en
    diciembre es el efecto de todo junto, y se compara contra los 28 días
    hasta el 9 de noviembre (la sexta lectura).
+   **Medido el 9 de diciembre de 2026** (productos, 10 de noviembre al 7 de
+   diciembre contra 13 de octubre al 9 de noviembre): 286 clics contra 225,
+   21 mil impresiones contra 16,1 mil, CTR 1,4 % igual, posición 10,3 contra
+   9,8. Las búsquedas con "precio": 1.740 impresiones contra 784, 9 clics
+   contra 2, CTR 0,5 % contra 0,3 %, posición 7,3 contra 8,4. Las impresiones
+   incluyen las citas de la IA de Google. **Ese día el precio pasó al título**
+   ("Tartarosal x 1 Sobre: precio L 5.00 en Tegucigalpa, Honduras — …",
+   `FICHAS.tituloProducto`), en 2.641 productos; los controlados y los sin
+   precio siguen con el de antes. Se mide desde el 10 de diciembre contra
+   esos mismos 28 días hasta el 7 (filtro de consulta `query=*precio`).
 7. **Revisar con la farmacia los productos de los estados de WhatsApp** (13
    de octubre de 2026). Se dieron de alta once desde `backend/db/altas.js`,
    con nombres escritos a partir de la caja: CeraVe Hydrating Cleanser 236ml,
