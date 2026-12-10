@@ -1010,6 +1010,14 @@ Se tomó ese sitio como referencia en la primera pasada. Lo **descartado a prop�
    que se juntaran bien hizo falta sumar componentes a `ACTIVOS` (ver "Más
    caminos hasta los productos", el 6 de diciembre). Se probaron como el lote
    17: puestas en una copia del catálogo, con `npm test`.
+   **Lote 19, no se hizo** (9 de diciembre de 2026): de las 404 páginas de
+   producto con 15 impresiones o más en 28 días, 80 seguían sin nota (sin
+   controlados ni hormonales). Punto Farma no tenía 45, y casi todo lo demás
+   era otra presentación (Dislep en ampolla, Aliviol Flex y no Flash, Dovec en
+   ungüento rectal): son las dudosas y sin datos de los lotes anteriores, y
+   para esas hace falta la foto de la caja con la fórmula. De paso apareció
+   **Melex, mexazolam, una benzodiacepina** que no estaba en `NO_EN_VITRINA`
+   y mandaba su precio a Google: se sumó ese día.
    **El título de los productos no se toca hasta principios de diciembre de
    2026**: cambió el 4 de noviembre (ver la cuarta lectura de Search Console).
    La descripción y el marcado sí cambiaron el 11 de noviembre, por decisión
