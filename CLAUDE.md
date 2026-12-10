@@ -53,6 +53,23 @@ categoría (`/catalogo/vitaminas-y-suplementos`) y una por producto
 (`/producto/pedialyte-coco-500-ml`), más la 404. El catálogo y las generadas
 tienen sus secciones propias más abajo.
 
+## Agentes: Opus piensa, Haiku lee, Sonnet escribe (9 de diciembre de 2026)
+
+Para que el límite semanal de Opus rinda, hay dos agentes en `.claude/agents/`.
+**Se usan sin que el usuario lo pida** (lo pidió así: "no quiero estar
+teniéndote que dar la orden, hazlo tú solo"):
+
+- **`Explore`** (Haiku, solo lectura): toda búsqueda o lectura que pida
+  recorrer varios archivos, el catálogo o la historia de git, y de la que
+  baste la conclusión.
+- **`implementer`** (Sonnet): el cambio ya planeado, mecánico o largo (varios
+  archivos, una página nueva con un patrón que ya existe, una tanda de altas).
+  Opus revisa el diff, corre `npm test` y `npm run build` y publica.
+- **Se queda en Opus**: lo chico (una edición, unas pocas lecturas), lo que
+  toca salud (notas de medicamentos, `NO_EN_VITRINA`, `ACTIVOS`, textos que
+  dicen qué es un producto), precios, el buscador, las reglas de abajo y
+  cualquier decisión de diseño.
+
 ## Frontend y backend
 
 ```
