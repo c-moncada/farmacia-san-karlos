@@ -44,6 +44,7 @@ test('con precio de a2: Product con su Offer, y el precio en la descripción', (
   assert.match(offers.availability, /InStock$/);
   assert.equal(image, undefined, 'sin foto propia no se inventa una imagen');
   assert.match(cabezas['Tartarosal x 1 Sobre'], /name="description" content="Precio de Tartarosal x 1 Sobre: L 5\.00\. Disponible en /);
+  assert.match(cabezas['Tartarosal x 1 Sobre'], /<title>Tartarosal x 1 Sobre: precio L 5\.00 en Tegucigalpa, Honduras — /);
 
   const kemicol = marcado('Kemicol Shampoo 120ml');
   assert.equal(kemicol.offers.price, '1496.50', 'sin la coma de los miles');
@@ -57,6 +58,7 @@ test('sin precio, o controlado: ni Product ni el precio en la descripción', () 
     assert.equal(marcado(nombre), undefined, nombre);
     assert.match(cabezas[nombre], /name="description" content="[^"]*preguntá el precio/, nombre);
     assert.doesNotMatch(cabezas[nombre], /content="[^"]*L 300/, nombre);
+    assert.match(cabezas[nombre], /<title>[^<]*: precio en Tegucigalpa/, nombre);
   }
 });
 

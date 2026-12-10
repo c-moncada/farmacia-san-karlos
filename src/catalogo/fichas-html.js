@@ -601,7 +601,7 @@ function paginaDeProducto(categoria, grupo, indice, creditos, necesidadesDe, equ
     /* La foto propia va también al sitemap (prerender.js), para Google Imágenes. */
     imagen: propia?.src,
     cabeza: cabeza({
-      titulo: FICHAS.tituloProducto(nombre),
+      titulo: FICHAS.tituloProducto(nombre, precioGoogle),
       descripcion: FICHAS.descripcionProducto(nombre, precioGoogle, hay),
       ruta,
       jsonld,

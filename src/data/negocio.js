@@ -817,7 +817,13 @@ export const FICHAS = {
      "precio" y "Honduras" porque es como busca la gente: en Search Console
      (3 meses hasta el 1 de noviembre de 2026) "honduras" sale en 112
      consultas y "tegucigalpa" en 20. */
-  tituloProducto: (producto) => `${producto}: precio en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
+  /* Con precio, el título lo dice (9 de diciembre de 2026): las búsquedas que
+     piden el precio pasaron de 784 a 1.740 impresiones con la descripción con
+     precio (28 días antes y después del 9 y 10 de noviembre), pero el CTR
+     quedó en 0,5 % en la posición 7,3. Sin precio (o un controlado), el de antes. */
+  tituloProducto: (producto, precio) => precio
+    ? `${producto}: precio ${precio} en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`
+    : `${producto}: precio en ${NEGOCIO.direccion.ciudad}, ${NEGOCIO.direccion.pais} — ${NEGOCIO.nombre}`,
   /* "precios" desde el 10 de noviembre de 2026: cada caja de la lista dice el
      suyo desde el 8, y en tres meses estas páginas tuvieron 322 impresiones y
      ningún clic. */
