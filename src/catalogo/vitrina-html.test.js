@@ -84,7 +84,7 @@ test('las necesidades con página y sin bloque en la portada (22 de noviembre de
   const paginas = Object.fromEntries(
     TODAS.filter(({ necesidad }) => necesidad.soloPagina).map(({ necesidad, todos }) => [necesidad.id, todos.map(([n]) => n)]),
   );
-  assert.deepEqual(Object.keys(paginas), ['planificacion', 'colesterol', 'tiroides', 'desparasitantes', 'hongos', 'acne', 'ojos', 'antibioticos', 'embarazo', 'hemorroides', 'piojos', 'botica', 'adulto-mayor', 'relajantes']);
+  assert.deepEqual(Object.keys(paginas), ['planificacion', 'colesterol', 'tiroides', 'desparasitantes', 'hongos', 'acne', 'ojos', 'antibioticos', 'embarazo', 'hemorroides', 'piojos', 'botica', 'adulto-mayor', 'relajantes', 'heridas']);
   const tiene = (id, patron) => paginas[id].some((nombre) => patron.test(nombre));
   assert.ok(tiene('planificacion', /Mesigyna|Depoprovera/) && tiene('planificacion', /Prueba Embarazo/));
   assert.ok(tiene('colesterol', /Atorvastatina|Liposan/));
@@ -96,6 +96,8 @@ test('las necesidades con página y sin bloque en la portada (22 de noviembre de
   assert.ok(tiene('antibioticos', /Amoxicilina/) && tiene('embarazo', /Prenatales|Acfol/));
   assert.ok(tiene('hemorroides', /Daflon/) && tiene('piojos', /Permetrina/));
   assert.ok(!tiene('embarazo', /Bencobal/), 'un complejo B no es prenatal');
+  assert.ok(tiene('heridas', /Sulfadiazina de Plata/) && tiene('heridas', /Recoveron N/));
+  assert.ok(!tiene('heridas', /Tab\.|Bucal|Granulado/), 'ni las tabletas de sulfadiazina, ni el enjuague, ni el granulado');
   assert.ok(tiene('botica', /Creolina/) && tiene('botica', /Borax/) && tiene('botica', /Alumbre/));
   assert.ok(!tiene('botica', /Dermacare|Alka|Andrews|Vick|Mentolina/), 'ni los de marca ni los que solo la llevan en la fórmula');
   assert.ok(tiene('adulto-mayor', /Pañal Adulto/) && tiene('adulto-mayor', /Ensure/) && !tiene('adulto-mayor', /Gripex|Tosan|Afrin/));
