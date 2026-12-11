@@ -2154,6 +2154,10 @@ atraigan mas clientes". Cada cambio se publicó apenas pasó las pruebas y la co
   por IndexNow (200, 2.835 direcciones). Claude in Chrome no estaba conectado esa noche: la lectura
   de Search Console se hizo el 2 (la decimocuarta).
 
+## Heridas y quemaduras (11 de diciembre de 2026)
+
+Pedido: "todo lo posible para en código atraer nuevos clientes". En diciembre y enero crecen las quemaduras por pólvora, y buscar "quemadura" en el sitio daba cero (está en `SIN_CORREGIR`). Entró `/para/heridas-y-quemaduras` (`soloPagina`, 21 productos ese día): sulfadiazina de plata (Cori, Sulfaplata, Dermazin; no las tabletas de sulfadiazina), Recoverón en ungüento (el granulado no), Neobol, Neo-Epitel, Tresbiot, Septidex, Sufrexal, Microdacyn, Povidine (el bucal no), agua oxigenada, Mertiolate y el gel de zábila. Sus `claves` (quemadura, pólvora, herida, cortada, raspón, antiséptico) hacen que el buscador la sugiera. Revisada a mano contra el catálogo; la prueban `vitrina-html.test.js` y `buscar.test.js`. **Para compilar desde una sesión en la nube** hace falta el entorno "farmacia-san-karlos" (permite `farmacia-san-karlos-api.onrender.com`) y `NODE_USE_ENV_PROXY=1`: el `fetch` de Node no usa el proxy solo.
+
 ## Una página por principio activo (2 de diciembre de 2026)
 
 Pedido: "necesito que sigas haciendo cambios en el código que traigan más clientes" (y, después

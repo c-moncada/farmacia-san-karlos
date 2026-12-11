@@ -537,6 +537,25 @@ export const NECESIDADES = [
     regla:
       /\b(METOCARBAMOL|TIOCOLCHICOSIDO|ORFENADRINA|CARISOPRODOL|CLORZOXAZONA|TIZANIDINA|PRIDINOL|CICLOBENZAPRINA|BACLOFENO|RELAJANTES? MUSCULAR(ES)?|MIORRELAJANTE)\b/,
   },
+  /* Heridas y quemaduras (11 de diciembre de 2026): en diciembre y enero
+     crecen las quemaduras por pólvora, y buscar "quemadura" en el sitio no
+     daba nada (está en SIN_CORREGIR: se corregía a la levadura de cerveza).
+     Por el principio activo, como las demás: la sulfadiazina de plata (no
+     las tabletas de sulfadiazina, que son otro medicamento), el acexamato,
+     el clostebol, la ketanserina, la triple antibiótica en crema, la
+     solución superoxidada y los antisépticos. Sin gotas ni colirios. */
+  {
+    id: 'heridas',
+    claves: 'QUEMADURA QUEMADURAS QUEMADO QUEMADA POLVORA HERIDA HERIDAS CORTADA CORTADAS RASPON RASPONES ANTISEPTICO ANTISEPTICOS',
+    titulo: 'Heridas y quemaduras',
+    frase: 'Cremas y antisépticos para heridas y quemaduras',
+    texto: 'Sulfadiazina de plata, Recoverón, Neobol, Neo-Epitel, Tresbiot, Microdacyn, povidona yodada, agua oxigenada y gel de zábila.',
+    tono: 'madera',
+    soloPagina: true,
+    regla:
+      /\b(SULFADIAZINA DE PLATA|SULFAPLATA|DERMAZIN|ACEXAMATO|RECOVERON|CLOSTEBOL|KETANSERINA|BACITRACINA|SUPEROXIDADA|MICRODACYN|POVIDONA YODADA|POVIDINE|AGUA OXIGENADA|PEROXIDO DE HIDROGENO|MERTIOLATE|GEL ZABILA)\b/,
+    excepto: /\b(OFTALMIC\w*|COLIRIO|OTIC\w*|GOTAS|OVULOS?|VAGINAL|BUCAL|GRANULADO)\b/,
+  },
 ];
 
 /* Lo que nunca va en la vitrina aunque coincida: los controlados (opioides,
