@@ -99,6 +99,29 @@ async function leerCuerpo(req, limite = 100_000) {
    protege.
 --------------------------------------------------------------------------- */
 const huellaClave = createHash('sha256').update(CLAVE).digest();
+/* Cada tanto se borran las IP cuyo bloqueo ya venció: sin eso el registro
+   crecía con cada IP que alguna vez falló, hasta reiniciar el servicio. */
+function limpiarVencidos(registro) {
+  const ahora = Date.now();
+  for (const [ip, { hasta }] of registro) if (hasta <= ahora) registro.delete(ip);
+}
+setInterval(() => {
+  limpiarVencidos(intentos);
+  limpiarVencidos(avisosPorIp);
+}, 5 * 60_000).unref();
+
+/* "Avisame cuando llegue" es público: hasta 20 avisos por IP y por hora, para
+   que nadie llene la tabla con suscripciones inventadas. */
+const avisosPorIp = new Map();
+function limitarAvisos(req) {
+  const ip = ipDe(req);
+  const ahora = Date.now();
+  const registro = avisosPorIp.get(ip);
+  const vigente = registro && registro.hasta > ahora;
+  if (vigente && registro.cuenta >= 20) throw new Fallo(429, 'Demasiados avisos. Probá más tarde.');
+  avisosPorIp.set(ip, vigente ? { ...registro, cuenta: registro.cuenta + 1 } : { cuenta: 1, hasta: ahora + 60 * 60_000 });
+}
+
 const huellaA2 = createHash('sha256').update(CLAVE_A2).digest();
 const intentos = new Map();
 const VENTANA_MS = 15 * 60_000;
@@ -133,7 +156,35 @@ function exigirClave(req, esperada = huellaClave) {
 /* ---------------------------------------------------------------------------
    Público: el catálogo que el sitio escribe en su HTML
 --------------------------------------------------------------------------- */
+/* Lo pesado de /api/catalogo, guardado unos minutos (11 de diciembre de 2026).
+   Es público y sin clave: sin esto, cualquiera que lo pidiera en un bucle
+   mantendría despierta la base y gastaría las horas gratis de Neon, y con la
+   base suspendida se caen las compilaciones, el panel y el bot. Todo lo que
+   escribe en la base desde acá (el panel, a2, "Publicar cambios") lo tira, así
+   que la compilación que piden siempre lee lo de ahora. A qué número van los
+   botones (`whatsapp`) se pregunta cada vez: cambia solo con el cupo del bot.
+   Un cambio hecho directo en la base tarda como mucho CATALOGO_MS en verse. */
+const CATALOGO_MS = 2 * 60_000;
+let catalogoGuardado = null;
+
+function olvidarCatalogo() {
+  catalogoGuardado = null;
+}
+
 async function catalogo() {
+  const ahora = Date.now();
+  if (!catalogoGuardado || ahora - catalogoGuardado.desde > CATALOGO_MS) {
+    const pedido = armarCatalogo();
+    catalogoGuardado = { desde: ahora, pedido };
+    /* Si falla, que el próximo pedido lo intente de nuevo. */
+    pedido.catch(() => {
+      if (catalogoGuardado?.pedido === pedido) catalogoGuardado = null;
+    });
+  }
+  return { ...(await catalogoGuardado.pedido), whatsapp: await whatsappDelSitio() };
+}
+
+async function armarCatalogo() {
   /* De `precios`, si hay y el precio: la página muestra "Disponible" o "No
      disponible" y el precio desde el 8 de noviembre de 2026 (pedido del
      usuario). Los escribe la PC de la farmacia leyendo a2, cada hora. Cuántas
@@ -173,8 +224,9 @@ async function catalogo() {
 
   return {
     generado: new Date().toISOString(),
-    /* A qué número van los botones de WhatsApp del sitio. null: al de la farmacia. */
-    whatsapp: await whatsappDelSitio(),
+    /* A qué número van los botones de WhatsApp del sitio (null: al de la
+       farmacia). Lo pone catalogo(), fuera de lo guardado. */
+    whatsapp: null,
     total: rows.length,
     categorias: nombres.map((nombre, i) => ({
       nombre,
@@ -351,7 +403,7 @@ async function quitarFoto(id) {
    sirve"; nunca se publica una foto que nadie miró.
 --------------------------------------------------------------------------- */
 async function colaDeFotos(parametros) {
-  const pagina = Math.max(1, Number(parametros.get('pagina')) || 1);
+  const pagina = Math.min(1000, Math.max(1, Math.trunc(Number(parametros.get('pagina'))) || 1));
   const [{ rows }, { rows: total }] = await Promise.all([
     consulta(
       `select p.id, p.nombre, p.categoria,
@@ -464,6 +516,8 @@ async function recibirDeA2(cuerpo) {
     throw new Fallo(400, error.message);
   }
   const { llegaron, ...guardado } = await guardarDeA2(leido.filas, consulta);
+  /* Antes de pedir la compilación, que va a leer /api/catalogo. */
+  olvidarCatalogo();
   /* "Avisame cuando llegue": a quien esperaba uno de los que volvieron a haber. */
   const avisados = await avisarLlegadas(llegaron, consulta).catch((error) => {
     console.error('avisos:', error.message);
@@ -542,6 +596,7 @@ const servidor = createServer(async (req, res) => {
       }
       if (req.method === 'GET') return json(res, 200, { clavePublica: VAPID.publica }, cors);
       if (req.method === 'POST') {
+        limitarAvisos(req);
         const aviso = validarAviso(await leerCuerpo(req, 4000));
         if (!aviso) return json(res, 400, { error: 'Aviso inválido.' }, cors);
         return json(res, 200, await guardarAviso(aviso, consulta), cors);
@@ -574,7 +629,12 @@ const servidor = createServer(async (req, res) => {
         if (!encontrado) continue;
         const cuerpo = ['POST', 'PATCH'].includes(req.method) ? await leerCuerpo(req) : {};
         const id = encontrado[1] ? Number(encontrado[1]) : undefined;
-        return json(res, 200, await manejar({ url, cuerpo, id }));
+        /* Lo que no es GET cambia la base (o publica): lo guardado del catálogo
+           queda viejo. */
+        if (req.method !== 'GET') olvidarCatalogo();
+        const respuesta = await manejar({ url, cuerpo, id });
+        if (req.method !== 'GET') olvidarCatalogo();
+        return json(res, 200, respuesta);
       }
     }
 

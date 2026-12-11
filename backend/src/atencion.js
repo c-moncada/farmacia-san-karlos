@@ -5,6 +5,7 @@
  * /webhook/whatsapp da 404 y la API sigue como siempre. Nada de acá puede tumbar
  * el servidor: de él depende cada compilación del sitio.
  */
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { DISCULPA, crearCatalogo, responder, sinCupo } from './bot.js';
 import { consulta } from './db.js';
 import { PUEDE_PUBLICAR, pedirCompilacion } from './publicar.js';
@@ -244,12 +245,18 @@ async function leerCrudo(req) {
   return Buffer.concat(trozos);
 }
 
+/* En tiempo constante: el token de verificación es una contraseña. */
+function mismoTexto(dado, esperado) {
+  const huella = (texto) => createHash('sha256').update(String(texto ?? '')).digest();
+  return Boolean(dado) && timingSafeEqual(huella(dado), huella(esperado));
+}
+
 export async function webhookWhatsApp(req, res, url) {
   /* Al configurar el webhook, Meta pide de vuelta el número que manda, si la
      contraseña coincide. */
   if (req.method === 'GET') {
     const correcto =
-      url.searchParams.get('hub.mode') === 'subscribe' && url.searchParams.get('hub.verify_token') === VERIFICACION;
+      url.searchParams.get('hub.mode') === 'subscribe' && mismoTexto(url.searchParams.get('hub.verify_token'), VERIFICACION);
     res.writeHead(correcto ? 200 : 403, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end(correcto ? String(url.searchParams.get('hub.challenge') ?? '') : '');
   }

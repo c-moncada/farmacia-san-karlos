@@ -3157,6 +3157,18 @@ DuckDuckGo.
   perfil verificado (5,0 con 29 opiniones el 4 de noviembre de 2026): ahí no
   hay duplicado, y el "San Carlos" es cosa de los directorios.
 
+## Revisión de seguridad (11 de diciembre de 2026)
+
+Sin nada grave (consultas con parámetros, claves en tiempo constante, todo escapado, `npm audit` en 0). Se corrigió:
+
+- `/api/catalogo` guarda lo armado 2 minutos (`catalogo()` en `servidor.js`): es público y cada pedido consultaba la base, así que un bucle podía gastar las horas gratis de Neon. Todo lo que escribe desde la API (panel, `/api/a2`, "Publicar cambios") lo tira antes de pedir la compilación; `whatsapp` se pregunta siempre. Un cambio hecho directo en la base (un script, una sesión con `psql`) tarda hasta 2 minutos en llegar a una compilación.
+- `POST /api/avisos`: 20 por IP y por hora, y 20.000 en toda la tabla (`MAX_AVISOS`).
+- El registro de intentos fallidos del panel se limpia cada 5 minutos.
+- El token de verificación del webhook se compara en tiempo constante; `?pagina=` de la cola de fotos, topado.
+- El JSON-LD de la portada y del catálogo escapa `<`, como el de las fichas.
+- `vercel.json` manda `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `frame-ancestors 'none'` y `Permissions-Policy` (el micrófono queda para el dictado).
+- **Falta confirmar** que en Render la última dirección de `X-Forwarded-For` sea la del cliente (`ipDe`): si fuera la de un proxy, todos compartirían el bloqueo del panel y el tope de avisos.
+
 ## Reglas que NO se pueden romper
 
 - **El HTML tiene que salir pre-renderizado.** Si el build deja de escribir las páginas dentro de sus contenedores, el sitio pierde su razón de existir.

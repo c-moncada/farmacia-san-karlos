@@ -26,6 +26,9 @@ export const VAPID = vapidDe(process.env.VAPID_PRIVADA);
    mandar un POST a esa dirección, y no puede ser una cualquiera. */
 const SERVICIOS = /^https:\/\/([a-z0-9-]+\.)*(fcm\.googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)\//;
 const MAX_POR_TELEFONO = 30;
+/* Tope de la tabla entera: aunque alguien invente suscripciones desde muchas
+   IP, la base (el espacio gratis de Neon) no se llena. Hoy esperan decenas. */
+const MAX_AVISOS = 20_000;
 
 /* Lo que manda la página, revisado: null si algo no cuadra. */
 export function validarAviso(cuerpo) {
@@ -48,9 +51,10 @@ export async function guardarAviso(aviso, consulta) {
      select $1, $2, $3, p.clave from productos p
       where p.clave = $4 and p.visible
         and (select count(*) from avisos where endpoint = $1) < $5
+        and (select count(*) from avisos) < $6
      on conflict (endpoint, clave) do update set p256dh = excluded.p256dh, auth = excluded.auth
      returning clave`,
-    [aviso.endpoint, aviso.p256dh, aviso.auth, aviso.clave, MAX_POR_TELEFONO],
+    [aviso.endpoint, aviso.p256dh, aviso.auth, aviso.clave, MAX_POR_TELEFONO, MAX_AVISOS],
   );
   return { ok: rows.length === 1 };
 }

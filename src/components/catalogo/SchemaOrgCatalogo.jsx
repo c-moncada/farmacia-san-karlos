@@ -65,7 +65,7 @@ export function SchemaOrgCatalogo() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(datos, null, 2) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(datos, null, 2).replace(/</g, '\\u003c') }}
     />
   );
 }
